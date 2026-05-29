@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<!-- Umami (shared website ID with japanese-lit-studies; this project is filtered by URL path) -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="58776889-f9f7-40d4-95b9-517bb6d68e53"></script>
+<!-- GoatCounter -->
+<script data-goatcounter="https://complit.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<meta charset="utf-8">
+<title>The Vocabulary of Theory: 52 Concepts Across Seven Decades</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --bg: #fafaf7;
+    --fg: #1a1a1a;
+    --muted: #666;
+    --panel-bg: #ffffff;
+    --panel-bd: #d6d6d6;
+    --grid: #e6e6e6;
+    --cl: #2c5282;   /* CL blue — fixed journal identity, no dark-mode shift */
+    --cls: #27ae60;  /* CLS green — fixed journal identity, no dark-mode shift */
+    --accent: #c44569;
+    --chip-bg: #efeee9;
+    --chip-bg-on: #1a1a1a;
+    --chip-fg-on: #fafaf7;
+    --hover: rgba(0,0,0,0.04);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1a1a1a;
+      --fg: #ededed;
+      --muted: #888;
+      --panel-bg: #232323;
+      --panel-bd: #383838;
+      --grid: #303030;
+      /* lines brighten for dark-mode legibility; legend swatches stay at brand hex (#2c5282 / #27ae60) so the reference is unambiguous */
+      --cl: #6aa3e8;
+      --accent: #ff6b8b;
+      --chip-bg: #303030;
+      --chip-bg-on: #ededed;
+      --chip-fg-on: #1a1a1a;
+      --hover: rgba(255,255,255,0.05);
+    }
+  }
+  html, body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--fg);
+    font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  header {
+    padding: 18px 24px 12px; border-bottom: 1px solid var(--panel-bd);
+    display: flex; flex-wrap: wrap; gap: 16px; align-items: baseline;
+  }
+  header h1 { margin: 0; font-size: 18px; font-weight: 600; }
+  header .sub { color: var(--muted); font-size: 12px; }
+  .journal-legend {
+    display: inline-flex; gap: 14px; align-items: center;
+    padding: 4px 12px; border: 1px solid var(--panel-bd);
+    border-radius: 14px; background: var(--panel-bg); font-size: 12.5px;
+  }
+  .journal-legend .item { display: inline-flex; gap: 5px; align-items: center; font-weight: 500; }
+  .journal-legend .dot {
+    display: inline-block; width: 12px; height: 12px; border-radius: 50%;
+  }
+  .journal-legend .dot.cl { background: #2c5282; }
+  .journal-legend .dot.cls { background: #27ae60; }
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 8px 14px; padding: 10px 24px;
+    border-bottom: 1px solid var(--panel-bd); align-items: center;
+    background: var(--bg); position: sticky; top: 0; z-index: 5;
+  }
+  .toolbar label { font-size: 12px; color: var(--muted); }
+  .toolbar select, .toolbar button, .toolbar input[type="range"] {
+    font: inherit; padding: 4px 8px; border: 1px solid var(--panel-bd);
+    background: var(--panel-bg); color: var(--fg); border-radius: 4px;
+  }
+  .chip-row { display: inline-flex; gap: 4px; }
+  .chip {
+    font-size: 12px; padding: 3px 9px; border-radius: 11px;
+    background: var(--chip-bg); cursor: pointer; user-select: none;
+    border: 1px solid transparent;
+  }
+  .chip.on { background: var(--chip-bg-on); color: var(--chip-fg-on); }
+  .legend { display: inline-flex; gap: 16px; font-size: 12px; color: var(--muted); }
+  .legend .swatch { display: inline-block; width: 14px; height: 3px; vertical-align: middle; margin-right: 4px; }
+
+  .grid { padding: 16px 18px; display: grid; gap: 14px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  .panel {
+    background: var(--panel-bg); border: 1px solid var(--panel-bd);
+    border-radius: 6px; padding: 8px 10px 6px; cursor: pointer;
+    position: relative; transition: box-shadow 0.15s, transform 0.15s;
+  }
+  .panel:hover { box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+  .panel.in-drawer { outline: 2px solid var(--accent); }
+  .panel-title { font-size: 13px; font-weight: 600; margin: 0 0 1px; line-height: 1.2; }
+  .panel-meta { font-size: 10.5px; color: var(--muted); margin: 0 0 4px; }
+  .panel-meta .pill {
+    display: inline-block; padding: 1px 5px; border-radius: 3px;
+    background: var(--chip-bg); margin-right: 4px; font-size: 9.5px;
+    text-transform: uppercase; letter-spacing: 0.04em;
+  }
+  .panel-meta .pill.method { background: #d4ebff; color: #1a3a5c; }
+  .panel-meta .pill.topos { background: #ffe6cc; color: #6b3a00; }
+  .panel-meta .pill.period { background: #e8d4ff; color: #44215c; }
+  @media (prefers-color-scheme: dark) {
+    .panel-meta .pill.method { background: #1a3a5c; color: #d4ebff; }
+    .panel-meta .pill.topos { background: #6b3a00; color: #ffe6cc; }
+    .panel-meta .pill.period { background: #44215c; color: #e8d4ff; }
+  }
+  .panel svg .axis path, .panel svg .axis line { stroke: var(--grid); }
+  .panel svg .axis text { fill: var(--muted); font-size: 9.5px; }
+  .panel svg .line { fill: none; stroke-width: 1.5; }
+  .panel svg .line.cl { stroke: var(--cl); }
+  .panel svg .line.cls { stroke: var(--cls); }
+  .panel svg .peak-marker { fill: var(--accent); }
+  .panel.empty { opacity: 0.45; }
+
+  /* modal */
+  .modal {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+    display: none; align-items: center; justify-content: center; z-index: 50;
+  }
+  .modal.on { display: flex; }
+  .modal-inner {
+    background: var(--panel-bg); border: 1px solid var(--panel-bd);
+    border-radius: 8px; padding: 16px 20px; max-width: 900px; width: 92%;
+    max-height: 88vh; overflow: auto;
+  }
+  .modal-inner h2 { margin: 0 0 4px; font-size: 18px; }
+  .modal-inner .close {
+    float: right; cursor: pointer; font-size: 18px; color: var(--muted);
+    background: none; border: none; padding: 0 0 0 12px;
+  }
+  .modal-inner .notes { color: var(--muted); font-size: 12px; margin: 4px 0 10px; }
+  .modal-inner .notes code { background: var(--chip-bg); padding: 1px 4px; border-radius: 3px; }
+  .modal-inner .journal-legend { margin: 0 0 10px; }
+  .modal svg .line { fill: none; stroke-width: 2.5; }
+  .modal svg .point { stroke-width: 1; fill-opacity: 0.5; }
+  .modal svg .axis text { fill: var(--muted); font-size: 11px; }
+  .modal svg .axis path, .modal svg .axis line { stroke: var(--grid); }
+  .dispersal { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px; font-size: 12px; }
+  .dispersal .box {
+    background: var(--chip-bg); padding: 8px 10px; border-radius: 4px;
+  }
+  .dispersal .box h4 { margin: 0 0 6px; font-size: 12px; font-weight: 600; }
+  .dispersal .box ul { margin: 0; padding: 0 0 0 16px; }
+
+  /* compare drawer */
+  .drawer {
+    position: fixed; right: 0; top: 0; bottom: 0; width: 540px;
+    background: var(--panel-bg); border-left: 1px solid var(--panel-bd);
+    transform: translateX(100%); transition: transform 0.2s ease;
+    z-index: 40; padding: 16px 18px; box-shadow: -2px 0 12px rgba(0,0,0,0.18);
+    overflow: auto; box-sizing: border-box;
+  }
+  .drawer.on { transform: translateX(0); }
+  .drawer h3 { margin: 0 0 4px; font-size: 15px; }
+  .drawer .hint { font-size: 11px; color: var(--muted); margin: 0 0 10px; }
+  .drawer .selected-list {
+    display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0 10px;
+    min-height: 22px;
+  }
+  .drawer .selected-list .chip { cursor: pointer; }
+  .drawer svg .axis text { fill: var(--muted); font-size: 10.5px; }
+  .drawer svg .axis path, .drawer svg .axis line { stroke: var(--grid); }
+  .drawer svg .line { fill: none; stroke-width: 1.8; }
+  .drawer .compare-legend { font-size: 11px; color: var(--muted); margin-top: 6px; }
+  .drawer .compare-legend .swatch { display:inline-block; width:14px; height:3px; vertical-align:middle; margin-right:4px; }
+
+  .tip {
+    position: fixed; background: var(--fg); color: var(--bg);
+    padding: 6px 8px; border-radius: 4px; font-size: 11.5px; pointer-events: none;
+    z-index: 60; line-height: 1.3; max-width: 240px;
+  }
+  .tip-row span { color: var(--cl); }
+  .tip-row.cls span { color: var(--cls); }
+  .empty-state {
+    grid-column: 1 / -1; padding: 24px; text-align: center; color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<a href="../index.html" class="cl-backlink" aria-label="Back to all visualizations" style="position:fixed;z-index:2147483646;bottom:14px;left:14px;display:inline-flex;align-items:center;font:600 12.5px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:inherit;text-decoration:none;padding:6px 12px;background:rgba(127,127,127,.16);border:1px solid rgba(127,127,127,.42);border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 1px 4px rgba(0,0,0,.12);opacity:.92;">← Back to all visualizations</a>
+
+
+<header>
+  <h1>The Vocabulary of Theory: 52 Concepts Across Seven Decades</h1>
+  <span class="sub">CL + CLS full-text · <span id="hdr-pages"></span> · sort by peak prevalence year</span>
+  <span class="journal-legend" aria-label="Journal color key">
+    <span class="item"><span class="dot cl"></span>CL</span>
+    <span class="item"><span class="dot cls"></span>CLS</span>
+  </span>
+  <span class="sub" style="margin-left:auto"><a href="theory_vocab_data.json" style="color:var(--muted)">data</a> · DB SHA <code id="hdr-sha"></code></span>
+</header>
+
+<div class="toolbar">
+  <label>Journals
+    <div class="chip-row" id="journal-chips">
+      <span class="chip on" data-j="both">Both</span>
+      <span class="chip" data-j="cl">CL only</span>
+      <span class="chip" data-j="cls">CLS only</span>
+    </div>
+  </label>
+  <label>Category
+    <div class="chip-row" id="cat-chips">
+      <span class="chip on" data-c="all">All</span>
+      <span class="chip" data-c="method">Method</span>
+      <span class="chip" data-c="topos">Topos</span>
+      <span class="chip" data-c="period">Period</span>
+    </div>
+  </label>
+  <label>Show
+    <div class="chip-row" id="show-chips">
+      <span class="chip on" data-s="headline">Headline (top 20)</span>
+      <span class="chip" data-s="all">All concepts</span>
+    </div>
+  </label>
+  <label>Rate
+    <div class="chip-row" id="rate-chips">
+      <span class="chip on" data-r="word_rate_per10k">Word rate ÷10k</span>
+      <span class="chip" data-r="page_rate">Page rate</span>
+    </div>
+  </label>
+  <label>Year range
+    <input type="range" id="year-min" min="1949" max="2022" value="1949" step="1">
+    <span id="year-min-out"></span>
+    –
+    <input type="range" id="year-max" min="1949" max="2022" value="2022" step="1">
+    <span id="year-max-out"></span>
+  </label>
+  <button id="open-drawer">Compare …</button>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<!-- modal: expanded single panel -->
+<div class="modal" id="modal">
+  <div class="modal-inner">
+    <button class="close" id="modal-close">×</button>
+    <h2 id="modal-title"></h2>
+    <div class="notes" id="modal-notes"></div>
+    <span class="journal-legend" aria-label="Journal color key">
+      <span class="item"><span class="dot cl"></span>CL</span>
+      <span class="item"><span class="dot cls"></span>CLS</span>
+    </span>
+    <div id="modal-chart"></div>
+    <div class="dispersal" id="modal-dispersal"></div>
+  </div>
+</div>
+
+<!-- compare drawer -->
+<div class="drawer" id="drawer">
+  <div style="display:flex;justify-content:space-between;align-items:baseline">
+    <h3>Compare overlay</h3>
+    <button id="close-drawer" style="background:none;border:0;cursor:pointer;color:var(--muted);font-size:18px">×</button>
+  </div>
+  <p class="hint">Click panels to add (up to 5). Shared rate axis; CL+CLS combined.</p>
+  <div class="selected-list" id="compare-selected"></div>
+  <div id="compare-chart"></div>
+  <div class="compare-legend" id="compare-legend"></div>
+</div>
+
+<script src="d3.v7.min.js"></script>
+<script>
+// --------------------- data load -----------------------
+fetch("theory_vocab_data.json").then(r => r.json()).then(init);
+
+// state
+const STATE = {
+  journal: "both",
+  category: "all",
+  show: "headline",
+  rateField: "word_rate_per10k",
+  yearMin: 1949,
+  yearMax: 2022,
+  compare: [],         // ordered array of concept_ids
+};
+
+const PALETTE_COMPARE = [
+  "#c44569", "#1f77b4", "#2ca02c", "#ff7f0e", "#9467bd"
+];
+
+let DATA = null;
+let CONCEPTS_BY_ID = {};
+let DISPLAY_LIST = [];   // current filtered, sorted list
+
+function init(d) {
+  DATA = d;
+  for (const c of d.concepts) CONCEPTS_BY_ID[c.concept_id] = c;
+  document.getElementById("hdr-pages").textContent =
+    d.scope_counts.n_pages.toLocaleString() + " pages · " +
+    d.concepts.length + " concepts";
+  document.getElementById("hdr-sha").textContent = d.db_sha256.slice(0, 12) + "…";
+  // year range bounds
+  const allYears = d.jy_totals.map(r => r.year);
+  STATE.yearMin = Math.min(...allYears);
+  STATE.yearMax = Math.max(...allYears);
+  for (const ax of ["year-min", "year-max"]) {
+    const el = document.getElementById(ax);
+    el.min = Math.min(...allYears); el.max = Math.max(...allYears);
+    el.value = ax === "year-min" ? STATE.yearMin : STATE.yearMax;
+  }
+  updateYearLabels();
+  bindToolbar();
+  bindModal();
+  bindDrawer();
+  render();
+}
+
+function updateYearLabels() {
+  document.getElementById("year-min-out").textContent = STATE.yearMin;
+  document.getElementById("year-max-out").textContent = STATE.yearMax;
+}
+
+// --------------------- toolbar -------------------------
+function bindToolbar() {
+  for (const [sel, key] of [
+    ["#journal-chips", "journal"], ["#cat-chips", "category"],
+    ["#show-chips", "show"], ["#rate-chips", "rateField"]
+  ]) {
+    d3.select(sel).selectAll(".chip").on("click", function() {
+      const v = this.dataset.j || this.dataset.c || this.dataset.s || this.dataset.r;
+      STATE[key] = v;
+      d3.select(sel).selectAll(".chip").classed("on", function() {
+        return (this.dataset.j || this.dataset.c || this.dataset.s || this.dataset.r) === v;
+      });
+      render();
+    });
+  }
+  d3.select("#year-min").on("input", function() {
+    let v = +this.value;
+    if (v > STATE.yearMax) { v = STATE.yearMax; this.value = v; }
+    STATE.yearMin = v; updateYearLabels(); render();
+  });
+  d3.select("#year-max").on("input", function() {
+    let v = +this.value;
+    if (v < STATE.yearMin) { v = STATE.yearMin; this.value = v; }
+    STATE.yearMax = v; updateYearLabels(); render();
+  });
+  d3.select("#open-drawer").on("click", () => {
+    d3.select("#drawer").classed("on", true);
+    renderCompare();
+  });
+}
+
+// --------------------- filtering + sorting -------------
+function buildDisplayList() {
+  let list = DATA.concepts.slice();
+  if (STATE.category !== "all") {
+    list = list.filter(c => c.category === STATE.category);
+  }
+  // sort by peak_year asc (nulls last)
+  list.sort((a, b) => {
+    const pa = a.peak_year == null ? 9999 : a.peak_year;
+    const pb = b.peak_year == null ? 9999 : b.peak_year;
+    if (pa !== pb) return pa - pb;
+    return d3.descending(a.totals.raw_hits, b.totals.raw_hits);
+  });
+  if (STATE.show === "headline") {
+    // headline = top 20 by raw_hits, but keep them sorted by peak
+    const top20ids = new Set(
+      DATA.concepts.slice()
+        .sort((a, b) => d3.descending(a.totals.raw_hits, b.totals.raw_hits))
+        .slice(0, 20).map(c => c.concept_id)
+    );
+    list = list.filter(c => top20ids.has(c.concept_id));
+  }
+  DISPLAY_LIST = list;
+  return list;
+}
+
+// --------------------- rendering -----------------------
+function seriesForConcept(c) {
+  // returns {cl: [{year, v}], cls: [{year, v}]}
+  const ranges = {};
+  for (const r of c.by_jy) {
+    if (r.year < STATE.yearMin || r.year > STATE.yearMax) continue;
+    if (!ranges[r.journal]) ranges[r.journal] = [];
+    ranges[r.journal].push({ year: r.year, v: r[STATE.rateField], raw: r.raw_hits, np: r.n_pages, w: r.total_words, mp: r.n_match_pages });
+  }
+  // sort & fill missing-year zeros so lines render across the timeline
+  const out = {};
+  for (const j of ["comp_lit", "comp_lit_studies"]) {
+    const arr = ranges[j] || [];
+    arr.sort((a, b) => a.year - b.year);
+    if (arr.length === 0) { out[j] = []; continue; }
+    const filled = [];
+    for (let y = arr[0].year; y <= arr[arr.length - 1].year; y++) {
+      const hit = arr.find(r => r.year === y);
+      filled.push(hit || { year: y, v: 0, raw: 0, np: 0, w: 0, mp: 0 });
+    }
+    out[j] = filled;
+  }
+  return out;
+}
+
+function rateLabel() {
+  return STATE.rateField === "word_rate_per10k" ? "hits ÷10k words" : "pages with ≥1 hit ÷ total pages";
+}
+
+function visibleSeries(c) {
+  const s = seriesForConcept(c);
+  if (STATE.journal === "cl") return { cl: s.comp_lit, cls: [] };
+  if (STATE.journal === "cls") return { cl: [], cls: s.comp_lit_studies };
+  return { cl: s.comp_lit, cls: s.comp_lit_studies };
+}
+
+function render() {
+  buildDisplayList();
+  const grid = d3.select("#grid");
+  if (DISPLAY_LIST.length === 0) {
+    grid.html('<div class="empty-state">No concepts match the current filters.</div>');
+    return;
+  }
+  const sel = grid.selectAll(".panel").data(DISPLAY_LIST, d => d.concept_id);
+  sel.exit().remove();
+  const enter = sel.enter().append("div")
+    .attr("class", "panel")
+    .on("click", function(e, c) {
+      if (e.shiftKey) {
+        toggleCompare(c.concept_id);
+      } else {
+        openModal(c.concept_id);
+      }
+    });
+  enter.append("h3").attr("class", "panel-title");
+  enter.append("div").attr("class", "panel-meta");
+  enter.append("svg");
+
+  const merged = enter.merge(sel);
+  merged.attr("class", c => {
+    const inDrawer = STATE.compare.includes(c.concept_id) ? " in-drawer" : "";
+    return "panel" + inDrawer;
+  });
+  merged.select(".panel-title").text(c => c.display_name);
+  merged.select(".panel-meta").html(c => {
+    const peak = c.peak_year == null ? "—" : c.peak_year;
+    const h = c.totals.raw_hits.toLocaleString();
+    return `<span class="pill ${c.category}">${c.category}</span>peak ${peak} · ${h} hits · ${c.dispersal.n_topics} topics`;
+  });
+
+  merged.each(function(c) {
+    drawPanel(d3.select(this).select("svg"), c);
+  });
+}
+
+function drawPanel(svg, c) {
+  const W = 220, H = 80;
+  const m = { top: 4, right: 6, bottom: 14, left: 22 };
+  svg.attr("viewBox", `0 0 ${W} ${H}`).attr("width", "100%");
+  svg.selectAll("*").remove();
+
+  const s = visibleSeries(c);
+  const allPoints = [...s.cl, ...s.cls];
+  if (allPoints.length === 0 || allPoints.every(p => p.v === 0)) {
+    svg.append("text").attr("class", "axis").attr("x", W / 2).attr("y", H / 2)
+       .attr("text-anchor", "middle").text("no data");
+    d3.select(svg.node().parentNode).classed("empty", true);
+    return;
+  }
+  d3.select(svg.node().parentNode).classed("empty", false);
+
+  const x = d3.scaleLinear()
+    .domain([STATE.yearMin, STATE.yearMax])
+    .range([m.left, W - m.right]);
+  const yMax = d3.max(allPoints, p => p.v) || 0.0001;
+  const y = d3.scaleLinear().domain([0, yMax * 1.05]).range([H - m.bottom, m.top]);
+
+  const xAxis = d3.axisBottom(x).ticks(4).tickFormat(d3.format("d")).tickSize(2);
+  const yAxis = d3.axisLeft(y).ticks(3).tickFormat(d => d3.format(".2~f")(d)).tickSize(2);
+  svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H - m.bottom})`).call(xAxis);
+  svg.append("g").attr("class", "axis").attr("transform", `translate(${m.left},0)`).call(yAxis);
+
+  const line = d3.line()
+    .defined(p => p.v != null)
+    .x(p => x(p.year)).y(p => y(p.v))
+    .curve(d3.curveMonotoneX);
+
+  if (s.cl.length) svg.append("path").attr("class", "line cl").attr("d", line(s.cl));
+  if (s.cls.length) svg.append("path").attr("class", "line cls").attr("d", line(s.cls));
+
+  // peak-year marker
+  if (c.peak_year != null && c.peak_year >= STATE.yearMin && c.peak_year <= STATE.yearMax) {
+    svg.append("line")
+      .attr("class", "peak-marker")
+      .attr("x1", x(c.peak_year)).attr("x2", x(c.peak_year))
+      .attr("y1", m.top).attr("y2", H - m.bottom)
+      .attr("stroke", "var(--accent)").attr("stroke-dasharray", "2,2").attr("stroke-width", 0.8)
+      .attr("opacity", 0.55);
+  }
+
+  // hover overlay
+  const overlay = svg.append("rect")
+    .attr("x", m.left).attr("y", m.top)
+    .attr("width", W - m.left - m.right)
+    .attr("height", H - m.top - m.bottom)
+    .attr("fill", "transparent");
+  overlay.on("mousemove", function(e) {
+    const [mx] = d3.pointer(e, this);
+    const year = Math.round(x.invert(mx));
+    showHover(e, c, year, s);
+  }).on("mouseleave", () => d3.selectAll(".tip").remove());
+}
+
+function showHover(e, c, year, series) {
+  d3.selectAll(".tip").remove();
+  const findY = arr => (arr.find(p => p.year === year)) || null;
+  const cl = findY(series.cl), cls = findY(series.cls);
+  if (!cl && !cls) return;
+  const fmt = d3.format(".3~f");
+  let html = `<div style="font-weight:600;margin-bottom:2px">${c.display_name} · ${year}</div>`;
+  if (cl) html += `<div class="tip-row"><span style="color:var(--cl)">CL:</span> ${fmt(cl.v)} (${cl.raw} hits · ${cl.mp}/${cl.np} pp)</div>`;
+  if (cls) html += `<div class="tip-row"><span style="color:var(--cls)">CLS:</span> ${fmt(cls.v)} (${cls.raw} hits · ${cls.mp}/${cls.np} pp)</div>`;
+  html += `<div style="color:var(--muted);font-size:10.5px;margin-top:2px">${rateLabel()}</div>`;
+  const tip = d3.select("body").append("div").attr("class", "tip").html(html);
+  const tw = tip.node().offsetWidth, th = tip.node().offsetHeight;
+  let tx = e.clientX + 12, ty = e.clientY + 12;
+  if (tx + tw > window.innerWidth) tx = e.clientX - tw - 12;
+  if (ty + th > window.innerHeight) ty = e.clientY - th - 12;
+  tip.style("left", tx + "px").style("top", ty + "px");
+}
+
+// --------------------- modal -----------------------------
+function bindModal() {
+  d3.select("#modal-close").on("click", () => d3.select("#modal").classed("on", false));
+  d3.select("#modal").on("click", function(e) {
+    if (e.target === this) d3.select(this).classed("on", false);
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") d3.select("#modal").classed("on", false);
+  });
+}
+
+function openModal(cid) {
+  const c = CONCEPTS_BY_ID[cid];
+  d3.select("#modal").classed("on", true);
+  d3.select("#modal-title").text(c.display_name);
+  const termHtml = c.terms.map(t => `<code>${t.replace(/</g, "&lt;")}</code>`).join(" · ");
+  d3.select("#modal-notes").html(
+    `<b>${c.category}</b> · peak ${c.peak_year ?? "—"} · ${c.totals.raw_hits.toLocaleString()} hits across ${c.totals.n_match_pages.toLocaleString()} pages in ${c.totals.n_match_articles.toLocaleString()} articles · regex: ${termHtml}`
+  );
+  drawModalChart(c);
+  drawDispersal(c);
+}
+
+function drawModalChart(c) {
+  const W = 860, H = 360;
+  const m = { top: 18, right: 28, bottom: 32, left: 46 };
+  const root = d3.select("#modal-chart").html("");
+  const svg = root.append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("width", "100%");
+  const s = visibleSeries(c);
+  const all = [...s.cl, ...s.cls];
+  if (all.length === 0) { svg.append("text").attr("x", W/2).attr("y", H/2).attr("text-anchor", "middle").attr("fill", "var(--muted)").text("no data in current journal/year filter"); return; }
+
+  const x = d3.scaleLinear().domain([STATE.yearMin, STATE.yearMax]).range([m.left, W - m.right]);
+  const yMax = d3.max(all, p => p.v) || 0.0001;
+  const y = d3.scaleLinear().domain([0, yMax * 1.05]).range([H - m.bottom, m.top]);
+
+  svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H-m.bottom})`).call(d3.axisBottom(x).tickFormat(d3.format("d")));
+  svg.append("g").attr("class", "axis").attr("transform", `translate(${m.left},0)`).call(d3.axisLeft(y).ticks(6).tickFormat(d3.format(".2~f")));
+  svg.append("text").attr("x", W-m.right).attr("y", H-6).attr("text-anchor", "end").attr("fill", "var(--muted)").attr("font-size", 11).text("year");
+  svg.append("text").attr("x", -m.top).attr("y", 12).attr("transform", "rotate(-90)").attr("text-anchor", "end").attr("fill", "var(--muted)").attr("font-size", 11).text(rateLabel());
+
+  const line = d3.line().defined(p => p.v != null).x(p => x(p.year)).y(p => y(p.v)).curve(d3.curveMonotoneX);
+  if (s.cl.length) svg.append("path").attr("class", "line cl").attr("stroke", "var(--cl)").attr("d", line(s.cl));
+  if (s.cls.length) svg.append("path").attr("class", "line cls").attr("stroke", "var(--cls)").attr("d", line(s.cls));
+
+  // dots for actual data
+  for (const [arr, klass, color] of [[s.cl, "cl", "var(--cl)"], [s.cls, "cls", "var(--cls)"]]) {
+    svg.selectAll("circle.point." + klass).data(arr.filter(p => p.raw > 0)).enter().append("circle")
+      .attr("class", "point " + klass)
+      .attr("cx", p => x(p.year)).attr("cy", p => y(p.v))
+      .attr("r", 2.5).attr("fill", color).attr("stroke", color);
+  }
+  // peak marker
+  if (c.peak_year != null) {
+    svg.append("line").attr("x1", x(c.peak_year)).attr("x2", x(c.peak_year))
+      .attr("y1", m.top).attr("y2", H-m.bottom)
+      .attr("stroke", "var(--accent)").attr("stroke-dasharray", "3,3").attr("opacity", 0.6);
+    svg.append("text").attr("x", x(c.peak_year)).attr("y", m.top - 4)
+      .attr("text-anchor", "middle").attr("fill", "var(--accent)").attr("font-size", 11)
+      .text("peak " + c.peak_year);
+  }
+}
+
+function drawDispersal(c) {
+  const box = d3.select("#modal-dispersal").html("");
+  const left = box.append("div").attr("class", "box");
+  left.append("h4").text(`Dispersal: ${c.dispersal.n_topics} BERTopic topics`);
+  left.append("div").style("color", "var(--muted)").style("font-size", "11.5px")
+    .text(`This vocabulary appears in ${c.dispersal.n_topics} of ~163 LaBSE@mcs100 article-partition topics — quantifying "practiced everywhere, named nowhere".`);
+
+  const right = box.append("div").attr("class", "box");
+  right.append("h4").text("Top topics carrying it");
+  const ul = right.append("ul");
+  for (const [tid, n] of c.dispersal.top_topics) {
+    ul.append("li").text(`Topic ${tid}: ${n} matching pages`);
+  }
+}
+
+// --------------------- compare drawer --------------------
+function bindDrawer() {
+  d3.select("#close-drawer").on("click", () => d3.select("#drawer").classed("on", false));
+}
+
+function toggleCompare(cid) {
+  const i = STATE.compare.indexOf(cid);
+  if (i >= 0) STATE.compare.splice(i, 1);
+  else if (STATE.compare.length < 5) STATE.compare.push(cid);
+  else return;
+  if (!d3.select("#drawer").classed("on")) d3.select("#drawer").classed("on", true);
+  render();
+  renderCompare();
+}
+
+function renderCompare() {
+  const sel = d3.select("#compare-selected").html("");
+  if (STATE.compare.length === 0) {
+    sel.append("span").style("color", "var(--muted)").style("font-size", "11.5px")
+      .text("Shift-click panels to add. Or use the toolbar (hint: try deconstruction + postcolonial + ecocriticism).");
+  }
+  STATE.compare.forEach((cid, i) => {
+    const c = CONCEPTS_BY_ID[cid];
+    sel.append("span").attr("class", "chip on")
+      .style("background", PALETTE_COMPARE[i])
+      .style("color", "white")
+      .text(c.display_name + " ×")
+      .on("click", () => { STATE.compare.splice(i, 1); render(); renderCompare(); });
+  });
+  drawCompareChart();
+}
+
+function drawCompareChart() {
+  const W = 500, H = 280;
+  const m = { top: 14, right: 14, bottom: 28, left: 40 };
+  const root = d3.select("#compare-chart").html("");
+  const svg = root.append("svg").attr("viewBox", `0 0 ${W} ${H}`).attr("width", "100%");
+  if (STATE.compare.length === 0) return;
+
+  // sum CL+CLS for combined trajectory regardless of journal toggle for compare-view simplicity
+  const sums = STATE.compare.map(cid => {
+    const c = CONCEPTS_BY_ID[cid];
+    const map = new Map();
+    for (const r of c.by_jy) {
+      if (r.year < STATE.yearMin || r.year > STATE.yearMax) continue;
+      const prev = map.get(r.year) || { raw: 0, w: 0, mp: 0, np: 0 };
+      prev.raw += r.raw_hits; prev.w += r.total_words; prev.mp += r.n_match_pages; prev.np += r.n_pages;
+      map.set(r.year, prev);
+    }
+    const arr = [...map.entries()].sort((a, b) => a[0] - b[0]).map(([year, v]) => ({
+      year, v: STATE.rateField === "word_rate_per10k" ? (v.w ? v.raw / v.w * 10000 : 0) : (v.np ? v.mp / v.np : 0)
+    }));
+    return { cid, c, arr };
+  });
+
+  const allPts = sums.flatMap(s => s.arr);
+  if (!allPts.length) return;
+  const x = d3.scaleLinear().domain([STATE.yearMin, STATE.yearMax]).range([m.left, W - m.right]);
+  const yMax = d3.max(allPts, p => p.v) || 0.0001;
+  const y = d3.scaleLinear().domain([0, yMax * 1.05]).range([H - m.bottom, m.top]);
+  svg.append("g").attr("class", "axis").attr("transform", `translate(0,${H-m.bottom})`).call(d3.axisBottom(x).tickFormat(d3.format("d")));
+  svg.append("g").attr("class", "axis").attr("transform", `translate(${m.left},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(d3.format(".2~f")));
+
+  const line = d3.line().defined(p => p.v != null).x(p => x(p.year)).y(p => y(p.v)).curve(d3.curveMonotoneX);
+  sums.forEach((s, i) => {
+    svg.append("path").attr("class", "line").attr("stroke", PALETTE_COMPARE[i]).attr("d", line(s.arr));
+  });
+
+  const lg = d3.select("#compare-legend").html("");
+  sums.forEach((s, i) => {
+    lg.append("span").html(`<span class="swatch" style="background:${PALETTE_COMPARE[i]}"></span>${s.c.display_name}`).style("margin-right", "10px");
+  });
+}
+
+</script>
+<footer class="deploy-attribution" style="margin:2.5rem auto 1.5rem;max-width:64ch;padding:1rem 1.25rem 0;border-top:1px solid rgba(127,127,127,.28);font:13px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#888;">
+  <p style="margin:0 0 .4rem;"><strong style="font-weight:600;">Sources:</strong> Comparative Literature, Comparative Literature Studies</p>
+  <p style="margin:0;">Corpus full text via JSTOR Text Analysis; job-market figures via the MLA Office of Research; dissertation records via ProQuest. Derived data &copy; Jonathan E. Abel, CC BY 4.0.</p>
+</footer>
+<!-- Statcounter (project 13262168) -->
+<script type="text/javascript">var sc_project=13262168;var sc_invisible=1;var sc_security="44b42268";</script>
+<script type="text/javascript" src="https://www.statcounter.com/counter/counter.js" async></script>
+<noscript><div class="statcounter"><a title="web counter" href="https://statcounter.com/" target="_blank"><img class="statcounter" src="https://c.statcounter.com/13262168/0/44b42268/1/" alt="web counter" referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
+<!-- End of Statcounter Code -->
+<!-- IPinfo -> Umami custom event (institutional-visitor enrichment) -->
+<script>
+  window.addEventListener('load', function() {
+    fetch('https://ipinfo.io/json?token=992f2d449061e3')
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        if (typeof umami !== 'undefined' && data.org) {
+          umami.track('organization', {
+            org: data.org,
+            city: data.city || '',
+            region: data.region || '',
+            country: data.country || ''
+          });
+        }
+      })
+      .catch(function() {});
+  });
+</script>
+</body>
+</html>

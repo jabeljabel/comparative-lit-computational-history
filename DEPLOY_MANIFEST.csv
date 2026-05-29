@@ -1,0 +1,94 @@
+staged_path,source_path_under_umbrella,bytes,reason
+.DS_Store,?,12292,?
+.nojekyll,(generated),0,repo metadata / license
+LICENSE,(generated),1073,repo metadata / license
+LICENSE-DATA.md,(generated),1170,repo metadata / license
+README.md,(generated),1788,repo metadata / license
+REVERT_TO_A.md,(generated),1104,repo metadata / license
+bertopic_partition/d3.v7.min.js,topic_modeling/bertopic_canonical/d3.v7.min.js,279706,viz asset
+bertopic_partition/findings_dashboard_data.json,topic_modeling/bertopic_canonical/findings_dashboard_data.json,1907175,viz asset
+bertopic_partition/index.html,topic_modeling/bertopic_canonical/index.html,47846,viz asset
+bertopic_trends/d3.v7.min.js,topic_modeling/bertopic_canonical/d3.v7.min.js,279706,viz asset
+bertopic_trends/index.html,topic_modeling/bertopic_canonical/index.html,36829,viz asset
+bertopic_trends/topic_trends_dashboard_data.json,topic_modeling/bertopic_canonical/topic_trends_dashboard_data.json,4231875,viz asset
+boundary_crossers/d3.v7.min.js,visualizations/boundary_crossers/d3.v7.min.js,279706,viz asset
+boundary_crossers/data.json,visualizations/boundary_crossers/data.json,42706,viz asset
+boundary_crossers/index.html,visualizations/boundary_crossers/index.html,23275,viz asset
+career_trajectory/d3-sankey.min.js,visualizations/career_trajectory/d3-sankey.min.js,5652,viz asset
+career_trajectory/d3.v7.min.js,visualizations/career_trajectory/d3.v7.min.js,279706,viz asset
+career_trajectory/index.html,visualizations/career_trajectory/index.html,28251,viz asset
+career_trajectory/viz_data.json,visualizations/career_trajectory/viz_data.json,140258,viz asset
+close_reading_deep_dive/close_reading_deep_dive_data.json,authors_workspace/comp_journals_close_reading_deep_dive/close_reading_deep_dive_data.json,170149,viz asset
+close_reading_deep_dive/d3.v7.min.js,authors_workspace/comp_journals_close_reading_deep_dive/d3.v7.min.js,279706,viz asset
+close_reading_deep_dive/index.html,authors_workspace/comp_journals_close_reading_deep_dive/index.html,34047,viz asset
+index.html,authors_workspace/comp_journals_dashboard/index.html,38750,dashboard landing page
+lexical_leadership/d3.v7.min.js,visualizations/lexical_leadership/d3.v7.min.js,279706,viz asset
+lexical_leadership/data.json,visualizations/lexical_leadership/data.json,1005705,viz asset
+lexical_leadership/index.html,visualizations/lexical_leadership/index.html,43356,viz asset
+lexical_leadership/triggers.json,visualizations/lexical_leadership/triggers.json,39988,viz asset
+per_institution_demand/d3.v7.min.js,visualizations/per_institution_demand/d3.v7.min.js,279706,viz asset
+per_institution_demand/index.html,visualizations/per_institution_demand/index.html,31921,viz asset
+per_institution_demand/vh_snapshot.json,visualizations/per_institution_demand/vh_snapshot.json,411972,viz asset
+pipeline_cases/d3.v7.min.js,visualizations/pipeline_cases/d3.v7.min.js,279706,viz asset
+pipeline_cases/index.html,visualizations/pipeline_cases/index.html,23522,viz asset
+pipeline_cases/viz_data.json,visualizations/pipeline_cases/viz_data.json,660012,viz asset
+review_genre_structure/d3.v7.min.js,authors_workspace/comp_journals_review_genre_structure/d3.v7.min.js,279706,viz asset
+review_genre_structure/index.html,authors_workspace/comp_journals_review_genre_structure/index.html,27472,viz asset
+review_genre_structure/review_genre_data.json,authors_workspace/comp_journals_review_genre_structure/review_genre_data.json,66778,viz asset
+seminar_concentration/concentration_data.json,visualizations/seminar_concentration/concentration_data.json,219126,viz asset
+seminar_concentration/d3.v7.min.js,visualizations/seminar_concentration/d3.v7.min.js,279706,viz asset
+seminar_concentration/index.html,visualizations/seminar_concentration/index.html,37472,viz asset
+supply_demand/index.html,authors_workspace/comp_lit_job_market/index.html,47346,viz asset
+supply_demand/vendor/d3.v7.min.js,authors_workspace/comp_lit_job_market/vendor/d3.v7.min.js,279706,viz asset
+theory_vocabulary/d3.v7.min.js,visualizations/theory_vocabulary/d3.v7.min.js,279706,viz asset
+theory_vocabulary/index.html,visualizations/theory_vocabulary/index.html,30215,viz asset
+theory_vocabulary/theory_vocab_data.json,visualizations/theory_vocabulary/theory_vocab_data.json,1210659,viz asset
+topic_time/d3.v7.min.js,authors_workspace/comp_journals_topic_time_viz/d3.v7.min.js,279706,viz asset
+topic_time/index.html,authors_workspace/comp_journals_topic_time_viz/index.html,41197,viz asset
+topic_time/topic_time.json,authors_workspace/comp_journals_topic_time_viz/topic_time.json,1236153,viz asset
+valence/d3.v7.min.js,visualizations/valence/d3.v7.min.js,279706,viz asset
+valence/index.html,visualizations/valence/index.html,23975,viz asset
+valence/modifier_counts.csv,visualizations/valence/modifier_counts.csv,3382,viz asset
+valence/valence_data.json,visualizations/valence/valence_data.json,345712,viz asset
+viz1_flagship/d3.v7.min.js,visualizations/viz1_flagship/d3.v7.min.js,279706,viz asset
+viz1_flagship/dossiers_bundle.json,"visualizations/viz1_flagship/dossiers/* (11,806 files bundled)",12531917,dossier bundle (Option B)
+viz1_flagship/edges_advisor.json,visualizations/viz1_flagship/edges_advisor.json,119882,viz asset
+viz1_flagship/edges_citation.json,visualizations/viz1_flagship/edges_citation.json,1362242,viz asset
+viz1_flagship/edges_combined.json,visualizations/viz1_flagship/edges_combined.json,1590462,viz asset
+viz1_flagship/edges_copanel.json,visualizations/viz1_flagship/edges_copanel.json,76628,viz asset
+viz1_flagship/edges_egoonly.json,visualizations/viz1_flagship/edges_egoonly.json,2315274,viz asset
+viz1_flagship/edges_egoonly_acla.json,visualizations/viz1_flagship/edges_egoonly_acla.json,334607,viz asset
+viz1_flagship/edges_review.json,visualizations/viz1_flagship/edges_review.json,31710,viz asset
+viz1_flagship/index.html,visualizations/viz1_flagship/index.html,135336,viz asset
+viz1_flagship/layout_default.json,visualizations/viz1_flagship/layout_default.json,60228,viz asset
+viz1_flagship/nodes_default.json,visualizations/viz1_flagship/nodes_default.json,821497,viz asset
+viz1_flagship/nodes_searchable.json,visualizations/viz1_flagship/nodes_searchable.json,4295134,viz asset
+viz2_institutional/d3.v7.min.js,visualizations/viz2_institutional/d3.v7.min.js,279706,viz asset
+viz2_institutional/edges_advisor.json,visualizations/viz2_institutional/edges_advisor.json,29751,viz asset
+viz2_institutional/edges_citation.json,visualizations/viz2_institutional/edges_citation.json,612194,viz asset
+viz2_institutional/edges_cohort.json,visualizations/viz2_institutional/edges_cohort.json,85579,viz asset
+viz2_institutional/edges_copanel.json,visualizations/viz2_institutional/edges_copanel.json,57619,viz asset
+viz2_institutional/edges_review.json,visualizations/viz2_institutional/edges_review.json,274116,viz asset
+viz2_institutional/index.html,visualizations/viz2_institutional/index.html,74381,viz asset
+viz2_institutional/nodes.json,visualizations/viz2_institutional/nodes.json,2013502,viz asset
+viz2_institutional/orphans.json,visualizations/viz2_institutional/orphans.json,10722,viz asset
+viz2_institutional/topic_anchors_clcls.json,visualizations/viz2_institutional/topic_anchors_clcls.json,40128,viz asset
+viz2_institutional/topic_keywords_clcls.json,visualizations/viz2_institutional/topic_keywords_clcls.json,37060,viz asset
+viz2_institutional/topic_vectors_clcls.json,visualizations/viz2_institutional/topic_vectors_clcls.json,100420,viz asset
+viz3_contact/d3.v7.min.js,visualizations/viz3_contact/d3.v7.min.js,279706,viz asset
+viz3_contact/edges_advisor_viz3.json,visualizations/viz3_contact/edges_advisor_viz3.json,695252,viz asset
+viz3_contact/edges_copanel_viz3.json,visualizations/viz3_contact/edges_copanel_viz3.json,1087184,viz asset
+viz3_contact/index.html,visualizations/viz3_contact/index.html,134493,viz asset
+viz3_contact/institution_anchors.json,visualizations/viz3_contact/institution_anchors.json,5014,viz asset
+viz3_contact/nodes_viz3.json,visualizations/viz3_contact/nodes_viz3.json,5778839,viz asset
+viz3_contact/school_colors.json,visualizations/viz3_contact/school_colors.json,6432,viz asset
+viz3_contact/topic_keywords.json,visualizations/viz3_contact/topic_keywords.json,55265,viz asset
+viz3_contact/topic_vectors.json,visualizations/viz3_contact/topic_vectors.json,113326,viz asset
+viz4_embeddedness/d3-sankey.min.js,visualizations/viz4_embeddedness/d3-sankey.min.js,5652,viz asset
+viz4_embeddedness/d3.v7.min.js,visualizations/viz4_embeddedness/d3.v7.min.js,279706,viz asset
+viz4_embeddedness/data.json,visualizations/viz4_embeddedness/data.json,759987,viz asset
+viz4_embeddedness/index.html,visualizations/viz4_embeddedness/index.html,42933,viz asset
+viz5_ego_networks/d3.v7.min.js,visualizations/viz5_ego_networks/d3.v7.min.js,279706,viz asset
+viz5_ego_networks/index.html,visualizations/viz5_ego_networks/index.html,177305,viz asset
+viz6_committee/d3.v7.min.js,visualizations/viz6_committee/d3.v7.min.js,279706,viz asset
+viz6_committee/index.html,visualizations/viz6_committee/index.html,2816540,viz asset

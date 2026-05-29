@@ -1,0 +1,719 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<!-- Umami (shared website ID with japanese-lit-studies; this project is filtered by URL path) -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="58776889-f9f7-40d4-95b9-517bb6d68e53"></script>
+<!-- GoatCounter -->
+<script data-goatcounter="https://complit.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<meta charset="utf-8">
+<title>Close Reading Deep Dive — CL / CLS / PMLA</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root {
+  --bg: #fafaf7;
+  --fg: #1a1a1a;
+  --muted: #666;
+  --faint: #8c8a82;
+  --panel-bg: #ffffff;
+  --panel-bd: #d6d6d6;
+  --grid: #e6e6e6;
+  --cl: #2c5282;
+  --cls: #27ae60;
+  --pmla: #c0392b;
+  --review: #2c5282;
+  --article: #b0a89a;
+  --accent: #2c5282;
+  --accent-soft: rgba(44,82,130,0.10);
+  --hot: #c0392b;
+  --chip-bg: #efeee9;
+  --chip-bg-on: #1a1a1a;
+  --chip-fg-on: #fafaf7;
+  --num: 'SF Mono', Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14140f;
+    --fg: #ece9e0;
+    --muted: #a8a59a;
+    --faint: #6a6760;
+    --panel-bg: #1d1d18;
+    --panel-bd: #34332b;
+    --grid: #2a2a23;
+    --cl: #6ea8ff;
+    --cls: #4fd47e;
+    --pmla: #f08577;
+    --review: #6ea8ff;
+    --article: #6b665d;
+    --accent: #6ea8ff;
+    --accent-soft: rgba(110,168,255,0.16);
+    --hot: #f08577;
+    --chip-bg: #2c2b24;
+    --chip-bg-on: #ece9e0;
+    --chip-fg-on: #14140f;
+  }
+}
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg);
+  font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+* { box-sizing: border-box; }
+
+header.page {
+  padding: 22px 24px 16px; border-bottom: 1px solid var(--panel-bd);
+  max-width: 1280px; margin: 0 auto;
+}
+header.page h1 { margin: 0 0 4px; font-size: 22px; font-weight: 600; letter-spacing: -0.005em; }
+header.page p.sub { margin: 0; color: var(--muted); font-size: 13px; max-width: 70ch; }
+header.page p.back { margin: 8px 0 0; font-size: 12px; }
+header.page p.back a { color: var(--accent); text-decoration: none; }
+header.page p.back a:hover { text-decoration: underline; }
+
+main { max-width: 1280px; margin: 0 auto; padding: 22px 24px 60px; }
+
+section.panel {
+  background: var(--panel-bg); border: 1px solid var(--panel-bd);
+  border-radius: 8px; padding: 20px 22px; margin-bottom: 22px;
+}
+section.panel h2 {
+  margin: 0 0 4px; font-size: 16px; font-weight: 600;
+  display: flex; align-items: baseline; gap: 10px;
+}
+section.panel h2 .num {
+  font-family: var(--num); font-size: 12px; color: var(--faint);
+  font-weight: 500; letter-spacing: 0.04em;
+}
+section.panel p.lede { margin: 0 0 16px; color: var(--muted); font-size: 13px; max-width: 75ch; }
+
+.controls { display: flex; gap: 8px; align-items: center; margin: 12px 0 14px;
+  flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+.toggle-group {
+  display: inline-flex; border: 1px solid var(--panel-bd); border-radius: 999px; overflow: hidden;
+}
+.toggle-group button {
+  appearance: none; border: 0; background: transparent;
+  padding: 4px 12px; font: inherit; font-size: 12px; cursor: pointer;
+  color: var(--muted); border-right: 1px solid var(--panel-bd);
+}
+.toggle-group button:last-child { border-right: 0; }
+.toggle-group button.on {
+  background: var(--chip-bg-on); color: var(--chip-fg-on);
+}
+
+/* --- Panel 1: concentration ratio --- */
+.p1-wrap { display: grid; grid-template-columns: minmax(280px, 1.1fr) 1.3fr; gap: 28px; align-items: center; }
+@media (max-width: 760px) { .p1-wrap { grid-template-columns: 1fr; } }
+.ratio-big {
+  font-family: var(--num); font-size: 68px; font-weight: 600;
+  color: var(--accent); line-height: 1; letter-spacing: -0.02em;
+}
+.ratio-big .x { font-size: 38px; color: var(--muted); font-weight: 500; }
+.ratio-cap {
+  font-size: 13px; color: var(--muted); margin-top: 6px;
+}
+.ratio-cap b { color: var(--fg); font-weight: 600; }
+.ratio-detail {
+  margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--panel-bd);
+  font-size: 12px; color: var(--muted); font-family: var(--num);
+}
+.ratio-detail .row { display: flex; justify-content: space-between; gap: 12px; padding: 3px 0; }
+.ratio-detail .row .lbl { color: var(--faint); }
+.ratio-detail .row .val { color: var(--fg); }
+.p1-chart-cap { font-size: 12px; color: var(--muted); margin-top: 6px; text-align: center; }
+
+/* --- Panel 2 + 3 charts --- */
+.chart-shell { position: relative; }
+.chart-shell svg { display: block; max-width: 100%; }
+.legend { display: flex; gap: 18px; align-items: center; margin: 4px 0 12px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
+.legend .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+
+/* --- Panel 2 item list --- */
+.year-items {
+  margin-top: 18px; border-top: 1px solid var(--panel-bd); padding-top: 12px;
+  max-height: 240px; overflow-y: auto;
+  font-size: 12px;
+}
+.year-items h3 { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--fg); }
+.year-items h3 .hint { color: var(--faint); font-weight: 400; font-size: 12px; margin-left: 8px; }
+.year-items ul { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 24px; }
+@media (max-width: 760px) { .year-items ul { columns: 1; } }
+.year-items li {
+  padding: 3px 0; color: var(--muted); break-inside: avoid;
+}
+.year-items li .j {
+  display: inline-block; width: 36px; font-family: var(--num); font-size: 10px;
+  text-transform: uppercase; letter-spacing: 0.04em; color: var(--faint);
+}
+.year-items li .j.cl { color: var(--cl); }
+.year-items li .j.cls { color: var(--cls); }
+.year-items li .j.pmla { color: var(--pmla); }
+
+/* --- Panel 4 titles vs body --- */
+.divergence-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
+@media (max-width: 760px) { .divergence-grid { grid-template-columns: 1fr; } }
+.div-col {
+  background: transparent; padding: 14px 16px; border: 1px solid var(--panel-bd); border-radius: 6px;
+}
+.div-col.body { background: var(--accent-soft); border-color: var(--accent); }
+.div-col h3 {
+  margin: 0; font-family: var(--num); font-size: 11px;
+  color: var(--faint); text-transform: uppercase; letter-spacing: 0.06em; font-weight: 600;
+}
+.div-col .big { font-family: var(--num); font-size: 52px; font-weight: 600; color: var(--fg); line-height: 1; margin: 8px 0 2px; }
+.div-col.body .big { color: var(--accent); font-size: 68px; }
+.div-col .cap { font-size: 12px; color: var(--muted); }
+.div-col ul { list-style: none; margin: 12px 0 0; padding: 0; font-size: 12px; }
+.div-col ul li {
+  padding: 4px 0; color: var(--muted); border-bottom: 1px dashed var(--panel-bd);
+}
+.div-col ul li:last-child { border-bottom: 0; }
+.div-col ul li .meta {
+  font-family: var(--num); font-size: 10px; color: var(--faint);
+  text-transform: uppercase; letter-spacing: 0.04em; margin-right: 8px;
+}
+.div-col ul li .meta.pmla { color: var(--pmla); }
+.div-vs { font-size: 14px; color: var(--muted); margin-top: 14px; text-align: center; }
+.div-vs b { color: var(--fg); font-size: 18px; font-family: var(--num); }
+
+/* --- Panel 5 plural --- */
+.plural-stat { display: flex; align-items: baseline; gap: 14px; margin: 0 0 14px; }
+.plural-stat .big {
+  font-family: var(--num); font-size: 32px; font-weight: 600; color: var(--accent);
+}
+.plural-stat .lbl { font-size: 13px; color: var(--muted); max-width: 60ch; }
+.snippet-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 12px; }
+.snippet {
+  padding: 12px 14px; border: 1px solid var(--panel-bd); border-radius: 6px;
+  background: var(--bg); font-size: 12.5px; line-height: 1.55;
+}
+.snippet .hdr {
+  font-family: var(--num); font-size: 10px; text-transform: uppercase;
+  letter-spacing: 0.05em; color: var(--faint); margin-bottom: 6px;
+}
+.snippet .hdr .j.cl { color: var(--cl); font-weight: 600; }
+.snippet .hdr .j.cls { color: var(--cls); font-weight: 600; }
+.snippet .ctx { color: var(--muted); }
+.snippet .ctx .m {
+  color: var(--accent); font-weight: 600; background: var(--accent-soft);
+  padding: 1px 3px; border-radius: 2px;
+}
+.snippet .mods { margin-top: 6px; font-size: 11px; color: var(--faint); }
+.snippet .mods .mod {
+  display: inline-block; padding: 1px 6px; border-radius: 999px;
+  background: rgba(46,139,87,0.12); color: #2e8b57; margin-right: 4px;
+}
+@media (prefers-color-scheme: dark) {
+  .snippet .mods .mod { background: rgba(76,210,138,0.18); color: #4cd28a; }
+}
+.expand-btn {
+  appearance: none; border: 1px solid var(--panel-bd); background: var(--panel-bg);
+  color: var(--accent); font: inherit; font-size: 12px; cursor: pointer;
+  padding: 6px 14px; border-radius: 999px; margin-top: 8px;
+}
+.expand-btn:hover { background: var(--accent-soft); border-color: var(--accent); }
+
+.tip {
+  position: absolute; pointer-events: none; z-index: 99;
+  background: var(--panel-bg); border: 1px solid var(--panel-bd);
+  padding: 6px 10px; border-radius: 4px; font-size: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  opacity: 0; transition: opacity 0.1s;
+}
+
+footer.page {
+  max-width: 1280px; margin: 0 auto; padding: 12px 24px 28px;
+  border-top: 1px solid var(--panel-bd); color: var(--faint); font-size: 11px;
+}
+footer.page .sha { font-family: var(--num); }
+</style>
+</head>
+<body>
+<a href="../index.html" class="cl-backlink" aria-label="Back to all visualizations" style="position:fixed;z-index:2147483646;top:14px;right:14px;display:inline-flex;align-items:center;font:600 12.5px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:inherit;text-decoration:none;padding:6px 12px;background:rgba(127,127,127,.16);border:1px solid rgba(127,127,127,.42);border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 1px 4px rgba(0,0,0,.12);opacity:.92;">← Back to all visualizations</a>
+
+
+<header class="page">
+  <h1>Close Reading Deep Dive</h1>
+  <p class="sub">Where and when &ldquo;close reading&rdquo; appears in <em>Comparative Literature</em>, <em>Comparative Literature Studies</em>, and <em>PMLA</em>, 1889&ndash;2022. Five panels: concentration ratio, year-by-year trajectory, CL-leads-CLS per-decade contrast, the 248&times; title-to-body divergence, and the plural &ldquo;close readings&rdquo; as an evaluative tic.</p>
+  <p class="back">Companion to the <a href="../valence/index.html">close-reading valence dashboard</a></p>
+</header>
+
+<main>
+
+  <!-- PANEL 1: The 5.94x concentration -->
+  <section class="panel" id="p1">
+    <h2><span class="num">1</span> The concentration ratio</h2>
+    <p class="lede">Across the full CL + CLS review subset (PMLA publishes no reviews), &ldquo;close reading&rdquo; appears <b>5.94&times;</b> more often per page than in analytical articles &mdash; not because reviews are about the method, but because evaluation is the review register&rsquo;s purpose.</p>
+    <div class="p1-wrap">
+      <div>
+        <div class="ratio-big">5.94<span class="x">&times;</span></div>
+        <div class="ratio-cap">&ldquo;Close reading&rdquo; is <b>5.94&times;</b> more concentrated in reviews than articles.</div>
+        <div class="ratio-detail">
+          <div class="row"><span class="lbl">Review pages</span><span class="val">308 / 11,895 = 2.59%</span></div>
+          <div class="row"><span class="lbl">Article pages</span><span class="val">682 / 156,427 = 0.44%</span></div>
+          <div class="row"><span class="lbl">Ratio</span><span class="val">5.94&times;</span></div>
+        </div>
+      </div>
+      <div class="chart-shell">
+        <svg id="p1-chart" viewBox="0 0 520 240" preserveAspectRatio="xMidYMid meet"></svg>
+        <div class="p1-chart-cap">Per-page rate, log-spaced for visibility.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL 2: Year-by-year trajectory -->
+  <section class="panel" id="p2">
+    <h2><span class="num">2</span> Year-by-year trajectory</h2>
+    <p class="lede">Review-page rate climbs from ~3.7% in the 2000s to ~10.4% in the 2010s &mdash; a <b>2.85&times; jump</b> decade-on-decade. The article rate triples too, but stays well below. The 2010s spike is broad-based: ~1 mention per item across 200+ distinct items by mid-decade, not a touchstone-citation effect.</p>
+    <div class="controls">
+      <span>Journals:</span>
+      <span class="toggle-group" id="p2-jtoggle">
+        <button data-j="both" class="on">Both</button>
+        <button data-j="cl">CL only</button>
+        <button data-j="cls">CLS only</button>
+      </span>
+      <span style="margin-left:14px;">View:</span>
+      <span class="toggle-group" id="p2-vtoggle">
+        <button data-v="year" class="on">Per year</button>
+        <button data-v="decade">Per decade</button>
+      </span>
+    </div>
+    <div class="legend">
+      <span><span class="swatch" style="background:var(--review)"></span>Review pages w/ &ldquo;close reading&rdquo; (% of review pages)</span>
+      <span><span class="swatch" style="background:var(--article)"></span>Article pages w/ &ldquo;close reading&rdquo; (% of article pages)</span>
+    </div>
+    <div class="chart-shell">
+      <svg id="p2-chart" viewBox="0 0 1100 360" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+    <div class="year-items" id="p2-items">
+      <h3>Click a year above to see the items that mentioned &ldquo;close reading&rdquo;<span class="hint">(article + review items combined; titles are truncated)</span></h3>
+      <ul></ul>
+    </div>
+  </section>
+
+  <!-- PANEL 3: CL leads CLS -->
+  <section class="panel" id="p3">
+    <h2><span class="num">3</span> CL leads CLS</h2>
+    <p class="lede">Per-decade review-page rates show that <em>Comparative Literature</em> (2.78% in the 1990s, 4.40% in the 2000s) named close reading earlier than <em>Comparative Literature Studies</em>, which catches up only in the 2000s and finishes <em>ahead</em> in the 2010s (10.91% vs CL&rsquo;s 9.63%). The PI is editor of CLS.</p>
+    <div class="legend">
+      <span><span class="swatch" style="background:var(--cl)"></span><em>Comparative Literature</em></span>
+      <span><span class="swatch" style="background:var(--cls)"></span><em>Comparative Literature Studies</em></span>
+      <span style="color:var(--faint)">Bar label = % of review pages w/ &ldquo;close reading&rdquo;. Number underneath = review-page denominator.</span>
+    </div>
+    <div class="chart-shell">
+      <svg id="p3-chart" viewBox="0 0 900 320" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+  </section>
+
+  <!-- PANEL 4: title vs body -->
+  <section class="panel" id="p4">
+    <h2><span class="num">4</span> Title vs. full text &mdash; the 248&times; divergence</h2>
+    <p class="lede">The field&rsquo;s most practiced method is almost never named in titles. Four article titles in the entire 1889&ndash;2022 PMLA + CL + CLS corpus contain the phrase. The body text of those same articles contains close reading on <b>993</b> pages across <b>775</b> distinct items.</p>
+    <div class="divergence-grid">
+      <div class="div-col titles">
+        <h3>Titles &middot; <span style="color:var(--fg)">all journals, all years</span></h3>
+        <div class="big">4</div>
+        <div class="cap">articles in 18,759 with &ldquo;close reading&rdquo; in title</div>
+        <ul id="title-list"></ul>
+      </div>
+      <div class="div-col body">
+        <h3>Body pages &middot; <span style="color:var(--accent)">analytical only, is_bibliography = 0</span></h3>
+        <div class="big">993</div>
+        <div class="cap">page-level matches across <b>775</b> distinct items <br>(CL 202 &middot; CLS 238 &middot; PMLA 335)</div>
+        <ul>
+          <li><span class="meta">page&nbsp;rate</span> 993 pages / ~168k = 0.59%</li>
+          <li><span class="meta">item&nbsp;rate</span> 775 items / 18,759 = 4.13%</li>
+          <li><span class="meta">ratio</span> 248&times; more body pages than title hits</li>
+        </ul>
+      </div>
+    </div>
+    <div class="div-vs">The phrase shows up in titles at <b>0.02%</b> the rate it shows up in body pages.</div>
+  </section>
+
+  <!-- PANEL 5: "close readings" plural -->
+  <section class="panel" id="p5">
+    <h2><span class="num">5</span> The plural &ldquo;close readings&rdquo;</h2>
+    <p class="lede">The plural form &mdash; &ldquo;the book&rsquo;s close readings of X&rdquo;, &ldquo;sustained close readings&rdquo; &mdash; is the cleanest evidence that the phrase functions as an evaluation tic. It is the <b>20th most review-characteristic bigram in the entire corpus (14.49&times; ratio)</b>; <b>15.7% of plural-form instances carry an explicitly positive modifier</b> (provocative, meticulous, illuminating, lucid&hellip;), and 0% are negative.</p>
+    <div class="plural-stat">
+      <div class="big">14.49&times;</div>
+      <div class="lbl">review-vs-article concentration of the plural form. 154 plural-bigram pages total; sample of 20 below, with positive modifiers tagged.</div>
+    </div>
+    <div class="snippet-list" id="snippet-list"></div>
+    <button class="expand-btn" id="snippet-expand" hidden>Show all 20 snippets</button>
+  </section>
+
+</main>
+
+<footer class="page">
+  <span>Single-file dashboard &middot; vendored d3.v7 &middot; system dark mode honored. </span>
+  <span>DB <span class="sha">e774c6c5&hellip;ecd3d33</span> read-only. </span>
+  <span>Source data: <code>findings_dashboard_data.json</code> (2026-04-24 BERTopic run, LaBSE @ 512, mcs=100) + live <code>articles.db</code> query for title hits.</span>
+</footer>
+
+<div class="tip" id="tip"></div>
+
+<script src="d3.v7.min.js"></script>
+<script>
+(async function () {
+  'use strict';
+
+  const data = await fetch('close_reading_deep_dive_data.json').then(r => r.json());
+
+  // tooltip helper
+  const tip = d3.select('#tip');
+  function showTip(html, x, y) {
+    tip.html(html).style('left', (x + 12) + 'px').style('top', (y + 12) + 'px').style('opacity', 1);
+  }
+  function hideTip() { tip.style('opacity', 0); }
+
+  // CSS var resolver
+  function v(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+
+  // =====================================================
+  // PANEL 1: bar chart of two rates
+  // =====================================================
+  (function buildP1() {
+    const svg = d3.select('#p1-chart');
+    const W = 520, H = 240, M = { t: 24, r: 24, b: 36, l: 110 };
+    const reviewPct = 308 / 11895 * 100;
+    const articlePct = 682 / 156427 * 100;
+    const x = d3.scaleLinear().domain([0, 3.0]).range([M.l, W - M.r]);
+    const y = d3.scaleBand().domain(['Review', 'Article']).range([M.t, H - M.b]).padding(0.42);
+
+    // x axis
+    svg.append('g')
+      .attr('transform', `translate(0,${H - M.b})`)
+      .call(d3.axisBottom(x).ticks(6).tickFormat(d => d + '%'))
+      .call(g => g.select('.domain').remove())
+      .call(g => g.selectAll('line').attr('stroke', v('--grid')))
+      .call(g => g.selectAll('text').attr('fill', v('--muted')));
+
+    // bars
+    svg.append('rect')
+      .attr('x', M.l).attr('y', y('Review'))
+      .attr('width', x(reviewPct) - M.l)
+      .attr('height', y.bandwidth())
+      .attr('fill', v('--review'));
+    svg.append('rect')
+      .attr('x', M.l).attr('y', y('Article'))
+      .attr('width', x(articlePct) - M.l)
+      .attr('height', y.bandwidth())
+      .attr('fill', v('--article'));
+
+    // labels left
+    svg.append('text').attr('x', M.l - 10).attr('y', y('Review') + y.bandwidth() / 2 + 4)
+      .attr('text-anchor', 'end').attr('fill', v('--fg')).attr('font-weight', 600).text('Review pages');
+    svg.append('text').attr('x', M.l - 10).attr('y', y('Article') + y.bandwidth() / 2 + 4)
+      .attr('text-anchor', 'end').attr('fill', v('--fg')).attr('font-weight', 600).text('Article pages');
+
+    // labels at bar end
+    svg.append('text').attr('x', x(reviewPct) + 8).attr('y', y('Review') + y.bandwidth() / 2 + 4)
+      .attr('fill', v('--fg')).attr('font-family', 'SF Mono, Menlo, monospace').attr('font-size', 14).attr('font-weight', 600)
+      .text(reviewPct.toFixed(2) + '%');
+    svg.append('text').attr('x', x(articlePct) + 8).attr('y', y('Article') + y.bandwidth() / 2 + 4)
+      .attr('fill', v('--fg')).attr('font-family', 'SF Mono, Menlo, monospace').attr('font-size', 14).attr('font-weight', 600)
+      .text(articlePct.toFixed(2) + '%');
+  })();
+
+  // =====================================================
+  // PANEL 2: yearly trajectory
+  // =====================================================
+  const p2State = { journal: 'both', view: 'year' };
+
+  function renderP2() {
+    const svg = d3.select('#p2-chart');
+    svg.selectAll('*').remove();
+    const W = 1100, H = 360, M = { t: 26, r: 30, b: 40, l: 50 };
+    const innerW = W - M.l - M.r, innerH = H - M.t - M.b;
+
+    let rows;
+    if (p2State.view === 'year') {
+      rows = data.yearly[p2State.journal].filter(r => r.year >= 1940);
+    } else {
+      rows = data.decade[p2State.journal].filter(r => r.decade >= 1940);
+    }
+
+    const x = (p2State.view === 'year')
+      ? d3.scaleLinear().domain([1940, 2022]).range([M.l, W - M.r])
+      : d3.scaleBand().domain(rows.map(r => r.decade)).range([M.l, W - M.r]).padding(0.15);
+
+    const yMax = (p2State.view === 'year') ? 18 : 13;
+    const y = d3.scaleLinear().domain([0, yMax]).range([H - M.b, M.t]).nice();
+
+    // axes
+    const xAxis = (p2State.view === 'year')
+      ? d3.axisBottom(x).ticks(10).tickFormat(d3.format('d'))
+      : d3.axisBottom(x).tickFormat(d => d + 's');
+    svg.append('g').attr('transform', `translate(0,${H - M.b})`)
+      .call(xAxis)
+      .call(g => g.select('.domain').attr('stroke', v('--grid')))
+      .call(g => g.selectAll('line').attr('stroke', v('--grid')))
+      .call(g => g.selectAll('text').attr('fill', v('--muted')));
+    svg.append('g').attr('transform', `translate(${M.l},0)`)
+      .call(d3.axisLeft(y).ticks(6).tickFormat(d => d + '%'))
+      .call(g => g.select('.domain').remove())
+      .call(g => g.selectAll('line').attr('stroke', v('--grid')).attr('x2', innerW))
+      .call(g => g.selectAll('text').attr('fill', v('--muted')));
+
+    // gridlines
+    svg.selectAll('.gridline').data(y.ticks(6)).enter()
+      .append('line').attr('class', 'gridline')
+      .attr('x1', M.l).attr('x2', W - M.r)
+      .attr('y1', d => y(d)).attr('y2', d => y(d))
+      .attr('stroke', v('--grid')).attr('stroke-width', 0.5);
+
+    if (p2State.view === 'year') {
+      const line = d3.line()
+        .x(d => x(d.year))
+        .y(d => y(d.review_pct_smooth))
+        .defined(d => d.review_total > 0)
+        .curve(d3.curveMonotoneX);
+      const lineA = d3.line()
+        .x(d => x(d.year))
+        .y(d => y(d.article_pct_smooth))
+        .defined(d => d.article_total > 0)
+        .curve(d3.curveMonotoneX);
+      svg.append('path').datum(rows).attr('fill', 'none')
+        .attr('stroke', v('--article')).attr('stroke-width', 1.6).attr('d', lineA);
+      svg.append('path').datum(rows).attr('fill', 'none')
+        .attr('stroke', v('--review')).attr('stroke-width', 2.4).attr('d', line);
+
+      // Annotations: 2009 Best/Marcus, 2015 Felski
+      const annots = [
+        { year: 2009, label: 'Best & Marcus,', label2: '"Surface Reading"' },
+        { year: 2015, label: 'Felski,', label2: '"Limits of Critique"' },
+      ];
+      svg.selectAll('.annot-line').data(annots).enter().append('line')
+        .attr('x1', d => x(d.year)).attr('x2', d => x(d.year))
+        .attr('y1', M.t).attr('y2', H - M.b)
+        .attr('stroke', v('--accent')).attr('stroke-width', 1).attr('stroke-dasharray', '3 3')
+        .attr('opacity', 0.45);
+      const aLabels = svg.selectAll('.annot-text').data(annots).enter().append('g');
+      aLabels.append('text')
+        .attr('x', d => x(d.year) + 4).attr('y', M.t + 14)
+        .attr('fill', v('--accent')).attr('font-size', 11).attr('font-style', 'italic')
+        .text(d => d.label);
+      aLabels.append('text')
+        .attr('x', d => x(d.year) + 4).attr('y', M.t + 28)
+        .attr('fill', v('--accent')).attr('font-size', 11).attr('font-style', 'italic')
+        .text(d => d.label2);
+
+      // hover circles
+      svg.selectAll('.h-r').data(rows.filter(r => r.review_total > 0)).enter().append('circle')
+        .attr('class', 'h-r')
+        .attr('cx', d => x(d.year)).attr('cy', d => y(d.review_pct_smooth))
+        .attr('r', 3.2).attr('fill', v('--review'));
+
+      // year-click overlay
+      const overlay = svg.append('g').attr('class', 'overlay');
+      rows.forEach(d => {
+        if (!d.review_total && !d.article_total) return;
+        overlay.append('rect')
+          .attr('x', x(d.year) - 4).attr('y', M.t)
+          .attr('width', 8).attr('height', innerH)
+          .attr('fill', 'transparent').style('cursor', 'pointer')
+          .on('mousemove', (e) => {
+            showTip(
+              `<b>${d.year}</b><br>` +
+              `Review: ${d.review_hit}/${d.review_total} = ${d.review_pct_smooth.toFixed(2)}%<br>` +
+              `Article: ${d.article_hit}/${d.article_total} = ${d.article_pct_smooth.toFixed(2)}%`,
+              e.pageX, e.pageY
+            );
+          })
+          .on('mouseleave', hideTip)
+          .on('click', () => showYearItems(d.year));
+      });
+
+    } else {
+      // decade bars
+      const sub = x.bandwidth() / 2.2;
+      svg.selectAll('.bar-r').data(rows).enter().append('rect')
+        .attr('class', 'bar-r')
+        .attr('x', d => x(d.decade)).attr('y', d => y(d.review_pct))
+        .attr('width', sub).attr('height', d => Math.max(0, y(0) - y(d.review_pct)))
+        .attr('fill', v('--review'))
+        .on('mousemove', (e, d) => showTip(
+          `<b>${d.decade}s</b> reviews<br>${d.review_hit}/${d.review_total} = ${d.review_pct.toFixed(2)}%`,
+          e.pageX, e.pageY
+        ))
+        .on('mouseleave', hideTip);
+      svg.selectAll('.bar-a').data(rows).enter().append('rect')
+        .attr('class', 'bar-a')
+        .attr('x', d => x(d.decade) + sub + 4).attr('y', d => y(d.article_pct))
+        .attr('width', sub).attr('height', d => Math.max(0, y(0) - y(d.article_pct)))
+        .attr('fill', v('--article'))
+        .on('mousemove', (e, d) => showTip(
+          `<b>${d.decade}s</b> articles<br>${d.article_hit}/${d.article_total} = ${d.article_pct.toFixed(2)}%`,
+          e.pageX, e.pageY
+        ))
+        .on('mouseleave', hideTip);
+    }
+  }
+
+  function showYearItems(year) {
+    const items = data.year_items[year] || [];
+    const wrap = d3.select('#p2-items');
+    wrap.select('h3').html(`<b>${year}</b> &middot; ${items.length} item${items.length === 1 ? '' : 's'} containing &ldquo;close reading&rdquo; <span class="hint">(click another year to refresh)</span>`);
+    const ul = wrap.select('ul');
+    ul.selectAll('*').remove();
+    items.forEach(it => {
+      const li = ul.append('li');
+      const jClass = it.journal === 'comp_lit' ? 'cl' : it.journal === 'comp_lit_studies' ? 'cls' : 'pmla';
+      const jLabel = it.journal === 'comp_lit' ? 'CL' : it.journal === 'comp_lit_studies' ? 'CLS' : 'PMLA';
+      li.append('span').attr('class', `j ${jClass}`).text(jLabel);
+      li.append('span').text(' ' + it.title);
+    });
+  }
+
+  d3.selectAll('#p2-jtoggle button').on('click', function () {
+    const btn = d3.select(this);
+    d3.selectAll('#p2-jtoggle button').classed('on', false);
+    btn.classed('on', true);
+    p2State.journal = btn.attr('data-j');
+    renderP2();
+  });
+  d3.selectAll('#p2-vtoggle button').on('click', function () {
+    const btn = d3.select(this);
+    d3.selectAll('#p2-vtoggle button').classed('on', false);
+    btn.classed('on', true);
+    p2State.view = btn.attr('data-v');
+    renderP2();
+  });
+  renderP2();
+
+  // =====================================================
+  // PANEL 3: CL vs CLS per-decade
+  // =====================================================
+  (function buildP3() {
+    const svg = d3.select('#p3-chart');
+    const W = 900, H = 320, M = { t: 26, r: 26, b: 56, l: 50 };
+    const dec = data.decade.cl
+      .map((cl, i) => ({ decade: cl.decade, cl, cls: data.decade.cls[i] }))
+      .filter(d => d.decade >= 1940 && d.decade <= 2020);
+    const x = d3.scaleBand().domain(dec.map(d => d.decade)).range([M.l, W - M.r]).padding(0.20);
+    const y = d3.scaleLinear().domain([0, 13]).range([H - M.b, M.t]).nice();
+    svg.append('g').attr('transform', `translate(0,${H - M.b})`)
+      .call(d3.axisBottom(x).tickFormat(d => d + 's'))
+      .call(g => g.select('.domain').attr('stroke', v('--grid')))
+      .call(g => g.selectAll('line').attr('stroke', v('--grid')))
+      .call(g => g.selectAll('text').attr('fill', v('--muted')));
+    svg.append('g').attr('transform', `translate(${M.l},0)`)
+      .call(d3.axisLeft(y).ticks(6).tickFormat(d => d + '%'))
+      .call(g => g.select('.domain').remove())
+      .call(g => g.selectAll('line').attr('stroke', v('--grid')).attr('x2', W - M.l - M.r))
+      .call(g => g.selectAll('text').attr('fill', v('--muted')));
+    const sub = x.bandwidth() / 2.15;
+    svg.selectAll('.bar-cl').data(dec).enter().append('rect')
+      .attr('x', d => x(d.decade))
+      .attr('y', d => y(d.cl.review_pct))
+      .attr('width', sub)
+      .attr('height', d => Math.max(0, y(0) - y(d.cl.review_pct)))
+      .attr('fill', v('--cl'))
+      .on('mousemove', (e, d) => showTip(
+        `<b>CL ${d.decade}s</b><br>${d.cl.review_hit}/${d.cl.review_total} = ${d.cl.review_pct.toFixed(2)}%`,
+        e.pageX, e.pageY))
+      .on('mouseleave', hideTip);
+    svg.selectAll('.bar-cls').data(dec).enter().append('rect')
+      .attr('x', d => x(d.decade) + sub + 6)
+      .attr('y', d => y(d.cls.review_pct))
+      .attr('width', sub)
+      .attr('height', d => Math.max(0, y(0) - y(d.cls.review_pct)))
+      .attr('fill', v('--cls'))
+      .on('mousemove', (e, d) => showTip(
+        `<b>CLS ${d.decade}s</b><br>${d.cls.review_hit}/${d.cls.review_total} = ${d.cls.review_pct.toFixed(2)}%`,
+        e.pageX, e.pageY))
+      .on('mouseleave', hideTip);
+    // labels
+    svg.selectAll('.lbl-cl').data(dec).enter().append('text')
+      .attr('x', d => x(d.decade) + sub / 2).attr('y', d => y(d.cl.review_pct) - 4)
+      .attr('text-anchor', 'middle').attr('font-size', 10).attr('font-family', 'SF Mono, Menlo, monospace')
+      .attr('fill', v('--cl')).attr('font-weight', 600)
+      .text(d => d.cl.review_total > 30 ? d.cl.review_pct.toFixed(1) + '%' : '');
+    svg.selectAll('.lbl-cls').data(dec).enter().append('text')
+      .attr('x', d => x(d.decade) + sub + 6 + sub / 2).attr('y', d => y(d.cls.review_pct) - 4)
+      .attr('text-anchor', 'middle').attr('font-size', 10).attr('font-family', 'SF Mono, Menlo, monospace')
+      .attr('fill', v('--cls')).attr('font-weight', 600)
+      .text(d => d.cls.review_total > 30 ? d.cls.review_pct.toFixed(1) + '%' : '');
+    // denominator
+    svg.selectAll('.lbl-d').data(dec).enter().append('text')
+      .attr('x', d => x(d.decade) + (sub + 3))
+      .attr('y', H - M.b + 30)
+      .attr('text-anchor', 'middle').attr('font-size', 9.5).attr('fill', v('--faint'))
+      .text(d => `n=${d.cl.review_total + d.cls.review_total}`);
+  })();
+
+  // =====================================================
+  // PANEL 4: title list
+  // =====================================================
+  (function buildP4() {
+    const ul = d3.select('#title-list');
+    data.title_vs_body.title_examples.forEach(t => {
+      const li = ul.append('li');
+      li.append('span').attr('class', 'meta pmla').text(t.year);
+      li.append('span').text(' ' + t.title);
+    });
+  })();
+
+  // =====================================================
+  // PANEL 5: plural snippets
+  // =====================================================
+  (function buildP5() {
+    const samples = data.plural.samples;
+    const showFirst = 6;
+    const wrap = d3.select('#snippet-list');
+    function render(n) {
+      wrap.selectAll('*').remove();
+      samples.slice(0, n).forEach(s => {
+        const card = wrap.append('div').attr('class', 'snippet');
+        const jClass = s.journal === 'comp_lit' ? 'cl' : 'cls';
+        const jLbl = s.journal === 'comp_lit' ? 'CL' : 'CLS';
+        card.append('div').attr('class', 'hdr')
+          .html(`<span class="j ${jClass}">${jLbl}</span> &middot; ${s.year}`);
+        card.append('div').attr('class', 'ctx').html(
+          `&hellip;${s.left.trim()} <span class="m">${s.match}</span> ${s.right.trim()}&hellip;`
+        );
+        if (s.modifiers && s.modifiers.length) {
+          const m = card.append('div').attr('class', 'mods').text('positive modifier: ');
+          s.modifiers.forEach(mod => m.append('span').attr('class', 'mod').text(mod));
+        }
+      });
+    }
+    render(showFirst);
+    const btn = d3.select('#snippet-expand').attr('hidden', samples.length > showFirst ? null : true);
+    btn.text(`Show all ${samples.length} snippets`);
+    btn.on('click', () => {
+      render(samples.length);
+      btn.attr('hidden', true);
+    });
+  })();
+
+})();
+</script>
+
+<footer class="deploy-attribution" style="margin:2.5rem auto 1.5rem;max-width:64ch;padding:1rem 1.25rem 0;border-top:1px solid rgba(127,127,127,.28);font:13px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#888;">
+  <p style="margin:0 0 .4rem;"><strong style="font-weight:600;">Sources:</strong> Comparative Literature, Comparative Literature Studies, PMLA</p>
+  <p style="margin:0;">Corpus full text via JSTOR Text Analysis; job-market figures via the MLA Office of Research; dissertation records via ProQuest. Derived data &copy; Jonathan E. Abel, CC BY 4.0.</p>
+</footer>
+<!-- Statcounter (project 13262168) -->
+<script type="text/javascript">var sc_project=13262168;var sc_invisible=1;var sc_security="44b42268";</script>
+<script type="text/javascript" src="https://www.statcounter.com/counter/counter.js" async></script>
+<noscript><div class="statcounter"><a title="web counter" href="https://statcounter.com/" target="_blank"><img class="statcounter" src="https://c.statcounter.com/13262168/0/44b42268/1/" alt="web counter" referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
+<!-- End of Statcounter Code -->
+<!-- IPinfo -> Umami custom event (institutional-visitor enrichment) -->
+<script>
+  window.addEventListener('load', function() {
+    fetch('https://ipinfo.io/json?token=992f2d449061e3')
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        if (typeof umami !== 'undefined' && data.org) {
+          umami.track('organization', {
+            org: data.org,
+            city: data.city || '',
+            region: data.region || '',
+            country: data.country || ''
+          });
+        }
+      })
+      .catch(function() {});
+  });
+</script>
+</body>
+</html>

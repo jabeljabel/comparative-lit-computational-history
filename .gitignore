@@ -1,0 +1,14 @@
+.DS_Store
+*.swp
+*.bak
+__pycache__/
+*.py
+*.sh
+*.db
+*.duckdb
+*.parquet
+*.safetensors
+.venv/
+venv/
+*.log
+node_modules/

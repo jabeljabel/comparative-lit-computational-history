@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<!-- Umami (shared website ID with japanese-lit-studies; this project is filtered by URL path) -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="58776889-f9f7-40d4-95b9-517bb6d68e53"></script>
+<!-- GoatCounter -->
+<script data-goatcounter="https://complit.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<meta charset="utf-8">
+<title>Conference Panels and What Follows From Them</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --bg: #fafaf7;
+    --fg: #1a1a1a;
+    --muted: #666;
+    --panel-bg: #ffffff;
+    --panel-bd: #d6d6d6;
+    --grid: #e6e6e6;
+    --cl: #2c5282;
+    --cls: #27ae60;
+    --chip-bg: #efeee9;
+    --chip-bg-on: #1a1a1a;
+    --chip-fg-on: #fafaf7;
+    --hot: #b91c1c;
+    --warm: #f59e0b;
+    --cool: #38bdf8;
+    --baseline: #9ca3af;
+    --seminar-edge: #6b7280;
+    --review-edge: #ec4899;
+    --citation-edge: #6366f1;
+    --node-cit: #475569;
+    --node-rev: #b45309;
+    --node-both: #7c3aed;
+    --node-plain: #94a3b8;
+    --hover: rgba(0,0,0,0.04);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1a1a1a;
+      --fg: #ededed;
+      --muted: #888;
+      --panel-bg: #232323;
+      --panel-bd: #383838;
+      --grid: #303030;
+      --chip-bg: #303030;
+      --chip-bg-on: #ededed;
+      --chip-fg-on: #1a1a1a;
+      --hot: #ef4444;
+      --warm: #fbbf24;
+      --cool: #60a5fa;
+      --baseline: #6b7280;
+      --seminar-edge: #9ca3af;
+      --review-edge: #f472b6;
+      --citation-edge: #818cf8;
+      --node-cit: #cbd5e1;
+      --node-rev: #fbbf24;
+      --node-both: #c4b5fd;
+      --node-plain: #64748b;
+    }
+  }
+  html, body {
+    margin: 0; padding: 0; background: var(--bg); color: var(--fg);
+    font: 14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  header {
+    padding: 14px 22px 8px; border-bottom: 1px solid var(--panel-bd);
+    display: flex; flex-wrap: wrap; gap: 14px; align-items: baseline;
+  }
+  header h1 { margin: 0; font-size: 18px; font-weight: 600; }
+  header .sub { color: var(--muted); font-size: 12px; }
+
+  .journal-legend {
+    display: inline-flex; gap: 14px; align-items: center;
+    padding: 4px 12px; border: 1px solid var(--panel-bd);
+    border-radius: 14px; background: var(--panel-bg); font-size: 12.5px;
+  }
+  .journal-legend .item { display: inline-flex; gap: 5px; align-items: center; font-weight: 500; }
+  .journal-legend .dot {
+    display: inline-block; width: 12px; height: 12px; border-radius: 50%;
+  }
+  .journal-legend .dot.cl { background: #2c5282; }
+  .journal-legend .dot.cls { background: #27ae60; }
+
+  .intro {
+    padding: 14px 22px; border-bottom: 1px solid var(--panel-bd);
+    max-width: 1200px; font-size: 13px; line-height: 1.55;
+  }
+  .intro p { margin: 0 0 6px; }
+  .intro p:last-child { margin-bottom: 0; }
+  .intro b { color: var(--fg); }
+  .intro .muted { color: var(--muted); }
+
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 10px 18px; padding: 10px 22px;
+    border-bottom: 1px solid var(--panel-bd); align-items: center;
+    background: var(--bg); position: sticky; top: 0; z-index: 5;
+  }
+  .toolbar label { font-size: 12px; color: var(--muted); }
+  .chip-row { display: inline-flex; gap: 4px; }
+  .chip {
+    font-size: 12px; padding: 3px 9px; border-radius: 11px;
+    background: var(--chip-bg); cursor: pointer; user-select: none;
+  }
+  .chip.on { background: var(--chip-bg-on); color: var(--chip-fg-on); }
+
+  .layout {
+    display: grid; gap: 16px; padding: 16px 22px;
+    grid-template-columns: minmax(420px, 0.8fr) 2fr;
+    align-items: start;
+  }
+  @media (max-width: 1000px) { .layout { grid-template-columns: 1fr; } }
+
+  /* matrix */
+  .matrix-wrap {
+    background: var(--panel-bg); border: 1px solid var(--panel-bd);
+    border-radius: 6px; padding: 14px 16px;
+  }
+  .matrix-wrap h2 { margin: 0 0 4px; font-size: 16px; font-weight: 600; }
+  .matrix-wrap .sub { color: var(--muted); font-size: 12px; margin-bottom: 12px; }
+  .matrix {
+    display: grid; gap: 4px;
+    grid-template-columns: 220px repeat(2, 1fr);
+  }
+  .matrix .hdr {
+    font-size: 11.5px; color: var(--muted); padding: 4px 8px;
+    text-transform: uppercase; letter-spacing: 0.04em; text-align: center;
+  }
+  .matrix .row-label {
+    font-size: 13px; padding: 14px 10px; align-self: center;
+    color: var(--fg);
+  }
+  .matrix .row-label .n { color: var(--muted); font-size: 11px; display: block; margin-top: 2px; }
+  .matrix .cell {
+    border-radius: 5px; padding: 12px 8px; text-align: center; cursor: pointer;
+    min-height: 64px; display: flex; flex-direction: column; justify-content: center;
+    border: 2px solid transparent; transition: filter 0.15s, transform 0.15s;
+    color: var(--fg);
+  }
+  .matrix .cell:hover { filter: brightness(1.12); }
+  .matrix .cell.active { border-color: var(--fg); transform: scale(1.02); }
+  .matrix .cell .mult { font-size: 21px; font-weight: 700; line-height: 1.1; }
+  .matrix .cell .num { font-size: 11px; color: rgba(0,0,0,0.65); margin-top: 4px; }
+  @media (prefers-color-scheme: dark) {
+    .matrix .cell .num { color: rgba(255,255,255,0.65); }
+  }
+  .matrix .cell.baseline { background: var(--baseline); color: white; }
+  .matrix .cell.baseline .num { color: rgba(255,255,255,0.85); }
+
+  .op-row {
+    margin-top: 18px; padding-top: 12px; border-top: 1px dashed var(--panel-bd);
+    display: grid; gap: 4px; grid-template-columns: 220px repeat(2, 1fr);
+  }
+  .op-row .sub-label {
+    font-size: 12px; color: var(--muted); padding: 12px 10px;
+    align-self: center;
+  }
+  .op-row .cell { background: var(--chip-bg); cursor: pointer; }
+  .op-row .cell:hover { filter: brightness(1.10); }
+
+  .top-pairs {
+    margin-top: 18px; padding-top: 12px; border-top: 1px dashed var(--panel-bd);
+  }
+  .top-pairs h3 { margin: 0 0 6px; font-size: 13px; font-weight: 600; }
+  .top-pairs ol { padding-left: 18px; margin: 0; font-size: 12px; line-height: 1.6; }
+  .top-pairs .n { color: var(--muted); font-weight: 500; }
+
+  /* network */
+  .network-wrap {
+    background: var(--panel-bg); border: 1px solid var(--panel-bd);
+    border-radius: 6px; padding: 14px 16px;
+    min-height: 700px;
+  }
+  .network-wrap h2 { margin: 0 0 4px; font-size: 16px; font-weight: 600; }
+  .network-wrap .sub { color: var(--muted); font-size: 12px; margin-bottom: 8px; }
+
+  .scholar-search {
+    display: flex; align-items: center; gap: 8px; margin: 6px 0 10px;
+    position: relative;
+  }
+  .scholar-search input {
+    flex: 1; max-width: 320px; font: inherit; font-size: 13px;
+    padding: 6px 10px; border: 1px solid var(--panel-bd);
+    border-radius: 4px; background: var(--bg); color: var(--fg);
+  }
+  .scholar-search input:focus { outline: 2px solid var(--cl); outline-offset: -1px; }
+  .scholar-search .clear-search {
+    cursor: pointer; color: var(--muted); font-size: 13px;
+    background: none; border: none; padding: 0 4px;
+  }
+  .scholar-search .clear-search:hover { color: var(--fg); }
+  .scholar-search .match-count {
+    font-size: 11.5px; color: var(--muted);
+  }
+  .scholar-search .suggestions {
+    position: absolute; top: 32px; left: 0; right: 0; max-width: 320px;
+    background: var(--panel-bg); border: 1px solid var(--panel-bd);
+    border-radius: 4px; box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    max-height: 220px; overflow-y: auto; z-index: 20;
+    display: none;
+  }
+  .scholar-search .suggestions.on { display: block; }
+  .scholar-search .suggestions .opt {
+    padding: 5px 10px; font-size: 12.5px; cursor: pointer;
+    border-bottom: 1px solid var(--panel-bd);
+  }
+  .scholar-search .suggestions .opt:hover { background: var(--chip-bg); }
+  .scholar-search .suggestions .opt .nm { color: var(--fg); }
+  .scholar-search .suggestions .opt .ct { color: var(--muted); font-size: 11px; margin-left: 6px; }
+
+  .network-toolbar {
+    display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+    margin-bottom: 8px; font-size: 12px;
+  }
+  .network-toolbar .legend-row { display: inline-flex; gap: 10px; align-items: center; }
+  .legend-edge { display: inline-flex; gap: 4px; align-items: center; font-size: 11.5px; color: var(--muted); }
+  .legend-edge .ln { display: inline-block; width: 22px; height: 0; border-top: 2px solid; }
+  .legend-edge .ln.seminar { border-top-color: var(--seminar-edge); }
+  .legend-edge .ln.review { border-top-color: var(--review-edge); border-top-style: dashed; }
+  .legend-edge .ln.citation { border-top-color: var(--citation-edge); border-top-style: dashed; }
+
+  #network-svg { width: 100%; height: 680px; display: block; }
+  #network-svg .node circle { stroke: var(--panel-bg); stroke-width: 1.2px; cursor: pointer; }
+  #network-svg .node text { font-size: 10.5px; fill: var(--fg); pointer-events: none; }
+  #network-svg .edge { fill: none; }
+  #network-svg .edge.seminar { stroke: var(--seminar-edge); stroke-opacity: 0.5; }
+  #network-svg .edge.review { stroke: var(--review-edge); stroke-dasharray: 4,3; stroke-opacity: 0.9; }
+  #network-svg .edge.citation { stroke: var(--citation-edge); stroke-dasharray: 3,3; stroke-opacity: 0.9; }
+  #network-svg .edge.dim { stroke-opacity: 0.08; }
+
+  .inspector {
+    margin-top: 8px; padding: 10px 12px; background: var(--chip-bg);
+    border-radius: 5px; font-size: 12.5px; min-height: 60px; line-height: 1.5;
+  }
+  .inspector .pair { font-weight: 600; font-size: 13px; }
+  .inspector .sec { margin-top: 6px; }
+  .inspector .sec b { color: var(--fg); }
+  .inspector ul { margin: 2px 0 0; padding-left: 18px; }
+  .inspector ul li { font-size: 11.5px; }
+  .inspector code {
+    background: var(--bg); padding: 1px 5px; border-radius: 3px;
+    font-size: 11.5px;
+  }
+
+  .tip {
+    position: fixed; background: var(--fg); color: var(--bg);
+    padding: 6px 8px; border-radius: 4px; font-size: 11.5px; pointer-events: none;
+    z-index: 60; max-width: 320px; line-height: 1.4;
+  }
+</style>
+</head>
+<body>
+<a href="../index.html" class="cl-backlink" aria-label="Back to all visualizations" style="position:fixed;z-index:2147483646;top:14px;right:14px;display:inline-flex;align-items:center;font:600 12.5px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:inherit;text-decoration:none;padding:6px 12px;background:rgba(127,127,127,.16);border:1px solid rgba(127,127,127,.42);border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 1px 4px rgba(0,0,0,.12);opacity:.92;">← Back to all visualizations</a>
+
+
+<header>
+  <h1>Conference Panels and What Follows From Them</h1>
+  <span class="sub">ACLA co-presenters × CL/CLS review and citation channels · <span id="hdr-pool"></span></span>
+  <span class="journal-legend"><span class="item"><span class="dot cl"></span>CL</span><span class="item"><span class="dot cls"></span>CLS</span></span>
+  <span class="sub" style="margin-left:auto"><a href="concentration_data.json" style="color:var(--muted)">data</a> · DB SHA <code id="hdr-sha"></code></span>
+</header>
+
+<div class="intro">
+  <p>The question: <b>does sharing an ACLA seminar predict whether two scholars will later cite or review each other?</b>
+  Each cell in the matrix below compares pairs who <b>shared an ACLA seminar at least once</b>
+  against pairs who <b>never shared a seminar</b>, across two channels: reviewer ↔ book-author in
+  CL/CLS book reviews, and article-author ↔ cited-scholar in CL/CLS articles. The multiplier shows
+  how much more often co-seminar pairs are connected.</p>
+  <p><b>Pooled across all years</b> (1986–2026; an earlier April-26 report cited single-year-2014 figures
+  that rested on n=3 / n=5 matched pairs). Same-seminar pairs are connected at about <b>~24×</b> the rate of
+  pairs who never shared a seminar on the review channel, and about <b>~18×</b> on citation. A third tier —
+  same-year-different-seminar — was checked and came in at 1.20× / 1.44× (effectively at baseline) and is
+  omitted from the matrix; full numbers remain in the underlying data.
+  <b>The seminar — not the conference — is the relationship-forming unit.</b>
+  Click any cell to filter the network panel; search a scholar name to focus on their immediate connections.</p>
+</div>
+
+<div class="toolbar">
+  <label>Channel
+    <div class="chip-row" id="channel-chips">
+      <span class="chip on" data-c="both">Both</span>
+      <span class="chip" data-c="review">Review only</span>
+      <span class="chip" data-c="citation">Citation only</span>
+    </div>
+  </label>
+  <label>Show in network
+    <div class="chip-row" id="show-chips">
+      <span class="chip on" data-s="edges">Pairs with any edge</span>
+      <span class="chip" data-s="all">+ same-seminar no-edge sample</span>
+    </div>
+  </label>
+  <label>Sub-filter
+    <div class="chip-row" id="op-chips">
+      <span class="chip on" data-o="any">Any role</span>
+      <span class="chip" data-o="op">Organizer-presenter only</span>
+    </div>
+  </label>
+  <button id="clear-filter" style="margin-left:auto;font:inherit;padding:4px 10px;border:1px solid var(--panel-bd);background:var(--panel-bg);color:var(--fg);border-radius:4px;cursor:pointer">Clear cell filter</button>
+</div>
+
+<div class="layout">
+  <div class="matrix-wrap">
+    <h2>Concentration matrix</h2>
+    <div class="sub">multipliers vs no-shared-seminar baseline · numerators shown beneath every cell</div>
+    <div class="matrix" id="matrix"></div>
+    <div class="op-row" id="op-row"></div>
+    <div class="top-pairs">
+      <h3>Top same-seminar pairs by edge count</h3>
+      <div id="top-pairs-list"></div>
+    </div>
+  </div>
+
+  <div class="network-wrap">
+    <h2>Network panel</h2>
+    <div class="sub" id="net-status"></div>
+    <div class="scholar-search">
+      <input id="scholar-input" type="text" placeholder="Search scholar name (e.g. Damrosch)…" autocomplete="off">
+      <button class="clear-search" id="scholar-clear" title="Clear search">×</button>
+      <span class="match-count" id="scholar-count"></span>
+      <div class="suggestions" id="scholar-suggestions"></div>
+    </div>
+    <div class="network-toolbar">
+      <span class="legend-row">
+        <span class="legend-edge"><span class="ln seminar"></span>shared seminar</span>
+        <span class="legend-edge"><span class="ln review"></span>reviewed</span>
+        <span class="legend-edge"><span class="ln citation"></span>cited</span>
+      </span>
+    </div>
+    <svg id="network-svg"></svg>
+    <div class="inspector" id="inspector">Hover a node or click an edge for relationship detail.</div>
+  </div>
+</div>
+
+<script src="d3.v7.min.js"></script>
+<script>
+let DATA = null;
+const STATE = {
+  channel: "both",        // both | review | citation
+  showAll: false,         // false = only pairs with ≥1 edge; true = + no-edge same-seminar sample
+  opOnly: false,
+  activeCellTier: null,   // 'same_seminar' | 'no_shared' | 'op_within_same_seminar' | 'pp_within_same_seminar' | null
+  activeCellChannel: null,
+  focusCid: null,         // selected scholar cid for ego-filter (combined with all other filters)
+  searchTerm: "",         // free-text search; matches names (case-insensitive substring)
+};
+
+// Pre-built lookup of all named scholars in the network data (cid → name)
+let CID_TO_NAME = null;
+
+fetch("concentration_data.json").then(r => r.json()).then(init);
+
+function init(d) {
+  DATA = d;
+  document.getElementById("hdr-pool").textContent =
+    `${d.scope.n_acla_active_cids.toLocaleString()} ACLA-active scholars · `
+    + `${d.tier_counts.same_seminar.toLocaleString()} same-seminar pairs · `
+    + `${d.scope.pool_pairs_total_cartesian.toLocaleString()} cartesian pairs`;
+  document.getElementById("hdr-sha").textContent = d.db_sha256.slice(0, 12) + "…";
+
+  // Build cid → name lookup across every pair we might display
+  CID_TO_NAME = new Map();
+  const allPairs = [...d.network_pairs, ...d.network_pairs_no_edge_sample];
+  for (const p of allPairs) {
+    CID_TO_NAME.set(p.pair[0], p.names[0]);
+    CID_TO_NAME.set(p.pair[1], p.names[1]);
+  }
+
+  bindToolbar();
+  bindScholarSearch();
+  renderMatrix();
+  renderTopPairs();
+  renderNetwork();
+}
+
+function bindToolbar() {
+  d3.select("#channel-chips").selectAll(".chip").on("click", function() {
+    const v = this.dataset.c;
+    d3.select("#channel-chips").selectAll(".chip").classed("on", function() { return this.dataset.c === v; });
+    STATE.channel = v; renderNetwork();
+  });
+  d3.select("#show-chips").selectAll(".chip").on("click", function() {
+    const v = this.dataset.s;
+    d3.select("#show-chips").selectAll(".chip").classed("on", function() { return this.dataset.s === v; });
+    STATE.showAll = (v === "all"); renderNetwork();
+  });
+  d3.select("#op-chips").selectAll(".chip").on("click", function() {
+    const v = this.dataset.o;
+    d3.select("#op-chips").selectAll(".chip").classed("on", function() { return this.dataset.o === v; });
+    STATE.opOnly = (v === "op"); renderNetwork();
+  });
+  d3.select("#clear-filter").on("click", () => {
+    STATE.activeCellTier = null; STATE.activeCellChannel = null;
+    d3.select("#matrix").selectAll(".cell").classed("active", false);
+    d3.select("#op-row").selectAll(".cell").classed("active", false);
+    renderNetwork();
+  });
+}
+
+// --------------- scholar search -----------------
+function bindScholarSearch() {
+  const input = d3.select("#scholar-input");
+  const suggs = d3.select("#scholar-suggestions");
+
+  input.on("input", function() {
+    STATE.searchTerm = this.value.trim();
+    STATE.focusCid = null;  // typing clears any previously selected cid
+    updateSuggestions();
+    renderNetwork();
+  });
+  input.on("focus", function() {
+    if (STATE.searchTerm) updateSuggestions();
+  });
+  input.on("blur", () => setTimeout(() => suggs.classed("on", false), 150));
+  input.on("keydown", function(e) {
+    if (e.key === "Escape") {
+      this.value = ""; STATE.searchTerm = ""; STATE.focusCid = null;
+      updateSuggestions(); renderNetwork();
+    } else if (e.key === "Enter") {
+      // Lock onto first suggestion if any
+      const first = suggestionList()[0];
+      if (first) selectScholar(first.cid, first.name);
+    }
+  });
+  d3.select("#scholar-clear").on("click", () => {
+    document.getElementById("scholar-input").value = "";
+    STATE.searchTerm = ""; STATE.focusCid = null;
+    updateSuggestions(); renderNetwork();
+  });
+}
+
+function suggestionList() {
+  const q = STATE.searchTerm.toLowerCase();
+  if (!q) return [];
+  // Match candidates: every endpoint with at least one same-seminar pair in the data
+  const out = [];
+  for (const [cid, name] of CID_TO_NAME.entries()) {
+    if ((name || "").toLowerCase().includes(q)) {
+      // Count their incident same-seminar pairs to rank by connection density
+      let n = 0;
+      for (const p of DATA.network_pairs) {
+        if (p.pair[0] === cid || p.pair[1] === cid) n += 1;
+      }
+      out.push({ cid, name, n });
+    }
+  }
+  out.sort((a, b) => d3.descending(a.n, b.n) || d3.ascending(a.name, b.name));
+  return out.slice(0, 12);
+}
+
+function updateSuggestions() {
+  const list = suggestionList();
+  const suggs = d3.select("#scholar-suggestions");
+  const count = d3.select("#scholar-count");
+  suggs.selectAll(".opt").remove();
+  if (!STATE.searchTerm) { suggs.classed("on", false); count.text(""); return; }
+  if (list.length === 0) {
+    suggs.classed("on", true);
+    suggs.append("div").attr("class", "opt").style("color", "var(--muted)")
+      .text("no matches in network data");
+    count.text("0 matches");
+    return;
+  }
+  suggs.classed("on", true);
+  for (const item of list) {
+    suggs.append("div").attr("class", "opt")
+      .on("mousedown", () => { selectScholar(item.cid, item.name); })
+      .html(`<span class="nm">${escapeHtml(item.name)}</span><span class="ct">${item.n} same-seminar pair${item.n === 1 ? "" : "s"}</span>`);
+  }
+  count.text(`${list.length} match${list.length === 1 ? "" : "es"}`);
+}
+
+function selectScholar(cid, name) {
+  STATE.focusCid = cid;
+  document.getElementById("scholar-input").value = name;
+  STATE.searchTerm = name;
+  d3.select("#scholar-suggestions").classed("on", false);
+  d3.select("#scholar-count").text(`focused: ${name}`);
+  renderNetwork();
+}
+
+function escapeHtml(s) {
+  return (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function multClass(m) {
+  if (m == null) return "baseline";
+  if (m >= 10) return "hot";
+  if (m >= 3)  return "warm";
+  if (m >= 1.3) return "cool";
+  return "baseline";
+}
+
+function cellColor(m) {
+  // Hot for high multipliers, warm for mid, cool for slight elevation, baseline = grey
+  const c = multClass(m);
+  switch (c) {
+    case "hot":      return "var(--hot)";
+    case "warm":     return "var(--warm)";
+    case "cool":     return "var(--cool)";
+    default:         return "var(--baseline)";
+  }
+}
+
+function renderMatrix() {
+  const m = d3.select("#matrix").html("");
+  // same-year-different-seminar tier removed from visual matrix per PI direction:
+  // pooled multipliers are 1.20× (review) and 1.44× (citation), both <2× threshold;
+  // values remain in concentration_data.json.matrix["same_year_diff"] for reference.
+  const tiers = [
+    { id: "same_seminar",    label: "Same seminar",                hint: "≥1 shared ACLA panel" },
+    { id: "no_shared",       label: "No shared seminar",            hint: "ACLA-active but never on the same panel" },
+  ];
+  m.append("div").attr("class", "hdr").text("");
+  m.append("div").attr("class", "hdr").text("Review");
+  m.append("div").attr("class", "hdr").text("Citation");
+
+  for (const t of tiers) {
+    m.append("div").attr("class", "row-label")
+     .html(`${t.label}<span class="n">${t.hint}<br>${DATA.tier_counts[t.id].toLocaleString()} pairs</span>`);
+    for (const ch of ["review", "citation"]) {
+      const r = DATA.matrix[t.id][ch];
+      const isBaseline = (t.id === "no_shared");
+      const cls = isBaseline ? "baseline" : "";
+      const cell = m.append("div").attr("class", "cell " + cls)
+        .style("background", isBaseline ? null : cellColor(r.multiplier))
+        .style("color", isBaseline ? "white" : (multClass(r.multiplier) === "cool" ? "var(--fg)" : "white"))
+        .on("click", () => { selectCell(t.id, ch); });
+      cell.append("div").attr("class", "mult").text(r.multiplier == null ? "—" : r.multiplier.toFixed(2) + "×");
+      cell.append("div").attr("class", "num")
+        .text(`n=${r.n_matched.toLocaleString()} / ${r.n_pairs.toLocaleString()} · ${(100*r.rate).toFixed(r.rate < 0.001 ? 4 : 2)}%`);
+    }
+  }
+
+  // OP / PP sub-rows
+  const op = d3.select("#op-row").html("");
+  op.append("div").attr("class", "sub-label")
+    .html(`<b>within same-seminar:</b><br><span class="n" style="color:var(--muted)">organizer-presenter (OP) vs presenter-presenter (PP)</span>`);
+  for (const ch of ["review", "citation"]) {
+    const wrap = op.append("div").style("display","grid").style("gap","4px");
+    for (const sub of ["op_within_same_seminar", "pp_within_same_seminar"]) {
+      const r = DATA.matrix[sub][ch];
+      const label = sub === "op_within_same_seminar" ? "OP" : "PP";
+      const cell = wrap.append("div").attr("class", "cell")
+        .style("background", cellColor(r.multiplier))
+        .style("color", multClass(r.multiplier) === "cool" ? "var(--fg)" : "white")
+        .style("padding", "8px")
+        .on("click", () => { selectCell(sub, ch); });
+      cell.append("div").attr("class","mult").style("font-size","16px")
+        .text(`${label}: ${r.multiplier == null ? "—" : r.multiplier.toFixed(2) + "×"}`);
+      cell.append("div").attr("class","num")
+        .text(`n=${r.n_matched.toLocaleString()} / ${r.n_pairs.toLocaleString()}`);
+    }
+  }
+}
+
+function selectCell(tierId, channel) {
+  STATE.activeCellTier = tierId;
+  STATE.activeCellChannel = channel;
+  d3.selectAll(".matrix .cell, .op-row .cell").classed("active", false);
+  // mark current — simple identity by data structure
+  // Loop through cells and find match by stored bound? we didn't bind; re-render with active state on tier+channel
+  // Easier: highlight via direct CSS class on the row+col pattern. Since we render imperatively, we update on render.
+  renderMatrix(); markActiveCell(tierId, channel);
+  // Auto-set channel chip to match
+  STATE.channel = channel;
+  d3.select("#channel-chips").selectAll(".chip").classed("on", function() { return this.dataset.c === channel; });
+  renderNetwork();
+}
+
+function markActiveCell(tierId, channel) {
+  // Re-walk cells to mark active — we know order
+  const tiers = ["same_seminar","no_shared"];
+  const cells = d3.select("#matrix").selectAll(".cell").nodes();
+  const idx = tiers.indexOf(tierId);
+  if (idx >= 0) {
+    const colOffset = (channel === "review") ? 0 : 1;
+    d3.select(cells[idx*2 + colOffset]).classed("active", true);
+  }
+  // OP/PP rows
+  if (tierId === "op_within_same_seminar" || tierId === "pp_within_same_seminar") {
+    const opCells = d3.select("#op-row").selectAll(".cell").nodes();
+    // op_row layout: review-col[OP, PP], citation-col[OP, PP] via two wrap divs
+    const colIdx = channel === "review" ? 0 : 1;
+    const subIdx = tierId === "op_within_same_seminar" ? 0 : 1;
+    const node = opCells[colIdx * 2 + subIdx];
+    if (node) d3.select(node).classed("active", true);
+  }
+}
+
+function renderTopPairs() {
+  const root = d3.select("#top-pairs-list").html("");
+  const cols = root.append("div").style("display","grid").style("grid-template-columns","1fr 1fr").style("gap","12px");
+  for (const ch of ["review", "citation"]) {
+    const col = cols.append("div");
+    col.append("div").style("font-size","11.5px").style("color","var(--muted)").style("text-transform","uppercase").style("letter-spacing","0.04em").style("margin-bottom","4px").text(ch);
+    const ol = col.append("ol");
+    for (const p of DATA.top_named_pairs[ch].slice(0, 8)) {
+      ol.append("li").html(`${p.names[0]} ↔ ${p.names[1]} <span class="n">(${p.n})</span>`);
+    }
+  }
+}
+
+function filteredPairs() {
+  // Build the set of pairs to show in the network according to STATE + selected cell
+  let pairs = [];
+  // Base set: pairs with ≥1 edge (same-seminar pairs primarily, since matrix focuses there)
+  // For non-same-seminar tiers, network only shows interesting pairs from that tier if requested
+  if (STATE.activeCellTier === "same_seminar" || STATE.activeCellTier === null
+      || STATE.activeCellTier === "op_within_same_seminar"
+      || STATE.activeCellTier === "pp_within_same_seminar") {
+    pairs = pairs.concat(DATA.network_pairs);
+  } else {
+    // For same_year_diff / no_shared tier selection, we don't have pre-built pair detail;
+    // fall back to showing same-seminar with-edge pairs labeled distinctly + note
+    pairs = pairs.concat(DATA.network_pairs);
+  }
+  if (STATE.showAll) {
+    pairs = pairs.concat(DATA.network_pairs_no_edge_sample.map(p => ({...p, n_review: 0, n_citation: 0, reviews: [], citations: []})));
+  }
+
+  // Channel filter
+  if (STATE.channel === "review") {
+    pairs = pairs.filter(p => p.n_review > 0 || STATE.showAll);
+  } else if (STATE.channel === "citation") {
+    pairs = pairs.filter(p => p.n_citation > 0 || STATE.showAll);
+  }
+  // OP-only filter
+  if (STATE.opOnly) {
+    pairs = pairs.filter(p => p.is_op);
+  }
+  // Active cell sub-filter for OP/PP
+  if (STATE.activeCellTier === "op_within_same_seminar") {
+    pairs = pairs.filter(p => p.is_op);
+  } else if (STATE.activeCellTier === "pp_within_same_seminar") {
+    pairs = pairs.filter(p => !p.is_op);
+  }
+
+  // Scholar search / ego-focus
+  if (STATE.focusCid) {
+    pairs = pairs.filter(p => p.pair[0] === STATE.focusCid || p.pair[1] === STATE.focusCid);
+  } else if (STATE.searchTerm) {
+    const q = STATE.searchTerm.toLowerCase();
+    pairs = pairs.filter(p =>
+      (p.names[0] || "").toLowerCase().includes(q) ||
+      (p.names[1] || "").toLowerCase().includes(q));
+  }
+  return pairs;
+}
+
+function networkStatusLine(pairs) {
+  let s = `${pairs.length.toLocaleString()} pairs shown`;
+  if (STATE.activeCellTier) {
+    const labels = {
+      same_seminar: "Same-seminar tier",
+      no_shared: "No-shared-seminar tier (pair list not materialized; showing same-seminar evidence pairs for context)",
+      op_within_same_seminar: "OP subset (organizer-presenter)",
+      pp_within_same_seminar: "PP subset (presenter-presenter)",
+    };
+    s += ` · filter: ${labels[STATE.activeCellTier]}, ${STATE.activeCellChannel} channel`;
+  }
+  if (STATE.opOnly && STATE.activeCellTier !== "op_within_same_seminar") s += " · OP-only sub-filter";
+  if (STATE.focusCid) {
+    s += ` · ego-network of ${CID_TO_NAME.get(STATE.focusCid) || STATE.focusCid}`;
+  } else if (STATE.searchTerm) {
+    s += ` · name contains "${STATE.searchTerm}"`;
+  }
+  return s;
+}
+
+function renderNetwork() {
+  const svg = d3.select("#network-svg");
+  svg.selectAll("*").remove();
+  const pairs = filteredPairs();
+  d3.select("#net-status").text(networkStatusLine(pairs));
+
+  const W = svg.node().clientWidth || 800;
+  const H = +svg.attr("height") || 680;
+  if (pairs.length === 0) {
+    svg.append("text").attr("x", W/2).attr("y", H/2).attr("text-anchor", "middle").attr("fill", "var(--muted)")
+       .text("No pairs match the current filter.");
+    return;
+  }
+
+  // Build nodes + edges
+  const nodeMap = new Map();
+  const seminarEdges = [];
+  const reviewEdges = [];
+  const citationEdges = [];
+  for (const p of pairs) {
+    const [a, b] = p.pair;
+    if (!nodeMap.has(a)) nodeMap.set(a, { id: a, name: p.names[0], has_rev: false, has_cit: false });
+    if (!nodeMap.has(b)) nodeMap.set(b, { id: b, name: p.names[1], has_rev: false, has_cit: false });
+    if (p.n_review > 0) { nodeMap.get(a).has_rev = true; nodeMap.get(b).has_rev = true; }
+    if (p.n_citation > 0) { nodeMap.get(a).has_cit = true; nodeMap.get(b).has_cit = true; }
+    seminarEdges.push({ source: a, target: b, pair: p });
+    if (p.n_review > 0 && STATE.channel !== "citation") reviewEdges.push({ source: a, target: b, pair: p });
+    if (p.n_citation > 0 && STATE.channel !== "review") citationEdges.push({ source: a, target: b, pair: p });
+  }
+  const nodes = Array.from(nodeMap.values());
+
+  const sim = d3.forceSimulation(nodes)
+    .force("link", d3.forceLink(seminarEdges).id(d => d.id).distance(d => Math.max(50, 90 / (d.pair.weight || 1))).strength(0.5))
+    .force("charge", d3.forceManyBody().strength(-90))
+    .force("center", d3.forceCenter(W/2, H/2))
+    .force("collide", d3.forceCollide(14))
+    .alphaDecay(0.04);
+
+  // Draw seminar edges (background layer)
+  const semSel = svg.append("g").attr("class", "seminar-layer").selectAll("line.edge.seminar")
+    .data(seminarEdges).enter().append("line")
+    .attr("class", "edge seminar")
+    .attr("stroke-width", d => Math.max(1, Math.min(4, 0.6 + (d.pair.weight || 1) * 0.6)))
+    .on("mouseover", (e, d) => showEdgeTip(e, d, "seminar"))
+    .on("mouseleave", () => d3.selectAll(".tip").remove())
+    .on("click", (e, d) => showInspector(d.pair));
+
+  const revSel = svg.append("g").attr("class", "review-layer").selectAll("line.edge.review")
+    .data(reviewEdges).enter().append("line")
+    .attr("class", "edge review")
+    .attr("stroke-width", d => 1.6 + Math.min(3, d.pair.n_review * 0.7))
+    .on("mouseover", (e, d) => showEdgeTip(e, d, "review"))
+    .on("mouseleave", () => d3.selectAll(".tip").remove())
+    .on("click", (e, d) => showInspector(d.pair));
+
+  const citSel = svg.append("g").attr("class", "citation-layer").selectAll("line.edge.citation")
+    .data(citationEdges).enter().append("line")
+    .attr("class", "edge citation")
+    .attr("stroke-width", d => 1.4 + Math.min(3.2, d.pair.n_citation * 0.4))
+    .on("mouseover", (e, d) => showEdgeTip(e, d, "citation"))
+    .on("mouseleave", () => d3.selectAll(".tip").remove())
+    .on("click", (e, d) => showInspector(d.pair));
+
+  const nodeG = svg.append("g").attr("class", "nodes").selectAll("g.node")
+    .data(nodes).enter().append("g").attr("class", "node")
+    .call(d3.drag()
+      .on("start", (e, d) => { if (!e.active) sim.alphaTarget(0.3).restart(); d.fx = d.x; d.fy = d.y; })
+      .on("drag", (e, d) => { d.fx = e.x; d.fy = e.y; })
+      .on("end", (e, d) => { if (!e.active) sim.alphaTarget(0); d.fx = null; d.fy = null; }))
+    .on("mouseover", (e, d) => showNodeTip(e, d))
+    .on("mouseleave", () => d3.selectAll(".tip").remove());
+  nodeG.append("circle")
+    .attr("r", d => 5)
+    .attr("fill", d => {
+      if (d.has_rev && d.has_cit) return "var(--node-both)";
+      if (d.has_rev) return "var(--node-rev)";
+      if (d.has_cit) return "var(--node-cit)";
+      return "var(--node-plain)";
+    });
+  nodeG.append("text")
+    .attr("dx", 7).attr("dy", 3)
+    .text(d => {
+      // Last-name only display for compactness
+      const parts = (d.name || "").trim().split(/\s+/);
+      return parts.length > 0 ? parts[parts.length - 1] : d.id;
+    })
+    .style("display", nodes.length > 80 ? "none" : null);
+
+  sim.on("tick", () => {
+    semSel.attr("x1", d => d.source.x).attr("y1", d => d.source.y)
+          .attr("x2", d => d.target.x).attr("y2", d => d.target.y);
+    revSel.attr("x1", d => d.source.x).attr("y1", d => d.source.y)
+          .attr("x2", d => d.target.x).attr("y2", d => d.target.y);
+    citSel.attr("x1", d => d.source.x).attr("y1", d => d.source.y)
+          .attr("x2", d => d.target.x).attr("y2", d => d.target.y);
+    nodeG.attr("transform", d => `translate(${d.x},${d.y})`);
+  });
+}
+
+function showEdgeTip(e, d, kind) {
+  d3.selectAll(".tip").remove();
+  const p = d.pair;
+  const sems = p.shared_seminars.map(s => `${s.year} · ${s.panel_title || "(panel #" + s.seminar_id + ")"}`).join("<br>");
+  let body = `<b>${p.names[0]} ↔ ${p.names[1]}</b><br>` +
+    `<span style="color:#bbb;font-size:11px">${kind === "seminar" ? "shared seminars" : kind}</span>` +
+    `<br>${sems}`;
+  if (kind === "review" || (kind !== "seminar" && p.n_review > 0)) body += `<br><b>${p.n_review}</b> review(s)`;
+  if (kind === "citation" || (kind !== "seminar" && p.n_citation > 0)) body += `<br><b>${p.n_citation}</b> citation(s)`;
+  if (p.is_op) body += `<br><span style="color:#fbbf24">organizer-presenter</span>`;
+  showTipAt(e, body);
+}
+
+function showNodeTip(e, d) {
+  d3.selectAll(".tip").remove();
+  showTipAt(e, `<b>${d.name}</b><br><span style="color:#bbb;font-size:11px">${d.id}</span>` +
+    (d.has_rev ? "<br>has review edge(s)" : "") +
+    (d.has_cit ? "<br>has citation edge(s)" : ""));
+}
+
+function showTipAt(e, html) {
+  const t = d3.select("body").append("div").attr("class", "tip").html(html);
+  const tw = t.node().offsetWidth, th = t.node().offsetHeight;
+  let tx = e.clientX + 12, ty = e.clientY + 12;
+  if (tx + tw > window.innerWidth) tx = e.clientX - tw - 12;
+  if (ty + th > window.innerHeight) ty = e.clientY - th - 12;
+  t.style("left", tx + "px").style("top", ty + "px");
+}
+
+function showInspector(p) {
+  const ins = d3.select("#inspector").html("");
+  ins.append("div").attr("class", "pair").text(`${p.names[0]} ↔ ${p.names[1]}`);
+  ins.append("div").style("font-size","11.5px").style("color","var(--muted)")
+    .html(`${p.pair.join(" / ")} ${p.is_op ? '· <span style="color:var(--warm)">organizer-presenter</span>' : ""}`);
+  if (p.shared_seminars && p.shared_seminars.length) {
+    const sec = ins.append("div").attr("class","sec");
+    sec.append("b").text(`Shared seminars (${p.shared_seminars.length}):`);
+    const ul = sec.append("ul");
+    for (const s of p.shared_seminars) {
+      ul.append("li").html(`<b>${s.year}</b> · ${s.panel_title || "panel #" + s.seminar_id}`);
+    }
+  }
+  if (p.reviews && p.reviews.length) {
+    const sec = ins.append("div").attr("class","sec");
+    sec.append("b").text(`Reviews (${p.reviews.length}):`);
+    const ul = sec.append("ul");
+    for (const r of p.reviews) {
+      ul.append("li").html(`<b>${r.year}</b> · reviewer <code>${r.reviewer}</code> → book by <code>${r.book_author}</code> · item <code>${r.item_id}</code>`);
+    }
+  }
+  if (p.citations && p.citations.length) {
+    const sec = ins.append("div").attr("class","sec");
+    sec.append("b").text(`Citations (${p.citations.length}):`);
+    const ul = sec.append("ul");
+    for (const c of p.citations) {
+      ul.append("li").html(`<b>${c.year}</b> · citing <code>${c.citing}</code> → cited <code>${c.cited}</code> · item <code>${c.item_id}</code>`);
+    }
+  }
+}
+</script>
+<footer class="deploy-attribution" style="margin:2.5rem auto 1.5rem;max-width:64ch;padding:1rem 1.25rem 0;border-top:1px solid rgba(127,127,127,.28);font:13px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#888;">
+  <p style="margin:0 0 .4rem;"><strong style="font-weight:600;">Sources:</strong> Comparative Literature, Comparative Literature Studies, ACLA conference programs</p>
+  <p style="margin:0;">Corpus full text via JSTOR Text Analysis; job-market figures via the MLA Office of Research; dissertation records via ProQuest. Derived data &copy; Jonathan E. Abel, CC BY 4.0.</p>
+</footer>
+<!-- Statcounter (project 13262168) -->
+<script type="text/javascript">var sc_project=13262168;var sc_invisible=1;var sc_security="44b42268";</script>
+<script type="text/javascript" src="https://www.statcounter.com/counter/counter.js" async></script>
+<noscript><div class="statcounter"><a title="web counter" href="https://statcounter.com/" target="_blank"><img class="statcounter" src="https://c.statcounter.com/13262168/0/44b42268/1/" alt="web counter" referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
+<!-- End of Statcounter Code -->
+<!-- IPinfo -> Umami custom event (institutional-visitor enrichment) -->
+<script>
+  window.addEventListener('load', function() {
+    fetch('https://ipinfo.io/json?token=992f2d449061e3')
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        if (typeof umami !== 'undefined' && data.org) {
+          umami.track('organization', {
+            org: data.org,
+            city: data.city || '',
+            region: data.region || '',
+            country: data.country || ''
+          });
+        }
+      })
+      .catch(function() {});
+  });
+</script>
+</body>
+</html>

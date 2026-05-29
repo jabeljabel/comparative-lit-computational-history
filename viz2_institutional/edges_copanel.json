@@ -1,0 +1,2802 @@
+[
+ {
+  "source_canonical_id": 347,
+  "target_canonical_id": 708,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 2,
+  "first_year": 1990,
+  "last_year": 1990,
+  "decade": 1990
+ },
+ {
+  "source_canonical_id": 301,
+  "target_canonical_id": 2584,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 1991,
+  "last_year": 1991,
+  "decade": 1990
+ },
+ {
+  "source_canonical_id": 768,
+  "target_canonical_id": 1189,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 1991,
+  "last_year": 1991,
+  "decade": 1990
+ },
+ {
+  "source_canonical_id": 102,
+  "target_canonical_id": 3103,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 1,
+  "first_year": 1992,
+  "last_year": 1992,
+  "decade": 1990
+ },
+ {
+  "source_canonical_id": 102,
+  "target_canonical_id": 5458,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 1992,
+  "last_year": 1992,
+  "decade": 1990
+ },
+ {
+  "source_canonical_id": 959,
+  "target_canonical_id": 1075,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 1992,
+  "last_year": 1992,
+  "decade": 1990
+ },
+ {
+  "source_canonical_id": 959,
+  "target_canonical_id": 1085,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 1,
+  "first_year": 1992,
+  "last_year": 1992,
+  "decade": 1990
+ },
+ {
+  "source_canonical_id": 1075,
+  "target_canonical_id": 1085,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 1,
+  "first_year": 1992,
+  "last_year": 1992,
+  "decade": 1990
+ },
+ {
+  "source_canonical_id": 3103,
+  "target_canonical_id": 5458,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 1,
+  "first_year": 1992,
+  "last_year": 1992,
+  "decade": 1990
+ },
+ {
+  "source_canonical_id": 4796,
+  "target_canonical_id": 11359,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 1992,
+  "last_year": 1992,
+  "decade": 1990
+ },
+ {
+  "source_canonical_id": 642,
+  "target_canonical_id": 7664,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2001,
+  "last_year": 2001,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 678,
+  "target_canonical_id": 4650,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2001,
+  "last_year": 2001,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 678,
+  "target_canonical_id": 8793,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2001,
+  "last_year": 2001,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 1085,
+  "target_canonical_id": 4410,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 1,
+  "first_year": 2001,
+  "last_year": 2001,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 1085,
+  "target_canonical_id": 5471,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 1,
+  "first_year": 2001,
+  "last_year": 2001,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 4410,
+  "target_canonical_id": 5471,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2001,
+  "last_year": 2001,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 4650,
+  "target_canonical_id": 8793,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2001,
+  "last_year": 2001,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 4781,
+  "target_canonical_id": 8233,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2001,
+  "last_year": 2001,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 1085,
+  "target_canonical_id": 2645,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2002,
+  "last_year": 2002,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 1085,
+  "target_canonical_id": 4542,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2002,
+  "last_year": 2002,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 2645,
+  "target_canonical_id": 4542,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2002,
+  "last_year": 2002,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 146,
+  "target_canonical_id": 4650,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 1,
+  "first_year": 2004,
+  "last_year": 2004,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 154,
+  "target_canonical_id": 2827,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2004,
+  "last_year": 2004,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 154,
+  "target_canonical_id": 3103,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 3,
+  "first_year": 2004,
+  "last_year": 2004,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 154,
+  "target_canonical_id": 6513,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2004,
+  "last_year": 2004,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 524,
+  "target_canonical_id": 3192,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2004,
+  "last_year": 2004,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 1085,
+  "target_canonical_id": 1189,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 2,
+  "first_year": 2004,
+  "last_year": 2004,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 1085,
+  "target_canonical_id": 13300,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2004,
+  "last_year": 2004,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 1189,
+  "target_canonical_id": 13300,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 1,
+  "first_year": 2004,
+  "last_year": 2004,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 2827,
+  "target_canonical_id": 3103,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 2,
+  "first_year": 2004,
+  "last_year": 2004,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 2827,
+  "target_canonical_id": 6513,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2004,
+  "last_year": 2004,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 3103,
+  "target_canonical_id": 6513,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 1,
+  "first_year": 2004,
+  "last_year": 2004,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 4105,
+  "target_canonical_id": 4409,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2004,
+  "last_year": 2004,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 50,
+  "target_canonical_id": 5383,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2005,
+  "last_year": 2005,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 854,
+  "target_canonical_id": 1085,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 2,
+  "first_year": 2005,
+  "last_year": 2005,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 975,
+  "target_canonical_id": 5172,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 1,
+  "first_year": 2005,
+  "last_year": 2005,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 4235,
+  "target_canonical_id": 4411,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 1,
+  "first_year": 2005,
+  "last_year": 2005,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 389,
+  "target_canonical_id": 1776,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2006,
+  "last_year": 2006,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 475,
+  "target_canonical_id": 1897,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2006,
+  "last_year": 2006,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 678,
+  "target_canonical_id": 854,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 2,
+  "first_year": 2006,
+  "last_year": 2006,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 678,
+  "target_canonical_id": 8848,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2006,
+  "last_year": 2006,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 854,
+  "target_canonical_id": 8848,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2006,
+  "last_year": 2006,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 876,
+  "target_canonical_id": 4522,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2006,
+  "last_year": 2006,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 876,
+  "target_canonical_id": 8665,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2006,
+  "last_year": 2006,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 876,
+  "target_canonical_id": 10066,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2006,
+  "last_year": 2006,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 1124,
+  "target_canonical_id": 12563,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2006,
+  "last_year": 2006,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 1787,
+  "target_canonical_id": 4410,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2006,
+  "last_year": 2006,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 2160,
+  "target_canonical_id": 6458,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2006,
+  "last_year": 2006,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 2827,
+  "target_canonical_id": 2918,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2006,
+  "last_year": 2006,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 4105,
+  "target_canonical_id": 7664,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2006,
+  "last_year": 2006,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 4522,
+  "target_canonical_id": 8665,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2006,
+  "last_year": 2006,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 4522,
+  "target_canonical_id": 10066,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2006,
+  "last_year": 2006,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 8665,
+  "target_canonical_id": 10066,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2006,
+  "last_year": 2006,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 146,
+  "target_canonical_id": 678,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 2,
+  "first_year": 2007,
+  "last_year": 2007,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 146,
+  "target_canonical_id": 1124,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2007,
+  "last_year": 2007,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 524,
+  "target_canonical_id": 1085,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2007,
+  "last_year": 2007,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 678,
+  "target_canonical_id": 1124,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2007,
+  "last_year": 2007,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 854,
+  "target_canonical_id": 3119,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2007,
+  "last_year": 2007,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 1085,
+  "target_canonical_id": 3119,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2007,
+  "last_year": 2007,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 1237,
+  "target_canonical_id": 8793,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2007,
+  "last_year": 2007,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 4959,
+  "target_canonical_id": 8657,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2007,
+  "last_year": 2007,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 146,
+  "target_canonical_id": 4951,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 2,
+  "first_year": 2008,
+  "last_year": 2008,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 524,
+  "target_canonical_id": 4627,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 2,
+  "first_year": 2008,
+  "last_year": 2008,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 854,
+  "target_canonical_id": 2099,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2008,
+  "last_year": 2008,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 854,
+  "target_canonical_id": 12563,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2008,
+  "last_year": 2008,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 1085,
+  "target_canonical_id": 1842,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 2,
+  "first_year": 2008,
+  "last_year": 2008,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 1085,
+  "target_canonical_id": 4959,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2008,
+  "last_year": 2008,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 1842,
+  "target_canonical_id": 4959,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2008,
+  "last_year": 2008,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 2099,
+  "target_canonical_id": 12563,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2008,
+  "last_year": 2008,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 4413,
+  "target_canonical_id": 4423,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2008,
+  "last_year": 2008,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 4413,
+  "target_canonical_id": 7664,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2008,
+  "last_year": 2008,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 4423,
+  "target_canonical_id": 7664,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2008,
+  "last_year": 2008,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 249,
+  "target_canonical_id": 5458,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2009,
+  "last_year": 2009,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 389,
+  "target_canonical_id": 1020,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2009,
+  "last_year": 2009,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 475,
+  "target_canonical_id": 3806,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 2,
+  "first_year": 2009,
+  "last_year": 2009,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 868,
+  "target_canonical_id": 3703,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2009,
+  "last_year": 2009,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 975,
+  "target_canonical_id": 15992,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 2,
+  "first_year": 2009,
+  "last_year": 2009,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 1085,
+  "target_canonical_id": 1377,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 3,
+  "first_year": 2009,
+  "last_year": 2009,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 1085,
+  "target_canonical_id": 3103,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 2,
+  "first_year": 2009,
+  "last_year": 2009,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 1085,
+  "target_canonical_id": 6250,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2009,
+  "last_year": 2009,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 1085,
+  "target_canonical_id": 6513,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 3,
+  "first_year": 2009,
+  "last_year": 2009,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 1189,
+  "target_canonical_id": 16049,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 2,
+  "first_year": 2009,
+  "last_year": 2009,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 1377,
+  "target_canonical_id": 1842,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2009,
+  "last_year": 2009,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 1377,
+  "target_canonical_id": 6250,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2009,
+  "last_year": 2009,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 1377,
+  "target_canonical_id": 6513,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 3,
+  "first_year": 2009,
+  "last_year": 2009,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 1842,
+  "target_canonical_id": 6250,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2009,
+  "last_year": 2009,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 1842,
+  "target_canonical_id": 6513,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2009,
+  "last_year": 2009,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 2830,
+  "target_canonical_id": 4410,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 3,
+  "first_year": 2009,
+  "last_year": 2009,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 3119,
+  "target_canonical_id": 6215,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2009,
+  "last_year": 2009,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 4951,
+  "target_canonical_id": 8403,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2009,
+  "last_year": 2009,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 6250,
+  "target_canonical_id": 6513,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2009,
+  "last_year": 2009,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 6458,
+  "target_canonical_id": 10067,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2009,
+  "last_year": 2009,
+  "decade": 2000
+ },
+ {
+  "source_canonical_id": 124,
+  "target_canonical_id": 524,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 1,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 124,
+  "target_canonical_id": 4627,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 154,
+  "target_canonical_id": 1124,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 154,
+  "target_canonical_id": 2830,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 2,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 154,
+  "target_canonical_id": 3025,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 154,
+  "target_canonical_id": 4410,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 2,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 352,
+  "target_canonical_id": 678,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 352,
+  "target_canonical_id": 1842,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 1,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 352,
+  "target_canonical_id": 2584,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 352,
+  "target_canonical_id": 3103,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 352,
+  "target_canonical_id": 3582,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 352,
+  "target_canonical_id": 7955,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 389,
+  "target_canonical_id": 1842,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 1,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 678,
+  "target_canonical_id": 1842,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 1,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 678,
+  "target_canonical_id": 2584,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 678,
+  "target_canonical_id": 3103,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 678,
+  "target_canonical_id": 3582,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 678,
+  "target_canonical_id": 7955,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 768,
+  "target_canonical_id": 6215,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 768,
+  "target_canonical_id": 8665,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 1076,
+  "target_canonical_id": 1283,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 1124,
+  "target_canonical_id": 2830,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 1124,
+  "target_canonical_id": 3025,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 1124,
+  "target_canonical_id": 3103,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 1124,
+  "target_canonical_id": 4410,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 1442,
+  "target_canonical_id": 4959,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 1,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 1442,
+  "target_canonical_id": 5364,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 3,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 1842,
+  "target_canonical_id": 2584,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 1,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 1842,
+  "target_canonical_id": 3103,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 1,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 1842,
+  "target_canonical_id": 3582,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 1,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 1842,
+  "target_canonical_id": 7955,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 1,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 1897,
+  "target_canonical_id": 3806,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 1897,
+  "target_canonical_id": 8375,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 2099,
+  "target_canonical_id": 2830,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 2584,
+  "target_canonical_id": 3103,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 2584,
+  "target_canonical_id": 3582,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 2584,
+  "target_canonical_id": 7955,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 2,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 2830,
+  "target_canonical_id": 3025,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 2830,
+  "target_canonical_id": 3103,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 3025,
+  "target_canonical_id": 3103,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 3025,
+  "target_canonical_id": 4410,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 3103,
+  "target_canonical_id": 3582,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 3103,
+  "target_canonical_id": 4410,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 2,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 3103,
+  "target_canonical_id": 7955,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 3582,
+  "target_canonical_id": 7955,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 3806,
+  "target_canonical_id": 8375,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 3843,
+  "target_canonical_id": 16959,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 4718,
+  "target_canonical_id": 6513,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 4959,
+  "target_canonical_id": 5364,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 5172,
+  "target_canonical_id": 8403,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 2,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 6215,
+  "target_canonical_id": 8665,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 14715,
+  "target_canonical_id": 15509,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2010,
+  "last_year": 2010,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 475,
+  "target_canonical_id": 868,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2011,
+  "last_year": 2011,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 678,
+  "target_canonical_id": 8678,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2011,
+  "last_year": 2011,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 678,
+  "target_canonical_id": 12142,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2011,
+  "last_year": 2011,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 854,
+  "target_canonical_id": 8678,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 1,
+  "first_year": 2011,
+  "last_year": 2011,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 854,
+  "target_canonical_id": 12142,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 1,
+  "first_year": 2011,
+  "last_year": 2011,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 1237,
+  "target_canonical_id": 1925,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 2,
+  "first_year": 2011,
+  "last_year": 2011,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 1237,
+  "target_canonical_id": 2584,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2011,
+  "last_year": 2011,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 1237,
+  "target_canonical_id": 3703,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2011,
+  "last_year": 2011,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 1237,
+  "target_canonical_id": 6458,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2011,
+  "last_year": 2011,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 1237,
+  "target_canonical_id": 7955,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2011,
+  "last_year": 2011,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 1925,
+  "target_canonical_id": 2584,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2011,
+  "last_year": 2011,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 1925,
+  "target_canonical_id": 3703,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2011,
+  "last_year": 2011,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 1925,
+  "target_canonical_id": 6458,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2011,
+  "last_year": 2011,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 1925,
+  "target_canonical_id": 7955,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2011,
+  "last_year": 2011,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 2423,
+  "target_canonical_id": 6513,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2011,
+  "last_year": 2011,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 2423,
+  "target_canonical_id": 7782,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2011,
+  "last_year": 2011,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 2584,
+  "target_canonical_id": 3703,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2011,
+  "last_year": 2011,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 2584,
+  "target_canonical_id": 6458,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2011,
+  "last_year": 2011,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 2827,
+  "target_canonical_id": 5493,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2011,
+  "last_year": 2011,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 3052,
+  "target_canonical_id": 4105,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2011,
+  "last_year": 2011,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 3172,
+  "target_canonical_id": 17188,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 3,
+  "first_year": 2011,
+  "last_year": 2011,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 3703,
+  "target_canonical_id": 6458,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 2,
+  "first_year": 2011,
+  "last_year": 2011,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 3703,
+  "target_canonical_id": 7955,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2011,
+  "last_year": 2011,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 4179,
+  "target_canonical_id": 4411,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2011,
+  "last_year": 2011,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 6458,
+  "target_canonical_id": 7955,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2011,
+  "last_year": 2011,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 6513,
+  "target_canonical_id": 7782,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2011,
+  "last_year": 2011,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 8678,
+  "target_canonical_id": 12142,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 2,
+  "first_year": 2011,
+  "last_year": 2011,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 389,
+  "target_canonical_id": 678,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2012,
+  "last_year": 2012,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 389,
+  "target_canonical_id": 1085,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2012,
+  "last_year": 2012,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 389,
+  "target_canonical_id": 1377,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2012,
+  "last_year": 2012,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 389,
+  "target_canonical_id": 6513,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2012,
+  "last_year": 2012,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 678,
+  "target_canonical_id": 1085,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 2,
+  "first_year": 2012,
+  "last_year": 2012,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 678,
+  "target_canonical_id": 1377,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 2,
+  "first_year": 2012,
+  "last_year": 2012,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 678,
+  "target_canonical_id": 6513,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 3,
+  "first_year": 2012,
+  "last_year": 2012,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 696,
+  "target_canonical_id": 4151,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2012,
+  "last_year": 2012,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 1124,
+  "target_canonical_id": 4411,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2012,
+  "last_year": 2012,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 1776,
+  "target_canonical_id": 15509,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2012,
+  "last_year": 2012,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 1982,
+  "target_canonical_id": 4527,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2012,
+  "last_year": 2012,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 2584,
+  "target_canonical_id": 4235,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2012,
+  "last_year": 2012,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 2584,
+  "target_canonical_id": 4392,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2012,
+  "last_year": 2012,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 2830,
+  "target_canonical_id": 3887,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2012,
+  "last_year": 2012,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 2830,
+  "target_canonical_id": 5493,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2012,
+  "last_year": 2012,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 2830,
+  "target_canonical_id": 16049,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2012,
+  "last_year": 2012,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 3843,
+  "target_canonical_id": 4105,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2012,
+  "last_year": 2012,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 3887,
+  "target_canonical_id": 5493,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2012,
+  "last_year": 2012,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 3887,
+  "target_canonical_id": 16049,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2012,
+  "last_year": 2012,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 4235,
+  "target_canonical_id": 4392,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2012,
+  "last_year": 2012,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 5493,
+  "target_canonical_id": 16049,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2012,
+  "last_year": 2012,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 146,
+  "target_canonical_id": 6513,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2013,
+  "last_year": 2013,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 352,
+  "target_canonical_id": 6458,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 2,
+  "first_year": 2013,
+  "last_year": 2013,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 352,
+  "target_canonical_id": 14741,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2013,
+  "last_year": 2013,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 1124,
+  "target_canonical_id": 2584,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2013,
+  "last_year": 2013,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 1124,
+  "target_canonical_id": 4039,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2013,
+  "last_year": 2013,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 1124,
+  "target_canonical_id": 5172,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2013,
+  "last_year": 2013,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 1237,
+  "target_canonical_id": 10066,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2013,
+  "last_year": 2013,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 1237,
+  "target_canonical_id": 10067,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2013,
+  "last_year": 2013,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 1776,
+  "target_canonical_id": 5881,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2013,
+  "last_year": 2013,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 1925,
+  "target_canonical_id": 10066,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2013,
+  "last_year": 2013,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 1925,
+  "target_canonical_id": 10067,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2013,
+  "last_year": 2013,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 2584,
+  "target_canonical_id": 4039,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2013,
+  "last_year": 2013,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 2584,
+  "target_canonical_id": 5172,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2013,
+  "last_year": 2013,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 4039,
+  "target_canonical_id": 5172,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2013,
+  "last_year": 2013,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 6458,
+  "target_canonical_id": 14741,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2013,
+  "last_year": 2013,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 10066,
+  "target_canonical_id": 10067,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2013,
+  "last_year": 2013,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 146,
+  "target_canonical_id": 154,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2014,
+  "last_year": 2014,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 146,
+  "target_canonical_id": 3103,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 1,
+  "first_year": 2014,
+  "last_year": 2014,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 146,
+  "target_canonical_id": 4410,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2014,
+  "last_year": 2014,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 146,
+  "target_canonical_id": 9050,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2014,
+  "last_year": 2014,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 154,
+  "target_canonical_id": 9050,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2014,
+  "last_year": 2014,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 340,
+  "target_canonical_id": 4410,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2014,
+  "last_year": 2014,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 352,
+  "target_canonical_id": 1982,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2014,
+  "last_year": 2014,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 678,
+  "target_canonical_id": 975,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2014,
+  "last_year": 2014,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 732,
+  "target_canonical_id": 4408,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2014,
+  "last_year": 2014,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 1776,
+  "target_canonical_id": 9681,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2014,
+  "last_year": 2014,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 1787,
+  "target_canonical_id": 3007,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2014,
+  "last_year": 2014,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 1982,
+  "target_canonical_id": 6458,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2014,
+  "last_year": 2014,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 2099,
+  "target_canonical_id": 5136,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2014,
+  "last_year": 2014,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 2099,
+  "target_canonical_id": 7955,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2014,
+  "last_year": 2014,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 2645,
+  "target_canonical_id": 10271,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2014,
+  "last_year": 2014,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 3103,
+  "target_canonical_id": 9050,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 1,
+  "first_year": 2014,
+  "last_year": 2014,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 3192,
+  "target_canonical_id": 4627,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 2,
+  "first_year": 2014,
+  "last_year": 2014,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 4392,
+  "target_canonical_id": 9793,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2014,
+  "last_year": 2014,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 4410,
+  "target_canonical_id": 9050,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2014,
+  "last_year": 2014,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 5136,
+  "target_canonical_id": 7955,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2014,
+  "last_year": 2014,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 8403,
+  "target_canonical_id": 15509,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2014,
+  "last_year": 2014,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 103,
+  "target_canonical_id": 3103,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 1,
+  "first_year": 2015,
+  "last_year": 2015,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 1085,
+  "target_canonical_id": 1982,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 2,
+  "first_year": 2015,
+  "last_year": 2015,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 1085,
+  "target_canonical_id": 8657,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2015,
+  "last_year": 2015,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 6458,
+  "target_canonical_id": 12142,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2015,
+  "last_year": 2015,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 8099,
+  "target_canonical_id": 14741,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2015,
+  "last_year": 2015,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 154,
+  "target_canonical_id": 4413,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2016,
+  "last_year": 2016,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 475,
+  "target_canonical_id": 5409,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2016,
+  "last_year": 2016,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 868,
+  "target_canonical_id": 3806,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 2,
+  "first_year": 2016,
+  "last_year": 2016,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 1124,
+  "target_canonical_id": 6513,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 1,
+  "first_year": 2016,
+  "last_year": 2016,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 1124,
+  "target_canonical_id": 8099,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 1,
+  "first_year": 2016,
+  "last_year": 2016,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 2584,
+  "target_canonical_id": 10067,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2016,
+  "last_year": 2016,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 2830,
+  "target_canonical_id": 4413,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2016,
+  "last_year": 2016,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 6513,
+  "target_canonical_id": 8099,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2016,
+  "last_year": 2016,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 10271,
+  "target_canonical_id": 19886,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 1,
+  "first_year": 2016,
+  "last_year": 2016,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 1925,
+  "target_canonical_id": 3471,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 1,
+  "first_year": 2017,
+  "last_year": 2017,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 2099,
+  "target_canonical_id": 3669,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 1,
+  "first_year": 2017,
+  "last_year": 2017,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 2099,
+  "target_canonical_id": 11855,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 1,
+  "first_year": 2017,
+  "last_year": 2017,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 2423,
+  "target_canonical_id": 2645,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2017,
+  "last_year": 2017,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 3669,
+  "target_canonical_id": 11855,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 2,
+  "first_year": 2017,
+  "last_year": 2017,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 3703,
+  "target_canonical_id": 5383,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2017,
+  "last_year": 2017,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 389,
+  "target_canonical_id": 1982,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 1,
+  "first_year": 2018,
+  "last_year": 2018,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 475,
+  "target_canonical_id": 854,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 1,
+  "first_year": 2018,
+  "last_year": 2018,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 475,
+  "target_canonical_id": 6513,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2018,
+  "last_year": 2018,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 854,
+  "target_canonical_id": 3806,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 1,
+  "first_year": 2018,
+  "last_year": 2018,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 854,
+  "target_canonical_id": 6513,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 1,
+  "first_year": 2018,
+  "last_year": 2018,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 986,
+  "target_canonical_id": 3471,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 1,
+  "first_year": 2018,
+  "last_year": 2018,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 1085,
+  "target_canonical_id": 5725,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2018,
+  "last_year": 2018,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 1787,
+  "target_canonical_id": 3103,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 1,
+  "first_year": 2018,
+  "last_year": 2018,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 1787,
+  "target_canonical_id": 10271,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2018,
+  "last_year": 2018,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 3103,
+  "target_canonical_id": 5725,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2018,
+  "last_year": 2018,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 3103,
+  "target_canonical_id": 10271,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 1,
+  "first_year": 2018,
+  "last_year": 2018,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 3425,
+  "target_canonical_id": 18897,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2018,
+  "last_year": 2018,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 3806,
+  "target_canonical_id": 6513,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2018,
+  "last_year": 2018,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 3843,
+  "target_canonical_id": 5084,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2018,
+  "last_year": 2018,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 4410,
+  "target_canonical_id": 4718,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2018,
+  "last_year": 2018,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 5493,
+  "target_canonical_id": 6458,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2018,
+  "last_year": 2018,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 222,
+  "target_canonical_id": 3703,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2019,
+  "last_year": 2019,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 475,
+  "target_canonical_id": 6003,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2019,
+  "last_year": 2019,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 809,
+  "target_canonical_id": 1668,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2019,
+  "last_year": 2019,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 2099,
+  "target_canonical_id": 16049,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2019,
+  "last_year": 2019,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 4522,
+  "target_canonical_id": 12142,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 1,
+  "first_year": 2019,
+  "last_year": 2019,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 4522,
+  "target_canonical_id": 20586,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2019,
+  "last_year": 2019,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 7955,
+  "target_canonical_id": 9329,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2019,
+  "last_year": 2019,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 12142,
+  "target_canonical_id": 20586,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 1,
+  "first_year": 2019,
+  "last_year": 2019,
+  "decade": 2010
+ },
+ {
+  "source_canonical_id": 505,
+  "target_canonical_id": 3381,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2020,
+  "last_year": 2020,
+  "decade": 2020
+ },
+ {
+  "source_canonical_id": 3693,
+  "target_canonical_id": 5216,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 1,
+  "first_year": 2020,
+  "last_year": 2020,
+  "decade": 2020
+ },
+ {
+  "source_canonical_id": 352,
+  "target_canonical_id": 4016,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 1,
+  "first_year": 2022,
+  "last_year": 2022,
+  "decade": 2020
+ },
+ {
+  "source_canonical_id": 3703,
+  "target_canonical_id": 4408,
+  "edge_type": "copanel",
+  "subtype": "organizer_presenter",
+  "weight": 1,
+  "first_year": 2023,
+  "last_year": 2023,
+  "decade": 2020
+ },
+ {
+  "source_canonical_id": 2099,
+  "target_canonical_id": 4410,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2025,
+  "last_year": 2025,
+  "decade": 2020
+ },
+ {
+  "source_canonical_id": 2099,
+  "target_canonical_id": 4419,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2025,
+  "last_year": 2025,
+  "decade": 2020
+ },
+ {
+  "source_canonical_id": 4410,
+  "target_canonical_id": 4419,
+  "edge_type": "copanel",
+  "subtype": "presenter_presenter",
+  "weight": 1,
+  "first_year": 2025,
+  "last_year": 2025,
+  "decade": 2020
+ }
+]

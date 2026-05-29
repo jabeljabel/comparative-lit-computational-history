@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<!-- Umami (shared website ID with japanese-lit-studies; this project is filtered by URL path) -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="58776889-f9f7-40d4-95b9-517bb6d68e53"></script>
+<!-- GoatCounter -->
+<script data-goatcounter="https://complit.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<meta charset="utf-8">
+<title>Is &ldquo;Close Reading&rdquo; Ever Criticized?</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --bg: #fafaf7;
+    --fg: #1a1a1a;
+    --muted: #666;
+    --panel-bg: #ffffff;
+    --panel-bd: #d6d6d6;
+    --grid: #e6e6e6;
+    --cl: #2c5282;
+    --cls: #27ae60;
+    --pos: #2e8b57;
+    --neut: #b0b0b0;
+    --neg: #c0392b;
+    --none: #4a4a4a;
+    --chip-bg: #efeee9;
+    --chip-bg-on: #1a1a1a;
+    --chip-fg-on: #fafaf7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #1a1a1a;
+      --fg: #ededed;
+      --muted: #888;
+      --panel-bg: #232323;
+      --panel-bd: #383838;
+      --grid: #303030;
+      --pos: #4cd28a;
+      --neut: #707070;
+      --neg: #ff6b5b;
+      --none: #aaaaaa;
+      --chip-bg: #303030;
+      --chip-bg-on: #ededed;
+      --chip-fg-on: #1a1a1a;
+    }
+  }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg);
+    font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+
+  header {
+    padding: 16px 22px 10px; border-bottom: 1px solid var(--panel-bd);
+    display: flex; flex-wrap: wrap; gap: 14px; align-items: baseline;
+  }
+  header h1 { margin: 0; font-size: 18px; font-weight: 600; }
+  header .sub { color: var(--muted); font-size: 12px; }
+
+  .journal-legend {
+    display: inline-flex; gap: 14px; align-items: center;
+    padding: 4px 12px; border: 1px solid var(--panel-bd);
+    border-radius: 14px; background: var(--panel-bg); font-size: 12.5px;
+  }
+  .journal-legend .item { display: inline-flex; gap: 5px; align-items: center; font-weight: 500; }
+  .journal-legend .dot {
+    display: inline-block; width: 12px; height: 12px; border-radius: 50%;
+  }
+  .journal-legend .dot.cl { background: #2c5282; }
+  .journal-legend .dot.cls { background: #27ae60; }
+
+  .valence-legend {
+    display: inline-flex; gap: 14px; align-items: center;
+    padding: 4px 12px; border: 1px solid var(--panel-bd);
+    border-radius: 14px; background: var(--panel-bg); font-size: 12.5px;
+  }
+  .valence-legend .item { display: inline-flex; gap: 5px; align-items: center; }
+  .valence-legend .sq {
+    display: inline-block; width: 12px; height: 12px; border-radius: 2px;
+  }
+  .valence-legend .sq.pos { background: var(--pos); }
+  .valence-legend .sq.neut { background: var(--neut); }
+  .valence-legend .sq.neg { background: var(--neg); }
+  .valence-legend .sq.none { background: var(--none); }
+
+  .intro {
+    padding: 14px 22px 12px; border-bottom: 1px solid var(--panel-bd);
+    max-width: 1100px; font-size: 13px; line-height: 1.55; color: var(--fg);
+  }
+  .intro p { margin: 0 0 6px; }
+  .intro p:last-child { margin-bottom: 0; }
+  .intro b { color: var(--fg); }
+  .intro .muted { color: var(--muted); }
+
+  .toolbar {
+    display: flex; flex-wrap: wrap; gap: 10px 18px; padding: 10px 22px;
+    border-bottom: 1px solid var(--panel-bd); align-items: center;
+    background: var(--bg); position: sticky; top: 0; z-index: 5;
+  }
+  .toolbar label { font-size: 12px; color: var(--muted); }
+  .toolbar button {
+    font: inherit; padding: 4px 10px; border: 1px solid var(--panel-bd);
+    background: var(--panel-bg); color: var(--fg); border-radius: 4px; cursor: pointer;
+  }
+  .chip-row { display: inline-flex; gap: 4px; }
+  .chip {
+    font-size: 12px; padding: 3px 9px; border-radius: 11px;
+    background: var(--chip-bg); cursor: pointer; user-select: none;
+  }
+  .chip.on { background: var(--chip-bg-on); color: var(--chip-fg-on); }
+
+  /* panel grid */
+  .grid {
+    display: grid; gap: 16px; padding: 18px 22px;
+    grid-template-columns: 1fr;
+  }
+  .panel {
+    background: var(--panel-bg); border: 1px solid var(--panel-bd);
+    border-radius: 6px; padding: 12px 16px 14px;
+  }
+  .panel h2 {
+    margin: 0 0 2px; font-size: 16px; font-weight: 600;
+  }
+  .panel h2 .term { font-style: italic; }
+  .panel .meta { color: var(--muted); font-size: 12px; margin: 0 0 10px; }
+  .panel .meta .diff {
+    display: inline-block; padding: 1px 6px; border-radius: 3px;
+    background: var(--chip-bg); margin-left: 8px; font-weight: 600; color: var(--fg);
+  }
+
+  .stacked-row {
+    display: flex; align-items: stretch; gap: 1px;
+    height: 36px; border-radius: 4px; overflow: hidden;
+    background: var(--panel-bd);
+  }
+  .stacked-row .seg {
+    position: relative; display: flex; align-items: center; justify-content: center;
+    font-size: 12px; color: #fff; min-width: 0; cursor: default;
+    transition: filter 0.12s;
+  }
+  .stacked-row .seg:hover { filter: brightness(1.18); cursor: pointer; }
+  .stacked-row .seg.pos { background: var(--pos); }
+  .stacked-row .seg.neut { background: var(--neut); color: #fff; }
+  .stacked-row .seg.neg { background: var(--neg); }
+  .stacked-row .seg.none { background: var(--none); }
+  .stacked-row .seg .lbl { white-space: nowrap; padding: 0 6px; }
+  .stacked-row .seg .lbl.dim { font-size: 11px; }
+
+  .timeline { margin-top: 10px; }
+  .timeline svg { width: 100%; display: block; }
+  .timeline .axis text { fill: var(--muted); font-size: 10.5px; }
+  .timeline .axis path, .timeline .axis line { stroke: var(--grid); }
+  .timeline .bar.pos { fill: var(--pos); }
+  .timeline .bar.neut { fill: var(--neut); }
+  .timeline .bar.neg { fill: var(--neg); }
+  .timeline .bar.none { fill: var(--none); }
+
+  /* panel emphasis (close readings) */
+  .panel.headline {
+    border: 1.5px solid var(--pos);
+    box-shadow: 0 0 0 1px rgba(46,139,87,0.15);
+  }
+  .panel.headline h2 .badge {
+    display: inline-block; padding: 1px 6px; border-radius: 3px;
+    background: var(--pos); color: white; font-size: 10.5px;
+    margin-left: 8px; vertical-align: middle; font-weight: 600;
+    letter-spacing: 0.04em; text-transform: uppercase;
+  }
+
+  /* passages modal */
+  .modal {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+    display: none; align-items: center; justify-content: center; z-index: 50;
+  }
+  .modal.on { display: flex; }
+  .modal-inner {
+    background: var(--panel-bg); border: 1px solid var(--panel-bd);
+    border-radius: 8px; padding: 16px 20px; max-width: 880px; width: 92%;
+    max-height: 88vh; overflow: auto;
+  }
+  .modal-inner h2 { margin: 0 0 4px; font-size: 17px; }
+  .modal-inner .close {
+    float: right; cursor: pointer; font-size: 18px; color: var(--muted);
+    background: none; border: none; padding: 0 0 0 12px;
+  }
+  .modal-inner .modal-meta { color: var(--muted); font-size: 12px; margin: 4px 0 12px; }
+  .modal-inner .filter-row {
+    display: flex; gap: 4px; margin: 10px 0; flex-wrap: wrap;
+  }
+  .modal-inner ul.passages { list-style: none; padding: 0; margin: 0; max-height: 60vh; overflow: auto; }
+  .modal-inner ul.passages li {
+    padding: 10px 12px; border-bottom: 1px dashed var(--panel-bd);
+    font-size: 13px; line-height: 1.45;
+  }
+  .modal-inner ul.passages li .modifier {
+    display: inline-block; padding: 1px 6px; border-radius: 3px;
+    font-size: 11px; font-weight: 600; margin-right: 6px;
+    color: #fff;
+  }
+  .modal-inner ul.passages li .modifier.pos { background: var(--pos); }
+  .modal-inner ul.passages li .modifier.neut { background: var(--neut); }
+  .modal-inner ul.passages li .modifier.neg { background: var(--neg); }
+  .modal-inner ul.passages li .modifier.none { background: var(--none); }
+  .modal-inner ul.passages li .meta { color: var(--muted); font-size: 11px; margin-left: 6px; }
+  .modal-inner ul.passages li .ctx { display: block; margin-top: 4px; }
+  .modal-inner ul.passages li .ctx .match { font-weight: 700; }
+
+  .tip {
+    position: fixed; background: var(--fg); color: var(--bg);
+    padding: 6px 8px; border-radius: 4px; font-size: 11.5px;
+    pointer-events: none; z-index: 60; max-width: 280px; line-height: 1.35;
+  }
+  .tip b { color: inherit; }
+</style>
+</head>
+<body>
+<a href="../index.html" class="cl-backlink" aria-label="Back to all visualizations" style="position:fixed;z-index:2147483646;bottom:14px;left:14px;display:inline-flex;align-items:center;font:600 12.5px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:inherit;text-decoration:none;padding:6px 12px;background:rgba(127,127,127,.16);border:1px solid rgba(127,127,127,.42);border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 1px 4px rgba(0,0,0,.12);opacity:.92;">← Back to all visualizations</a>
+
+
+<header>
+  <h1>Is &ldquo;Close Reading&rdquo; Ever Criticized?</h1>
+  <span class="sub">CL + CLS review pages · <span id="hdr-pages"></span></span>
+  <span class="valence-legend" aria-label="Valence color key">
+    <span class="item"><span class="sq pos"></span>positive</span>
+    <span class="item"><span class="sq neut"></span>neutral</span>
+    <span class="item"><span class="sq neg"></span>negative</span>
+    <span class="item"><span class="sq none"></span>no modifier</span>
+  </span>
+  <span class="journal-legend" aria-label="Journal color key">
+    <span class="item"><span class="dot cl"></span>CL</span>
+    <span class="item"><span class="dot cls"></span>CLS</span>
+  </span>
+  <span class="sub" style="margin-left:auto"><a href="valence_data.json" style="color:var(--muted)">data</a> · <a href="modifier_counts.csv" style="color:var(--muted)">csv</a></span>
+</header>
+
+<div class="intro">
+  <p>Each panel below scans every instance of a methodological term in CL/CLS book-review prose
+  and classifies the up-to-three-word modifier preceding it against a fixed positive/negative/neutral lexicon
+  (Pass-1 strict; "exemplary," "illuminating" → positive; "reductive," "tendentious" → negative; "detailed,"
+  "systematic" → neutral). VADER scores the sentence-level fallback for borderline cases.</p>
+  <p><b>What to look at.</b> The wide stacked bar is the full-corpus modifier breakdown. The bar below is the
+  same data sliced by review-publication year. <b>The headline:</b> reviewers preface <i>close readings</i>
+  with an explicit positive modifier 15.7% of the time — and never with a negative one — while
+  <i>argument</i>, <i>interpretation</i>, <i>analysis</i>, and <i>study</i> hover at 1.7–5.8% positive with
+  small but real negative tails. Close reading is the only methodological term in the corpus that reviewers
+  approve of by default and essentially never criticize within the modifier window.</p>
+  <p class="muted">Click any colored segment to open the underlying review passages. Hover for top modifier words. Toggle CL/CLS for journal-level differences.</p>
+</div>
+
+<div class="toolbar">
+  <label>Journal scope
+    <div class="chip-row" id="journal-chips">
+      <span class="chip on" data-j="both">Both</span>
+      <span class="chip" data-j="comp_lit">CL only</span>
+      <span class="chip" data-j="comp_lit_studies">CLS only</span>
+    </div>
+  </label>
+  <label>Show
+    <div class="chip-row" id="show-chips">
+      <span class="chip on" data-s="counts">Counts</span>
+      <span class="chip" data-s="pct">Percent</span>
+    </div>
+  </label>
+  <label>Include no-modifier
+    <div class="chip-row" id="none-chips">
+      <span class="chip on" data-n="include">Include</span>
+      <span class="chip" data-n="hide">Hide</span>
+    </div>
+  </label>
+  <span class="sub" style="margin-left:auto">Click a stacked bar to see underlying passages</span>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<div class="modal" id="modal">
+  <div class="modal-inner">
+    <button class="close" id="modal-close">×</button>
+    <h2 id="modal-title"></h2>
+    <div class="modal-meta" id="modal-meta"></div>
+    <span class="journal-legend" aria-label="Journal color key">
+      <span class="item"><span class="dot cl"></span>CL</span>
+      <span class="item"><span class="dot cls"></span>CLS</span>
+    </span>
+    <div class="filter-row" id="modal-filter"></div>
+    <ul class="passages" id="modal-passages"></ul>
+  </div>
+</div>
+
+<script src="d3.v7.min.js"></script>
+<script>
+const PANEL_ORDER = ["close_readings", "argument", "interpretation", "analysis", "study"];
+const VALENCE_KEYS = ["positive", "neutral", "negative", "no_modifier"];
+const VALENCE_CLASS = { positive: "pos", neutral: "neut", negative: "neg", no_modifier: "none" };
+
+let DATA = null;
+let STATE = { journal: "both", show: "counts", includeNone: true };
+
+fetch("valence_data.json").then(r => r.json()).then(init);
+
+function init(d) {
+  DATA = d;
+  document.getElementById("hdr-pages").textContent =
+    d.scope_counts.n_review_pages.toLocaleString() + " review pages · "
+    + d.scope_counts.n_panel_terms + " panel terms";
+  bindToolbar();
+  bindModal();
+  render();
+}
+
+function bindToolbar() {
+  for (const [sel, key] of [
+    ["#journal-chips", "journal"],
+    ["#show-chips", "show"],
+    ["#none-chips", "includeNone"],
+  ]) {
+    d3.select(sel).selectAll(".chip").on("click", function() {
+      const raw = this.dataset.j || this.dataset.s || this.dataset.n;
+      d3.select(sel).selectAll(".chip").classed("on", function() {
+        return (this.dataset.j || this.dataset.s || this.dataset.n) === raw;
+      });
+      if (key === "includeNone") STATE.includeNone = (raw === "include");
+      else STATE[key] = raw;
+      render();
+    });
+  }
+}
+
+function activeCounts(term) {
+  return DATA.terms[term].counts[STATE.journal] || {};
+}
+
+function activeKeys() {
+  return STATE.includeNone ? VALENCE_KEYS : VALENCE_KEYS.filter(k => k !== "no_modifier");
+}
+
+function render() {
+  const grid = d3.select("#grid").html("");
+  for (const tid of PANEL_ORDER) {
+    const t = DATA.terms[tid];
+    if (!t) continue;
+    const isHeadline = (tid === "close_readings");
+    const panel = grid.append("div").attr("class", "panel" + (isHeadline ? " headline" : ""));
+    const c = activeCounts(tid);
+    const total = activeKeys().reduce((s, k) => s + (c[k] || 0), 0);
+    const head = panel.append("h2");
+    head.append("span").attr("class", "term").text(t.display_name);
+    if (isHeadline) head.append("span").attr("class", "badge").text("headline");
+    panel.append("div").attr("class", "meta")
+      .html(metaHtml(tid, c, total));
+    renderStacked(panel, tid, c, total);
+    renderTimeline(panel, tid);
+  }
+}
+
+function metaHtml(tid, c, total) {
+  const fmt = d3.format(",");
+  const pct = (n, d) => d ? (100 * n / d).toFixed(2) + "%" : "0%";
+  const pos = c.positive || 0, neg = c.negative || 0;
+  const tot = total;
+  const diff = DATA.differentials_vs_close_readings[tid];
+  const journalLabel = STATE.journal === "both" ? "CL + CLS" :
+    STATE.journal === "comp_lit" ? "CL only" : "CLS only";
+  let html = `<b>${fmt(tot)}</b> instances · <span style="color:var(--pos)">${fmt(pos)} positive (${pct(pos, tot)})</span> · `
+    + `<span style="color:var(--neg)">${fmt(neg)} negative (${pct(neg, tot)})</span> · ${journalLabel}`;
+  if (tid === "close_readings") {
+    const labels = [];
+    const baselines = ["argument", "interpretation", "analysis", "study"];
+    for (const b of baselines) {
+      const dd = DATA.differentials_vs_close_readings[b];
+      if (dd && dd.cr_over_baseline != null) {
+        labels.push(`${dd.cr_over_baseline.toFixed(2)}× ${b}`);
+      }
+    }
+    html += ` <span class="diff">${labels.join(" · ")}</span>`;
+  } else if (diff && diff.cr_over_baseline != null) {
+    html += ` <span class="diff">close-readings is ${diff.cr_over_baseline.toFixed(2)}× more positive</span>`;
+  }
+  return html;
+}
+
+function renderStacked(panel, tid, c, total) {
+  const row = panel.append("div").attr("class", "stacked-row");
+  if (!total) {
+    row.append("div").attr("class", "seg none").style("flex", 1)
+      .append("span").attr("class", "lbl").text("no data");
+    return;
+  }
+  for (const k of activeKeys()) {
+    const n = c[k] || 0;
+    if (n === 0) continue;
+    const pct = n / total;
+    const seg = row.append("div")
+      .attr("class", "seg " + VALENCE_CLASS[k])
+      .style("flex", pct)
+      .on("click", () => openPassages(tid, k))
+      .on("mousemove", (e) => showTip(e, k, n, total, tid))
+      .on("mouseleave", () => d3.selectAll(".tip").remove());
+    const showLabel = pct > 0.04;
+    const display = STATE.show === "pct"
+      ? (100 * pct).toFixed(pct >= 0.10 ? 0 : 1) + "%"
+      : d3.format(",")(n);
+    if (showLabel) {
+      seg.append("span").attr("class", "lbl" + (pct < 0.10 ? " dim" : "")).text(display);
+    }
+  }
+}
+
+function showTip(e, k, n, total, tid) {
+  d3.selectAll(".tip").remove();
+  const pct = (100 * n / total).toFixed(2);
+  const top = DATA.terms[tid].modifier_top[k] || [];
+  const topStr = top.slice(0, 5).map(([w, c]) => `${w} (${c})`).join(" · ");
+  let html = `<b>${k.replace("_", " ")}</b><br>${n.toLocaleString()} / ${total.toLocaleString()} = ${pct}%`;
+  if (topStr) html += `<br><span style="color:#bbb;font-size:11px">top: ${topStr}</span>`;
+  html += `<br><span style="color:#bbb;font-size:10.5px">click for passages</span>`;
+  const t = d3.select("body").append("div").attr("class", "tip").html(html);
+  positionTip(t, e);
+}
+
+function positionTip(tip, e) {
+  const tw = tip.node().offsetWidth, th = tip.node().offsetHeight;
+  let tx = e.clientX + 12, ty = e.clientY + 12;
+  if (tx + tw > window.innerWidth) tx = e.clientX - tw - 12;
+  if (ty + th > window.innerHeight) ty = e.clientY - th - 12;
+  tip.style("left", tx + "px").style("top", ty + "px");
+}
+
+function renderTimeline(panel, tid) {
+  const t = DATA.terms[tid];
+  const tlBox = panel.append("div").attr("class", "timeline");
+  const W = 760, H = 80;
+  const m = { top: 6, right: 10, bottom: 18, left: 28 };
+  const svg = tlBox.append("svg").attr("viewBox", `0 0 ${W} ${H}`);
+  const years = t.per_year;
+  if (!years.length) { svg.append("text").attr("x", W/2).attr("y", H/2).attr("text-anchor","middle").attr("fill","var(--muted)").text("no per-year data"); return; }
+
+  // For journal-scoped view, per_year is global; tooltip handles the caveat
+  const x = d3.scaleBand()
+    .domain(years.map(d => d.year)).range([m.left, W - m.right]).padding(0.07);
+  const ymax = d3.max(years, d => d.total) || 1;
+  const y = d3.scaleLinear().domain([0, ymax * 1.05]).range([H - m.bottom, m.top]);
+  svg.append("g").attr("class", "axis")
+    .attr("transform", `translate(0,${H-m.bottom})`)
+    .call(d3.axisBottom(x).tickValues(years.filter((_, i) => i % Math.ceil(years.length / 8) === 0).map(d => d.year)).tickSize(2));
+  svg.append("g").attr("class", "axis")
+    .attr("transform", `translate(${m.left},0)`)
+    .call(d3.axisLeft(y).ticks(3).tickSize(2));
+
+  // stacked bar per year
+  const stack = d3.stack().keys(activeKeys())(years);
+  for (const layer of stack) {
+    svg.append("g").selectAll("rect").data(layer).enter().append("rect")
+      .attr("class", "bar " + VALENCE_CLASS[layer.key])
+      .attr("x", d => x(d.data.year))
+      .attr("y", d => y(d[1]))
+      .attr("width", x.bandwidth())
+      .attr("height", d => y(d[0]) - y(d[1]))
+      .on("mousemove", (e, d) => {
+        d3.selectAll(".tip").remove();
+        const tip = d3.select("body").append("div").attr("class", "tip")
+          .html(`<b>${d.data.year}</b><br>${d.data.total} total · ${d.data.positive} pos / ${d.data.negative} neg / ${d.data.neutral} neut / ${d.data.no_modifier} none`);
+        positionTip(tip, e);
+      })
+      .on("mouseleave", () => d3.selectAll(".tip").remove());
+  }
+}
+
+// ------ passages modal ------
+function bindModal() {
+  d3.select("#modal-close").on("click", () => d3.select("#modal").classed("on", false));
+  d3.select("#modal").on("click", function(e) { if (e.target === this) d3.select(this).classed("on", false); });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") d3.select("#modal").classed("on", false);
+  });
+}
+
+function openPassages(tid, initialValence) {
+  const t = DATA.terms[tid];
+  const all = t.examples;
+  d3.select("#modal").classed("on", true);
+  d3.select("#modal-title").text(t.display_name + " — " + initialValence.replace("_", " ") + " passages");
+  d3.select("#modal-meta").html(
+    `Sample of ${all.length} examples drawn from ${t.n_total_instances.toLocaleString()} review-page instances. ` +
+    `Counts on the panel are the full population; passages shown here are a stratified random sample (cap ${tid === "close_readings" ? 30 : 20} per valence bucket). ` +
+    `Highlighted modifier is the up-to-3-word window before the bigram, classified against fixed positive/negative/neutral lexicons.`
+  );
+  const filt = d3.select("#modal-filter").html("");
+  for (const v of VALENCE_KEYS) {
+    filt.append("span").attr("class", "chip" + (v === initialValence ? " on" : ""))
+      .text(v.replace("_", " "))
+      .on("click", function() {
+        filt.selectAll(".chip").classed("on", false);
+        d3.select(this).classed("on", true);
+        renderPassagesList(tid, v);
+      });
+  }
+  renderPassagesList(tid, initialValence);
+}
+
+function renderPassagesList(tid, valence) {
+  const t = DATA.terms[tid];
+  const list = d3.select("#modal-passages").html("");
+  const filtered = t.examples.filter(e => e.valence === valence);
+  if (STATE.journal !== "both") {
+    const j = STATE.journal;
+    var byJ = filtered.filter(e => e.journal === j);
+    if (byJ.length) {
+      list.selectAll("li").data(byJ).enter().append("li").html(passageHtml);
+      list.append("li").style("text-align","center").style("color","var(--muted)").style("font-size","11px")
+        .text(`(showing ${byJ.length} of ${filtered.length} — filtered to ${j}; toggle "Both" for full sample)`);
+      return;
+    }
+  }
+  if (filtered.length === 0) {
+    list.append("li").style("color", "var(--muted)").text("(no examples sampled for this valence bucket)");
+    return;
+  }
+  list.selectAll("li").data(filtered).enter().append("li").html(passageHtml);
+}
+
+function passageHtml(d) {
+  const klass = VALENCE_CLASS[d.valence];
+  const jColor = d.journal === "comp_lit" ? "var(--cl)" : "var(--cls)";
+  const jLabel = d.journal === "comp_lit" ? "CL" : "CLS";
+  const mod = d.modifier ? `<span class="modifier ${klass}">${d.modifier}</span>` : `<span class="modifier none">none</span>`;
+  const vader = d.vader ? ` · VADER ${d.vader.compound.toFixed(2)} (${d.vader.bucket})` : "";
+  return `${mod}<span style="color:${jColor};font-weight:600">${jLabel}</span><span class="meta">${d.year}${vader}</span>` +
+    `<span class="ctx">${escapeHtml(d.left)}<span class="match">${escapeHtml(d.match)}</span>${escapeHtml(d.right)}</span>`;
+}
+
+function escapeHtml(s) {
+  return (s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+</script>
+<footer class="deploy-attribution" style="margin:2.5rem auto 1.5rem;max-width:64ch;padding:1rem 1.25rem 0;border-top:1px solid rgba(127,127,127,.28);font:13px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#888;">
+  <p style="margin:0 0 .4rem;"><strong style="font-weight:600;">Sources:</strong> Comparative Literature, Comparative Literature Studies</p>
+  <p style="margin:0;">Corpus full text via JSTOR Text Analysis; job-market figures via the MLA Office of Research; dissertation records via ProQuest. Derived data &copy; Jonathan E. Abel, CC BY 4.0.</p>
+</footer>
+<!-- Statcounter (project 13262168) -->
+<script type="text/javascript">var sc_project=13262168;var sc_invisible=1;var sc_security="44b42268";</script>
+<script type="text/javascript" src="https://www.statcounter.com/counter/counter.js" async></script>
+<noscript><div class="statcounter"><a title="web counter" href="https://statcounter.com/" target="_blank"><img class="statcounter" src="https://c.statcounter.com/13262168/0/44b42268/1/" alt="web counter" referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
+<!-- End of Statcounter Code -->
+<!-- IPinfo -> Umami custom event (institutional-visitor enrichment) -->
+<script>
+  window.addEventListener('load', function() {
+    fetch('https://ipinfo.io/json?token=992f2d449061e3')
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        if (typeof umami !== 'undefined' && data.org) {
+          umami.track('organization', {
+            org: data.org,
+            city: data.city || '',
+            region: data.region || '',
+            country: data.country || ''
+          });
+        }
+      })
+      .catch(function() {});
+  });
+</script>
+</body>
+</html>

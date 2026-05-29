@@ -1,0 +1,1676 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<!-- Umami (shared website ID with japanese-lit-studies; this project is filtered by URL path) -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="58776889-f9f7-40d4-95b9-517bb6d68e53"></script>
+<!-- GoatCounter -->
+<script data-goatcounter="https://complit.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<meta charset="utf-8">
+<title>A Closer Look at CL/CLS Authors</title>
+<style>
+  /* ── theme tokens ─────────────────────────────────────────────────── */
+  :root {
+    --bg: #fafafa; --fg: #111; --muted: #666; --grid: #e5e5e5;
+    --chrome-bg: rgba(250,250,250,0.92);
+    --anchor: #555; --topic-blank: #888;
+    /* journal colors (PMLA exists for the switch but no nodes hit it) */
+    --pmla: #c0392b; --cl: #2c5282; --cls: #27ae60;
+    /* channel palette */
+    --ch-review: #d97706;
+    --ch-copanel: #475569;
+    --ch-advisor: #6b46c1;
+    --ch-cohort: #14b8a6;
+    --ch-citation: #db2777;
+    --ch-institution: #f59e0b;
+    --ch-journal: #3b82f6;
+    --ch-acla_seminar: #10b981;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e0e0e; --fg: #e7e7e7; --muted: #888; --grid: #2a2a2a;
+      --chrome-bg: rgba(20,20,20,0.93);
+      --anchor: #aaa; --topic-blank: #666;
+      --pmla: #ef6655; --cl: #5b8def; --cls: #34c997;
+      --ch-review: #f59e0b;
+      --ch-copanel: #94a3b8;
+      --ch-advisor: #a78bfa;
+      --ch-cohort: #2dd4bf;
+      --ch-citation: #f472b6;
+      --ch-institution: #fbbf24;
+      --ch-journal: #60a5fa;
+      --ch-acla_seminar: #34d399;
+    }
+  }
+
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--fg);
+               font: 12px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro", sans-serif;
+               overflow: hidden; }
+  #stage { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+  .frame { fill: none; stroke: var(--grid); stroke-width: 1; }
+
+  .anchor-label { fill: var(--anchor); font-size: 12px; text-anchor: middle;
+                  pointer-events: none; opacity: 0.7;
+                  paint-order: stroke; stroke: var(--bg);
+                  stroke-width: 2.5px; stroke-linejoin: round; }
+  .anchor-label.paratextual { font-size: 8px; opacity: 0.25; }
+
+  .node { stroke: var(--bg); stroke-width: 0.6; cursor: pointer;
+          transition: fill-opacity 0.2s; }
+  .node.topic-blank { stroke-opacity: 0; }
+  .node.no-edges    { stroke: var(--fg); stroke-width: 0.7; stroke-opacity: 0.85; }
+  .node.dim         { fill-opacity: 0.10 !important; }
+
+  .edge { stroke-linecap: round; transition: stroke-opacity 0.2s; }
+  .edge.dim { stroke-opacity: 0.02 !important; }
+  .edge-hit { cursor: pointer; }
+
+  .hover-name { font-size: 14px; font-weight: 500; pointer-events: none;
+                paint-order: stroke; stroke: var(--bg);
+                stroke-width: 3.5px; stroke-linejoin: round; }
+
+  /* ── chrome panels ────────────────────────────────────────────────── */
+  .chrome { position: fixed; padding: 10px 12px; background: var(--chrome-bg);
+            backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--grid); border-radius: 8px;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.10); z-index: 5; }
+  .chrome.tl { top: 12px; left: 12px; width: 280px; }
+  .chrome.tc { top: 12px; left: 50%; transform: translateX(-50%); width: 360px; }
+  .chrome.tr { top: 12px; right: 12px; width: 320px;
+                max-height: calc(100vh - 24px); overflow-y: auto; }
+  .chrome h1 { font-size: 13px; margin: 0; font-weight: 600; }
+  .chrome h2 { font-size: 11px; margin: 12px 0 4px 0; font-weight: 600;
+                color: var(--muted); text-transform: uppercase;
+                letter-spacing: 0.5px; }
+  .chrome .meta { color: var(--muted); font-size: 10.5px; margin-top: 2px; }
+
+  /* search box */
+  .search-wrap { position: relative; margin-top: 10px; }
+  #search-box { width: 100%; padding: 5px 24px 5px 8px; box-sizing: border-box;
+                 font-size: 11.5px; background: var(--bg); color: var(--fg);
+                 border: 1px solid var(--grid); border-radius: 4px; outline: none; }
+  #search-box:focus { border-color: var(--ch-review); }
+  #search-clear { position: absolute; right: 4px; top: 50%;
+                   transform: translateY(-50%); width: 18px; height: 18px;
+                   border: none; background: transparent; color: var(--muted);
+                   cursor: pointer; display: none; font-size: 14px;
+                   line-height: 1; padding: 0; border-radius: 3px; }
+  #search-clear.visible { display: block; }
+  #search-clear:hover { color: var(--fg); background: var(--grid); }
+  #search-suggestions { position: absolute; top: calc(100% + 2px); left: 0; right: 0;
+                         background: var(--chrome-bg); backdrop-filter: blur(10px);
+                         border: 1px solid var(--grid); border-radius: 4px;
+                         max-height: 240px; overflow-y: auto; display: none;
+                         z-index: 10; box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
+  #search-suggestions li { list-style: none; padding: 5px 8px; cursor: pointer;
+                            font-size: 11px; }
+  #search-suggestions li:hover, #search-suggestions li.kbd-active {
+    background: var(--grid); }
+  #search-suggestions .secondary { color: var(--muted); font-size: 10px;
+                                    margin-left: 6px; }
+
+  /* chips (each chip styled with its channel color) */
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .chip { font-size: 11px; padding: 3px 9px; border-radius: 11px;
+          border: 1px solid currentColor; cursor: pointer; user-select: none;
+          background: transparent; transition: all 120ms;
+          line-height: 1.4; }
+  .chip.on { background: currentColor; }
+  .chip.on .label { color: var(--bg); }
+  .chip .label { color: currentColor; mix-blend-mode: normal; }
+  .chip[data-channel="review"]       { color: var(--ch-review); }
+  .chip[data-channel="copanel"]      { color: var(--ch-copanel); }
+  .chip[data-channel="advisor"]      { color: var(--ch-advisor); }
+  .chip[data-channel="cohort"]       { color: var(--ch-cohort); }
+  .chip[data-channel="citation"]     { color: var(--ch-citation); }
+  .chip[data-channel="institution"]  { color: var(--ch-institution); }
+  .chip[data-channel="journal"]      { color: var(--ch-journal); }
+  .chip[data-channel="acla_seminar"] { color: var(--ch-acla_seminar); }
+  .chip[data-channel="orphan"]       { color: var(--muted); }
+
+  /* sliders */
+  .slider-row { display: flex; align-items: center; gap: 8px; margin-top: 5px;
+                 font-size: 11px; }
+  .slider-row label { width: 110px; color: var(--muted); flex-shrink: 0; }
+  .slider-row input[type="range"] { flex: 1; }
+  .slider-row .val { width: 42px; text-align: right; font-family: ui-monospace,
+                      "SF Mono", Menlo, monospace; color: var(--fg); }
+
+  /* buttons */
+  .btn-row { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+  .btn { font-size: 11px; padding: 4px 10px; border-radius: 4px;
+         background: transparent; color: var(--fg); border: 1px solid var(--muted);
+         cursor: pointer; }
+  .btn:hover { background: var(--grid); }
+  .btn.primary { border-color: var(--ch-review); color: var(--ch-review); }
+
+  /* debug panel */
+  .debug { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 10.5px;
+           color: var(--muted); white-space: pre; line-height: 1.5; }
+  .debug b { color: var(--fg); }
+
+  /* side panel */
+  /* Side panel slides UP from bottom-right. Sits below top-right chrome
+     and to the right of where the orphan strip lives. Doesn't compete
+     with debug+buttons in top-left, which stay visible at all times.
+     When orphan strip is shown, JS lifts the panel via inline `bottom`
+     to keep it clear of the strip. */
+  #side-panel { position: fixed; bottom: 12px; right: 12px; width: 360px;
+                 max-height: 480px; padding: 14px 16px;
+                 background: var(--chrome-bg); backdrop-filter: blur(10px);
+                 border: 1px solid var(--grid); border-radius: 8px;
+                 box-shadow: 0 -4px 14px rgba(0,0,0,0.12);
+                 transform: translateY(120%); transition: transform 220ms ease,
+                                                          bottom 220ms ease;
+                 z-index: 6; overflow-y: auto; }
+  #side-panel.open { transform: translateY(0); }
+
+  /* Persistent highlight on the focused scholar — bumped to 3px per the
+     focus-mode patch. The .focused class is the canonical focus indicator;
+     persist-highlight is kept as an alias for any code path that still uses it. */
+  .node.persist-highlight, .node.focused {
+    stroke: var(--fg); stroke-width: 3; stroke-opacity: 1;
+  }
+
+  /* Focus-mode visual states.
+     - .node.focus-dimmed   : non-connected node, fill-opacity 0.10
+     - .edge.focus-active   : edge with focused scholar as endpoint
+     - .edge.focus-dimmed   : neither endpoint is focused, stroke-opacity 0.02
+     IMPORTANT: live-search .dim must override focus-active (typing during
+     focus mode further dims). Keep .dim rules AFTER these. */
+  .node.focus-dimmed { fill-opacity: 0.10; }
+  .edge.focus-active { stroke-opacity: 1; }
+  .edge.focus-dimmed { stroke-opacity: 0.02; }
+
+  /* Persistent text labels for the focused scholar + their connections. */
+  .focus-label {
+    pointer-events: none;
+    paint-order: stroke; stroke: var(--bg);
+    stroke-width: 3px; stroke-linejoin: round;
+  }
+  #side-panel h2.name { font-size: 14px; margin: 0 0 4px 0; font-weight: 600; }
+  #side-panel .meta { color: var(--muted); font-size: 11px; margin-bottom: 8px; }
+  #side-panel h3 { font-size: 10.5px; margin: 12px 0 4px 0; font-weight: 600;
+                    color: var(--muted); text-transform: uppercase;
+                    letter-spacing: 0.5px; }
+  #side-panel ul { margin: 0; padding-left: 16px; font-size: 11.5px; }
+  #side-panel .deg-grid { display: grid; grid-template-columns: 1fr auto;
+                           gap: 2px 12px; font-size: 11.5px; }
+  #side-panel .deg-grid .ch { display: flex; align-items: center; gap: 6px; }
+  #side-panel .deg-grid .swatch { width: 9px; height: 9px; border-radius: 50%; }
+  #side-panel .topic-row { display: flex; justify-content: space-between;
+                            font-size: 11.5px; padding: 1px 0; }
+  #side-close { position: absolute; top: 8px; right: 10px; background: transparent;
+                 border: none; color: var(--muted); font-size: 18px; cursor: pointer;
+                 padding: 0 4px; line-height: 1; }
+  #side-close:hover { color: var(--fg); }
+
+  /* spinner */
+  #spinner { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+              padding: 14px 20px; background: var(--chrome-bg);
+              border: 1px solid var(--grid); border-radius: 6px;
+              font-size: 12px; color: var(--fg); display: none; z-index: 7; }
+  #spinner.show { display: block; }
+
+  /* edge tooltip (Patch 3) */
+  #edge-tooltip { position: fixed; width: 280px; padding: 12px 14px 10px 14px;
+                   background: var(--chrome-bg); backdrop-filter: blur(10px);
+                   border: 1px solid var(--grid); border-radius: 8px;
+                   box-shadow: 0 4px 14px rgba(0,0,0,0.15);
+                   font-size: 11.5px; color: var(--fg);
+                   display: none; z-index: 8; }
+  #edge-tooltip.visible { display: block; }
+  #edge-tooltip .tt-header { font-size: 11px; font-weight: 600;
+                              color: var(--muted); text-transform: uppercase;
+                              letter-spacing: 0.5px; margin-bottom: 6px;
+                              padding-right: 16px; }
+  #edge-tooltip .tt-body div { margin: 2px 0; line-height: 1.45; }
+  #edge-tooltip .tt-close { position: absolute; top: 6px; right: 8px;
+                             background: transparent; border: none;
+                             color: var(--muted); font-size: 16px;
+                             line-height: 1; cursor: pointer; padding: 0 4px; }
+  #edge-tooltip .tt-close:hover { color: var(--fg); }
+</style>
+</head>
+<body>
+<a href="../index.html" class="cl-backlink" aria-label="Back to all visualizations" style="position:fixed;z-index:2147483646;bottom:14px;left:14px;display:inline-flex;align-items:center;font:600 12.5px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:inherit;text-decoration:none;padding:6px 12px;background:rgba(127,127,127,.16);border:1px solid rgba(127,127,127,.42);border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 1px 4px rgba(0,0,0,.12);opacity:.92;">← Back to all visualizations</a>
+
+
+<svg id="stage" viewBox="0 0 1600 1200" preserveAspectRatio="xMidYMid meet"></svg>
+
+<!-- ── Top-left: title + debug + run controls ──────────────────────────── -->
+<div class="chrome tl">
+  <h1>A Closer Look at CL/CLS Authors</h1>
+  <div class="meta">3,163 scholars, positioned by the similarity of their research topics (CL + CLS).</div>
+  <div class="debug" id="debug-readout" style="margin-top: 8px;">loading&hellip;</div>
+  <div class="btn-row">
+    <button class="btn" id="btn-pause">Pause</button>
+    <button class="btn" id="btn-reheat">Reheat</button>
+    <button class="btn" id="btn-reset">Reset</button>
+    <button class="btn" id="btn-reset-zoom">Reset zoom</button>
+    <span class="chip" data-channel="orphan" id="chip-orphan"><span class="label">show orphans</span></span>
+  </div>
+</div>
+
+<!-- ── Top-center: search box ──────────────────────────────────────────── -->
+<div class="chrome tc">
+  <div class="search-wrap">
+    <input type="text" id="search-box" placeholder="search scholar name / surname…" autocomplete="off">
+    <button id="search-clear" title="clear search">&times;</button>
+    <ul id="search-suggestions"></ul>
+  </div>
+</div>
+
+<!-- ── Top-right: channels + decade + force sliders ────────────────────── -->
+<div class="chrome tr">
+  <h2 style="margin-top:0">channels (click to toggle on / faint)</h2>
+  <div class="chips" id="channel-chips">
+    <span class="chip on" data-channel="review"      ><span class="label">review</span></span>
+    <span class="chip on" data-channel="copanel"     ><span class="label">copanel</span></span>
+    <span class="chip on" data-channel="advisor"     ><span class="label">advisor</span></span>
+    <span class="chip on" data-channel="cohort"      ><span class="label">cohort</span></span>
+    <span class="chip on" data-channel="citation"    ><span class="label">citation</span></span>
+    <span class="chip on" data-channel="institution" ><span class="label">institution</span></span>
+    <span class="chip on" data-channel="journal"     ><span class="label">journal</span></span>
+    <span class="chip on" data-channel="acla_seminar"><span class="label">acla seminar</span></span>
+  </div>
+
+  <h2>decade filter (5 explicit channels only)</h2>
+  <div class="slider-row">
+    <label for="decade-slider">decade</label>
+    <input type="range" id="decade-slider" min="0" max="9" step="1" value="0">
+    <span class="val" id="decade-val">All</span>
+  </div>
+
+  <h2>force strengths (live)</h2>
+  <div class="slider-row">
+    <label for="ts-anchor">topic-anchor</label>
+    <input type="range" id="ts-anchor" min="0" max="1" step="0.01" value="0.40">
+    <span class="val" id="ts-anchor-val">0.40</span>
+  </div>
+  <div class="slider-row">
+    <label for="ts-edge">edge channels</label>
+    <input type="range" id="ts-edge" min="0" max="1" step="0.01" value="0.20">
+    <span class="val" id="ts-edge-val">0.20</span>
+  </div>
+  <div class="slider-row">
+    <label for="ts-center">center-keeper</label>
+    <input type="range" id="ts-center" min="0" max="0.30" step="0.005" value="0.10">
+    <span class="val" id="ts-center-val">0.10</span>
+  </div>
+</div>
+
+<!-- ── Side panel (slides in on node click) ───────────────────────────── -->
+<aside id="side-panel">
+  <button id="side-close" title="close">&times;</button>
+  <h2 class="name" id="sp-name"></h2>
+  <div class="meta" id="sp-meta"></div>
+  <h3>memberships (D1–D6)</h3>
+  <ul id="sp-memberships"></ul>
+  <h3>edge counts by channel</h3>
+  <div class="deg-grid" id="sp-degrees"></div>
+  <h3>top 3 topics</h3>
+  <div id="sp-topics"></div>
+</aside>
+
+<div id="spinner">computing layout&hellip;</div>
+
+<script src="d3.v7.min.js"></script>
+<script>
+"use strict";
+
+// ── force-strength constants (mutable: live-controlled by sliders) ──────────
+let TOPIC_ANCHOR_STRENGTH = 0.40;
+let EDGE_ON               = 0.20;
+let CENTER_KEEPER         = 0.10;
+const EDGE_OFF            = 0.010;   // faint-bg state for OFF channels
+
+// ── fixed simulation params ────────────────────────────────────────────────
+const CHARGE       = -30;
+const COLLIDE_R    = 10;
+const LINK_DIST    = 80;
+const PARATEXTUAL_TOPIC_IDS = new Set([0, 22, 25]);  // bib / review-essay / MLA admin
+const PARATEXTUAL_DAMPER    = 0.25;
+const CANVAS_W = 1600, CANVAS_H = 1200;
+const CENTER_X = 800,  CENTER_Y = 600;
+const PIN_BOX  = 240;   // 240x240 jittered grid for channel-isolated nodes
+const PIN_SEED = 42;
+const DERIVED_CAPS = { institution: 1500, journal: 2000, acla_seminar: 280 };
+const DECADES = ["All", 1940, 1950, 1960, 1970, 1980, 1990, 2000, 2010, 2020];
+
+// channel config (order = legend order = chip order)
+const CHANNELS = [
+  { id: "review",       isExplicit: true,  cssVar: "--ch-review" },
+  { id: "copanel",      isExplicit: true,  cssVar: "--ch-copanel" },
+  { id: "advisor",      isExplicit: true,  cssVar: "--ch-advisor" },
+  { id: "cohort",       isExplicit: true,  cssVar: "--ch-cohort" },
+  { id: "citation",     isExplicit: true,  cssVar: "--ch-citation" },
+  { id: "institution",  isExplicit: false, cssVar: "--ch-institution" },
+  { id: "journal",      isExplicit: false, cssVar: "--ch-journal" },
+  { id: "acla_seminar", isExplicit: false, cssVar: "--ch-acla_seminar" },
+];
+
+// ── runtime state ──────────────────────────────────────────────────────────
+const STATE = {
+  channelOn: Object.fromEntries(CHANNELS.map(c => [c.id, true])),
+  decadeIdx: 0,                  // 0 = "All"
+  orphansVisible: false,
+  simState: "loading",
+  alpha: 1,
+  fps: 0,
+  tickCount: 0,
+  startWall: null,
+  convergedFired: false,
+  convergedDiagnostics: null,
+  pinnedCount: 0,
+  hoveredDatum: null,
+  trackingNode: null,
+  trackInterval: null,
+  currentTransform: null,        // d3.zoomIdentity initially
+};
+
+const log = (...a) => console.log("[viz2]", ...a);
+const cssVar = (n) => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+// ── SVG layer setup + zoom binding ────────────────────────────────────────
+const svg = d3.select("#stage");
+const zoomGroup = svg.append("g").attr("id", "zoom-group");
+const frameLayer  = zoomGroup.append("g").attr("id", "frame-layer");
+const edgeLayer   = zoomGroup.append("g").attr("id", "edge-layer");
+const anchorLayer = zoomGroup.append("g").attr("id", "anchor-layer");
+const nodeLayer   = zoomGroup.append("g").attr("id", "node-layer");
+const orphanLayer = svg.append("g").attr("id", "orphan-layer");           // screen-space
+const focusLabelLayer = svg.append("g").attr("id", "focus-label-layer")   // screen-space
+                       .attr("pointer-events", "none");
+const hoverLayer  = svg.append("g").attr("id", "hover-label-layer")       // screen-space, top
+                       .attr("pointer-events", "none");
+
+frameLayer.append("rect").attr("class", "frame")
+  .attr("x", 100).attr("y", 100).attr("width", 1400).attr("height", 1000);
+
+const zoom = d3.zoom().scaleExtent([0.25, 4])
+  .on("zoom", (event) => {
+    STATE.currentTransform = event.transform;
+    zoomGroup.attr("transform", event.transform);
+    if (STATE.hoveredDatum) showHoverLabel(STATE.hoveredDatum);
+    if (window.__repositionFocusLabels) window.__repositionFocusLabels();
+    // user zoom/pan interrupts search-tracking
+    if (event.sourceEvent) stopTracking();
+  });
+svg.call(zoom);
+STATE.currentTransform = d3.zoomIdentity;
+
+document.getElementById("spinner").classList.add("show");
+
+// ── data load ─────────────────────────────────────────────────────────────
+Promise.all([
+  d3.json("./nodes.json"),
+  d3.json("./edges_review.json"),
+  d3.json("./edges_copanel.json"),
+  d3.json("./edges_advisor.json"),
+  d3.json("./edges_cohort.json"),
+  d3.json("./edges_citation.json"),
+  d3.json("./topic_anchors_clcls.json"),
+  d3.json("./topic_vectors_clcls.json"),
+  d3.json("./topic_keywords_clcls.json"),
+  d3.json("./orphans.json"),
+]).then(args => {
+  log("data loaded:", {
+    nodes: args[0].length, review: args[1].length, copanel: args[2].length,
+    advisor: args[3].length, cohort: args[4].length, citation: args[5].length,
+    anchors: args[6].length, vectors: args[7].length, keywords: args[8].length,
+    orphans: args[9].canonical_ids.length,
+  });
+  init.apply(null, args);
+}).catch(err => {
+  console.error("[viz2] load failed:", err);
+  document.getElementById("spinner").textContent = "load failed: " + err.message;
+});
+
+// ── init ──────────────────────────────────────────────────────────────────
+function init(nodes, eReview, eCopanel, eAdvisor, eCohort, eCitation,
+              topicAnchors, topicVectors, topicKeywords, orphansFile) {
+
+  // index by id
+  const scholarById       = new Map(nodes.map(n => [n.canonical_id, n]));
+  const topicVectorsById  = new Map(topicVectors.map(v => [v.canonical_id, v]));
+  const topicAnchorById   = new Map(topicAnchors.map(a => [a.topic_id, a]));
+  const topicKeywordsById = new Map(topicKeywords.map(k => [k.topic_id, k]));
+  const orphanIds         = new Set(orphansFile.canonical_ids);
+
+  // 4-way partition (Patch 1 from 4b.2)
+  const live = nodes.filter(n => !orphanIds.has(n.canonical_id));
+  const orphans = nodes.filter(n => orphanIds.has(n.canonical_id));
+  const liveTopicBearing   = live.filter(n =>  topicVectorsById.has(n.canonical_id));
+  const liveTopicBlank     = live.filter(n => !topicVectorsById.has(n.canonical_id));
+  const orphanTopicBearing = orphans.filter(n =>  topicVectorsById.has(n.canonical_id));
+  const orphanTopicBlank   = orphans.filter(n => !topicVectorsById.has(n.canonical_id));
+  const simulationScholars = [...live, ...orphanTopicBearing];
+
+  log("partition:", {
+    liveTopicBearing:   liveTopicBearing.length,
+    liveTopicBlank:     liveTopicBlank.length,
+    orphanTopicBearing: orphanTopicBearing.length,
+    orphanTopicBlank:   orphanTopicBlank.length,
+    simulationTotal:    simulationScholars.length,
+    simTopicBearing:    liveTopicBearing.length + orphanTopicBearing.length,
+    nodesTotal:         nodes.length,
+  });
+
+  // sim node objects (ids match canonical_id)
+  const simNodes = simulationScholars.map(s => ({
+    id: s.canonical_id,
+    scholar: s,
+    isOrphanTopicBearing: orphanIds.has(s.canonical_id),
+  }));
+  const simNodeById = new Map(simNodes.map(n => [n.id, n]));
+
+  // ── derive channels (institution, journal, acla_seminar) ────────────
+  const explicit = {
+    review: eReview, copanel: eCopanel, advisor: eAdvisor,
+    cohort: eCohort, citation: eCitation,
+  };
+
+  // helper: sample-cap with seeded LCG
+  const lcg = (seed) => { let s = seed >>> 0; return () => {
+    s = (Math.imul(s, 1664525) + 1013904223) >>> 0;
+    return s / 4294967296;
+  }; };
+  function capSample(arr, cap, seed) {
+    if (arr.length <= cap) return arr;
+    const r = lcg(seed);
+    const idx = arr.map((_, i) => i);
+    // Fisher-Yates partial shuffle
+    for (let i = arr.length - 1; i > arr.length - 1 - cap; i--) {
+      const j = Math.floor(r() * (i + 1));
+      [idx[i], idx[j]] = [idx[j], idx[i]];
+    }
+    return idx.slice(arr.length - cap).map(i => arr[i]);
+  }
+
+  // institution: pairs sharing phd_institution (non-null/non-empty)
+  // Preserve shared_institution on the link for the edge tooltip (Patch 3).
+  function deriveInstitution() {
+    const buckets = new Map();
+    for (const n of simulationScholars) {
+      const inst = (n.phd_institution || "").trim();
+      if (!inst) continue;
+      if (!buckets.has(inst)) buckets.set(inst, []);
+      buckets.get(inst).push(n.canonical_id);
+    }
+    const pairs = [];
+    for (const [inst, ids] of buckets.entries()) {
+      for (let i = 0; i < ids.length; i++)
+        for (let j = i + 1; j < ids.length; j++)
+          pairs.push({ source: ids[i], target: ids[j], weight: 1,
+                        shared_institution: inst });
+    }
+    log("derive institution: raw", pairs.length, "→ cap", DERIVED_CAPS.institution);
+    return capSample(pairs, DERIVED_CAPS.institution, 42);
+  }
+
+  // journal: pairs both flagged in_cl_author and/or in_cls_author. Track which
+  // journal(s) the pair shares so the tooltip can render "cl / cls / both".
+  function deriveJournal() {
+    const clIds = simulationScholars.filter(n => n.in_cl_author).map(n => n.canonical_id);
+    const clsIds = simulationScholars.filter(n => n.in_cls_author).map(n => n.canonical_id);
+    const contribs = new Map();   // "a|b" -> Set of journal tags
+    function record(ids, tag) {
+      for (let i = 0; i < ids.length; i++)
+        for (let j = i + 1; j < ids.length; j++) {
+          const a = Math.min(ids[i], ids[j]), b = Math.max(ids[i], ids[j]);
+          const k = a + "|" + b;
+          if (!contribs.has(k)) contribs.set(k, new Set());
+          contribs.get(k).add(tag);
+        }
+    }
+    record(clIds, "cl");
+    record(clsIds, "cls");
+    const pairs = [];
+    for (const [k, tags] of contribs.entries()) {
+      const [a, b] = k.split("|").map(Number);
+      const shared = tags.size === 2 ? "both" : (tags.has("cl") ? "cl" : "cls");
+      pairs.push({ source: a, target: b, weight: tags.size, shared_journal: shared });
+    }
+    log("derive journal: raw", pairs.length, "(union cl+cls)", "→ cap", DERIVED_CAPS.journal);
+    return capSample(pairs, DERIVED_CAPS.journal, 43);
+  }
+
+  // acla_seminar: same node-pair set as copanel; preserve subtype + year span
+  // so the tooltip can dispatch like a copanel edge.
+  function deriveAclaSeminar() {
+    const pairs = eCopanel.map(e => ({
+      source: e.source_canonical_id, target: e.target_canonical_id,
+      weight: e.weight || 1,
+      subtype: e.subtype, first_year: e.first_year, last_year: e.last_year,
+    }));
+    log("derive acla_seminar: =copanel", pairs.length);
+    return pairs;
+  }
+
+  const derivedRaw = {
+    institution:  deriveInstitution(),
+    journal:      deriveJournal(),
+    acla_seminar: deriveAclaSeminar(),
+  };
+
+  // ── build per-channel link arrays in d3.forceLink format ──────────────
+  // Filter to live-live endpoints (orphan-topic-bearing has no edges by definition;
+  // any link with one endpoint missing from simNodeById gets dropped).
+  function buildExplicitLinks(rawList, ch) {
+    return rawList
+      .filter(e => simNodeById.has(e.source_canonical_id) &&
+                   simNodeById.has(e.target_canonical_id))
+      .map(e => {
+        const decade = (e.decade != null) ? e.decade :
+          (e.year != null ? Math.floor(e.year / 10) * 10 : null);
+        // Carry every metadata field through for the edge tooltip (Patch 3);
+        // tooltip render code reads what it needs and silently omits absent fields.
+        return {
+          source: e.source_canonical_id,
+          target: e.target_canonical_id,
+          weight: e.weight || 1,
+          weight_uncapped: e.weight_uncapped,
+          year: e.year,
+          first_year: e.first_year,
+          last_year: e.last_year,
+          subtype: e.subtype,
+          generation: e.generation,
+          provenance: e.provenance,
+          source_dataset: e.source_dataset,
+          decade,
+          channel: ch,
+        };
+      });
+  }
+  function buildDerivedLinks(rawList, ch) {
+    return rawList
+      .filter(e => simNodeById.has(e.source) && simNodeById.has(e.target))
+      .map(e => ({
+        source: e.source, target: e.target,
+        weight: e.weight, decade: null, channel: ch,
+        // Forward derivation-time metadata so the tooltip can render it.
+        shared_institution: e.shared_institution,
+        shared_journal: e.shared_journal,
+        subtype: e.subtype, first_year: e.first_year, last_year: e.last_year,
+      }));
+  }
+  const linksByChannel = {
+    review:       buildExplicitLinks(eReview,   "review"),
+    copanel:      buildExplicitLinks(eCopanel,  "copanel"),
+    advisor:      buildExplicitLinks(eAdvisor,  "advisor"),
+    cohort:       buildExplicitLinks(eCohort,   "cohort"),
+    citation:     buildExplicitLinks(eCitation, "citation"),
+    institution:  buildDerivedLinks(derivedRaw.institution,  "institution"),
+    journal:      buildDerivedLinks(derivedRaw.journal,      "journal"),
+    acla_seminar: buildDerivedLinks(derivedRaw.acla_seminar, "acla_seminar"),
+  };
+  for (const ch of CHANNELS) log("links " + ch.id + ":", linksByChannel[ch.id].length);
+
+  // Patch 3 (P3.4): surface raw edge schemas so missing tooltip fields are visible
+  log("sample edges (raw input):", {
+    review:   eReview[0],
+    copanel:  eCopanel[0],
+    advisor:  eAdvisor[0],
+    cohort:   eCohort[0],
+    citation: eCitation[0],
+  });
+
+  // ── per-scholar degree across all 8 channels (for pin set + side panel) ─
+  const degByChannel = {};
+  for (const ch of CHANNELS) degByChannel[ch.id] = new Map();
+  for (const ch of CHANNELS) {
+    for (const l of linksByChannel[ch.id]) {
+      const m = degByChannel[ch.id];
+      m.set(l.source, (m.get(l.source) || 0) + 1);
+      m.set(l.target, (m.get(l.target) || 0) + 1);
+    }
+  }
+  function totalDeg(cid) {
+    let s = 0;
+    for (const ch of CHANNELS) s += (degByChannel[ch.id].get(cid) || 0);
+    return s;
+  }
+
+  // ── ADDITION 1: pin channel-isolated topic-blank scholars ─────────────
+  const isolatedTopicBlank = simNodes.filter(d =>
+    !topicVectorsById.has(d.id) && totalDeg(d.id) === 0);
+  log("channel-isolated topic-blank:", isolatedTopicBlank.length);
+
+  const r = lcg(PIN_SEED);
+  const halfBox = PIN_BOX / 2;
+  const cols = Math.ceil(Math.sqrt(isolatedTopicBlank.length));
+  const cellW = PIN_BOX / Math.max(1, cols);
+  // sort for deterministic placement order
+  isolatedTopicBlank.sort((a, b) => a.id - b.id);
+  isolatedTopicBlank.forEach((d, i) => {
+    const row = Math.floor(i / cols);
+    const col = i % cols;
+    const jx = (r() - 0.5) * cellW * 0.7;
+    const jy = (r() - 0.5) * cellW * 0.7;
+    d.fx = (CENTER_X - halfBox) + cellW * (col + 0.5) + jx;
+    d.fy = (CENTER_Y - halfBox) + cellW * (row + 0.5) + jy;
+    d.x  = d.fx;
+    d.y  = d.fy;
+    d.isPinned = true;
+  });
+  STATE.pinnedCount = isolatedTopicBlank.length;
+
+  // warm-start the rest
+  for (const node of simNodes) {
+    if (node.isPinned) continue;
+    placeWarmStart(node, topicVectorsById, topicAnchorById);
+  }
+
+  // ── render anchor labels ───────────────────────────────────────────────
+  anchorLayer.selectAll("text")
+    .data(topicAnchors).enter().append("text")
+    .attr("class", a => "anchor-label" +
+      (PARATEXTUAL_TOPIC_IDS.has(a.topic_id) ? " paratextual" : ""))
+    .attr("x", a => a.x).attr("y", a => a.y)
+    .text(a => a.topic_label_short);
+
+  // ── render edges per channel (8 sublayers, single line each) ──────────
+  // Patch (post-perf): replaces the prior hit + visible two-line pattern.
+  // Each edge is a single <line> with pointer-events: stroke; users click
+  // directly on the rendered stroke. Trade-off: thinner edges harder to
+  // hit, but per-tick element count halves (~17K → ~8.5K). Goal: FPS > 30.
+  const edgeSublayers = {};
+  const edgeSels = {};
+  for (const ch of CHANNELS) {
+    edgeSublayers[ch.id] = edgeLayer.append("g")
+      .attr("class", "edge-channel-" + ch.id)
+      .attr("data-channel", ch.id);
+  }
+  function renderEdges() {
+    for (const ch of CHANNELS) {
+      const visible = visibleLinks(ch.id);
+      const sel = edgeSublayers[ch.id].selectAll("line").data(visible, linkKey);
+      sel.exit().remove();
+      const entered = sel.enter().append("line")
+        .attr("class", "edge")
+        .attr("stroke", cssVar(ch.cssVar))
+        .attr("stroke-width", d => Math.max(0.5, Math.sqrt(d.weight) * 0.7))
+        .attr("pointer-events", "stroke")
+        .style("cursor", "pointer")
+        .on("click", function (event, d) { openEdgeTooltip(event, d); });
+      const merged = entered.merge(sel);
+      merged.attr("stroke-opacity", STATE.channelOn[ch.id] ? 0.55 : 0.05);
+      edgeSels[ch.id] = merged;
+    }
+  }
+  function linkKey(d) {
+    // key on (source-id, target-id) since the same pair may exist in multiple channels;
+    // but we group per channel layer so source||target is unique within a channel layer
+    const a = (typeof d.source === "object") ? d.source.id : d.source;
+    const b = (typeof d.target === "object") ? d.target.id : d.target;
+    return a + "|" + b;
+  }
+  function visibleLinks(chId) {
+    const all = linksByChannel[chId];
+    if (STATE.decadeIdx === 0) return all;          // "All"
+    const targetDecade = DECADES[STATE.decadeIdx];
+    if (!CHANNELS.find(c => c.id === chId).isExplicit) return all;  // derived: not filtered
+    return all.filter(l => l.decade === targetDecade);
+  }
+  renderEdges();
+
+  // ── render nodes ──────────────────────────────────────────────────────
+  const reviewDeg = degByChannel.review;
+  const nodeSel = nodeLayer.selectAll("circle")
+    .data(simNodes, d => d.id)
+    .enter().append("circle")
+    .attr("class", d => {
+      let c = "node";
+      if (!topicVectorsById.has(d.id)) c += " topic-blank";
+      if (d.isOrphanTopicBearing)     c += " no-edges";
+      if (d.isPinned)                 c += " pinned";
+      return c;
+    })
+    .attr("r", d => nodeRadius(d, topicVectorsById, reviewDeg))
+    .attr("fill", d => nodeColor(d, topicVectorsById))
+    .attr("fill-opacity", d => d.isPinned ? 0.4 :
+                                (topicVectorsById.has(d.id) ? 0.95 : 0.6))
+    .on("click", (evt, d) => {
+      closeEdgeTooltip();
+      evt.stopPropagation();
+      openSidePanel(d);
+    });
+
+  nodeSel.append("title").text(d => {
+    const s = d.scholar;
+    const status = d.isPinned ? "pinned (channel-isolated)" :
+      d.isOrphanTopicBearing ? "orphan-topic-bearing (no edges)" :
+      (topicVectorsById.has(d.id) ? "" : "topic-blank");
+    return s.name_display + "\n" + s.primary_journal +
+           " · total-degree=" + totalDeg(d.id) +
+           (status ? "\n" + status : "");
+  });
+
+  // ── orphan strip + chip text ───────────────────────────────────────────
+  renderOrphanStrip(orphanTopicBlank);
+  document.getElementById("chip-orphan").querySelector(".label").textContent =
+    "show " + orphanTopicBlank.length.toLocaleString() + " unconnected";
+
+  // ── hover label + node highlight (Patch 3 from 4b.2, screen-space now) ─
+  const hoverLabel = hoverLayer.append("text")
+    .attr("class", "hover-name").style("display", "none");
+  function applyHoverHighlight(circle) {
+    d3.select(circle)
+      .attr("fill-opacity", 1)
+      .attr("stroke", cssVar("--fg"))
+      .attr("stroke-width", 2)
+      .attr("stroke-opacity", 1);
+  }
+  function clearHoverHighlight(circle, d) {
+    d3.select(circle)
+      .attr("fill-opacity", d.isPinned ? 0.4 :
+        (topicVectorsById.has(d.id) ? 0.95 : 0.6))
+      .attr("stroke", null).attr("stroke-width", null).attr("stroke-opacity", null);
+  }
+  window._showHoverLabel = (d) => showHoverLabel(d);  // for tick-time updates
+  function showHoverLabelInner(d) {
+    // canvas → screen via current zoom transform
+    const t = STATE.currentTransform;
+    const sx = d.x * t.k + t.x;
+    const sy = d.y * t.k + t.y;
+    hoverLabel
+      .attr("x", sx + 9)
+      .attr("y", sy + 4)
+      .attr("fill", nodeColor(d, topicVectorsById))
+      .text(d.scholar.name_display)
+      .style("display", null);
+  }
+  // also expose at module scope
+  window.__showHoverLabel = showHoverLabelInner;
+  nodeSel
+    .on("mouseenter", function (_evt, d) {
+      STATE.hoveredDatum = d;
+      showHoverLabelInner(d);
+      applyHoverHighlight(this);
+    })
+    .on("mouseleave", function (_evt, d) {
+      if (STATE.hoveredDatum === d) STATE.hoveredDatum = null;
+      hoverLabel.style("display", "none");
+      clearHoverHighlight(this, d);
+    });
+  // accessible at outer-scope showHoverLabel name
+  function showHoverLabel(d) { showHoverLabelInner(d); }
+
+  // ── force simulation ──────────────────────────────────────────────────
+  const topicAnchorForce = makeTopicAnchorForce(topicVectorsById, topicAnchorById);
+
+  const sim = d3.forceSimulation(simNodes)
+    .force("charge", d3.forceManyBody().strength(CHARGE))
+    .force("collide", d3.forceCollide(COLLIDE_R))
+    .force("topicAnchor", topicAnchorForce)
+    .force("centerX", d3.forceX(CENTER_X).strength(d =>
+      topicVectorsById.has(d.id) ? 0 : CENTER_KEEPER))
+    .force("centerY", d3.forceY(CENTER_Y).strength(d =>
+      topicVectorsById.has(d.id) ? 0 : CENTER_KEEPER))
+    .alphaDecay(0.0228);
+
+  // 8 link forces, one per channel
+  for (const ch of CHANNELS) {
+    sim.force("link-" + ch.id, d3.forceLink(visibleLinks(ch.id))
+      .id(d => d.id)
+      .strength(STATE.channelOn[ch.id] ? EDGE_ON : EDGE_OFF)
+      .distance(LINK_DIST));
+  }
+
+  sim.on("tick", tickHandler).on("end", () => {
+    log("simulation end (alpha exhausted)");
+    STATE.simState = "converged";
+    hideSpinner(); updateDebug();
+  });
+
+  STATE.startWall = performance.now();
+  STATE.simState = "running";
+  let lastFpsT = performance.now();
+
+  function tickHandler() {
+    STATE.tickCount += 1;
+    STATE.alpha = sim.alpha();
+
+    nodeSel.attr("cx", d => d.x).attr("cy", d => d.y);
+    for (const ch of CHANNELS) {
+      const sel = edgeSels[ch.id];
+      if (sel) sel.attr("x1", d => d.source.x).attr("y1", d => d.source.y)
+                  .attr("x2", d => d.target.x).attr("y2", d => d.target.y);
+    }
+    if (STATE.hoveredDatum) showHoverLabelInner(STATE.hoveredDatum);
+    if (window.__repositionFocusLabels) window.__repositionFocusLabels();
+
+    if (STATE.tickCount % 30 === 0) {
+      const now = performance.now();
+      STATE.fps = Math.round(30000 / (now - lastFpsT));
+      lastFpsT = now;
+      log("tick", STATE.tickCount, "alpha=" + STATE.alpha.toFixed(4),
+          "fps=" + STATE.fps);
+      updateDebug();
+    }
+
+    if (STATE.alpha < 0.01 && !STATE.convergedFired) {
+      STATE.convergedFired = true;
+      const elapsedS = (performance.now() - STATE.startWall) / 1000;
+      const blankNodes = simNodes.filter(d => !topicVectorsById.has(d.id) && !d.isPinned);
+      const isolatedSubset = blankNodes.filter(d => totalDeg(d.id) === 0);
+      const meanBlank = mean(blankNodes.map(d =>
+        Math.hypot(d.x - CENTER_X, d.y - CENTER_Y)));
+      const meanIsolated = mean(isolatedSubset.map(d =>
+        Math.hypot(d.x - CENTER_X, d.y - CENTER_Y)));
+      const t0 = topicAnchorById.get(0);
+      const paraDensity = simNodes.filter(d =>
+        topicVectorsById.has(d.id) &&
+        Math.hypot(d.x - t0.x, d.y - t0.y) <= 200).length;
+      STATE.convergedDiagnostics = {
+        settling_seconds: +elapsedS.toFixed(2),
+        last_fps_sample: STATE.fps,
+        topic_blank_centroid_distance_from_center: +meanBlank.toFixed(1),
+        topic_blank_count: blankNodes.length,
+        isolated_topic_blank_centroid_distance: +meanIsolated.toFixed(1),
+        isolated_topic_blank_count: isolatedSubset.length,
+        paratextual_zone_density_around_t0: paraDensity,
+      };
+      log("simulation_converged", STATE.convergedDiagnostics);
+      hideSpinner();
+      STATE.simState = "converged";
+      updateDebug();
+    }
+  }
+
+  // ── controls ───────────────────────────────────────────────────────────
+  // 8 channel chips
+  document.querySelectorAll("#channel-chips .chip").forEach(chip => {
+    const ch = chip.dataset.channel;
+    chip.addEventListener("click", () => {
+      STATE.channelOn[ch] = !STATE.channelOn[ch];
+      chip.classList.toggle("on", STATE.channelOn[ch]);
+      sim.force("link-" + ch).strength(STATE.channelOn[ch] ? EDGE_ON : EDGE_OFF);
+      if (edgeSels[ch])
+        edgeSels[ch].attr("stroke-opacity", STATE.channelOn[ch] ? 0.55 : 0.05);
+      log("toggle " + ch + ":", STATE.channelOn[ch] ? "ON" : "OFF");
+      if (window.__recomputeFocus) window.__recomputeFocus();   // shrink/grow connected set
+      reheat(0.3);
+    });
+  });
+
+  // decade slider
+  const decadeEl = document.getElementById("decade-slider");
+  const decadeValEl = document.getElementById("decade-val");
+  decadeEl.addEventListener("input", () => {
+    STATE.decadeIdx = parseInt(decadeEl.value, 10);
+    const lbl = STATE.decadeIdx === 0 ? "All" :
+      (DECADES[STATE.decadeIdx] + "s");
+    decadeValEl.textContent = lbl;
+    log("decade →", lbl);
+    // rebuild link sets per channel
+    for (const ch of CHANNELS) {
+      const v = visibleLinks(ch.id);
+      sim.force("link-" + ch.id).links(v);
+    }
+    renderEdges();
+    if (window.__recomputeFocus) window.__recomputeFocus();   // edge set shifted
+    reheat(0.3);
+  });
+
+  // 3 force-strength sliders
+  function bindSlider(id, valId, getter, setter) {
+    const el = document.getElementById(id);
+    const val = document.getElementById(valId);
+    el.addEventListener("input", () => {
+      const v = parseFloat(el.value);
+      setter(v);
+      val.textContent = v.toFixed(id === "ts-center" ? 3 : 2);
+      log("slider " + id + " →", v);
+      reheat(0.3);
+    });
+  }
+  bindSlider("ts-anchor",  "ts-anchor-val",  () => TOPIC_ANCHOR_STRENGTH,
+    v => { TOPIC_ANCHOR_STRENGTH = v; });
+  bindSlider("ts-edge",    "ts-edge-val",    () => EDGE_ON,
+    v => {
+      EDGE_ON = v;
+      for (const ch of CHANNELS)
+        sim.force("link-" + ch.id).strength(STATE.channelOn[ch.id] ? EDGE_ON : EDGE_OFF);
+    });
+  bindSlider("ts-center",  "ts-center-val",  () => CENTER_KEEPER,
+    v => {
+      CENTER_KEEPER = v;
+      sim.force("centerX").strength(d => topicVectorsById.has(d.id) ? 0 : CENTER_KEEPER);
+      sim.force("centerY").strength(d => topicVectorsById.has(d.id) ? 0 : CENTER_KEEPER);
+    });
+
+  // run-control buttons
+  document.getElementById("btn-pause").addEventListener("click", () => {
+    sim.stop(); STATE.simState = "stopped"; log("pause"); updateDebug();
+  });
+  document.getElementById("btn-reheat").addEventListener("click", () => {
+    reheat(0.4); log("reheat");
+  });
+  document.getElementById("btn-reset").addEventListener("click", () => {
+    log("reset all channels ON");
+    for (const ch of CHANNELS) {
+      STATE.channelOn[ch.id] = true;
+      sim.force("link-" + ch.id).strength(EDGE_ON);
+      if (edgeSels[ch.id]) edgeSels[ch.id].attr("stroke-opacity", 0.55);
+    }
+    document.querySelectorAll("#channel-chips .chip").forEach(c => c.classList.add("on"));
+    reheat(0.4);
+  });
+  document.getElementById("btn-reset-zoom").addEventListener("click", () => {
+    svg.transition().duration(500).call(zoom.transform, d3.zoomIdentity);
+    log("zoom reset");
+  });
+  document.getElementById("chip-orphan").addEventListener("click", () => {
+    STATE.orphansVisible = !STATE.orphansVisible;
+    document.getElementById("chip-orphan").classList.toggle("on", STATE.orphansVisible);
+    orphanLayer.style("display", STATE.orphansVisible ? null : "none");
+    repositionSidePanelForStrip();
+    log("orphans:", STATE.orphansVisible ? "ON" : "OFF");
+  });
+
+  // Issue A: lift the bottom-right side panel above the orphan strip when
+  // the strip is visible. Strip lives in SVG (viewBox 1600x1200, xMidYMid
+  // meet); its viewport-y depends on viewport size, so compute live.
+  function repositionSidePanelForStrip() {
+    const sp = document.getElementById("side-panel");
+    if (STATE.orphansVisible) {
+      const W = window.innerWidth, H = window.innerHeight;
+      const scale = Math.min(W / 1600, H / 1200);
+      const stripTopVp = 1120 * scale + (H - 1200 * scale) / 2;
+      const bottomOffset = Math.max(12, Math.ceil(H - stripTopVp + 16));
+      sp.style.bottom = bottomOffset + "px";
+    } else {
+      sp.style.bottom = "";   // back to CSS default of 12px
+    }
+  }
+  window.addEventListener("resize", repositionSidePanelForStrip);
+
+  // search + autocomplete
+  bindSearch(nodes, simNodeById, sim);
+
+  // side panel close — also exits focus mode (clears ring, restores radii,
+  // strips dim, removes persistent labels)
+  document.getElementById("side-close").addEventListener("click", () => {
+    document.getElementById("side-panel").classList.remove("open");
+    if (window.__exitFocus) window.__exitFocus();
+  });
+
+  // ─── canvas-background click + Esc dismiss ──────────────────────────
+  // Node clicks and edge-hit clicks stopPropagation, so an SVG-level click
+  // only fires on actual background. Bg click closes side panel + exits focus.
+  svg.on("click", () => {
+    closeEdgeTooltip();
+    if (window.__closeSidePanelAndExitFocus) window.__closeSidePanelAndExitFocus();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeEdgeTooltip();
+      document.getElementById("side-panel").classList.remove("open");
+      if (window.__exitFocus) window.__exitFocus();
+      if (window.__searchClearAll) window.__searchClearAll();
+    }
+  });
+
+  // ─── Patch 3: edge tooltip ──────────────────────────────────────────
+  let edgeTooltipEl = null;
+  window.__openEdgeTooltip  = (event, edge) => openEdgeTooltip(event, edge);
+  window.__closeEdgeTooltip = () => closeEdgeTooltip();
+
+  function openEdgeTooltip(event, edge) {
+    closeEdgeTooltip();
+    // Closing the side panel here would also defeat user navigation; keep it
+    // open and instead route the tooltip around it.
+    if (!edgeTooltipEl) {
+      edgeTooltipEl = document.createElement("div");
+      edgeTooltipEl.id = "edge-tooltip";
+      document.body.appendChild(edgeTooltipEl);
+      edgeTooltipEl.addEventListener("click", (e) => e.stopPropagation());
+    }
+    edgeTooltipEl.innerHTML = renderEdgeTooltipContent(edge);
+
+    // ── Smart positioning to avoid overlapping any chrome panel ──────
+    const tipW = 300, tipH = 180;
+    const W = window.innerWidth, H = window.innerHeight;
+    const sideOpen = document.getElementById("side-panel").classList.contains("open");
+
+    // Blocked rectangles in viewport coords:
+    //   - top-right chrome: top:12, right:12, w=320, h≈260-340 → x [W-332..W]
+    //   - top-left chrome:  top:12, left:12, w=280, h≈200      → x [0..292]
+    //   - top-center search: top:12, centered, w=360, h~50     → top band only
+    //   - side panel (when open): bottom:12, right:12, w=360, max-h=480 →
+    //         x [W-372..W], y [H-492..H-12]
+    const TR_LEFT_EDGE = W - 332;
+    const TL_RIGHT_EDGE = 292;
+    const SIDE_LEFT_EDGE = sideOpen ? (W - 372) : W;
+    const SIDE_TOP_EDGE  = sideOpen ? (H - 492) : H;
+
+    // Try right-of-click. If that hits top-right chrome OR side panel, flip
+    // to left-of-click. Then if that hits top-left chrome, push past it.
+    let left = event.clientX + 12;
+    const clickY = event.clientY;
+    const collidesRight =
+      (left + tipW > TR_LEFT_EDGE - 8) ||
+      (sideOpen && left + tipW > SIDE_LEFT_EDGE - 8 && (clickY + tipH) > SIDE_TOP_EDGE - 8);
+    if (collidesRight) {
+      left = event.clientX - 12 - tipW;
+    }
+    if (left < TL_RIGHT_EDGE + 12) {
+      left = TL_RIGHT_EDGE + 12;
+    }
+    left = Math.max(8, Math.min(W - tipW - 8, left));
+
+    // Vertical: clamp between 8 and (H - tipH - 8). When orphan strip is
+    // visible, keep tooltip above the strip's top edge. When side panel is
+    // open AND tooltip's x-band overlaps the side panel, also clamp above
+    // the panel's top edge.
+    let top = event.clientY + 12;
+    let bottomLimit = H - tipH - 8;
+    if (STATE.orphansVisible) {
+      const scale = Math.min(W / 1600, H / 1200);
+      const stripTopVp = 1120 * scale + (H - 1200 * scale) / 2;
+      bottomLimit = Math.min(bottomLimit, stripTopVp - tipH - 8);
+    }
+    if (sideOpen && (left + tipW) > SIDE_LEFT_EDGE - 8) {
+      bottomLimit = Math.min(bottomLimit, SIDE_TOP_EDGE - tipH - 8);
+    }
+    top = Math.max(8, Math.min(bottomLimit, top));
+
+    edgeTooltipEl.style.left = left + "px";
+    edgeTooltipEl.style.top  = top + "px";
+    edgeTooltipEl.classList.add("visible");
+    const x = edgeTooltipEl.querySelector(".tt-close");
+    if (x) x.addEventListener("click", () => closeEdgeTooltip());
+    event.stopPropagation();
+    log("edge click:", edge.channel, edge,
+        "tooltip at (" + left + "," + top + ")",
+        sideOpen ? "side-open" : "");
+  }
+  function closeEdgeTooltip() {
+    if (edgeTooltipEl) edgeTooltipEl.classList.remove("visible");
+  }
+  function getName(side) {
+    const id = (typeof side === "object") ? side.id : side;
+    const n = scholarById.get(id);
+    return n ? (n.name_display || ("#" + id)) : ("#" + id);
+  }
+  function renderEdgeTooltipContent(edge) {
+    const ch = edge.channel;
+    const sName = getName(edge.source);
+    const tName = getName(edge.target);
+    let header = ch;
+    const lines = [];
+    if (ch === "review") {
+      header = "Review";
+      lines.push("<b>" + escHtml(sName) + "</b> reviewed <b>" + escHtml(tName) + "</b>.");
+      if (edge.year != null) lines.push("Year: " + edge.year);
+      const w = edge.weight || 1;
+      lines.push("Edge weight: " + w + " review" + (w > 1 ? "s" : ""));
+    } else if (ch === "copanel" || ch === "acla_seminar") {
+      header = "ACLA Co-panel";
+      lines.push("<b>" + escHtml(sName) + "</b> + <b>" + escHtml(tName) + "</b> on the same panel.");
+      if (edge.first_year != null && edge.last_year != null && edge.first_year !== edge.last_year)
+        lines.push("Years: " + edge.first_year + "&ndash;" + edge.last_year);
+      else if (edge.first_year != null)
+        lines.push("Year: " + edge.first_year);
+      if (edge.subtype)
+        lines.push("Subtype: " + escHtml(edge.subtype.replace(/_/g, " ")));
+      if (edge.weight && edge.weight > 1)
+        lines.push("Edge weight: " + edge.weight + " sessions");
+    } else if (ch === "advisor") {
+      header = "Doctoral advisor";
+      lines.push("<b>" + escHtml(sName) + "</b> &rarr; <b>" + escHtml(tName) + "</b>");
+      if (edge.year != null) lines.push("Year: " + edge.year);
+      if (edge.generation != null) lines.push("Generation: " + edge.generation);
+      if (edge.source_dataset) lines.push("Source: " + escHtml(edge.source_dataset));
+    } else if (ch === "cohort") {
+      header = "Same cohort";
+      const sub = (edge.subtype || "").replace(/_/g, " ");
+      lines.push("<b>" + escHtml(sName) + "</b> and <b>" + escHtml(tName) +
+        "</b> share " + escHtml(sub || "(unknown subtype)") + ".");
+      if (edge.subtype) lines.push("Subtype: " + escHtml(edge.subtype));
+    } else if (ch === "citation") {
+      header = "Citation";
+      lines.push("<b>" + escHtml(sName) + "</b> cited <b>" + escHtml(tName) + "</b>.");
+      if (edge.first_year != null && edge.last_year != null) {
+        lines.push(edge.first_year === edge.last_year ?
+          ("Year: " + edge.first_year) :
+          ("Years: " + edge.first_year + "&ndash;" + edge.last_year));
+      }
+      let wl = "Edge weight: " + (edge.weight || 1);
+      if (edge.weight_uncapped && edge.weight_uncapped !== edge.weight)
+        wl += " (capped from " + edge.weight_uncapped + ")";
+      lines.push(wl);
+    } else if (ch === "institution") {
+      header = "Shared institution";
+      const inst = edge.shared_institution ? escHtml(edge.shared_institution) : "(unknown)";
+      lines.push("<b>" + escHtml(sName) + "</b> and <b>" + escHtml(tName) +
+        "</b> both received their PhD from <b>" + inst + "</b>.");
+    } else if (ch === "journal") {
+      header = "Shared journal";
+      const tag = edge.shared_journal;
+      const sj = tag === "cl" ? "<i>Comparative Literature</i>" :
+                 tag === "cls" ? "<i>Comparative Literature Studies</i>" :
+                 tag === "both" ? "both <i>Comparative Literature</i> and <i>Comparative Literature Studies</i>" :
+                 "(unknown)";
+      lines.push("<b>" + escHtml(sName) + "</b> and <b>" + escHtml(tName) +
+        "</b> both publish in " + sj + ".");
+    }
+    return '<button class="tt-close" title="close">&times;</button>' +
+           '<div class="tt-header">' + escHtml(header) + '</div>' +
+           '<div class="tt-body">' +
+             lines.map(l => "<div>" + l + "</div>").join("") +
+           '</div>';
+  }
+
+  function reheat(a) {
+    STATE.convergedFired = false;
+    STATE.simState = "running";
+    STATE.startWall = performance.now();
+    sim.alpha(a).restart();
+    updateDebug();
+  }
+
+  function openSidePanel(d) {
+    const s = d.scholar;
+    document.getElementById("sp-name").textContent = s.name_display;
+    const tv = topicVectorsById.get(d.id);
+    document.getElementById("sp-meta").innerHTML =
+      "<b>" + (s.primary_journal || "?") + "</b> · " +
+      (s.first_seen_year || "?") + "&ndash;" + (s.last_seen_year || "?") + " · " +
+      "membership&nbsp;count " + (s.membership_count || "?") +
+      (d.isPinned ? " · <i>pinned (channel-isolated)</i>" : "") +
+      (d.isOrphanTopicBearing ? " · <i>orphan-topic-bearing</i>" : "");
+    const memLabels = [
+      ["in_acla", "D1 ACLA"], ["in_cl_author", "D2 CL author"],
+      ["in_cls_author", "D3 CLS author"], ["in_reviewer", "D4 reviewer"],
+      ["in_reviewed", "D5 reviewed-book"], ["in_pqdt", "D6 PQDT"],
+    ];
+    document.getElementById("sp-memberships").innerHTML =
+      memLabels.filter(([k]) => s[k]).map(([_, v]) => "<li>" + v + "</li>").join("") ||
+      "<li><i>(none)</i></li>";
+    const degRows = CHANNELS.map(ch => {
+      const n = degByChannel[ch.id].get(d.id) || 0;
+      return '<div class="ch"><span class="swatch" style="background:' +
+        cssVar(ch.cssVar) + '"></span>' + ch.id.replace("_"," ") + '</div>' +
+        '<div>' + n + '</div>';
+    }).join("");
+    document.getElementById("sp-degrees").innerHTML = degRows;
+    let topicsHtml;
+    if (tv) {
+      const entries = Object.entries(tv.topic_counts)
+        .map(([tid, c]) => [parseInt(tid, 10), c])
+        .sort((a, b) => b[1] - a[1]).slice(0, 3);
+      topicsHtml = entries.map(([tid, c]) => {
+        const kw = topicKeywordsById.get(tid);
+        const lbl = kw ? kw.topic_label_short : "t" + tid;
+        const frac = (c / tv.n_pages_assigned * 100).toFixed(1);
+        return '<div class="topic-row"><span>t' + tid + '&nbsp;' + lbl +
+          '</span><span>' + c + '&nbsp;pp&nbsp;(' + frac + '%)</span></div>';
+      }).join("");
+    } else {
+      topicsHtml = "<i>(no topic vector)</i>";
+    }
+    document.getElementById("sp-topics").innerHTML = topicsHtml;
+    document.getElementById("side-panel").classList.add("open");
+    enterFocus(d);                                  // focus-mode patch
+  }
+
+  // ─── Focus mode (replaces persist-highlight) ───────────────────────────
+  // On selection (node click or autocomplete-select), enters "focus mode":
+  // the selected scholar + everyone connected to them across all 8 channels
+  // get emphasized; everyone else dims. Recomputes on channel toggle and
+  // decade-slider change because the connected set shifts with link visibility.
+  let focusedNode = null;
+  let focusSet = new Set();   // canonical_ids: focused + directly connected
+
+  function enterFocus(node) {
+    focusedNode = node;
+    computeFocusSet();
+    applyFocusVisuals();
+  }
+  function exitFocus() {
+    if (!focusedNode) return;
+    focusedNode = null;
+    focusSet = new Set();
+    applyFocusVisuals();         // strips classes + restores radii
+    focusLabelLayer.selectAll("*").remove();
+  }
+  function computeFocusSet() {
+    if (!focusedNode) { focusSet = new Set(); return; }
+    const id = focusedNode.id;
+    focusSet = new Set([id]);
+    // Per spec: connected set counts "active channels" only. OFF channels
+    // don't contribute neighbors to the bright focus subset, even though
+    // their EDGES still get the 1.5× emphasis (handled separately via
+    // hasFocusedEndpoint, which is channel-state-agnostic).
+    for (const ch of CHANNELS) {
+      if (!STATE.channelOn[ch.id]) continue;
+      for (const l of visibleLinks(ch.id)) {
+        const sId = (typeof l.source === "object") ? l.source.id : l.source;
+        const tId = (typeof l.target === "object") ? l.target.id : l.target;
+        if (sId === id) focusSet.add(tId);
+        else if (tId === id) focusSet.add(sId);
+      }
+    }
+  }
+  function hasFocusedEndpoint(d) {
+    if (!focusedNode) return false;
+    const sId = (typeof d.source === "object") ? d.source.id : d.source;
+    const tId = (typeof d.target === "object") ? d.target.id : d.target;
+    return sId === focusedNode.id || tId === focusedNode.id;
+  }
+  function applyFocusVisuals() {
+    // node classes (always run, even when exiting → all set to false)
+    nodeSel.classed("focused", d => focusedNode && d === focusedNode);
+    nodeSel.classed("focus-connected",
+      d => focusedNode && d !== focusedNode && focusSet.has(d.id));
+    nodeSel.classed("focus-dimmed",
+      d => focusedNode && !focusSet.has(d.id));
+    // node radii: 1.5× focused, 1.3× connected, base otherwise
+    nodeSel.attr("r", d => {
+      const base = nodeRadius(d, topicVectorsById, reviewDeg);
+      if (!focusedNode) return base;
+      if (d === focusedNode) return base * 1.5;
+      if (focusSet.has(d.id)) return base * 1.3;
+      return base;
+    });
+    // edges: classes + width
+    for (const ch of CHANNELS) {
+      if (!edgeSels[ch.id]) continue;
+      edgeSels[ch.id]
+        .classed("focus-active", d => focusedNode && hasFocusedEndpoint(d))
+        .classed("focus-dimmed",
+          d => focusedNode && !hasFocusedEndpoint(d))
+        .attr("stroke-width", d => {
+          const base = Math.max(0.5, Math.sqrt(d.weight) * 0.7);
+          return (focusedNode && hasFocusedEndpoint(d)) ? base * 1.5 : base;
+        });
+    }
+    renderFocusLabels();
+  }
+  function renderFocusLabels() {
+    if (!focusedNode) {
+      focusLabelLayer.selectAll("*").remove();
+      return;
+    }
+    const labelData = simNodes
+      .filter(n => focusSet.has(n.id))
+      .map(n => ({ node: n, isFocused: n === focusedNode }));
+    const sel = focusLabelLayer.selectAll("text").data(labelData, d => d.node.id);
+    sel.exit().remove();
+    const entered = sel.enter().append("text")
+      .attr("class", "focus-label")
+      .attr("font-size", d => d.isFocused ? 13 : 11)
+      .attr("font-weight", d => d.isFocused ? 700 : 500)
+      .attr("fill", d => nodeColor(d.node, topicVectorsById));
+    entered.merge(sel).text(d => d.node.scholar.name_display);
+    repositionFocusLabels();
+  }
+  function repositionFocusLabels() {
+    if (!focusedNode) return;
+    const t = STATE.currentTransform;
+    focusLabelLayer.selectAll("text")
+      .attr("x", d => d.node.x * t.k + t.x + 9)
+      .attr("y", d => d.node.y * t.k + t.y + 4);
+  }
+  // expose for handlers + zoom + tick
+  window.__exitFocus = exitFocus;
+  window.__closeSidePanelAndExitFocus = () => {
+    document.getElementById("side-panel").classList.remove("open");
+    exitFocus();
+  };
+  window.__repositionFocusLabels = repositionFocusLabels;
+  window.__recomputeFocus = () => {
+    if (!focusedNode) return;
+    computeFocusSet();
+    applyFocusVisuals();
+  };
+
+  function bindSearch(allNodes, simNodeById, sim) {
+    const input = document.getElementById("search-box");
+    const sug   = document.getElementById("search-suggestions");
+    const clearBtn = document.getElementById("search-clear");
+    let active = -1;
+    let currentMatches = [];
+
+    function closeDropdown() { sug.style.display = "none"; active = -1; currentMatches = []; }
+    function clearAll() {
+      input.value = "";
+      clearBtn.classList.remove("visible");
+      closeDropdown();
+      applyLiveDim("");
+    }
+    window.__searchClearAll = clearAll;   // exposed for Esc-key handler
+
+    // Patch 2: lower threshold (>= 1 char) + prefix-first sort + live-dim
+    function rankMatches(q) {
+      const out = [];
+      for (const n of allNodes) {
+        const name = (n.name_display || "").toLowerCase();
+        const surname = (n.surname || "").toLowerCase();
+        const idxName = name.indexOf(q);
+        const idxSur  = surname.indexOf(q);
+        if (idxName === -1 && idxSur === -1) continue;
+        // tier 0 = exact-prefix on either field; tier 1 = substring
+        const tier = (idxName === 0 || idxSur === 0) ? 0 : 1;
+        out.push({ scholar: n, tier });
+      }
+      out.sort((a, b) => {
+        if (a.tier !== b.tier) return a.tier - b.tier;
+        return (a.scholar.name_display || "").localeCompare(b.scholar.name_display || "");
+      });
+      return out.slice(0, 8).map(x => x.scholar);
+    }
+
+    input.addEventListener("input", () => {
+      const raw = input.value;
+      const q = raw.toLowerCase().trim();
+      clearBtn.classList.toggle("visible", raw.length > 0);
+
+      // P2.2: autocomplete fires on >= 1 char
+      if (q.length < 1) { closeDropdown(); applyLiveDim(""); return; }
+
+      currentMatches = rankMatches(q);
+      sug.innerHTML = currentMatches.map((n, i) =>
+        '<li data-idx="' + i + '">' + escHtml(n.name_display) +
+        '<span class="secondary">' + (n.primary_journal || "?") + ' · ' +
+        (n.first_seen_year || "?") + '</span></li>').join("");
+      sug.style.display = currentMatches.length ? "block" : "none";
+      active = -1;
+
+      // P2.1: live-dim fires on >= 2 chars
+      applyLiveDim(q);
+    });
+
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        clearAll(); input.blur(); return;
+      }
+      if (sug.style.display === "none") return;
+      if (e.key === "ArrowDown") {
+        active = Math.min(active + 1, currentMatches.length - 1); refreshActive(); e.preventDefault();
+      } else if (e.key === "ArrowUp") {
+        active = Math.max(active - 1, 0); refreshActive(); e.preventDefault();
+      } else if (e.key === "Enter") {
+        if (active >= 0) selectMatch(currentMatches[active]);
+        else if (currentMatches.length === 1) selectMatch(currentMatches[0]);
+        e.preventDefault();
+      }
+    });
+
+    sug.addEventListener("click", (e) => {
+      const li = e.target.closest("li");
+      if (!li) return;
+      const idx = parseInt(li.dataset.idx, 10);
+      selectMatch(currentMatches[idx]);
+    });
+
+    clearBtn.addEventListener("click", () => { clearAll(); input.focus(); });
+
+    function refreshActive() {
+      sug.querySelectorAll("li").forEach((li, i) =>
+        li.classList.toggle("kbd-active", i === active));
+    }
+    function selectMatch(scholar) {
+      const node = simNodeById.get(scholar.canonical_id);
+      // P2: clear live-dim + dropdown on selection
+      applyLiveDim("");
+      closeDropdown();
+      input.value = scholar.name_display;
+      clearBtn.classList.add("visible");
+      input.blur();
+      if (!node) {
+        log("search: scholar", scholar.canonical_id, scholar.name_display,
+          "is in nodes.json but NOT in simulation (probably orphan-topic-blank).");
+        return;
+      }
+      log("search → pan to", scholar.name_display);
+      panToScholar(node, sim);
+      // Issue B fix: also open side panel + apply persistent highlight.
+      // The bottom-right side panel doesn't compete with debug+buttons now,
+      // so this is safe to chain after pan.
+      openSidePanel(node);
+    }
+
+    // ─── Patch 2.1: live-dim (apply via .dim class, CSS handles the transition)
+    function applyLiveDim(query) {
+      const q = query.toLowerCase().trim();
+      if (q.length < 2) {
+        nodeSel.classed("dim", false);
+        for (const ch of CHANNELS)
+          if (edgeSels[ch.id]) edgeSels[ch.id].classed("dim", false);
+        return;
+      }
+      const matchSet = new Set();
+      for (const n of allNodes) {
+        if ((n.name_display || "").toLowerCase().includes(q) ||
+            (n.surname || "").toLowerCase().includes(q)) {
+          matchSet.add(n.canonical_id);
+        }
+      }
+      nodeSel.classed("dim", d => !matchSet.has(d.id));
+      for (const ch of CHANNELS) {
+        if (!edgeSels[ch.id]) continue;
+        edgeSels[ch.id].classed("dim", e => {
+          const sId = (typeof e.source === "object") ? e.source.id : e.source;
+          const tId = (typeof e.target === "object") ? e.target.id : e.target;
+          return !matchSet.has(sId) && !matchSet.has(tId);
+        });
+      }
+    }
+  }
+  function panToScholar(node, sim) {
+    STATE.trackingNode = node;
+    if (STATE.trackInterval) clearInterval(STATE.trackInterval);
+    doPan(node, true);
+    STATE.trackInterval = setInterval(() => {
+      if (!STATE.trackingNode || sim.alpha() < 0.05) {
+        clearInterval(STATE.trackInterval); STATE.trackInterval = null; return;
+      }
+      doPan(STATE.trackingNode, false);
+    }, 100);
+  }
+  function doPan(d, withTransition) {
+    const k = STATE.currentTransform.k;
+    const tx = CANVAS_W / 2 - d.x * k;
+    const ty = CANVAS_H / 2 - d.y * k;
+    const target = d3.zoomIdentity.translate(tx, ty).scale(k);
+    if (withTransition) {
+      svg.transition().duration(750).call(zoom.transform, target);
+    } else {
+      svg.call(zoom.transform, target);
+    }
+  }
+
+  // initial debug + spinner safety
+  updateDebug();
+  setTimeout(hideSpinner, 1800);
+
+  // expose for console debugging
+  window._viz2 = { sim, simNodes, simNodeById, linksByChannel, STATE,
+                   topicVectorsById, topicAnchorById, scholarById,
+                   degByChannel, derivedRaw };
+}
+
+// ── helpers (module-level) ──────────────────────────────────────────────────
+function makeTopicAnchorForce(topicVectorsById, topicAnchorById) {
+  let nodesRef = null;
+  function force(alpha) {
+    if (!nodesRef) return;
+    for (const node of nodesRef) {
+      if (node.isPinned) continue;
+      const tv = topicVectorsById.get(node.id);
+      if (!tv || tv.n_pages_assigned === 0) continue;
+      let tx = 0, ty = 0, tw = 0;
+      for (const tidStr in tv.topic_counts) {
+        const tid = parseInt(tidStr, 10);
+        const a = topicAnchorById.get(tid);
+        if (!a) continue;
+        let w = tv.topic_counts[tidStr] / tv.n_pages_assigned;
+        if (PARATEXTUAL_TOPIC_IDS.has(tid)) w *= PARATEXTUAL_DAMPER;
+        tx += a.x * w; ty += a.y * w; tw += w;
+      }
+      if (tw === 0) continue;
+      node.vx += (tx / tw - node.x) * alpha * TOPIC_ANCHOR_STRENGTH;
+      node.vy += (ty / tw - node.y) * alpha * TOPIC_ANCHOR_STRENGTH;
+    }
+  }
+  force.initialize = (nodes) => { nodesRef = nodes; };
+  return force;
+}
+
+function placeWarmStart(node, topicVectorsById, topicAnchorById) {
+  const tv = topicVectorsById.get(node.id);
+  if (tv && tv.n_pages_assigned > 0) {
+    let tx = 0, ty = 0, tw = 0;
+    for (const tidStr in tv.topic_counts) {
+      const tid = parseInt(tidStr, 10);
+      const a = topicAnchorById.get(tid);
+      if (!a) continue;
+      let w = tv.topic_counts[tidStr] / tv.n_pages_assigned;
+      if (PARATEXTUAL_TOPIC_IDS.has(tid)) w *= PARATEXTUAL_DAMPER;
+      tx += a.x * w; ty += a.y * w; tw += w;
+    }
+    if (tw > 0) {
+      node.x = tx / tw + (Math.random() - 0.5) * 30;
+      node.y = ty / tw + (Math.random() - 0.5) * 30;
+      return;
+    }
+  }
+  node.x = CENTER_X + (Math.random() - 0.5) * 240;
+  node.y = CENTER_Y + (Math.random() - 0.5) * 240;
+}
+
+function nodeRadius(d, topicVectorsById, reviewDeg) {
+  if (!topicVectorsById.has(d.id)) return 2.5;
+  const deg = reviewDeg.get(d.id) || 0;
+  return Math.max(3, Math.min(12, 3 + Math.sqrt(deg)));
+}
+
+function nodeColor(d, topicVectorsById) {
+  if (!topicVectorsById.has(d.id)) return cssVar("--topic-blank");
+  const j = d.scholar.primary_journal;
+  if (j === "comp_lit")          return cssVar("--cl");
+  if (j === "comp_lit_studies")  return cssVar("--cls");
+  if (j === "pmla")              return cssVar("--pmla");
+  return cssVar("--muted");
+}
+
+function renderOrphanStrip(orphans) {
+  const sorted = orphans.slice().sort((a, b) =>
+    (a.surname || "").localeCompare(b.surname || "") ||
+    (a.name_display || "").localeCompare(b.name_display || ""));
+  const STRIP_TOP = 1120;
+  const STRIP_HEIGHT = 76;
+  const N_ROWS = 5;
+  const ROW_H  = STRIP_HEIGHT / N_ROWS;
+  const PER_ROW = Math.ceil(sorted.length / N_ROWS);
+  const left = 100, right = 1500;
+  const dx = (right - left - 60) / Math.max(1, PER_ROW - 1);
+  const orphanLayer = d3.select("#orphan-layer");
+  orphanLayer.append("rect")
+    .attr("x", 100).attr("y", STRIP_TOP - 4)
+    .attr("width", 1400).attr("height", STRIP_HEIGHT + 4)
+    .attr("fill", "var(--chrome-bg)").attr("opacity", 0.5)
+    .attr("stroke", "var(--grid)").attr("stroke-width", 0.5);
+  orphanLayer.append("text")
+    .attr("x", 110).attr("y", STRIP_TOP + 11)
+    .attr("font-size", 9).attr("fill", "var(--muted)")
+    .text(orphans.length.toLocaleString() +
+          " unconnected scholars (no edges in any channel, no topic data) — alphabetical");
+  for (let i = 0; i < sorted.length; i++) {
+    const s = sorted[i];
+    const row = i % N_ROWS;
+    const col = Math.floor(i / N_ROWS);
+    const x = left + 60 + col * dx;
+    const y = STRIP_TOP + 22 + row * ROW_H;
+    if (x > right) continue;
+    const g = orphanLayer.append("g");
+    g.append("circle").attr("cx", x).attr("cy", y).attr("r", 1.5)
+      .attr("fill", "var(--muted)").attr("opacity", 0.7);
+    g.append("text").attr("x", x + 3).attr("y", y + 3)
+      .attr("font-size", 6).attr("fill", "var(--muted)").attr("opacity", 0.7)
+      .text((s.surname || s.name_display || "").slice(0, 14));
+  }
+  orphanLayer.style("display", "none");
+}
+
+function updateDebug() {
+  const lines = [];
+  lines.push("<b>state</b>     " + STATE.simState);
+  lines.push("<b>alpha</b>     " + STATE.alpha.toFixed(4));
+  lines.push("<b>tick</b>      " + STATE.tickCount);
+  lines.push("<b>fps</b>       " + STATE.fps);
+  lines.push("<b>pinned</b>    " + STATE.pinnedCount + " (channel-isolated)");
+  const onCount = Object.values(STATE.channelOn).filter(Boolean).length;
+  lines.push("<b>channels</b>  " + onCount + " of 8 ON");
+  lines.push("<b>decade</b>    " + (STATE.decadeIdx === 0 ? "All" : DECADES[STATE.decadeIdx] + "s"));
+  lines.push("<b>orphans</b>   " + (STATE.orphansVisible ? "shown" : "hidden"));
+  if (STATE.convergedDiagnostics) {
+    const d = STATE.convergedDiagnostics;
+    lines.push("");
+    lines.push("<b>converged</b>");
+    lines.push("  settled in " + d.settling_seconds + "s");
+    lines.push("  blank-Δ:    " + d.topic_blank_centroid_distance_from_center +
+      "px (n=" + d.topic_blank_count + ")");
+    lines.push("  isolated-Δ: " + d.isolated_topic_blank_centroid_distance +
+      "px (n=" + d.isolated_topic_blank_count + ")");
+    lines.push("  paratextual ≤200px of t0: " + d.paratextual_zone_density_around_t0);
+  }
+  document.getElementById("debug-readout").innerHTML = lines.join("\n");
+}
+
+function stopTracking() {
+  STATE.trackingNode = null;
+  if (STATE.trackInterval) {
+    clearInterval(STATE.trackInterval);
+    STATE.trackInterval = null;
+  }
+}
+
+function hideSpinner() {
+  document.getElementById("spinner").classList.remove("show");
+}
+
+function mean(arr) {
+  if (!arr.length) return 0;
+  let s = 0; for (const v of arr) s += v; return s / arr.length;
+}
+function escHtml(s) {
+  return String(s).replace(/[&<>"]/g,
+    c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+}
+</script>
+<footer class="deploy-attribution" style="margin:2.5rem auto 1.5rem;max-width:64ch;padding:1rem 1.25rem 0;border-top:1px solid rgba(127,127,127,.28);font:13px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#888;">
+  <p style="margin:0 0 .4rem;"><strong style="font-weight:600;">Sources:</strong> Comparative Literature, Comparative Literature Studies, ProQuest dissertations, ACLA conference programs</p>
+  <p style="margin:0;">Corpus full text via JSTOR Text Analysis; job-market figures via the MLA Office of Research; dissertation records via ProQuest. Derived data &copy; Jonathan E. Abel, CC BY 4.0.</p>
+</footer>
+<!-- Statcounter (project 13262168) -->
+<script type="text/javascript">var sc_project=13262168;var sc_invisible=1;var sc_security="44b42268";</script>
+<script type="text/javascript" src="https://www.statcounter.com/counter/counter.js" async></script>
+<noscript><div class="statcounter"><a title="web counter" href="https://statcounter.com/" target="_blank"><img class="statcounter" src="https://c.statcounter.com/13262168/0/44b42268/1/" alt="web counter" referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
+<!-- End of Statcounter Code -->
+<!-- IPinfo -> Umami custom event (institutional-visitor enrichment) -->
+<script>
+  window.addEventListener('load', function() {
+    fetch('https://ipinfo.io/json?token=992f2d449061e3')
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        if (typeof umami !== 'undefined' && data.org) {
+          umami.track('organization', {
+            org: data.org,
+            city: data.city || '',
+            region: data.region || '',
+            country: data.country || ''
+          });
+        }
+      })
+      .catch(function() {});
+  });
+</script>
+</body>
+</html>

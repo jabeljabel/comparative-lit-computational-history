@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<!-- Umami (shared website ID with japanese-lit-studies; this project is filtered by URL path) -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="58776889-f9f7-40d4-95b9-517bb6d68e53"></script>
+<!-- GoatCounter -->
+<script data-goatcounter="https://complit.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<meta charset="utf-8">
+<title>From PhD to Current Job</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --bg: #fafaf8;
+    --fg: #1a1a1a;
+    --muted: #555;
+    --muted-soft: #888;
+    --panel-bg: #ffffff;
+    --panel-border: #ddd;
+    --panel-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    /* Okabe-Ito, distinct from V-G and V-H */
+    --phd-color: #56b4e9;        /* sky blue (PhD side) */
+    --work-color: #e69f00;       /* yellow-orange (work side) */
+    --other-color: #999;
+    --flow-other: #c0c0c0;
+    --flow-active: #1a1a1a;
+    --self-color: #cc79a7;       /* pink for self-placement highlight */
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16181d;
+      --fg: #e7e7e3;
+      --muted: #9aa0a8;
+      --muted-soft: #6c727b;
+      --panel-bg: #1f232b;
+      --panel-border: #2e333d;
+      --panel-shadow: 0 1px 3px rgba(0,0,0,0.4);
+      --phd-color: #74b3e0;
+      --work-color: #f0b558;
+      --other-color: #707070;
+      --flow-other: #3a3e46;
+      --flow-active: #e7e7e3;
+      --self-color: #e88fc4;
+    }
+  }
+  html, body { margin:0; background:var(--bg); color:var(--fg);
+    font:13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  header { padding:14px 22px 10px; border-bottom:1px solid var(--panel-border); }
+  header h1 { margin:0 0 4px; font-size:17px; font-weight:600; letter-spacing:-0.005em; }
+  header .sub { color:var(--muted); font-size:12px; line-height:1.5; max-width: 920px; }
+
+  .coverage-banner {
+    margin-top:10px; padding: 8px 12px; background: var(--panel-bg);
+    border: 1px solid var(--panel-border); border-radius: 5px;
+    font-size: 12.5px; box-shadow: var(--panel-shadow);
+    display: inline-block;
+  }
+  .coverage-banner strong { font-variant-numeric: tabular-nums; }
+  .coverage-banner .caveat {
+    display:block; font-size: 11px; color: var(--muted); margin-top: 4px; max-width: 800px;
+  }
+  .toolbar { margin-top: 8px; display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+  .toolbar label { display:flex; align-items:center; gap:6px; font-size:11.5px; color:var(--muted); cursor:pointer; }
+  .toolbar select { background:var(--panel-bg); color:var(--fg); border:1px solid var(--panel-border);
+    padding:3px 7px; border-radius:3px; font-size:11.5px; }
+  .actions { float: right; }
+  .actions button {
+    background:var(--panel-bg); color:var(--fg); border:1px solid var(--panel-border);
+    padding:4px 10px; border-radius:4px; cursor:pointer; font-size:11.5px;
+  }
+  .actions button:hover { border-color: var(--phd-color); }
+
+  main { display: flex; gap: 0; padding: 0; align-items: flex-start; min-height: calc(100vh - 200px); }
+  #sankey-wrap {
+    flex: 1 1 auto; min-width: 0; padding: 10px 8px 0 18px; position: relative;
+  }
+  #sankey-svg { display: block; width: 100%; height: 680px; }
+
+  #inspector {
+    width: 360px; flex: 0 0 360px;
+    border-left: 1px solid var(--panel-border);
+    background: var(--panel-bg);
+    padding: 14px 16px; overflow-y: auto;
+    max-height: calc(100vh - 200px); font-size: 12.5px;
+  }
+  #inspector h3 { margin: 0 0 4px; font-size: 14px; }
+  #inspector .empty-state { color: var(--muted); font-style: italic; font-size: 11.5px; margin: 14px 0; }
+  #inspector .stat-row {
+    display: flex; justify-content: space-between; padding: 4px 0;
+    border-bottom: 1px dashed var(--panel-border); font-size: 12px;
+  }
+  #inspector .stat-row:last-child { border-bottom: 0; }
+  #inspector .stat-row .label { color: var(--muted); }
+  #inspector .stat-row .v { font-variant-numeric: tabular-nums; font-weight: 500; }
+  #inspector .field-label {
+    color: var(--muted); font-size: 10.5px; text-transform: uppercase;
+    letter-spacing: 0.04em; margin-top: 14px; margin-bottom: 4px;
+  }
+  #inspector .scholar-list {
+    list-style: none; padding: 0; margin: 4px 0 0 0;
+    border: 1px solid var(--panel-border); border-radius: 4px;
+    max-height: 280px; overflow-y: auto;
+  }
+  #inspector .scholar-list li {
+    padding: 5px 9px; border-bottom: 1px solid var(--panel-border); font-size: 11.5px;
+  }
+  #inspector .scholar-list li:last-child { border-bottom: 0; }
+  #inspector .scholar-list .nm { font-weight: 500; }
+  #inspector .scholar-list .inst { color: var(--muted); font-size: 11px; }
+  #inspector .scholar-list .yr { color: var(--muted-soft); font-size: 10.5px; font-variant-numeric: tabular-nums; }
+  #inspector .scholar-list .self { color: var(--self-color); font-size: 10px; font-weight: 600; text-transform: uppercase; }
+
+  /* Sankey */
+  .node rect { cursor: pointer; fill-opacity: 0.9; }
+  .node text { font-size: 11px; fill: var(--fg); pointer-events: none; }
+  .node text.is-other { font-style: italic; fill: var(--muted); }
+  .node.phd-side rect { fill: var(--phd-color); }
+  .node.work-side rect { fill: var(--work-color); }
+  .node.is-other rect { fill: var(--other-color); fill-opacity: 0.55; }
+  .node rect.is-highlight { stroke: var(--flow-active); stroke-width: 2; }
+
+  .link { fill: none; stroke-opacity: 0.42; cursor: pointer; }
+  .link:hover { stroke-opacity: 0.78; }
+  .link.is-active { stroke-opacity: 0.85; }
+  .link.is-dim { stroke-opacity: 0.08; }
+  .link.is-other { stroke: var(--flow-other); }
+  .link.is-self { stroke: var(--self-color); stroke-opacity: 0.65; }
+
+  #tooltip {
+    position: fixed; pointer-events: none; opacity: 0;
+    background: var(--panel-bg); color: var(--fg);
+    border: 1px solid var(--panel-border); border-radius: 4px;
+    padding: 6px 9px; font-size: 11.5px; max-width: 320px;
+    box-shadow: var(--panel-shadow); z-index: 50; line-height: 1.4;
+  }
+
+  footer {
+    padding: 14px 22px 22px; border-top: 1px solid var(--panel-border);
+    color: var(--muted); font-size: 11.5px;
+  }
+  footer h4 { margin: 0 0 4px; color: var(--fg); font-size: 12.5px; }
+  footer .methods-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 8px; }
+  footer table { border-collapse: collapse; font-size: 10.5px; margin-top: 4px; width: 100%; }
+  footer th, footer td { padding: 2px 6px; text-align: left; border-bottom: 1px solid var(--panel-border); }
+  footer th { color: var(--fg); font-weight: 600; }
+  footer td.right { text-align: right; font-variant-numeric: tabular-nums; }
+  footer code { background: var(--panel-bg); padding: 0 3px; border-radius: 2px; font-size: 11px; }
+</style>
+</head>
+<body>
+<a href="../index.html" class="cl-backlink" aria-label="Back to all visualizations" style="position:fixed;z-index:2147483646;bottom:14px;left:14px;display:inline-flex;align-items:center;font:600 12.5px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:inherit;text-decoration:none;padding:6px 12px;background:rgba(127,127,127,.16);border:1px solid rgba(127,127,127,.42);border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 1px 4px rgba(0,0,0,.12);opacity:.92;">← Back to all visualizations</a>
+
+<header>
+  <div class="actions">
+    <button id="dl-csv">Download CSV (256 scholars)</button>
+  </div>
+  <h1>From PhD to Current Job</h1>
+  <div class="sub">
+    PhD institution → most-recent reported institution. PhD institution comes from ProQuest dissertation records; current affiliation comes primarily from ORCID self-reports (98%) with a small share (2%) from ACLA conference records.
+  </div>
+  <div class="coverage-banner" id="coverage-banner"></div>
+  <div class="toolbar">
+    <label>Hide flow
+      <select id="hide-flow">
+        <option value="none" selected>nothing</option>
+        <option value="other-other">(Other) → (Other)</option>
+        <option value="any-other">all flows touching (Other)</option>
+      </select>
+    </label>
+    <label>PhD decade
+      <select id="decade-filter">
+        <option value="all" selected>all decades (incl. unknown)</option>
+      </select>
+    </label>
+    <label><input type="checkbox" id="highlight-self"> Highlight self-placement flows</label>
+  </div>
+</header>
+
+<main>
+  <div id="sankey-wrap">
+    <svg id="sankey-svg" viewBox="0 0 1180 680" preserveAspectRatio="xMidYMid meet"></svg>
+  </div>
+  <aside id="inspector">
+    <div id="inspector-content">
+      <div class="empty-state">Click a flow to see the scholars on it. Click a node to highlight its in/out flows.</div>
+
+      <div class="field-label">Self-placement (descriptive only)</div>
+      <div id="self-readout"></div>
+
+      <div class="field-label">Source breakdown</div>
+      <div id="source-breakdown"></div>
+
+      <div class="field-label">ORCID year coverage</div>
+      <div id="orcid-coverage"></div>
+
+      <div class="field-label">PhD decade (where known)</div>
+      <div id="decade-summary"></div>
+    </div>
+  </aside>
+</main>
+
+<div id="tooltip"></div>
+
+<footer>
+  <h4>Methods &amp; data quality</h4>
+  <div class="methods-grid">
+    <div>
+      <p style="margin-top:4px">
+        <strong>Universe.</strong> Analytical universe = 3,505 scholars (post-2026-05-23 SUFFICIENT rule). Of these, 256 (7.3%) have both a PhD-granting institution and a current institution recorded.
+      </p>
+      <p>
+        <strong>PhD side.</strong> 89% from <code>canonical_authors_enriched.phd_institution</code> (curated/cross-validated); 11% from <code>tier_a_binds.diss_institution</code> (May 22 PQDT person-binding pass). Fallbacks via <code>phd_institution_pqdt</code> and <code>phd_institution_wd</code> exist but contribute 0 net scholars in the 256 (already absorbed by <code>phd_institution</code>).
+      </p>
+      <p>
+        <strong>Work side.</strong> 98% from <code>canonical_authors_enriched.orcid_current_affiliation</code> (scholar self-reported on ORCID; "current" means <em>last updated</em>). 2% from <code>acla_first_known_affiliation</code> (earliest ACLA-presentation listed affiliation) where ORCID is null.
+      </p>
+      <p>
+        <strong>"Current" caveat.</strong> ORCID affiliation timestamps span <strong>1963–2025</strong> (mean 2005, median 2008) — 82% of ORCID-sourced rows carry a year. Older entries reflect long-stale self-reports. This view should not be read as 2026 placement.
+      </p>
+    </div>
+    <div>
+      <h4>Normalization</h4>
+      <p style="margin: 4px 0">
+        Minimal: only collapses 5 PhD-side and 3 work-side near-dup string pairs (e.g. <code>"University of California Berkeley"</code> ↔ <code>"University of California, Berkeley"</code>; <code>"University of Wisconsin–Madison"</code> dash/comma variants). No fuzzy matching. Typos (<code>"University of Michgian"</code>, <code>"University of Sio Paulo"</code>) and sub-college variants (<code>"Gonville and Caius College, U of Cambridge"</code>) are kept verbatim.
+      </p>
+      <h4>Source-matrix</h4>
+      <table>
+        <thead><tr><th>n</th><th>PhD source</th><th>Work source</th></tr></thead>
+        <tbody id="matrix-tbody"></tbody>
+      </table>
+      <h4 style="margin-top:10px">Self-placement</h4>
+      <p style="margin: 4px 0">
+        Exact-string match between phd_inst and work_inst. <strong>Descriptive, not a headline:</strong> 9% is a lower bound (misses sub-college and typo variants) and over-counts brief returns to one's PhD institution as the most recent ORCID-reported employer. Not a measure of institutional reproduction.
+      </p>
+      <h4 style="margin-top:10px">What this viz is not</h4>
+      <p style="margin: 4px 0">
+        Not a representative comp-lit placement map. The 256 both-known subset is biased toward ORCID-active scholars (~13% of AU), which skews younger, more digitally-vocal, and more US/Canada/UK-anchored. Long tail of unique flows (147 of 256 = 57% are Other→Other) reflects this individual-string source on the work side. Hide-flow toggle helps the named structure surface.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script src="d3.v7.min.js"></script>
+<script src="d3-sankey.min.js"></script>
+<script>
+(async function () {
+  const data = await fetch('viz_data.json').then(r => r.json());
+  const { summary, scholars, sankey: sk } = data;
+
+  // ---- Header banners ----
+  document.getElementById('coverage-banner').innerHTML =
+    `<strong>${summary.n_both_known}</strong> of <strong>${summary.n_universe.toLocaleString()}</strong> scholars ` +
+    `(<strong>${summary.coverage_pct_str}</strong>) in the analytical universe have both a PhD institution and a current institution recorded.` +
+    `<span class="caveat">ORCID-reported "current" affiliations span ${summary.orcid_year_coverage.year_range_str}. ` +
+    `This view shows last self-report, not 2026 ground truth.</span>`;
+
+  // ---- Self-readout in sidebar ----
+  document.getElementById('self-readout').innerHTML =
+    `<div class="stat-row"><span class="label">exact match</span>` +
+    `<span class="v">${summary.self_placement.n_exact} / ${summary.self_placement.n_total} (${summary.self_placement.pct_str})</span></div>`;
+
+  // ---- Source breakdown ----
+  const sb = document.getElementById('source-breakdown');
+  sb.innerHTML = '';
+  for (const r of summary.phd_source_breakdown) {
+    sb.insertAdjacentHTML('beforeend',
+      `<div class="stat-row"><span class="label">PhD · ${r.source}</span><span class="v">${r.n} (${r.pct})</span></div>`);
+  }
+  for (const r of summary.work_source_breakdown) {
+    sb.insertAdjacentHTML('beforeend',
+      `<div class="stat-row"><span class="label">Work · ${r.source}</span><span class="v">${r.n} (${r.pct})</span></div>`);
+  }
+
+  // ---- ORCID year coverage ----
+  const oy = summary.orcid_year_coverage;
+  document.getElementById('orcid-coverage').innerHTML =
+    `<div class="stat-row"><span class="label">ORCID rows with year</span><span class="v">${oy.n_with_year} / ${oy.n_total}</span></div>` +
+    `<div class="stat-row"><span class="label">year range</span><span class="v">${oy.year_range_str}</span></div>`;
+
+  // ---- PhD decade summary ----
+  const ds = document.getElementById('decade-summary');
+  ds.innerHTML = '';
+  for (const r of summary.decade_counts) {
+    ds.insertAdjacentHTML('beforeend',
+      `<div class="stat-row"><span class="label">${r.decade === 'unknown' ? 'unknown' : r.decade + 's'}</span><span class="v">${r.n}</span></div>`);
+  }
+
+  // ---- Source-matrix in methods footer ----
+  // recompute the source matrix from scholars
+  const matrixMap = new Map();
+  for (const s of scholars) {
+    const k = (s.phd_source || '?') + '|' + (s.work_source || '?');
+    matrixMap.set(k, (matrixMap.get(k) || 0) + 1);
+  }
+  const matrixRows = [...matrixMap.entries()]
+    .map(([k, n]) => { const [p, w] = k.split('|'); return { p, w, n }; })
+    .sort((a, b) => b.n - a.n);
+  const matrixTbody = d3.select('#matrix-tbody');
+  matrixRows.forEach(r => {
+    const tr = matrixTbody.append('tr');
+    tr.append('td').attr('class', 'right').text(r.n);
+    tr.append('td').text(r.p);
+    tr.append('td').text(r.w);
+  });
+
+  // ---- Populate decade filter ----
+  const decadeFilter = document.getElementById('decade-filter');
+  for (const r of summary.decade_counts) {
+    if (r.decade === 'unknown') continue;
+    const opt = document.createElement('option');
+    opt.value = r.decade;
+    opt.textContent = `${r.decade}s (n=${r.n})`;
+    decadeFilter.appendChild(opt);
+  }
+
+  // ---- Sankey ----
+  const svg = d3.select('#sankey-svg');
+  const VB_W = 1180, VB_H = 680;
+  const margin = { top: 16, right: 200, bottom: 18, left: 200 };
+  const innerW = VB_W - margin.left - margin.right;
+  const innerH = VB_H - margin.top - margin.bottom;
+  const g = svg.append('g').attr('transform', `translate(${margin.left},${margin.top})`);
+
+  // Axis labels
+  g.append('text')
+    .attr('x', 0).attr('y', -4)
+    .attr('text-anchor', 'middle')
+    .attr('font-size', '11px').attr('fill', 'var(--muted)')
+    .text('PhD institution');
+  g.append('text')
+    .attr('x', innerW).attr('y', -4)
+    .attr('text-anchor', 'middle')
+    .attr('font-size', '11px').attr('fill', 'var(--muted)')
+    .text('Current institution (ORCID-reported)');
+
+  let activeLink = null;
+  let activeNode = null;
+  let hideFlow = 'none';
+  let decadeSel = 'all';
+  let highlightSelf = false;
+
+  function getActiveLinks() {
+    // Decade filter: include flows whose scholars contain at least one scholar in the selected decade
+    return sk.links.map(L => {
+      let scholars = L.scholars;
+      if (decadeSel !== 'all') {
+        const dec = +decadeSel;
+        scholars = scholars.filter(s => s.phd_decade === dec);
+      }
+      // Hide-flow filter
+      if (hideFlow === 'other-other' && L.src_name === sk.other_phd_label && L.tgt_name === sk.other_work_label) {
+        return null;
+      }
+      if (hideFlow === 'any-other' && (L.src_name === sk.other_phd_label || L.tgt_name === sk.other_work_label)) {
+        return null;
+      }
+      return scholars.length > 0
+        ? { source: L.source, target: L.target, value: scholars.length, src_name: L.src_name, tgt_name: L.tgt_name, scholars }
+        : null;
+    }).filter(Boolean);
+  }
+
+  function render() {
+    g.selectAll('.link, .node, .sankey-g').remove();
+
+    const linksFiltered = getActiveLinks();
+    if (linksFiltered.length === 0) {
+      g.append('text').attr('class', 'sankey-g')
+        .attr('x', innerW / 2).attr('y', innerH / 2).attr('text-anchor', 'middle')
+        .attr('font-size', '13px').attr('fill', 'var(--muted)')
+        .text('No flows match the current filters.');
+      return;
+    }
+
+    // Determine which nodes are reachable
+    const reachable = new Set();
+    linksFiltered.forEach(L => { reachable.add(L.source); reachable.add(L.target); });
+
+    // Build sankey-compatible nodes (copy minimal data; d3-sankey will mutate)
+    const graphNodes = sk.nodes.map((n, i) => ({
+      name: n.name, side: n.side, is_other: n.is_other, raw_count: n.raw_count, idx: i,
+    })).filter(n => reachable.has(n.idx));
+
+    // Re-index because we filtered
+    const idxRemap = new Map(graphNodes.map((n, i) => [n.idx, i]));
+    const graphLinks = linksFiltered.map(L => ({
+      source: idxRemap.get(L.source),
+      target: idxRemap.get(L.target),
+      value: L.value,
+      src_name: L.src_name,
+      tgt_name: L.tgt_name,
+      scholars: L.scholars,
+    }));
+
+    const sankeyLayout = d3.sankey()
+      .nodeWidth(16).nodePadding(7)
+      .extent([[0, 0], [innerW, innerH]])
+      .nodeId(d => d.idx_local);
+    graphNodes.forEach((n, i) => n.idx_local = i);
+
+    const { nodes: layoutNodes, links: layoutLinks } =
+      sankeyLayout({ nodes: graphNodes.map(d => Object.assign({}, d)),
+                     links: graphLinks.map(d => Object.assign({}, d)) });
+
+    // Draw links
+    const linkSel = g.append('g').attr('class', 'sankey-g').selectAll('path')
+      .data(layoutLinks)
+      .enter().append('path')
+        .attr('class', d => {
+          const isOther = (d.src_name === sk.other_phd_label || d.tgt_name === sk.other_work_label);
+          const isSelf = (d.src_name === d.tgt_name) && !isOther;
+          return 'link' + (isOther ? ' is-other' : '') + (isSelf && highlightSelf ? ' is-self' : '');
+        })
+        .attr('d', d3.sankeyLinkHorizontal())
+        .attr('stroke', d => {
+          const isOther = (d.src_name === sk.other_phd_label || d.tgt_name === sk.other_work_label);
+          const isSelf = (d.src_name === d.tgt_name) && !isOther;
+          if (isSelf && highlightSelf) return 'var(--self-color)';
+          if (isOther) return 'var(--flow-other)';
+          return 'var(--phd-color)';
+        })
+        .attr('stroke-width', d => Math.max(1, d.width))
+        .on('mousemove', (ev, d) => showTip(ev,
+          `<div><strong>${escapeHtml(d.src_name)}</strong> → <strong>${escapeHtml(d.tgt_name)}</strong></div>` +
+          `<div class="yr">${d.value} scholar${d.value === 1 ? '' : 's'}</div>`))
+        .on('mouseleave', hideTip)
+        .on('click', (ev, d) => selectLink(d));
+
+    // Draw nodes
+    const nodeG = g.append('g').attr('class', 'sankey-g').selectAll('g.node')
+      .data(layoutNodes)
+      .enter().append('g')
+        .attr('class', d => 'node ' + (d.side === 'phd' ? 'phd-side' : 'work-side') + (d.is_other ? ' is-other' : ''));
+
+    nodeG.append('rect')
+      .attr('x', d => d.x0).attr('y', d => d.y0)
+      .attr('width', d => d.x1 - d.x0)
+      .attr('height', d => Math.max(1, d.y1 - d.y0))
+      .on('mousemove', (ev, d) => showTip(ev,
+        `<div><strong>${escapeHtml(d.name)}</strong></div>` +
+        `<div class="yr">${d.value} scholar${d.value === 1 ? '' : 's'} via this side</div>`))
+      .on('mouseleave', hideTip)
+      .on('click', (ev, d) => selectNode(d));
+
+    // Node labels positioned outside the rect
+    nodeG.append('text')
+      .attr('x', d => d.side === 'phd' ? d.x0 - 6 : d.x1 + 6)
+      .attr('y', d => (d.y0 + d.y1) / 2)
+      .attr('dy', '0.32em')
+      .attr('text-anchor', d => d.side === 'phd' ? 'end' : 'start')
+      .attr('class', d => d.is_other ? 'is-other' : '')
+      .text(d => `${d.name} (${d.value})`);
+
+    function selectLink(d) {
+      activeLink = d; activeNode = null;
+      g.selectAll('.link').classed('is-active', x => x === d).classed('is-dim', x => x !== d);
+      g.selectAll('.node rect').classed('is-highlight', false);
+      renderScholarList(d);
+    }
+    function selectNode(d) {
+      activeNode = d; activeLink = null;
+      g.selectAll('.link')
+        .classed('is-active', L => L.source === d || L.target === d)
+        .classed('is-dim', L => L.source !== d && L.target !== d);
+      g.selectAll('.node rect').classed('is-highlight', n => n === d);
+      // Aggregate scholars from connected links
+      const incidentLinks = layoutLinks.filter(L => L.source === d || L.target === d);
+      const allScholars = [].concat(...incidentLinks.map(L => L.scholars));
+      renderNodeDetail(d, allScholars);
+    }
+  }
+
+  function renderScholarList(link) {
+    const inspector = document.getElementById('inspector-content');
+    inspector.innerHTML = '';
+    const top = document.createElement('div');
+    top.innerHTML = `<h3>${escapeHtml(link.src_name)} → ${escapeHtml(link.tgt_name)}</h3>` +
+      `<div class="stat-row"><span class="label">scholars on this flow</span><span class="v">${link.value}</span></div>`;
+    inspector.appendChild(top);
+
+    const lbl = document.createElement('div');
+    lbl.className = 'field-label';
+    lbl.textContent = 'Scholars';
+    inspector.appendChild(lbl);
+
+    const ul = document.createElement('ul');
+    ul.className = 'scholar-list';
+    link.scholars.forEach(s => {
+      const isSelf = s.phd_inst === s.work_inst;
+      ul.insertAdjacentHTML('beforeend',
+        `<li>` +
+        `<div><span class="nm">${escapeHtml(s.name || '?')}</span>${isSelf ? ' <span class="self">SELF-PLACED</span>' : ''}</div>` +
+        `<div class="inst">PhD: ${escapeHtml(s.phd_inst)}${s.diss_year ? ' <span class="yr">(' + s.diss_year + ')</span>' : ''}</div>` +
+        `<div class="inst">Work: ${escapeHtml(s.work_inst)}${s.work_year ? ' <span class="yr">(' + s.work_year + ')</span>' : ''}</div>` +
+        `</li>`);
+    });
+    inspector.appendChild(ul);
+  }
+
+  function renderNodeDetail(node, scholars) {
+    const inspector = document.getElementById('inspector-content');
+    inspector.innerHTML = '';
+    inspector.insertAdjacentHTML('beforeend',
+      `<h3>${escapeHtml(node.name)}</h3>` +
+      `<div class="stat-row"><span class="label">side</span><span class="v">${node.side === 'phd' ? 'PhD-granting' : 'work / current'}</span></div>` +
+      `<div class="stat-row"><span class="label">scholars at this node</span><span class="v">${node.value}</span></div>`);
+
+    const lbl = document.createElement('div');
+    lbl.className = 'field-label';
+    lbl.textContent = 'Scholars in connected flows';
+    inspector.appendChild(lbl);
+
+    // Dedup scholars (a node can be both endpoint of one flow)
+    const seen = new Set();
+    const uniq = [];
+    for (const s of scholars) {
+      if (!seen.has(s.cid)) { seen.add(s.cid); uniq.push(s); }
+    }
+    const ul = document.createElement('ul');
+    ul.className = 'scholar-list';
+    uniq.forEach(s => {
+      const isSelf = s.phd_inst === s.work_inst;
+      ul.insertAdjacentHTML('beforeend',
+        `<li>` +
+        `<div><span class="nm">${escapeHtml(s.name || '?')}</span>${isSelf ? ' <span class="self">SELF-PLACED</span>' : ''}</div>` +
+        `<div class="inst">${escapeHtml(s.phd_inst)} → ${escapeHtml(s.work_inst)}</div>` +
+        `</li>`);
+    });
+    inspector.appendChild(ul);
+  }
+
+  // ---- Tooltip ----
+  const tooltip = document.getElementById('tooltip');
+  function showTip(ev, html) {
+    tooltip.innerHTML = html;
+    tooltip.style.opacity = '1';
+    moveTip(ev);
+  }
+  function moveTip(ev) {
+    const margin = 12;
+    const tw = tooltip.offsetWidth, th = tooltip.offsetHeight;
+    let lx = ev.clientX + margin, ly = ev.clientY + margin;
+    if (lx + tw > window.innerWidth - 6) lx = ev.clientX - tw - margin;
+    if (ly + th > window.innerHeight - 6) ly = ev.clientY - th - margin;
+    tooltip.style.left = lx + 'px';
+    tooltip.style.top = ly + 'px';
+  }
+  function hideTip() { tooltip.style.opacity = '0'; }
+  function escapeHtml(s) {
+    if (s == null) return '';
+    return String(s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  // ---- Controls ----
+  document.getElementById('hide-flow').addEventListener('change', (e) => { hideFlow = e.target.value; render(); });
+  document.getElementById('decade-filter').addEventListener('change', (e) => { decadeSel = e.target.value; render(); });
+  document.getElementById('highlight-self').addEventListener('change', (e) => { highlightSelf = e.target.checked; render(); });
+
+  // ---- CSV download ----
+  document.getElementById('dl-csv').addEventListener('click', () => {
+    const rows = [
+      ['name','canonical_id','phd_inst','phd_source','diss_year','work_inst','work_source','work_year','is_self_placed'],
+      ...scholars.map(s => [
+        s.name || '', s.cid, s.phd_inst || '', s.phd_source || '',
+        s.diss_year ?? '', s.work_inst || '', s.work_source || '', s.work_year ?? '',
+        (s.phd_inst === s.work_inst) ? 'TRUE' : 'FALSE',
+      ])
+    ];
+    const csv = rows.map(r =>
+      r.map(v => {
+        const s = (v == null) ? '' : String(v);
+        return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+      }).join(',')
+    ).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'comp_lit_career_trajectory.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 200);
+  });
+
+  render();
+})();
+</script>
+<footer class="deploy-attribution" style="margin:2.5rem auto 1.5rem;max-width:64ch;padding:1rem 1.25rem 0;border-top:1px solid rgba(127,127,127,.28);font:13px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#888;">
+  <p style="margin:0 0 .4rem;"><strong style="font-weight:600;">Sources:</strong> ProQuest dissertations, ACLA conference programs, ORCID</p>
+  <p style="margin:0;">Corpus full text via JSTOR Text Analysis; job-market figures via the MLA Office of Research; dissertation records via ProQuest. Derived data &copy; Jonathan E. Abel, CC BY 4.0.</p>
+</footer>
+<!-- Statcounter (project 13262168) -->
+<script type="text/javascript">var sc_project=13262168;var sc_invisible=1;var sc_security="44b42268";</script>
+<script type="text/javascript" src="https://www.statcounter.com/counter/counter.js" async></script>
+<noscript><div class="statcounter"><a title="web counter" href="https://statcounter.com/" target="_blank"><img class="statcounter" src="https://c.statcounter.com/13262168/0/44b42268/1/" alt="web counter" referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
+<!-- End of Statcounter Code -->
+<!-- IPinfo -> Umami custom event (institutional-visitor enrichment) -->
+<script>
+  window.addEventListener('load', function() {
+    fetch('https://ipinfo.io/json?token=992f2d449061e3')
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        if (typeof umami !== 'undefined' && data.org) {
+          umami.track('organization', {
+            org: data.org,
+            city: data.city || '',
+            region: data.region || '',
+            country: data.country || ''
+          });
+        }
+      })
+      .catch(function() {});
+  });
+</script>
+</body>
+</html>

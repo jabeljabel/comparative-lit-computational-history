@@ -1,0 +1,6318 @@
+[
+  {
+    "canonical_id": 52,
+    "n_pages_total": 11,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 1,
+      "33": 3,
+      "54": 1
+    }
+  },
+  {
+    "canonical_id": 69,
+    "n_pages_total": 106,
+    "n_pages_assigned": 39,
+    "topic_counts": {
+      "0": 10,
+      "14": 24,
+      "31": 1,
+      "41": 1,
+      "42": 1,
+      "63": 2
+    }
+  },
+  {
+    "canonical_id": 83,
+    "n_pages_total": 28,
+    "n_pages_assigned": 10,
+    "topic_counts": {
+      "0": 1,
+      "2": 3,
+      "5": 1,
+      "11": 3,
+      "67": 1,
+      "115": 1
+    }
+  },
+  {
+    "canonical_id": 85,
+    "n_pages_total": 28,
+    "n_pages_assigned": 27,
+    "topic_counts": {
+      "0": 3,
+      "57": 24
+    }
+  },
+  {
+    "canonical_id": 88,
+    "n_pages_total": 15,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "6": 2,
+      "11": 4
+    }
+  },
+  {
+    "canonical_id": 95,
+    "n_pages_total": 19,
+    "n_pages_assigned": 7,
+    "topic_counts": {
+      "6": 1,
+      "11": 2,
+      "31": 1,
+      "36": 2,
+      "72": 1
+    }
+  },
+  {
+    "canonical_id": 96,
+    "n_pages_total": 15,
+    "n_pages_assigned": 13,
+    "topic_counts": {
+      "8": 2,
+      "15": 10,
+      "18": 1
+    }
+  },
+  {
+    "canonical_id": 98,
+    "n_pages_total": 58,
+    "n_pages_assigned": 15,
+    "topic_counts": {
+      "0": 3,
+      "12": 2,
+      "56": 1,
+      "58": 8,
+      "110": 1
+    }
+  },
+  {
+    "canonical_id": 99,
+    "n_pages_total": 91,
+    "n_pages_assigned": 27,
+    "topic_counts": {
+      "0": 5,
+      "2": 17,
+      "6": 2,
+      "25": 1,
+      "36": 2
+    }
+  },
+  {
+    "canonical_id": 100,
+    "n_pages_total": 20,
+    "n_pages_assigned": 12,
+    "topic_counts": {
+      "0": 1,
+      "2": 3,
+      "6": 6,
+      "36": 2
+    }
+  },
+  {
+    "canonical_id": 101,
+    "n_pages_total": 18,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "2": 6
+    }
+  },
+  {
+    "canonical_id": 102,
+    "n_pages_total": 36,
+    "n_pages_assigned": 19,
+    "topic_counts": {
+      "0": 1,
+      "2": 3,
+      "49": 12,
+      "67": 3
+    }
+  },
+  {
+    "canonical_id": 106,
+    "n_pages_total": 21,
+    "n_pages_assigned": 19,
+    "topic_counts": {
+      "0": 2,
+      "47": 17
+    }
+  },
+  {
+    "canonical_id": 107,
+    "n_pages_total": 26,
+    "n_pages_assigned": 7,
+    "topic_counts": {
+      "4": 1,
+      "6": 1,
+      "40": 4,
+      "81": 1
+    }
+  },
+  {
+    "canonical_id": 113,
+    "n_pages_total": 23,
+    "n_pages_assigned": 16,
+    "topic_counts": {
+      "3": 1,
+      "10": 1,
+      "49": 1,
+      "58": 13
+    }
+  },
+  {
+    "canonical_id": 120,
+    "n_pages_total": 25,
+    "n_pages_assigned": 19,
+    "topic_counts": {
+      "2": 19
+    }
+  },
+  {
+    "canonical_id": 124,
+    "n_pages_total": 32,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "0": 3,
+      "25": 1,
+      "55": 2
+    }
+  },
+  {
+    "canonical_id": 146,
+    "n_pages_total": 111,
+    "n_pages_assigned": 97,
+    "topic_counts": {
+      "0": 7,
+      "45": 57,
+      "48": 1,
+      "52": 30,
+      "54": 1,
+      "82": 1
+    }
+  },
+  {
+    "canonical_id": 153,
+    "n_pages_total": 39,
+    "n_pages_assigned": 9,
+    "topic_counts": {
+      "0": 1,
+      "7": 4,
+      "55": 3,
+      "81": 1
+    }
+  },
+  {
+    "canonical_id": 158,
+    "n_pages_total": 36,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "38": 1,
+      "51": 1,
+      "63": 1,
+      "69": 1,
+      "92": 1
+    }
+  },
+  {
+    "canonical_id": 166,
+    "n_pages_total": 8,
+    "n_pages_assigned": 8,
+    "topic_counts": {
+      "42": 8
+    }
+  },
+  {
+    "canonical_id": 184,
+    "n_pages_total": 12,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 3,
+      "6": 1,
+      "71": 1
+    }
+  },
+  {
+    "canonical_id": 188,
+    "n_pages_total": 43,
+    "n_pages_assigned": 31,
+    "topic_counts": {
+      "0": 3,
+      "12": 2,
+      "31": 24,
+      "99": 2
+    }
+  },
+  {
+    "canonical_id": 198,
+    "n_pages_total": 13,
+    "n_pages_assigned": 12,
+    "topic_counts": {
+      "0": 1,
+      "9": 11
+    }
+  },
+  {
+    "canonical_id": 213,
+    "n_pages_total": 19,
+    "n_pages_assigned": 10,
+    "topic_counts": {
+      "29": 10
+    }
+  },
+  {
+    "canonical_id": 218,
+    "n_pages_total": 24,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "0": 4,
+      "69": 2
+    }
+  },
+  {
+    "canonical_id": 235,
+    "n_pages_total": 52,
+    "n_pages_assigned": 22,
+    "topic_counts": {
+      "0": 2,
+      "2": 1,
+      "62": 19
+    }
+  },
+  {
+    "canonical_id": 236,
+    "n_pages_total": 51,
+    "n_pages_assigned": 48,
+    "topic_counts": {
+      "2": 48
+    }
+  },
+  {
+    "canonical_id": 241,
+    "n_pages_total": 47,
+    "n_pages_assigned": 11,
+    "topic_counts": {
+      "0": 2,
+      "2": 2,
+      "14": 1,
+      "16": 1,
+      "25": 1,
+      "83": 3,
+      "118": 1
+    }
+  },
+  {
+    "canonical_id": 247,
+    "n_pages_total": 34,
+    "n_pages_assigned": 14,
+    "topic_counts": {
+      "0": 2,
+      "3": 1,
+      "4": 3,
+      "6": 1,
+      "61": 6,
+      "75": 1
+    }
+  },
+  {
+    "canonical_id": 249,
+    "n_pages_total": 30,
+    "n_pages_assigned": 15,
+    "topic_counts": {
+      "0": 3,
+      "2": 2,
+      "8": 2,
+      "25": 7,
+      "54": 1
+    }
+  },
+  {
+    "canonical_id": 259,
+    "n_pages_total": 18,
+    "n_pages_assigned": 7,
+    "topic_counts": {
+      "0": 1,
+      "6": 4,
+      "11": 2
+    }
+  },
+  {
+    "canonical_id": 269,
+    "n_pages_total": 69,
+    "n_pages_assigned": 55,
+    "topic_counts": {
+      "0": 3,
+      "12": 1,
+      "17": 1,
+      "90": 2,
+      "117": 48
+    }
+  },
+  {
+    "canonical_id": 278,
+    "n_pages_total": 45,
+    "n_pages_assigned": 37,
+    "topic_counts": {
+      "0": 2,
+      "34": 1,
+      "92": 34
+    }
+  },
+  {
+    "canonical_id": 290,
+    "n_pages_total": 36,
+    "n_pages_assigned": 21,
+    "topic_counts": {
+      "0": 3,
+      "3": 8,
+      "75": 5,
+      "79": 1,
+      "87": 4
+    }
+  },
+  {
+    "canonical_id": 295,
+    "n_pages_total": 13,
+    "n_pages_assigned": 13,
+    "topic_counts": {
+      "0": 1,
+      "1": 3,
+      "11": 9
+    }
+  },
+  {
+    "canonical_id": 297,
+    "n_pages_total": 17,
+    "n_pages_assigned": 16,
+    "topic_counts": {
+      "94": 16
+    }
+  },
+  {
+    "canonical_id": 301,
+    "n_pages_total": 34,
+    "n_pages_assigned": 16,
+    "topic_counts": {
+      "0": 2,
+      "3": 4,
+      "14": 1,
+      "55": 2,
+      "68": 1,
+      "100": 6
+    }
+  },
+  {
+    "canonical_id": 315,
+    "n_pages_total": 17,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 3,
+      "12": 1,
+      "26": 1
+    }
+  },
+  {
+    "canonical_id": 320,
+    "n_pages_total": 23,
+    "n_pages_assigned": 22,
+    "topic_counts": {
+      "0": 2,
+      "94": 20
+    }
+  },
+  {
+    "canonical_id": 336,
+    "n_pages_total": 63,
+    "n_pages_assigned": 20,
+    "topic_counts": {
+      "2": 14,
+      "16": 1,
+      "55": 4,
+      "81": 1
+    }
+  },
+  {
+    "canonical_id": 340,
+    "n_pages_total": 15,
+    "n_pages_assigned": 7,
+    "topic_counts": {
+      "0": 1,
+      "4": 6
+    }
+  },
+  {
+    "canonical_id": 368,
+    "n_pages_total": 25,
+    "n_pages_assigned": 24,
+    "topic_counts": {
+      "103": 24
+    }
+  },
+  {
+    "canonical_id": 375,
+    "n_pages_total": 15,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "0": 3,
+      "2": 1,
+      "3": 2
+    }
+  },
+  {
+    "canonical_id": 387,
+    "n_pages_total": 31,
+    "n_pages_assigned": 10,
+    "topic_counts": {
+      "11": 2,
+      "84": 8
+    }
+  },
+  {
+    "canonical_id": 398,
+    "n_pages_total": 54,
+    "n_pages_assigned": 17,
+    "topic_counts": {
+      "0": 3,
+      "4": 1,
+      "6": 3,
+      "38": 3,
+      "40": 1,
+      "51": 1,
+      "81": 4,
+      "82": 1
+    }
+  },
+  {
+    "canonical_id": 402,
+    "n_pages_total": 11,
+    "n_pages_assigned": 11,
+    "topic_counts": {
+      "6": 11
+    }
+  },
+  {
+    "canonical_id": 403,
+    "n_pages_total": 14,
+    "n_pages_assigned": 9,
+    "topic_counts": {
+      "0": 1,
+      "25": 8
+    }
+  },
+  {
+    "canonical_id": 408,
+    "n_pages_total": 12,
+    "n_pages_assigned": 12,
+    "topic_counts": {
+      "7": 11,
+      "14": 1
+    }
+  },
+  {
+    "canonical_id": 458,
+    "n_pages_total": 22,
+    "n_pages_assigned": 21,
+    "topic_counts": {
+      "0": 2,
+      "1": 18,
+      "82": 1
+    }
+  },
+  {
+    "canonical_id": 472,
+    "n_pages_total": 31,
+    "n_pages_assigned": 20,
+    "topic_counts": {
+      "0": 6,
+      "2": 1,
+      "3": 4,
+      "11": 1,
+      "12": 1,
+      "25": 1,
+      "39": 3,
+      "63": 1,
+      "80": 2
+    }
+  },
+  {
+    "canonical_id": 474,
+    "n_pages_total": 17,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "0": 1,
+      "51": 2,
+      "90": 3
+    }
+  },
+  {
+    "canonical_id": 475,
+    "n_pages_total": 27,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 4,
+      "54": 1
+    }
+  },
+  {
+    "canonical_id": 480,
+    "n_pages_total": 74,
+    "n_pages_assigned": 28,
+    "topic_counts": {
+      "0": 3,
+      "6": 1,
+      "34": 11,
+      "36": 5,
+      "50": 3,
+      "60": 3,
+      "64": 1,
+      "87": 1
+    }
+  },
+  {
+    "canonical_id": 484,
+    "n_pages_total": 34,
+    "n_pages_assigned": 15,
+    "topic_counts": {
+      "0": 3,
+      "9": 11,
+      "63": 1
+    }
+  },
+  {
+    "canonical_id": 491,
+    "n_pages_total": 20,
+    "n_pages_assigned": 17,
+    "topic_counts": {
+      "0": 2,
+      "29": 8,
+      "83": 7
+    }
+  },
+  {
+    "canonical_id": 520,
+    "n_pages_total": 117,
+    "n_pages_assigned": 21,
+    "topic_counts": {
+      "6": 1,
+      "11": 2,
+      "12": 1,
+      "38": 1,
+      "41": 1,
+      "50": 14,
+      "62": 1
+    }
+  },
+  {
+    "canonical_id": 524,
+    "n_pages_total": 68,
+    "n_pages_assigned": 16,
+    "topic_counts": {
+      "0": 7,
+      "12": 1,
+      "25": 1,
+      "33": 5,
+      "39": 1,
+      "59": 1
+    }
+  },
+  {
+    "canonical_id": 527,
+    "n_pages_total": 23,
+    "n_pages_assigned": 10,
+    "topic_counts": {
+      "17": 1,
+      "29": 9
+    }
+  },
+  {
+    "canonical_id": 535,
+    "n_pages_total": 38,
+    "n_pages_assigned": 13,
+    "topic_counts": {
+      "0": 4,
+      "37": 9
+    }
+  },
+  {
+    "canonical_id": 557,
+    "n_pages_total": 10,
+    "n_pages_assigned": 9,
+    "topic_counts": {
+      "0": 1,
+      "78": 8
+    }
+  },
+  {
+    "canonical_id": 567,
+    "n_pages_total": 47,
+    "n_pages_assigned": 19,
+    "topic_counts": {
+      "0": 1,
+      "2": 6,
+      "4": 4,
+      "11": 1,
+      "36": 1,
+      "59": 5,
+      "81": 1
+    }
+  },
+  {
+    "canonical_id": 577,
+    "n_pages_total": 13,
+    "n_pages_assigned": 8,
+    "topic_counts": {
+      "0": 1,
+      "10": 6,
+      "98": 1
+    }
+  },
+  {
+    "canonical_id": 588,
+    "n_pages_total": 91,
+    "n_pages_assigned": 40,
+    "topic_counts": {
+      "0": 6,
+      "31": 30,
+      "63": 1,
+      "84": 1,
+      "90": 2
+    }
+  },
+  {
+    "canonical_id": 609,
+    "n_pages_total": 16,
+    "n_pages_assigned": 11,
+    "topic_counts": {
+      "0": 2,
+      "88": 9
+    }
+  },
+  {
+    "canonical_id": 624,
+    "n_pages_total": 8,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "90": 6
+    }
+  },
+  {
+    "canonical_id": 631,
+    "n_pages_total": 61,
+    "n_pages_assigned": 45,
+    "topic_counts": {
+      "0": 9,
+      "3": 33,
+      "19": 3
+    }
+  },
+  {
+    "canonical_id": 633,
+    "n_pages_total": 18,
+    "n_pages_assigned": 15,
+    "topic_counts": {
+      "0": 2,
+      "20": 13
+    }
+  },
+  {
+    "canonical_id": 642,
+    "n_pages_total": 21,
+    "n_pages_assigned": 19,
+    "topic_counts": {
+      "0": 1,
+      "18": 18
+    }
+  },
+  {
+    "canonical_id": 647,
+    "n_pages_total": 22,
+    "n_pages_assigned": 15,
+    "topic_counts": {
+      "16": 14,
+      "38": 1
+    }
+  },
+  {
+    "canonical_id": 677,
+    "n_pages_total": 24,
+    "n_pages_assigned": 19,
+    "topic_counts": {
+      "0": 5,
+      "11": 5,
+      "79": 9
+    }
+  },
+  {
+    "canonical_id": 678,
+    "n_pages_total": 58,
+    "n_pages_assigned": 25,
+    "topic_counts": {
+      "0": 2,
+      "25": 19,
+      "30": 2,
+      "54": 1,
+      "115": 1
+    }
+  },
+  {
+    "canonical_id": 682,
+    "n_pages_total": 45,
+    "n_pages_assigned": 21,
+    "topic_counts": {
+      "0": 3,
+      "2": 2,
+      "8": 8,
+      "25": 7,
+      "54": 1
+    }
+  },
+  {
+    "canonical_id": 683,
+    "n_pages_total": 10,
+    "n_pages_assigned": 8,
+    "topic_counts": {
+      "0": 1,
+      "2": 2,
+      "14": 5
+    }
+  },
+  {
+    "canonical_id": 686,
+    "n_pages_total": 25,
+    "n_pages_assigned": 9,
+    "topic_counts": {
+      "0": 3,
+      "11": 2,
+      "14": 1,
+      "80": 3
+    }
+  },
+  {
+    "canonical_id": 688,
+    "n_pages_total": 19,
+    "n_pages_assigned": 9,
+    "topic_counts": {
+      "2": 1,
+      "4": 1,
+      "67": 1,
+      "99": 1,
+      "116": 5
+    }
+  },
+  {
+    "canonical_id": 690,
+    "n_pages_total": 52,
+    "n_pages_assigned": 38,
+    "topic_counts": {
+      "0": 2,
+      "17": 1,
+      "25": 32,
+      "30": 2,
+      "37": 1
+    }
+  },
+  {
+    "canonical_id": 700,
+    "n_pages_total": 24,
+    "n_pages_assigned": 18,
+    "topic_counts": {
+      "0": 3,
+      "3": 14,
+      "111": 1
+    }
+  },
+  {
+    "canonical_id": 706,
+    "n_pages_total": 12,
+    "n_pages_assigned": 9,
+    "topic_counts": {
+      "2": 1,
+      "44": 8
+    }
+  },
+  {
+    "canonical_id": 708,
+    "n_pages_total": 37,
+    "n_pages_assigned": 24,
+    "topic_counts": {
+      "0": 5,
+      "3": 9,
+      "6": 1,
+      "21": 1,
+      "40": 8
+    }
+  },
+  {
+    "canonical_id": 723,
+    "n_pages_total": 12,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "34": 1,
+      "38": 5
+    }
+  },
+  {
+    "canonical_id": 731,
+    "n_pages_total": 21,
+    "n_pages_assigned": 15,
+    "topic_counts": {
+      "0": 1,
+      "5": 14
+    }
+  },
+  {
+    "canonical_id": 732,
+    "n_pages_total": 19,
+    "n_pages_assigned": 12,
+    "topic_counts": {
+      "0": 3,
+      "33": 9
+    }
+  },
+  {
+    "canonical_id": 734,
+    "n_pages_total": 49,
+    "n_pages_assigned": 20,
+    "topic_counts": {
+      "0": 2,
+      "42": 17,
+      "80": 1
+    }
+  },
+  {
+    "canonical_id": 757,
+    "n_pages_total": 39,
+    "n_pages_assigned": 17,
+    "topic_counts": {
+      "0": 4,
+      "2": 1,
+      "14": 1,
+      "104": 11
+    }
+  },
+  {
+    "canonical_id": 770,
+    "n_pages_total": 42,
+    "n_pages_assigned": 25,
+    "topic_counts": {
+      "0": 2,
+      "2": 5,
+      "14": 2,
+      "82": 16
+    }
+  },
+  {
+    "canonical_id": 789,
+    "n_pages_total": 29,
+    "n_pages_assigned": 19,
+    "topic_counts": {
+      "0": 2,
+      "8": 1,
+      "23": 16
+    }
+  },
+  {
+    "canonical_id": 802,
+    "n_pages_total": 43,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 3,
+      "38": 2
+    }
+  },
+  {
+    "canonical_id": 809,
+    "n_pages_total": 27,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "0": 1,
+      "2": 1,
+      "12": 1,
+      "17": 1,
+      "62": 1,
+      "84": 1
+    }
+  },
+  {
+    "canonical_id": 817,
+    "n_pages_total": 19,
+    "n_pages_assigned": 11,
+    "topic_counts": {
+      "0": 1,
+      "49": 10
+    }
+  },
+  {
+    "canonical_id": 832,
+    "n_pages_total": 16,
+    "n_pages_assigned": 14,
+    "topic_counts": {
+      "92": 14
+    }
+  },
+  {
+    "canonical_id": 848,
+    "n_pages_total": 18,
+    "n_pages_assigned": 13,
+    "topic_counts": {
+      "0": 1,
+      "2": 11,
+      "25": 1
+    }
+  },
+  {
+    "canonical_id": 849,
+    "n_pages_total": 18,
+    "n_pages_assigned": 14,
+    "topic_counts": {
+      "0": 2,
+      "11": 1,
+      "12": 11
+    }
+  },
+  {
+    "canonical_id": 850,
+    "n_pages_total": 28,
+    "n_pages_assigned": 14,
+    "topic_counts": {
+      "0": 3,
+      "34": 11
+    }
+  },
+  {
+    "canonical_id": 856,
+    "n_pages_total": 16,
+    "n_pages_assigned": 14,
+    "topic_counts": {
+      "0": 2,
+      "6": 12
+    }
+  },
+  {
+    "canonical_id": 861,
+    "n_pages_total": 26,
+    "n_pages_assigned": 10,
+    "topic_counts": {
+      "6": 1,
+      "57": 1,
+      "99": 8
+    }
+  },
+  {
+    "canonical_id": 885,
+    "n_pages_total": 58,
+    "n_pages_assigned": 13,
+    "topic_counts": {
+      "0": 6,
+      "5": 3,
+      "37": 4
+    }
+  },
+  {
+    "canonical_id": 891,
+    "n_pages_total": 27,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "0": 2,
+      "29": 3,
+      "38": 1
+    }
+  },
+  {
+    "canonical_id": 905,
+    "n_pages_total": 44,
+    "n_pages_assigned": 14,
+    "topic_counts": {
+      "0": 6,
+      "4": 5,
+      "5": 1,
+      "56": 1,
+      "80": 1
+    }
+  },
+  {
+    "canonical_id": 948,
+    "n_pages_total": 32,
+    "n_pages_assigned": 12,
+    "topic_counts": {
+      "0": 3,
+      "2": 1,
+      "54": 1,
+      "56": 1,
+      "82": 3,
+      "91": 3
+    }
+  },
+  {
+    "canonical_id": 964,
+    "n_pages_total": 10,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 1,
+      "12": 4
+    }
+  },
+  {
+    "canonical_id": 970,
+    "n_pages_total": 18,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 2,
+      "2": 2,
+      "14": 1
+    }
+  },
+  {
+    "canonical_id": 975,
+    "n_pages_total": 84,
+    "n_pages_assigned": 14,
+    "topic_counts": {
+      "0": 7,
+      "9": 2,
+      "36": 3,
+      "102": 2
+    }
+  },
+  {
+    "canonical_id": 984,
+    "n_pages_total": 49,
+    "n_pages_assigned": 10,
+    "topic_counts": {
+      "0": 6,
+      "2": 1,
+      "8": 1,
+      "16": 1,
+      "41": 1
+    }
+  },
+  {
+    "canonical_id": 986,
+    "n_pages_total": 21,
+    "n_pages_assigned": 12,
+    "topic_counts": {
+      "0": 3,
+      "78": 9
+    }
+  },
+  {
+    "canonical_id": 1020,
+    "n_pages_total": 14,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 2,
+      "2": 1,
+      "3": 1,
+      "10": 1
+    }
+  },
+  {
+    "canonical_id": 1023,
+    "n_pages_total": 67,
+    "n_pages_assigned": 35,
+    "topic_counts": {
+      "0": 4,
+      "1": 12,
+      "16": 18,
+      "116": 1
+    }
+  },
+  {
+    "canonical_id": 1039,
+    "n_pages_total": 19,
+    "n_pages_assigned": 19,
+    "topic_counts": {
+      "0": 3,
+      "78": 16
+    }
+  },
+  {
+    "canonical_id": 1050,
+    "n_pages_total": 50,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "3": 4,
+      "21": 1
+    }
+  },
+  {
+    "canonical_id": 1055,
+    "n_pages_total": 14,
+    "n_pages_assigned": 8,
+    "topic_counts": {
+      "0": 2,
+      "2": 6
+    }
+  },
+  {
+    "canonical_id": 1061,
+    "n_pages_total": 27,
+    "n_pages_assigned": 18,
+    "topic_counts": {
+      "0": 3,
+      "3": 1,
+      "7": 1,
+      "21": 2,
+      "80": 11
+    }
+  },
+  {
+    "canonical_id": 1075,
+    "n_pages_total": 22,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "2": 5
+    }
+  },
+  {
+    "canonical_id": 1085,
+    "n_pages_total": 63,
+    "n_pages_assigned": 30,
+    "topic_counts": {
+      "0": 2,
+      "16": 2,
+      "17": 1,
+      "21": 1,
+      "25": 18,
+      "30": 1,
+      "39": 5
+    }
+  },
+  {
+    "canonical_id": 1124,
+    "n_pages_total": 25,
+    "n_pages_assigned": 11,
+    "topic_counts": {
+      "0": 3,
+      "5": 1,
+      "6": 1,
+      "17": 1,
+      "25": 3,
+      "54": 2
+    }
+  },
+  {
+    "canonical_id": 1132,
+    "n_pages_total": 13,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "0": 1,
+      "2": 4,
+      "16": 1
+    }
+  },
+  {
+    "canonical_id": 1149,
+    "n_pages_total": 44,
+    "n_pages_assigned": 44,
+    "topic_counts": {
+      "0": 7,
+      "23": 36,
+      "113": 1
+    }
+  },
+  {
+    "canonical_id": 1152,
+    "n_pages_total": 20,
+    "n_pages_assigned": 11,
+    "topic_counts": {
+      "89": 2,
+      "103": 9
+    }
+  },
+  {
+    "canonical_id": 1181,
+    "n_pages_total": 34,
+    "n_pages_assigned": 10,
+    "topic_counts": {
+      "14": 6,
+      "72": 3,
+      "110": 1
+    }
+  },
+  {
+    "canonical_id": 1189,
+    "n_pages_total": 54,
+    "n_pages_assigned": 39,
+    "topic_counts": {
+      "0": 4,
+      "3": 5,
+      "12": 21,
+      "67": 2,
+      "68": 7
+    }
+  },
+  {
+    "canonical_id": 1207,
+    "n_pages_total": 93,
+    "n_pages_assigned": 9,
+    "topic_counts": {
+      "0": 6,
+      "59": 1,
+      "117": 2
+    }
+  },
+  {
+    "canonical_id": 1221,
+    "n_pages_total": 40,
+    "n_pages_assigned": 31,
+    "topic_counts": {
+      "74": 1,
+      "98": 30
+    }
+  },
+  {
+    "canonical_id": 1223,
+    "n_pages_total": 24,
+    "n_pages_assigned": 23,
+    "topic_counts": {
+      "0": 2,
+      "72": 21
+    }
+  },
+  {
+    "canonical_id": 1231,
+    "n_pages_total": 21,
+    "n_pages_assigned": 21,
+    "topic_counts": {
+      "0": 1,
+      "56": 20
+    }
+  },
+  {
+    "canonical_id": 1276,
+    "n_pages_total": 33,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "2": 2,
+      "29": 1,
+      "36": 3
+    }
+  },
+  {
+    "canonical_id": 1307,
+    "n_pages_total": 23,
+    "n_pages_assigned": 14,
+    "topic_counts": {
+      "0": 2,
+      "7": 6,
+      "16": 1,
+      "51": 4,
+      "116": 1
+    }
+  },
+  {
+    "canonical_id": 1308,
+    "n_pages_total": 36,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "0": 2,
+      "8": 2,
+      "115": 2
+    }
+  },
+  {
+    "canonical_id": 1312,
+    "n_pages_total": 65,
+    "n_pages_assigned": 25,
+    "topic_counts": {
+      "6": 1,
+      "7": 2,
+      "17": 22
+    }
+  },
+  {
+    "canonical_id": 1319,
+    "n_pages_total": 22,
+    "n_pages_assigned": 16,
+    "topic_counts": {
+      "0": 2,
+      "73": 14
+    }
+  },
+  {
+    "canonical_id": 1339,
+    "n_pages_total": 13,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "0": 6
+    }
+  },
+  {
+    "canonical_id": 1352,
+    "n_pages_total": 24,
+    "n_pages_assigned": 14,
+    "topic_counts": {
+      "0": 2,
+      "1": 1,
+      "9": 7,
+      "58": 4
+    }
+  },
+  {
+    "canonical_id": 1356,
+    "n_pages_total": 95,
+    "n_pages_assigned": 22,
+    "topic_counts": {
+      "0": 8,
+      "7": 1,
+      "11": 3,
+      "14": 2,
+      "31": 1,
+      "46": 5,
+      "79": 1,
+      "104": 1
+    }
+  },
+  {
+    "canonical_id": 1357,
+    "n_pages_total": 20,
+    "n_pages_assigned": 18,
+    "topic_counts": {
+      "26": 18
+    }
+  },
+  {
+    "canonical_id": 1376,
+    "n_pages_total": 20,
+    "n_pages_assigned": 8,
+    "topic_counts": {
+      "0": 2,
+      "66": 1,
+      "102": 5
+    }
+  },
+  {
+    "canonical_id": 1377,
+    "n_pages_total": 48,
+    "n_pages_assigned": 23,
+    "topic_counts": {
+      "0": 3,
+      "54": 5,
+      "70": 13,
+      "102": 2
+    }
+  },
+  {
+    "canonical_id": 1379,
+    "n_pages_total": 48,
+    "n_pages_assigned": 7,
+    "topic_counts": {
+      "0": 4,
+      "27": 1,
+      "83": 1,
+      "119": 1
+    }
+  },
+  {
+    "canonical_id": 1397,
+    "n_pages_total": 57,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "0": 3,
+      "6": 1,
+      "25": 2
+    }
+  },
+  {
+    "canonical_id": 1416,
+    "n_pages_total": 38,
+    "n_pages_assigned": 37,
+    "topic_counts": {
+      "0": 2,
+      "1": 29,
+      "10": 6
+    }
+  },
+  {
+    "canonical_id": 1439,
+    "n_pages_total": 32,
+    "n_pages_assigned": 22,
+    "topic_counts": {
+      "2": 9,
+      "74": 1,
+      "99": 1,
+      "116": 11
+    }
+  },
+  {
+    "canonical_id": 1442,
+    "n_pages_total": 60,
+    "n_pages_assigned": 18,
+    "topic_counts": {
+      "0": 5,
+      "7": 2,
+      "12": 3,
+      "83": 5,
+      "95": 1,
+      "96": 2
+    }
+  },
+  {
+    "canonical_id": 1455,
+    "n_pages_total": 27,
+    "n_pages_assigned": 25,
+    "topic_counts": {
+      "0": 1,
+      "32": 1,
+      "120": 23
+    }
+  },
+  {
+    "canonical_id": 1458,
+    "n_pages_total": 22,
+    "n_pages_assigned": 17,
+    "topic_counts": {
+      "0": 2,
+      "10": 15
+    }
+  },
+  {
+    "canonical_id": 1478,
+    "n_pages_total": 15,
+    "n_pages_assigned": 7,
+    "topic_counts": {
+      "3": 5,
+      "7": 1,
+      "10": 1
+    }
+  },
+  {
+    "canonical_id": 1511,
+    "n_pages_total": 70,
+    "n_pages_assigned": 35,
+    "topic_counts": {
+      "0": 6,
+      "1": 1,
+      "2": 5,
+      "4": 1,
+      "25": 7,
+      "39": 13,
+      "54": 1,
+      "71": 1
+    }
+  },
+  {
+    "canonical_id": 1526,
+    "n_pages_total": 16,
+    "n_pages_assigned": 10,
+    "topic_counts": {
+      "0": 1,
+      "14": 8,
+      "36": 1
+    }
+  },
+  {
+    "canonical_id": 1532,
+    "n_pages_total": 28,
+    "n_pages_assigned": 9,
+    "topic_counts": {
+      "0": 3,
+      "13": 1,
+      "70": 1,
+      "76": 4
+    }
+  },
+  {
+    "canonical_id": 1534,
+    "n_pages_total": 34,
+    "n_pages_assigned": 11,
+    "topic_counts": {
+      "0": 4,
+      "6": 1,
+      "49": 6
+    }
+  },
+  {
+    "canonical_id": 1541,
+    "n_pages_total": 16,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "12": 5,
+      "14": 1
+    }
+  },
+  {
+    "canonical_id": 1542,
+    "n_pages_total": 19,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "0": 2,
+      "95": 2,
+      "110": 1,
+      "116": 1
+    }
+  },
+  {
+    "canonical_id": 1583,
+    "n_pages_total": 39,
+    "n_pages_assigned": 17,
+    "topic_counts": {
+      "0": 3,
+      "2": 3,
+      "4": 6,
+      "11": 3,
+      "40": 1,
+      "61": 1
+    }
+  },
+  {
+    "canonical_id": 1644,
+    "n_pages_total": 15,
+    "n_pages_assigned": 7,
+    "topic_counts": {
+      "0": 2,
+      "7": 4,
+      "96": 1
+    }
+  },
+  {
+    "canonical_id": 1647,
+    "n_pages_total": 25,
+    "n_pages_assigned": 19,
+    "topic_counts": {
+      "0": 3,
+      "5": 10,
+      "13": 6
+    }
+  },
+  {
+    "canonical_id": 1670,
+    "n_pages_total": 25,
+    "n_pages_assigned": 14,
+    "topic_counts": {
+      "62": 14
+    }
+  },
+  {
+    "canonical_id": 1681,
+    "n_pages_total": 19,
+    "n_pages_assigned": 19,
+    "topic_counts": {
+      "4": 1,
+      "87": 18
+    }
+  },
+  {
+    "canonical_id": 1724,
+    "n_pages_total": 18,
+    "n_pages_assigned": 16,
+    "topic_counts": {
+      "0": 2,
+      "60": 1,
+      "69": 13
+    }
+  },
+  {
+    "canonical_id": 1728,
+    "n_pages_total": 42,
+    "n_pages_assigned": 18,
+    "topic_counts": {
+      "0": 6,
+      "55": 2,
+      "107": 1,
+      "110": 8,
+      "116": 1
+    }
+  },
+  {
+    "canonical_id": 1743,
+    "n_pages_total": 14,
+    "n_pages_assigned": 12,
+    "topic_counts": {
+      "0": 1,
+      "1": 11
+    }
+  },
+  {
+    "canonical_id": 1749,
+    "n_pages_total": 15,
+    "n_pages_assigned": 11,
+    "topic_counts": {
+      "14": 11
+    }
+  },
+  {
+    "canonical_id": 1760,
+    "n_pages_total": 54,
+    "n_pages_assigned": 39,
+    "topic_counts": {
+      "0": 5,
+      "19": 22,
+      "62": 12
+    }
+  },
+  {
+    "canonical_id": 1761,
+    "n_pages_total": 61,
+    "n_pages_assigned": 39,
+    "topic_counts": {
+      "0": 4,
+      "3": 1,
+      "4": 26,
+      "7": 2,
+      "21": 6
+    }
+  },
+  {
+    "canonical_id": 1782,
+    "n_pages_total": 14,
+    "n_pages_assigned": 10,
+    "topic_counts": {
+      "43": 1,
+      "107": 9
+    }
+  },
+  {
+    "canonical_id": 1787,
+    "n_pages_total": 7,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 1,
+      "20": 4
+    }
+  },
+  {
+    "canonical_id": 1788,
+    "n_pages_total": 29,
+    "n_pages_assigned": 22,
+    "topic_counts": {
+      "0": 3,
+      "5": 17,
+      "11": 2
+    }
+  },
+  {
+    "canonical_id": 1802,
+    "n_pages_total": 27,
+    "n_pages_assigned": 27,
+    "topic_counts": {
+      "0": 1,
+      "1": 26
+    }
+  },
+  {
+    "canonical_id": 1819,
+    "n_pages_total": 26,
+    "n_pages_assigned": 10,
+    "topic_counts": {
+      "0": 2,
+      "2": 1,
+      "5": 2,
+      "92": 5
+    }
+  },
+  {
+    "canonical_id": 1834,
+    "n_pages_total": 30,
+    "n_pages_assigned": 21,
+    "topic_counts": {
+      "0": 5,
+      "2": 1,
+      "4": 11,
+      "7": 3,
+      "87": 1
+    }
+  },
+  {
+    "canonical_id": 1842,
+    "n_pages_total": 51,
+    "n_pages_assigned": 29,
+    "topic_counts": {
+      "0": 2,
+      "1": 1,
+      "2": 4,
+      "33": 2,
+      "39": 13,
+      "54": 5,
+      "102": 2
+    }
+  },
+  {
+    "canonical_id": 1871,
+    "n_pages_total": 23,
+    "n_pages_assigned": 9,
+    "topic_counts": {
+      "0": 1,
+      "4": 1,
+      "34": 6,
+      "38": 1
+    }
+  },
+  {
+    "canonical_id": 1875,
+    "n_pages_total": 24,
+    "n_pages_assigned": 23,
+    "topic_counts": {
+      "0": 1,
+      "56": 22
+    }
+  },
+  {
+    "canonical_id": 1881,
+    "n_pages_total": 33,
+    "n_pages_assigned": 30,
+    "topic_counts": {
+      "0": 3,
+      "54": 1,
+      "66": 26
+    }
+  },
+  {
+    "canonical_id": 1890,
+    "n_pages_total": 26,
+    "n_pages_assigned": 9,
+    "topic_counts": {
+      "17": 1,
+      "34": 3,
+      "38": 3,
+      "75": 2
+    }
+  },
+  {
+    "canonical_id": 1891,
+    "n_pages_total": 13,
+    "n_pages_assigned": 7,
+    "topic_counts": {
+      "0": 1,
+      "14": 6
+    }
+  },
+  {
+    "canonical_id": 1914,
+    "n_pages_total": 32,
+    "n_pages_assigned": 15,
+    "topic_counts": {
+      "57": 15
+    }
+  },
+  {
+    "canonical_id": 1925,
+    "n_pages_total": 16,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "0": 1,
+      "23": 1,
+      "25": 1,
+      "27": 1,
+      "52": 2
+    }
+  },
+  {
+    "canonical_id": 1932,
+    "n_pages_total": 17,
+    "n_pages_assigned": 17,
+    "topic_counts": {
+      "0": 2,
+      "9": 14,
+      "47": 1
+    }
+  },
+  {
+    "canonical_id": 1974,
+    "n_pages_total": 20,
+    "n_pages_assigned": 10,
+    "topic_counts": {
+      "25": 1,
+      "49": 9
+    }
+  },
+  {
+    "canonical_id": 1975,
+    "n_pages_total": 20,
+    "n_pages_assigned": 20,
+    "topic_counts": {
+      "64": 20
+    }
+  },
+  {
+    "canonical_id": 2022,
+    "n_pages_total": 22,
+    "n_pages_assigned": 16,
+    "topic_counts": {
+      "0": 2,
+      "5": 1,
+      "30": 13
+    }
+  },
+  {
+    "canonical_id": 2031,
+    "n_pages_total": 44,
+    "n_pages_assigned": 12,
+    "topic_counts": {
+      "0": 1,
+      "12": 4,
+      "44": 1,
+      "62": 1,
+      "74": 5
+    }
+  },
+  {
+    "canonical_id": 2035,
+    "n_pages_total": 20,
+    "n_pages_assigned": 16,
+    "topic_counts": {
+      "0": 2,
+      "31": 14
+    }
+  },
+  {
+    "canonical_id": 2040,
+    "n_pages_total": 37,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 4,
+      "48": 1
+    }
+  },
+  {
+    "canonical_id": 2061,
+    "n_pages_total": 16,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "0": 3,
+      "7": 2,
+      "90": 1
+    }
+  },
+  {
+    "canonical_id": 2062,
+    "n_pages_total": 12,
+    "n_pages_assigned": 8,
+    "topic_counts": {
+      "57": 8
+    }
+  },
+  {
+    "canonical_id": 2066,
+    "n_pages_total": 17,
+    "n_pages_assigned": 9,
+    "topic_counts": {
+      "4": 9
+    }
+  },
+  {
+    "canonical_id": 2083,
+    "n_pages_total": 45,
+    "n_pages_assigned": 12,
+    "topic_counts": {
+      "9": 4,
+      "12": 1,
+      "31": 3,
+      "49": 1,
+      "59": 1,
+      "63": 1,
+      "118": 1
+    }
+  },
+  {
+    "canonical_id": 2109,
+    "n_pages_total": 47,
+    "n_pages_assigned": 16,
+    "topic_counts": {
+      "0": 2,
+      "4": 4,
+      "12": 10
+    }
+  },
+  {
+    "canonical_id": 2110,
+    "n_pages_total": 17,
+    "n_pages_assigned": 9,
+    "topic_counts": {
+      "0": 2,
+      "15": 1,
+      "24": 5,
+      "75": 1
+    }
+  },
+  {
+    "canonical_id": 2140,
+    "n_pages_total": 30,
+    "n_pages_assigned": 7,
+    "topic_counts": {
+      "0": 1,
+      "2": 1,
+      "60": 5
+    }
+  },
+  {
+    "canonical_id": 2160,
+    "n_pages_total": 23,
+    "n_pages_assigned": 11,
+    "topic_counts": {
+      "0": 2,
+      "1": 2,
+      "37": 6,
+      "76": 1
+    }
+  },
+  {
+    "canonical_id": 2171,
+    "n_pages_total": 55,
+    "n_pages_assigned": 10,
+    "topic_counts": {
+      "0": 5,
+      "3": 1,
+      "7": 1,
+      "11": 1,
+      "14": 1,
+      "38": 1
+    }
+  },
+  {
+    "canonical_id": 2176,
+    "n_pages_total": 20,
+    "n_pages_assigned": 18,
+    "topic_counts": {
+      "0": 2,
+      "5": 3,
+      "35": 13
+    }
+  },
+  {
+    "canonical_id": 2194,
+    "n_pages_total": 26,
+    "n_pages_assigned": 24,
+    "topic_counts": {
+      "101": 24
+    }
+  },
+  {
+    "canonical_id": 2214,
+    "n_pages_total": 50,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "6": 3,
+      "38": 2
+    }
+  },
+  {
+    "canonical_id": 2220,
+    "n_pages_total": 29,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 2,
+      "20": 2,
+      "76": 1
+    }
+  },
+  {
+    "canonical_id": 2236,
+    "n_pages_total": 9,
+    "n_pages_assigned": 7,
+    "topic_counts": {
+      "43": 1,
+      "90": 6
+    }
+  },
+  {
+    "canonical_id": 2257,
+    "n_pages_total": 16,
+    "n_pages_assigned": 16,
+    "topic_counts": {
+      "0": 2,
+      "21": 14
+    }
+  },
+  {
+    "canonical_id": 2291,
+    "n_pages_total": 35,
+    "n_pages_assigned": 30,
+    "topic_counts": {
+      "0": 3,
+      "3": 4,
+      "6": 3,
+      "10": 1,
+      "21": 19
+    }
+  },
+  {
+    "canonical_id": 2295,
+    "n_pages_total": 63,
+    "n_pages_assigned": 25,
+    "topic_counts": {
+      "0": 7,
+      "4": 1,
+      "7": 1,
+      "9": 1,
+      "27": 1,
+      "61": 14
+    }
+  },
+  {
+    "canonical_id": 2302,
+    "n_pages_total": 38,
+    "n_pages_assigned": 13,
+    "topic_counts": {
+      "0": 1,
+      "2": 2,
+      "10": 1,
+      "11": 1,
+      "12": 1,
+      "29": 3,
+      "51": 1,
+      "67": 1,
+      "84": 2
+    }
+  },
+  {
+    "canonical_id": 2312,
+    "n_pages_total": 15,
+    "n_pages_assigned": 10,
+    "topic_counts": {
+      "0": 3,
+      "6": 6,
+      "77": 1
+    }
+  },
+  {
+    "canonical_id": 2367,
+    "n_pages_total": 13,
+    "n_pages_assigned": 9,
+    "topic_counts": {
+      "75": 9
+    }
+  },
+  {
+    "canonical_id": 2405,
+    "n_pages_total": 25,
+    "n_pages_assigned": 16,
+    "topic_counts": {
+      "6": 15,
+      "34": 1
+    }
+  },
+  {
+    "canonical_id": 2408,
+    "n_pages_total": 82,
+    "n_pages_assigned": 42,
+    "topic_counts": {
+      "0": 1,
+      "2": 5,
+      "7": 1,
+      "36": 1,
+      "42": 12,
+      "46": 22
+    }
+  },
+  {
+    "canonical_id": 2410,
+    "n_pages_total": 16,
+    "n_pages_assigned": 15,
+    "topic_counts": {
+      "0": 2,
+      "1": 13
+    }
+  },
+  {
+    "canonical_id": 2423,
+    "n_pages_total": 36,
+    "n_pages_assigned": 23,
+    "topic_counts": {
+      "0": 7,
+      "16": 1,
+      "85": 15
+    }
+  },
+  {
+    "canonical_id": 2426,
+    "n_pages_total": 49,
+    "n_pages_assigned": 21,
+    "topic_counts": {
+      "31": 1,
+      "110": 20
+    }
+  },
+  {
+    "canonical_id": 2427,
+    "n_pages_total": 19,
+    "n_pages_assigned": 18,
+    "topic_counts": {
+      "6": 1,
+      "89": 1,
+      "101": 16
+    }
+  },
+  {
+    "canonical_id": 2464,
+    "n_pages_total": 29,
+    "n_pages_assigned": 23,
+    "topic_counts": {
+      "2": 1,
+      "8": 20,
+      "12": 2
+    }
+  },
+  {
+    "canonical_id": 2479,
+    "n_pages_total": 11,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "4": 1,
+      "40": 4
+    }
+  },
+  {
+    "canonical_id": 2504,
+    "n_pages_total": 17,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 2,
+      "11": 2,
+      "52": 1
+    }
+  },
+  {
+    "canonical_id": 2551,
+    "n_pages_total": 35,
+    "n_pages_assigned": 20,
+    "topic_counts": {
+      "0": 2,
+      "2": 18
+    }
+  },
+  {
+    "canonical_id": 2558,
+    "n_pages_total": 8,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 1,
+      "18": 4
+    }
+  },
+  {
+    "canonical_id": 2567,
+    "n_pages_total": 31,
+    "n_pages_assigned": 19,
+    "topic_counts": {
+      "16": 19
+    }
+  },
+  {
+    "canonical_id": 2577,
+    "n_pages_total": 35,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "0": 4,
+      "16": 1,
+      "90": 1
+    }
+  },
+  {
+    "canonical_id": 2583,
+    "n_pages_total": 17,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "2": 1,
+      "11": 2,
+      "25": 2
+    }
+  },
+  {
+    "canonical_id": 2584,
+    "n_pages_total": 43,
+    "n_pages_assigned": 14,
+    "topic_counts": {
+      "0": 3,
+      "7": 1,
+      "11": 1,
+      "25": 1,
+      "37": 1,
+      "70": 7
+    }
+  },
+  {
+    "canonical_id": 2586,
+    "n_pages_total": 14,
+    "n_pages_assigned": 10,
+    "topic_counts": {
+      "0": 1,
+      "4": 9
+    }
+  },
+  {
+    "canonical_id": 2597,
+    "n_pages_total": 49,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 4,
+      "72": 1
+    }
+  },
+  {
+    "canonical_id": 2610,
+    "n_pages_total": 32,
+    "n_pages_assigned": 30,
+    "topic_counts": {
+      "0": 6,
+      "91": 24
+    }
+  },
+  {
+    "canonical_id": 2645,
+    "n_pages_total": 63,
+    "n_pages_assigned": 8,
+    "topic_counts": {
+      "0": 3,
+      "1": 1,
+      "25": 3,
+      "45": 1
+    }
+  },
+  {
+    "canonical_id": 2664,
+    "n_pages_total": 54,
+    "n_pages_assigned": 38,
+    "topic_counts": {
+      "0": 5,
+      "9": 1,
+      "28": 32
+    }
+  },
+  {
+    "canonical_id": 2690,
+    "n_pages_total": 60,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "0": 3,
+      "5": 1,
+      "26": 2
+    }
+  },
+  {
+    "canonical_id": 2753,
+    "n_pages_total": 11,
+    "n_pages_assigned": 8,
+    "topic_counts": {
+      "6": 8
+    }
+  },
+  {
+    "canonical_id": 2767,
+    "n_pages_total": 28,
+    "n_pages_assigned": 23,
+    "topic_counts": {
+      "0": 3,
+      "2": 1,
+      "5": 16,
+      "19": 1,
+      "30": 2
+    }
+  },
+  {
+    "canonical_id": 2768,
+    "n_pages_total": 23,
+    "n_pages_assigned": 17,
+    "topic_counts": {
+      "0": 2,
+      "2": 1,
+      "26": 1,
+      "95": 13
+    }
+  },
+  {
+    "canonical_id": 2804,
+    "n_pages_total": 14,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "0": 1,
+      "3": 1,
+      "14": 2,
+      "36": 2
+    }
+  },
+  {
+    "canonical_id": 2825,
+    "n_pages_total": 26,
+    "n_pages_assigned": 23,
+    "topic_counts": {
+      "0": 3,
+      "10": 20
+    }
+  },
+  {
+    "canonical_id": 2826,
+    "n_pages_total": 50,
+    "n_pages_assigned": 21,
+    "topic_counts": {
+      "0": 2,
+      "14": 1,
+      "25": 9,
+      "65": 9
+    }
+  },
+  {
+    "canonical_id": 2827,
+    "n_pages_total": 29,
+    "n_pages_assigned": 7,
+    "topic_counts": {
+      "0": 3,
+      "25": 3,
+      "48": 1
+    }
+  },
+  {
+    "canonical_id": 2833,
+    "n_pages_total": 29,
+    "n_pages_assigned": 14,
+    "topic_counts": {
+      "0": 1,
+      "79": 13
+    }
+  },
+  {
+    "canonical_id": 2834,
+    "n_pages_total": 25,
+    "n_pages_assigned": 20,
+    "topic_counts": {
+      "36": 20
+    }
+  },
+  {
+    "canonical_id": 2835,
+    "n_pages_total": 46,
+    "n_pages_assigned": 40,
+    "topic_counts": {
+      "0": 5,
+      "10": 1,
+      "35": 18,
+      "104": 16
+    }
+  },
+  {
+    "canonical_id": 2880,
+    "n_pages_total": 22,
+    "n_pages_assigned": 13,
+    "topic_counts": {
+      "6": 3,
+      "40": 1,
+      "87": 9
+    }
+  },
+  {
+    "canonical_id": 2890,
+    "n_pages_total": 31,
+    "n_pages_assigned": 8,
+    "topic_counts": {
+      "0": 4,
+      "7": 4
+    }
+  },
+  {
+    "canonical_id": 2902,
+    "n_pages_total": 16,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "0": 1,
+      "28": 2,
+      "45": 2,
+      "76": 1
+    }
+  },
+  {
+    "canonical_id": 2915,
+    "n_pages_total": 99,
+    "n_pages_assigned": 35,
+    "topic_counts": {
+      "0": 16,
+      "3": 1,
+      "53": 18
+    }
+  },
+  {
+    "canonical_id": 2938,
+    "n_pages_total": 22,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "34": 6
+    }
+  },
+  {
+    "canonical_id": 2958,
+    "n_pages_total": 17,
+    "n_pages_assigned": 14,
+    "topic_counts": {
+      "28": 13,
+      "106": 1
+    }
+  },
+  {
+    "canonical_id": 2968,
+    "n_pages_total": 65,
+    "n_pages_assigned": 44,
+    "topic_counts": {
+      "0": 6,
+      "8": 18,
+      "16": 1,
+      "18": 7,
+      "38": 12
+    }
+  },
+  {
+    "canonical_id": 2983,
+    "n_pages_total": 17,
+    "n_pages_assigned": 13,
+    "topic_counts": {
+      "0": 1,
+      "4": 1,
+      "10": 1,
+      "16": 10
+    }
+  },
+  {
+    "canonical_id": 2989,
+    "n_pages_total": 22,
+    "n_pages_assigned": 22,
+    "topic_counts": {
+      "0": 4,
+      "10": 18
+    }
+  },
+  {
+    "canonical_id": 3007,
+    "n_pages_total": 25,
+    "n_pages_assigned": 19,
+    "topic_counts": {
+      "0": 4,
+      "8": 15
+    }
+  },
+  {
+    "canonical_id": 3052,
+    "n_pages_total": 30,
+    "n_pages_assigned": 26,
+    "topic_counts": {
+      "0": 1,
+      "81": 25
+    }
+  },
+  {
+    "canonical_id": 3103,
+    "n_pages_total": 49,
+    "n_pages_assigned": 26,
+    "topic_counts": {
+      "0": 3,
+      "1": 1,
+      "2": 4,
+      "25": 4,
+      "39": 13,
+      "82": 1
+    }
+  },
+  {
+    "canonical_id": 3110,
+    "n_pages_total": 28,
+    "n_pages_assigned": 19,
+    "topic_counts": {
+      "0": 3,
+      "12": 16
+    }
+  },
+  {
+    "canonical_id": 3166,
+    "n_pages_total": 24,
+    "n_pages_assigned": 20,
+    "topic_counts": {
+      "0": 3,
+      "6": 1,
+      "13": 16
+    }
+  },
+  {
+    "canonical_id": 3179,
+    "n_pages_total": 21,
+    "n_pages_assigned": 7,
+    "topic_counts": {
+      "0": 2,
+      "3": 5
+    }
+  },
+  {
+    "canonical_id": 3192,
+    "n_pages_total": 25,
+    "n_pages_assigned": 19,
+    "topic_counts": {
+      "0": 3,
+      "102": 16
+    }
+  },
+  {
+    "canonical_id": 3209,
+    "n_pages_total": 17,
+    "n_pages_assigned": 16,
+    "topic_counts": {
+      "0": 2,
+      "5": 14
+    }
+  },
+  {
+    "canonical_id": 3218,
+    "n_pages_total": 66,
+    "n_pages_assigned": 17,
+    "topic_counts": {
+      "0": 5,
+      "11": 8,
+      "15": 1,
+      "38": 1,
+      "84": 1,
+      "89": 1
+    }
+  },
+  {
+    "canonical_id": 3232,
+    "n_pages_total": 19,
+    "n_pages_assigned": 19,
+    "topic_counts": {
+      "4": 19
+    }
+  },
+  {
+    "canonical_id": 3239,
+    "n_pages_total": 41,
+    "n_pages_assigned": 38,
+    "topic_counts": {
+      "19": 38
+    }
+  },
+  {
+    "canonical_id": 3305,
+    "n_pages_total": 31,
+    "n_pages_assigned": 26,
+    "topic_counts": {
+      "0": 3,
+      "9": 15,
+      "59": 6,
+      "67": 2
+    }
+  },
+  {
+    "canonical_id": 3310,
+    "n_pages_total": 14,
+    "n_pages_assigned": 8,
+    "topic_counts": {
+      "0": 1,
+      "1": 4,
+      "45": 3
+    }
+  },
+  {
+    "canonical_id": 3318,
+    "n_pages_total": 20,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "0": 3,
+      "5": 1,
+      "30": 2
+    }
+  },
+  {
+    "canonical_id": 3339,
+    "n_pages_total": 21,
+    "n_pages_assigned": 18,
+    "topic_counts": {
+      "0": 1,
+      "50": 17
+    }
+  },
+  {
+    "canonical_id": 3372,
+    "n_pages_total": 16,
+    "n_pages_assigned": 15,
+    "topic_counts": {
+      "0": 4,
+      "100": 11
+    }
+  },
+  {
+    "canonical_id": 3381,
+    "n_pages_total": 37,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 3,
+      "2": 1,
+      "67": 1
+    }
+  },
+  {
+    "canonical_id": 3392,
+    "n_pages_total": 91,
+    "n_pages_assigned": 52,
+    "topic_counts": {
+      "0": 8,
+      "2": 12,
+      "5": 27,
+      "6": 1,
+      "54": 2,
+      "82": 2
+    }
+  },
+  {
+    "canonical_id": 3417,
+    "n_pages_total": 39,
+    "n_pages_assigned": 32,
+    "topic_counts": {
+      "0": 3,
+      "14": 2,
+      "88": 27
+    }
+  },
+  {
+    "canonical_id": 3471,
+    "n_pages_total": 11,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 3,
+      "13": 1,
+      "113": 1
+    }
+  },
+  {
+    "canonical_id": 3499,
+    "n_pages_total": 12,
+    "n_pages_assigned": 12,
+    "topic_counts": {
+      "0": 2,
+      "21": 10
+    }
+  },
+  {
+    "canonical_id": 3516,
+    "n_pages_total": 42,
+    "n_pages_assigned": 36,
+    "topic_counts": {
+      "0": 4,
+      "2": 1,
+      "5": 31
+    }
+  },
+  {
+    "canonical_id": 3539,
+    "n_pages_total": 22,
+    "n_pages_assigned": 9,
+    "topic_counts": {
+      "0": 4,
+      "10": 5
+    }
+  },
+  {
+    "canonical_id": 3544,
+    "n_pages_total": 26,
+    "n_pages_assigned": 21,
+    "topic_counts": {
+      "0": 3,
+      "25": 1,
+      "52": 14,
+      "54": 3
+    }
+  },
+  {
+    "canonical_id": 3545,
+    "n_pages_total": 195,
+    "n_pages_assigned": 76,
+    "topic_counts": {
+      "0": 12,
+      "2": 7,
+      "5": 1,
+      "8": 17,
+      "12": 2,
+      "14": 25,
+      "15": 4,
+      "25": 1,
+      "36": 5,
+      "62": 2
+    }
+  },
+  {
+    "canonical_id": 3547,
+    "n_pages_total": 18,
+    "n_pages_assigned": 17,
+    "topic_counts": {
+      "0": 1,
+      "17": 16
+    }
+  },
+  {
+    "canonical_id": 3558,
+    "n_pages_total": 15,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "0": 1,
+      "76": 5
+    }
+  },
+  {
+    "canonical_id": 3566,
+    "n_pages_total": 23,
+    "n_pages_assigned": 17,
+    "topic_counts": {
+      "0": 1,
+      "12": 2,
+      "15": 14
+    }
+  },
+  {
+    "canonical_id": 3582,
+    "n_pages_total": 32,
+    "n_pages_assigned": 7,
+    "topic_counts": {
+      "0": 4,
+      "54": 2,
+      "81": 1
+    }
+  },
+  {
+    "canonical_id": 3589,
+    "n_pages_total": 37,
+    "n_pages_assigned": 10,
+    "topic_counts": {
+      "0": 1,
+      "15": 9
+    }
+  },
+  {
+    "canonical_id": 3602,
+    "n_pages_total": 36,
+    "n_pages_assigned": 22,
+    "topic_counts": {
+      "11": 1,
+      "12": 13,
+      "40": 5,
+      "75": 3
+    }
+  },
+  {
+    "canonical_id": 3604,
+    "n_pages_total": 9,
+    "n_pages_assigned": 7,
+    "topic_counts": {
+      "6": 1,
+      "21": 6
+    }
+  },
+  {
+    "canonical_id": 3618,
+    "n_pages_total": 20,
+    "n_pages_assigned": 18,
+    "topic_counts": {
+      "108": 18
+    }
+  },
+  {
+    "canonical_id": 3668,
+    "n_pages_total": 22,
+    "n_pages_assigned": 21,
+    "topic_counts": {
+      "0": 4,
+      "75": 17
+    }
+  },
+  {
+    "canonical_id": 3675,
+    "n_pages_total": 15,
+    "n_pages_assigned": 8,
+    "topic_counts": {
+      "0": 2,
+      "60": 6
+    }
+  },
+  {
+    "canonical_id": 3693,
+    "n_pages_total": 23,
+    "n_pages_assigned": 18,
+    "topic_counts": {
+      "0": 3,
+      "29": 15
+    }
+  },
+  {
+    "canonical_id": 3707,
+    "n_pages_total": 21,
+    "n_pages_assigned": 10,
+    "topic_counts": {
+      "0": 3,
+      "25": 1,
+      "33": 5,
+      "39": 1
+    }
+  },
+  {
+    "canonical_id": 3734,
+    "n_pages_total": 27,
+    "n_pages_assigned": 22,
+    "topic_counts": {
+      "0": 3,
+      "8": 19
+    }
+  },
+  {
+    "canonical_id": 3738,
+    "n_pages_total": 13,
+    "n_pages_assigned": 11,
+    "topic_counts": {
+      "0": 2,
+      "8": 9
+    }
+  },
+  {
+    "canonical_id": 3753,
+    "n_pages_total": 15,
+    "n_pages_assigned": 9,
+    "topic_counts": {
+      "46": 2,
+      "110": 7
+    }
+  },
+  {
+    "canonical_id": 3762,
+    "n_pages_total": 48,
+    "n_pages_assigned": 22,
+    "topic_counts": {
+      "2": 5,
+      "9": 3,
+      "14": 14
+    }
+  },
+  {
+    "canonical_id": 3800,
+    "n_pages_total": 30,
+    "n_pages_assigned": 8,
+    "topic_counts": {
+      "8": 6,
+      "18": 2
+    }
+  },
+  {
+    "canonical_id": 3805,
+    "n_pages_total": 16,
+    "n_pages_assigned": 16,
+    "topic_counts": {
+      "0": 2,
+      "28": 14
+    }
+  },
+  {
+    "canonical_id": 3806,
+    "n_pages_total": 30,
+    "n_pages_assigned": 25,
+    "topic_counts": {
+      "0": 5,
+      "106": 20
+    }
+  },
+  {
+    "canonical_id": 3863,
+    "n_pages_total": 24,
+    "n_pages_assigned": 22,
+    "topic_counts": {
+      "0": 2,
+      "61": 20
+    }
+  },
+  {
+    "canonical_id": 3887,
+    "n_pages_total": 38,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "0": 5,
+      "2": 1
+    }
+  },
+  {
+    "canonical_id": 3893,
+    "n_pages_total": 20,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "0": 1,
+      "74": 5
+    }
+  },
+  {
+    "canonical_id": 3902,
+    "n_pages_total": 15,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "0": 2,
+      "9": 3,
+      "78": 1
+    }
+  },
+  {
+    "canonical_id": 3903,
+    "n_pages_total": 61,
+    "n_pages_assigned": 46,
+    "topic_counts": {
+      "0": 7,
+      "3": 37,
+      "21": 2
+    }
+  },
+  {
+    "canonical_id": 3907,
+    "n_pages_total": 28,
+    "n_pages_assigned": 27,
+    "topic_counts": {
+      "0": 3,
+      "1": 24
+    }
+  },
+  {
+    "canonical_id": 3949,
+    "n_pages_total": 16,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 3,
+      "28": 2
+    }
+  },
+  {
+    "canonical_id": 3990,
+    "n_pages_total": 21,
+    "n_pages_assigned": 11,
+    "topic_counts": {
+      "0": 1,
+      "5": 1,
+      "10": 2,
+      "13": 7
+    }
+  },
+  {
+    "canonical_id": 4002,
+    "n_pages_total": 31,
+    "n_pages_assigned": 27,
+    "topic_counts": {
+      "0": 4,
+      "4": 1,
+      "28": 22
+    }
+  },
+  {
+    "canonical_id": 4026,
+    "n_pages_total": 18,
+    "n_pages_assigned": 14,
+    "topic_counts": {
+      "0": 2,
+      "5": 7,
+      "11": 1,
+      "12": 3,
+      "62": 1
+    }
+  },
+  {
+    "canonical_id": 4036,
+    "n_pages_total": 19,
+    "n_pages_assigned": 15,
+    "topic_counts": {
+      "0": 2,
+      "17": 13
+    }
+  },
+  {
+    "canonical_id": 4038,
+    "n_pages_total": 17,
+    "n_pages_assigned": 11,
+    "topic_counts": {
+      "4": 1,
+      "38": 4,
+      "60": 3,
+      "75": 3
+    }
+  },
+  {
+    "canonical_id": 4039,
+    "n_pages_total": 51,
+    "n_pages_assigned": 30,
+    "topic_counts": {
+      "0": 6,
+      "4": 23,
+      "81": 1
+    }
+  },
+  {
+    "canonical_id": 4040,
+    "n_pages_total": 17,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "0": 1,
+      "4": 1,
+      "26": 4
+    }
+  },
+  {
+    "canonical_id": 4048,
+    "n_pages_total": 10,
+    "n_pages_assigned": 7,
+    "topic_counts": {
+      "0": 1,
+      "2": 6
+    }
+  },
+  {
+    "canonical_id": 4052,
+    "n_pages_total": 28,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 3,
+      "2": 1,
+      "26": 1
+    }
+  },
+  {
+    "canonical_id": 4059,
+    "n_pages_total": 16,
+    "n_pages_assigned": 7,
+    "topic_counts": {
+      "0": 1,
+      "29": 6
+    }
+  },
+  {
+    "canonical_id": 4127,
+    "n_pages_total": 21,
+    "n_pages_assigned": 19,
+    "topic_counts": {
+      "0": 2,
+      "91": 17
+    }
+  },
+  {
+    "canonical_id": 4132,
+    "n_pages_total": 15,
+    "n_pages_assigned": 15,
+    "topic_counts": {
+      "0": 1,
+      "17": 4,
+      "38": 3,
+      "69": 7
+    }
+  },
+  {
+    "canonical_id": 4135,
+    "n_pages_total": 30,
+    "n_pages_assigned": 10,
+    "topic_counts": {
+      "0": 6,
+      "27": 1,
+      "54": 3
+    }
+  },
+  {
+    "canonical_id": 4169,
+    "n_pages_total": 30,
+    "n_pages_assigned": 28,
+    "topic_counts": {
+      "0": 2,
+      "19": 26
+    }
+  },
+  {
+    "canonical_id": 4183,
+    "n_pages_total": 15,
+    "n_pages_assigned": 11,
+    "topic_counts": {
+      "0": 1,
+      "34": 10
+    }
+  },
+  {
+    "canonical_id": 4184,
+    "n_pages_total": 13,
+    "n_pages_assigned": 10,
+    "topic_counts": {
+      "6": 1,
+      "7": 9
+    }
+  },
+  {
+    "canonical_id": 4192,
+    "n_pages_total": 15,
+    "n_pages_assigned": 12,
+    "topic_counts": {
+      "21": 11,
+      "36": 1
+    }
+  },
+  {
+    "canonical_id": 4223,
+    "n_pages_total": 17,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 1,
+      "12": 4
+    }
+  },
+  {
+    "canonical_id": 4235,
+    "n_pages_total": 39,
+    "n_pages_assigned": 27,
+    "topic_counts": {
+      "0": 4,
+      "26": 23
+    }
+  },
+  {
+    "canonical_id": 4282,
+    "n_pages_total": 66,
+    "n_pages_assigned": 36,
+    "topic_counts": {
+      "0": 3,
+      "2": 1,
+      "34": 2,
+      "40": 7,
+      "60": 6,
+      "81": 1,
+      "97": 16
+    }
+  },
+  {
+    "canonical_id": 4284,
+    "n_pages_total": 38,
+    "n_pages_assigned": 19,
+    "topic_counts": {
+      "0": 2,
+      "1": 1,
+      "2": 3,
+      "39": 13
+    }
+  },
+  {
+    "canonical_id": 4410,
+    "n_pages_total": 34,
+    "n_pages_assigned": 9,
+    "topic_counts": {
+      "0": 2,
+      "2": 3,
+      "45": 2,
+      "54": 2
+    }
+  },
+  {
+    "canonical_id": 4411,
+    "n_pages_total": 31,
+    "n_pages_assigned": 18,
+    "topic_counts": {
+      "0": 1,
+      "2": 12,
+      "11": 2,
+      "39": 3
+    }
+  },
+  {
+    "canonical_id": 4448,
+    "n_pages_total": 38,
+    "n_pages_assigned": 17,
+    "topic_counts": {
+      "0": 5,
+      "2": 3,
+      "83": 9
+    }
+  },
+  {
+    "canonical_id": 4454,
+    "n_pages_total": 14,
+    "n_pages_assigned": 12,
+    "topic_counts": {
+      "0": 1,
+      "1": 10,
+      "82": 1
+    }
+  },
+  {
+    "canonical_id": 4502,
+    "n_pages_total": 48,
+    "n_pages_assigned": 39,
+    "topic_counts": {
+      "0": 4,
+      "11": 1,
+      "46": 33,
+      "116": 1
+    }
+  },
+  {
+    "canonical_id": 4514,
+    "n_pages_total": 7,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 1,
+      "20": 4
+    }
+  },
+  {
+    "canonical_id": 4542,
+    "n_pages_total": 35,
+    "n_pages_assigned": 14,
+    "topic_counts": {
+      "0": 2,
+      "5": 11,
+      "12": 1
+    }
+  },
+  {
+    "canonical_id": 4551,
+    "n_pages_total": 22,
+    "n_pages_assigned": 19,
+    "topic_counts": {
+      "0": 1,
+      "15": 1,
+      "107": 17
+    }
+  },
+  {
+    "canonical_id": 4559,
+    "n_pages_total": 34,
+    "n_pages_assigned": 17,
+    "topic_counts": {
+      "0": 4,
+      "15": 13
+    }
+  },
+  {
+    "canonical_id": 4576,
+    "n_pages_total": 30,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 3,
+      "100": 2
+    }
+  },
+  {
+    "canonical_id": 4589,
+    "n_pages_total": 25,
+    "n_pages_assigned": 14,
+    "topic_counts": {
+      "0": 2,
+      "3": 12
+    }
+  },
+  {
+    "canonical_id": 4600,
+    "n_pages_total": 36,
+    "n_pages_assigned": 22,
+    "topic_counts": {
+      "0": 3,
+      "6": 4,
+      "77": 14,
+      "110": 1
+    }
+  },
+  {
+    "canonical_id": 4607,
+    "n_pages_total": 16,
+    "n_pages_assigned": 8,
+    "topic_counts": {
+      "34": 8
+    }
+  },
+  {
+    "canonical_id": 4627,
+    "n_pages_total": 47,
+    "n_pages_assigned": 40,
+    "topic_counts": {
+      "0": 3,
+      "9": 13,
+      "11": 1,
+      "24": 23
+    }
+  },
+  {
+    "canonical_id": 4661,
+    "n_pages_total": 38,
+    "n_pages_assigned": 17,
+    "topic_counts": {
+      "0": 4,
+      "24": 10,
+      "41": 2,
+      "58": 1
+    }
+  },
+  {
+    "canonical_id": 4668,
+    "n_pages_total": 30,
+    "n_pages_assigned": 14,
+    "topic_counts": {
+      "0": 2,
+      "12": 1,
+      "25": 1,
+      "36": 8,
+      "46": 1,
+      "80": 1
+    }
+  },
+  {
+    "canonical_id": 4685,
+    "n_pages_total": 9,
+    "n_pages_assigned": 9,
+    "topic_counts": {
+      "0": 1,
+      "48": 8
+    }
+  },
+  {
+    "canonical_id": 4718,
+    "n_pages_total": 24,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 3,
+      "69": 2
+    }
+  },
+  {
+    "canonical_id": 4734,
+    "n_pages_total": 13,
+    "n_pages_assigned": 8,
+    "topic_counts": {
+      "0": 2,
+      "6": 4,
+      "81": 2
+    }
+  },
+  {
+    "canonical_id": 4781,
+    "n_pages_total": 41,
+    "n_pages_assigned": 20,
+    "topic_counts": {
+      "0": 5,
+      "61": 15
+    }
+  },
+  {
+    "canonical_id": 4799,
+    "n_pages_total": 39,
+    "n_pages_assigned": 10,
+    "topic_counts": {
+      "4": 6,
+      "6": 1,
+      "40": 1,
+      "75": 1,
+      "87": 1
+    }
+  },
+  {
+    "canonical_id": 4838,
+    "n_pages_total": 15,
+    "n_pages_assigned": 9,
+    "topic_counts": {
+      "0": 3,
+      "7": 4,
+      "33": 1,
+      "102": 1
+    }
+  },
+  {
+    "canonical_id": 4841,
+    "n_pages_total": 29,
+    "n_pages_assigned": 27,
+    "topic_counts": {
+      "8": 27
+    }
+  },
+  {
+    "canonical_id": 4951,
+    "n_pages_total": 24,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 3,
+      "28": 2
+    }
+  },
+  {
+    "canonical_id": 4952,
+    "n_pages_total": 18,
+    "n_pages_assigned": 15,
+    "topic_counts": {
+      "0": 2,
+      "59": 13
+    }
+  },
+  {
+    "canonical_id": 4955,
+    "n_pages_total": 16,
+    "n_pages_assigned": 11,
+    "topic_counts": {
+      "0": 3,
+      "48": 7,
+      "58": 1
+    }
+  },
+  {
+    "canonical_id": 4959,
+    "n_pages_total": 18,
+    "n_pages_assigned": 10,
+    "topic_counts": {
+      "0": 2,
+      "11": 1,
+      "24": 6,
+      "25": 1
+    }
+  },
+  {
+    "canonical_id": 4965,
+    "n_pages_total": 21,
+    "n_pages_assigned": 19,
+    "topic_counts": {
+      "0": 3,
+      "8": 1,
+      "106": 15
+    }
+  },
+  {
+    "canonical_id": 4969,
+    "n_pages_total": 40,
+    "n_pages_assigned": 17,
+    "topic_counts": {
+      "0": 4,
+      "9": 1,
+      "67": 12
+    }
+  },
+  {
+    "canonical_id": 4994,
+    "n_pages_total": 24,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 4,
+      "82": 1
+    }
+  },
+  {
+    "canonical_id": 5005,
+    "n_pages_total": 16,
+    "n_pages_assigned": 10,
+    "topic_counts": {
+      "0": 3,
+      "37": 6,
+      "119": 1
+    }
+  },
+  {
+    "canonical_id": 5023,
+    "n_pages_total": 18,
+    "n_pages_assigned": 12,
+    "topic_counts": {
+      "12": 1,
+      "74": 11
+    }
+  },
+  {
+    "canonical_id": 5065,
+    "n_pages_total": 9,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 1,
+      "5": 3,
+      "54": 1
+    }
+  },
+  {
+    "canonical_id": 5084,
+    "n_pages_total": 21,
+    "n_pages_assigned": 19,
+    "topic_counts": {
+      "0": 3,
+      "13": 16
+    }
+  },
+  {
+    "canonical_id": 5104,
+    "n_pages_total": 26,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 4,
+      "8": 1
+    }
+  },
+  {
+    "canonical_id": 5114,
+    "n_pages_total": 30,
+    "n_pages_assigned": 16,
+    "topic_counts": {
+      "0": 2,
+      "4": 1,
+      "5": 2,
+      "13": 3,
+      "118": 7,
+      "119": 1
+    }
+  },
+  {
+    "canonical_id": 5126,
+    "n_pages_total": 24,
+    "n_pages_assigned": 19,
+    "topic_counts": {
+      "0": 3,
+      "3": 16
+    }
+  },
+  {
+    "canonical_id": 5152,
+    "n_pages_total": 11,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "4": 2,
+      "6": 3
+    }
+  },
+  {
+    "canonical_id": 5158,
+    "n_pages_total": 13,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 1,
+      "2": 2,
+      "10": 1,
+      "28": 1
+    }
+  },
+  {
+    "canonical_id": 5165,
+    "n_pages_total": 73,
+    "n_pages_assigned": 50,
+    "topic_counts": {
+      "0": 4,
+      "86": 46
+    }
+  },
+  {
+    "canonical_id": 5172,
+    "n_pages_total": 44,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "0": 4,
+      "82": 1,
+      "107": 1
+    }
+  },
+  {
+    "canonical_id": 5216,
+    "n_pages_total": 63,
+    "n_pages_assigned": 32,
+    "topic_counts": {
+      "0": 6,
+      "15": 3,
+      "16": 1,
+      "24": 16,
+      "104": 5,
+      "116": 1
+    }
+  },
+  {
+    "canonical_id": 5289,
+    "n_pages_total": 19,
+    "n_pages_assigned": 17,
+    "topic_counts": {
+      "0": 2,
+      "102": 15
+    }
+  },
+  {
+    "canonical_id": 5364,
+    "n_pages_total": 45,
+    "n_pages_assigned": 8,
+    "topic_counts": {
+      "0": 6,
+      "11": 1,
+      "38": 1
+    }
+  },
+  {
+    "canonical_id": 5382,
+    "n_pages_total": 47,
+    "n_pages_assigned": 38,
+    "topic_counts": {
+      "0": 3,
+      "72": 16,
+      "96": 19
+    }
+  },
+  {
+    "canonical_id": 5409,
+    "n_pages_total": 40,
+    "n_pages_assigned": 7,
+    "topic_counts": {
+      "0": 7
+    }
+  },
+  {
+    "canonical_id": 5426,
+    "n_pages_total": 32,
+    "n_pages_assigned": 32,
+    "topic_counts": {
+      "3": 32
+    }
+  },
+  {
+    "canonical_id": 5429,
+    "n_pages_total": 13,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "71": 6
+    }
+  },
+  {
+    "canonical_id": 5435,
+    "n_pages_total": 19,
+    "n_pages_assigned": 14,
+    "topic_counts": {
+      "4": 5,
+      "53": 9
+    }
+  },
+  {
+    "canonical_id": 5458,
+    "n_pages_total": 17,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 1,
+      "25": 1,
+      "39": 3
+    }
+  },
+  {
+    "canonical_id": 5471,
+    "n_pages_total": 26,
+    "n_pages_assigned": 7,
+    "topic_counts": {
+      "0": 2,
+      "1": 1,
+      "16": 4
+    }
+  },
+  {
+    "canonical_id": 5474,
+    "n_pages_total": 50,
+    "n_pages_assigned": 17,
+    "topic_counts": {
+      "0": 7,
+      "16": 10
+    }
+  },
+  {
+    "canonical_id": 5510,
+    "n_pages_total": 23,
+    "n_pages_assigned": 11,
+    "topic_counts": {
+      "0": 4,
+      "9": 7
+    }
+  },
+  {
+    "canonical_id": 5514,
+    "n_pages_total": 16,
+    "n_pages_assigned": 16,
+    "topic_counts": {
+      "8": 16
+    }
+  },
+  {
+    "canonical_id": 5542,
+    "n_pages_total": 16,
+    "n_pages_assigned": 7,
+    "topic_counts": {
+      "6": 7
+    }
+  },
+  {
+    "canonical_id": 5547,
+    "n_pages_total": 16,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 3,
+      "26": 1,
+      "75": 1
+    }
+  },
+  {
+    "canonical_id": 5613,
+    "n_pages_total": 5,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "3": 5
+    }
+  },
+  {
+    "canonical_id": 5669,
+    "n_pages_total": 20,
+    "n_pages_assigned": 7,
+    "topic_counts": {
+      "0": 4,
+      "48": 3
+    }
+  },
+  {
+    "canonical_id": 5672,
+    "n_pages_total": 21,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 1,
+      "98": 4
+    }
+  },
+  {
+    "canonical_id": 5689,
+    "n_pages_total": 18,
+    "n_pages_assigned": 11,
+    "topic_counts": {
+      "2": 10,
+      "64": 1
+    }
+  },
+  {
+    "canonical_id": 5725,
+    "n_pages_total": 27,
+    "n_pages_assigned": 23,
+    "topic_counts": {
+      "0": 2,
+      "8": 21
+    }
+  },
+  {
+    "canonical_id": 5730,
+    "n_pages_total": 21,
+    "n_pages_assigned": 11,
+    "topic_counts": {
+      "7": 6,
+      "10": 2,
+      "11": 1,
+      "18": 1,
+      "24": 1
+    }
+  },
+  {
+    "canonical_id": 5770,
+    "n_pages_total": 36,
+    "n_pages_assigned": 18,
+    "topic_counts": {
+      "0": 2,
+      "7": 12,
+      "95": 2,
+      "98": 2
+    }
+  },
+  {
+    "canonical_id": 5808,
+    "n_pages_total": 36,
+    "n_pages_assigned": 11,
+    "topic_counts": {
+      "0": 1,
+      "6": 1,
+      "9": 1,
+      "68": 8
+    }
+  },
+  {
+    "canonical_id": 5842,
+    "n_pages_total": 12,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "12": 5,
+      "116": 1
+    }
+  },
+  {
+    "canonical_id": 5866,
+    "n_pages_total": 17,
+    "n_pages_assigned": 11,
+    "topic_counts": {
+      "0": 3,
+      "2": 7,
+      "41": 1
+    }
+  },
+  {
+    "canonical_id": 5884,
+    "n_pages_total": 33,
+    "n_pages_assigned": 17,
+    "topic_counts": {
+      "0": 2,
+      "3": 15
+    }
+  },
+  {
+    "canonical_id": 5922,
+    "n_pages_total": 18,
+    "n_pages_assigned": 18,
+    "topic_counts": {
+      "0": 2,
+      "13": 16
+    }
+  },
+  {
+    "canonical_id": 5943,
+    "n_pages_total": 57,
+    "n_pages_assigned": 8,
+    "topic_counts": {
+      "0": 1,
+      "2": 4,
+      "44": 3
+    }
+  },
+  {
+    "canonical_id": 5946,
+    "n_pages_total": 37,
+    "n_pages_assigned": 31,
+    "topic_counts": {
+      "0": 3,
+      "1": 26,
+      "7": 1,
+      "33": 1
+    }
+  },
+  {
+    "canonical_id": 5976,
+    "n_pages_total": 7,
+    "n_pages_assigned": 7,
+    "topic_counts": {
+      "68": 7
+    }
+  },
+  {
+    "canonical_id": 6012,
+    "n_pages_total": 25,
+    "n_pages_assigned": 16,
+    "topic_counts": {
+      "0": 2,
+      "5": 14
+    }
+  },
+  {
+    "canonical_id": 6073,
+    "n_pages_total": 18,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "0": 2,
+      "28": 3,
+      "119": 1
+    }
+  },
+  {
+    "canonical_id": 6095,
+    "n_pages_total": 8,
+    "n_pages_assigned": 8,
+    "topic_counts": {
+      "0": 1,
+      "17": 7
+    }
+  },
+  {
+    "canonical_id": 6144,
+    "n_pages_total": 20,
+    "n_pages_assigned": 8,
+    "topic_counts": {
+      "54": 1,
+      "59": 1,
+      "84": 6
+    }
+  },
+  {
+    "canonical_id": 6145,
+    "n_pages_total": 13,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "0": 2,
+      "3": 2,
+      "6": 2
+    }
+  },
+  {
+    "canonical_id": 6158,
+    "n_pages_total": 60,
+    "n_pages_assigned": 40,
+    "topic_counts": {
+      "0": 3,
+      "1": 34,
+      "11": 1,
+      "38": 2
+    }
+  },
+  {
+    "canonical_id": 6175,
+    "n_pages_total": 14,
+    "n_pages_assigned": 11,
+    "topic_counts": {
+      "10": 11
+    }
+  },
+  {
+    "canonical_id": 6247,
+    "n_pages_total": 24,
+    "n_pages_assigned": 23,
+    "topic_counts": {
+      "0": 4,
+      "4": 19
+    }
+  },
+  {
+    "canonical_id": 6250,
+    "n_pages_total": 41,
+    "n_pages_assigned": 14,
+    "topic_counts": {
+      "0": 4,
+      "2": 2,
+      "25": 7,
+      "54": 1
+    }
+  },
+  {
+    "canonical_id": 6271,
+    "n_pages_total": 20,
+    "n_pages_assigned": 17,
+    "topic_counts": {
+      "0": 2,
+      "1": 1,
+      "5": 14
+    }
+  },
+  {
+    "canonical_id": 6274,
+    "n_pages_total": 22,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "0": 2,
+      "33": 1,
+      "48": 1,
+      "102": 2
+    }
+  },
+  {
+    "canonical_id": 6331,
+    "n_pages_total": 44,
+    "n_pages_assigned": 44,
+    "topic_counts": {
+      "0": 7,
+      "23": 36,
+      "113": 1
+    }
+  },
+  {
+    "canonical_id": 6405,
+    "n_pages_total": 20,
+    "n_pages_assigned": 17,
+    "topic_counts": {
+      "0": 1,
+      "6": 15,
+      "40": 1
+    }
+  },
+  {
+    "canonical_id": 6419,
+    "n_pages_total": 42,
+    "n_pages_assigned": 41,
+    "topic_counts": {
+      "0": 1,
+      "18": 40
+    }
+  },
+  {
+    "canonical_id": 6444,
+    "n_pages_total": 20,
+    "n_pages_assigned": 19,
+    "topic_counts": {
+      "2": 19
+    }
+  },
+  {
+    "canonical_id": 6450,
+    "n_pages_total": 9,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "2": 5
+    }
+  },
+  {
+    "canonical_id": 6474,
+    "n_pages_total": 24,
+    "n_pages_assigned": 24,
+    "topic_counts": {
+      "0": 2,
+      "9": 22
+    }
+  },
+  {
+    "canonical_id": 6509,
+    "n_pages_total": 19,
+    "n_pages_assigned": 19,
+    "topic_counts": {
+      "0": 2,
+      "23": 17
+    }
+  },
+  {
+    "canonical_id": 6513,
+    "n_pages_total": 25,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 3,
+      "5": 1,
+      "25": 1
+    }
+  },
+  {
+    "canonical_id": 6529,
+    "n_pages_total": 15,
+    "n_pages_assigned": 11,
+    "topic_counts": {
+      "0": 3,
+      "4": 8
+    }
+  },
+  {
+    "canonical_id": 6530,
+    "n_pages_total": 33,
+    "n_pages_assigned": 21,
+    "topic_counts": {
+      "0": 1,
+      "4": 8,
+      "34": 1,
+      "40": 5,
+      "75": 6
+    }
+  },
+  {
+    "canonical_id": 6547,
+    "n_pages_total": 35,
+    "n_pages_assigned": 26,
+    "topic_counts": {
+      "0": 4,
+      "5": 2,
+      "11": 11,
+      "13": 8,
+      "38": 1
+    }
+  },
+  {
+    "canonical_id": 6587,
+    "n_pages_total": 58,
+    "n_pages_assigned": 36,
+    "topic_counts": {
+      "0": 6,
+      "3": 1,
+      "16": 1,
+      "41": 17,
+      "118": 11
+    }
+  },
+  {
+    "canonical_id": 6625,
+    "n_pages_total": 19,
+    "n_pages_assigned": 8,
+    "topic_counts": {
+      "0": 1,
+      "1": 1,
+      "13": 3,
+      "67": 1,
+      "76": 1,
+      "91": 1
+    }
+  },
+  {
+    "canonical_id": 6658,
+    "n_pages_total": 66,
+    "n_pages_assigned": 22,
+    "topic_counts": {
+      "0": 7,
+      "41": 14,
+      "56": 1
+    }
+  },
+  {
+    "canonical_id": 6665,
+    "n_pages_total": 23,
+    "n_pages_assigned": 10,
+    "topic_counts": {
+      "0": 1,
+      "2": 2,
+      "84": 7
+    }
+  },
+  {
+    "canonical_id": 6666,
+    "n_pages_total": 23,
+    "n_pages_assigned": 20,
+    "topic_counts": {
+      "3": 2,
+      "8": 4,
+      "11": 1,
+      "17": 13
+    }
+  },
+  {
+    "canonical_id": 6747,
+    "n_pages_total": 24,
+    "n_pages_assigned": 21,
+    "topic_counts": {
+      "0": 2,
+      "17": 1,
+      "20": 1,
+      "48": 17
+    }
+  },
+  {
+    "canonical_id": 6773,
+    "n_pages_total": 15,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "7": 6
+    }
+  },
+  {
+    "canonical_id": 6774,
+    "n_pages_total": 23,
+    "n_pages_assigned": 7,
+    "topic_counts": {
+      "0": 1,
+      "38": 1,
+      "41": 1,
+      "49": 4
+    }
+  },
+  {
+    "canonical_id": 6777,
+    "n_pages_total": 45,
+    "n_pages_assigned": 17,
+    "topic_counts": {
+      "0": 5,
+      "76": 1,
+      "78": 1,
+      "119": 10
+    }
+  },
+  {
+    "canonical_id": 6800,
+    "n_pages_total": 8,
+    "n_pages_assigned": 8,
+    "topic_counts": {
+      "25": 8
+    }
+  },
+  {
+    "canonical_id": 6831,
+    "n_pages_total": 53,
+    "n_pages_assigned": 35,
+    "topic_counts": {
+      "11": 1,
+      "29": 3,
+      "68": 17,
+      "74": 14
+    }
+  },
+  {
+    "canonical_id": 6845,
+    "n_pages_total": 21,
+    "n_pages_assigned": 21,
+    "topic_counts": {
+      "0": 1,
+      "26": 20
+    }
+  },
+  {
+    "canonical_id": 6968,
+    "n_pages_total": 55,
+    "n_pages_assigned": 20,
+    "topic_counts": {
+      "0": 3,
+      "3": 11,
+      "6": 1,
+      "12": 5
+    }
+  },
+  {
+    "canonical_id": 7111,
+    "n_pages_total": 16,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "7": 1,
+      "12": 1,
+      "96": 3
+    }
+  },
+  {
+    "canonical_id": 7124,
+    "n_pages_total": 20,
+    "n_pages_assigned": 20,
+    "topic_counts": {
+      "0": 3,
+      "79": 17
+    }
+  },
+  {
+    "canonical_id": 7128,
+    "n_pages_total": 52,
+    "n_pages_assigned": 21,
+    "topic_counts": {
+      "0": 6,
+      "10": 5,
+      "71": 4,
+      "82": 6
+    }
+  },
+  {
+    "canonical_id": 7190,
+    "n_pages_total": 25,
+    "n_pages_assigned": 18,
+    "topic_counts": {
+      "0": 2,
+      "19": 14,
+      "21": 2
+    }
+  },
+  {
+    "canonical_id": 7277,
+    "n_pages_total": 23,
+    "n_pages_assigned": 17,
+    "topic_counts": {
+      "0": 1,
+      "4": 13,
+      "61": 2,
+      "88": 1
+    }
+  },
+  {
+    "canonical_id": 7334,
+    "n_pages_total": 24,
+    "n_pages_assigned": 21,
+    "topic_counts": {
+      "0": 2,
+      "37": 19
+    }
+  },
+  {
+    "canonical_id": 7340,
+    "n_pages_total": 17,
+    "n_pages_assigned": 15,
+    "topic_counts": {
+      "0": 2,
+      "21": 13
+    }
+  },
+  {
+    "canonical_id": 7342,
+    "n_pages_total": 47,
+    "n_pages_assigned": 38,
+    "topic_counts": {
+      "0": 3,
+      "1": 4,
+      "6": 2,
+      "10": 1,
+      "13": 2,
+      "35": 26
+    }
+  },
+  {
+    "canonical_id": 7478,
+    "n_pages_total": 20,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 4,
+      "29": 1
+    }
+  },
+  {
+    "canonical_id": 7574,
+    "n_pages_total": 18,
+    "n_pages_assigned": 8,
+    "topic_counts": {
+      "2": 1,
+      "21": 1,
+      "36": 3,
+      "69": 3
+    }
+  },
+  {
+    "canonical_id": 7589,
+    "n_pages_total": 25,
+    "n_pages_assigned": 16,
+    "topic_counts": {
+      "0": 2,
+      "4": 1,
+      "53": 12,
+      "75": 1
+    }
+  },
+  {
+    "canonical_id": 7611,
+    "n_pages_total": 35,
+    "n_pages_assigned": 23,
+    "topic_counts": {
+      "3": 3,
+      "7": 4,
+      "10": 4,
+      "118": 12
+    }
+  },
+  {
+    "canonical_id": 7644,
+    "n_pages_total": 13,
+    "n_pages_assigned": 12,
+    "topic_counts": {
+      "7": 5,
+      "51": 7
+    }
+  },
+  {
+    "canonical_id": 7647,
+    "n_pages_total": 12,
+    "n_pages_assigned": 10,
+    "topic_counts": {
+      "4": 10
+    }
+  },
+  {
+    "canonical_id": 7664,
+    "n_pages_total": 24,
+    "n_pages_assigned": 20,
+    "topic_counts": {
+      "0": 3,
+      "56": 17
+    }
+  },
+  {
+    "canonical_id": 7681,
+    "n_pages_total": 15,
+    "n_pages_assigned": 8,
+    "topic_counts": {
+      "16": 1,
+      "21": 7
+    }
+  },
+  {
+    "canonical_id": 7685,
+    "n_pages_total": 16,
+    "n_pages_assigned": 7,
+    "topic_counts": {
+      "0": 1,
+      "5": 6
+    }
+  },
+  {
+    "canonical_id": 7690,
+    "n_pages_total": 43,
+    "n_pages_assigned": 10,
+    "topic_counts": {
+      "26": 1,
+      "42": 2,
+      "44": 1,
+      "57": 1,
+      "63": 5
+    }
+  },
+  {
+    "canonical_id": 7697,
+    "n_pages_total": 55,
+    "n_pages_assigned": 32,
+    "topic_counts": {
+      "0": 4,
+      "14": 2,
+      "18": 2,
+      "24": 23,
+      "38": 1
+    }
+  },
+  {
+    "canonical_id": 7745,
+    "n_pages_total": 16,
+    "n_pages_assigned": 16,
+    "topic_counts": {
+      "0": 2,
+      "79": 14
+    }
+  },
+  {
+    "canonical_id": 7934,
+    "n_pages_total": 18,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 2,
+      "11": 1,
+      "96": 2
+    }
+  },
+  {
+    "canonical_id": 7955,
+    "n_pages_total": 27,
+    "n_pages_assigned": 10,
+    "topic_counts": {
+      "0": 5,
+      "16": 1,
+      "30": 1,
+      "54": 3
+    }
+  },
+  {
+    "canonical_id": 7977,
+    "n_pages_total": 39,
+    "n_pages_assigned": 10,
+    "topic_counts": {
+      "9": 8,
+      "19": 1,
+      "119": 1
+    }
+  },
+  {
+    "canonical_id": 8001,
+    "n_pages_total": 14,
+    "n_pages_assigned": 14,
+    "topic_counts": {
+      "90": 1,
+      "93": 13
+    }
+  },
+  {
+    "canonical_id": 8005,
+    "n_pages_total": 36,
+    "n_pages_assigned": 33,
+    "topic_counts": {
+      "0": 2,
+      "10": 16,
+      "108": 15
+    }
+  },
+  {
+    "canonical_id": 8029,
+    "n_pages_total": 21,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 1,
+      "16": 1,
+      "67": 1,
+      "116": 2
+    }
+  },
+  {
+    "canonical_id": 8081,
+    "n_pages_total": 14,
+    "n_pages_assigned": 11,
+    "topic_counts": {
+      "8": 11
+    }
+  },
+  {
+    "canonical_id": 8103,
+    "n_pages_total": 23,
+    "n_pages_assigned": 18,
+    "topic_counts": {
+      "0": 2,
+      "29": 16
+    }
+  },
+  {
+    "canonical_id": 8109,
+    "n_pages_total": 20,
+    "n_pages_assigned": 19,
+    "topic_counts": {
+      "0": 1,
+      "67": 17,
+      "116": 1
+    }
+  },
+  {
+    "canonical_id": 8110,
+    "n_pages_total": 40,
+    "n_pages_assigned": 12,
+    "topic_counts": {
+      "0": 4,
+      "2": 1,
+      "12": 1,
+      "29": 1,
+      "94": 5
+    }
+  },
+  {
+    "canonical_id": 8210,
+    "n_pages_total": 12,
+    "n_pages_assigned": 9,
+    "topic_counts": {
+      "0": 2,
+      "103": 7
+    }
+  },
+  {
+    "canonical_id": 8232,
+    "n_pages_total": 23,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "0": 2,
+      "28": 4
+    }
+  },
+  {
+    "canonical_id": 8249,
+    "n_pages_total": 19,
+    "n_pages_assigned": 19,
+    "topic_counts": {
+      "0": 2,
+      "5": 17
+    }
+  },
+  {
+    "canonical_id": 8265,
+    "n_pages_total": 19,
+    "n_pages_assigned": 10,
+    "topic_counts": {
+      "8": 2,
+      "18": 8
+    }
+  },
+  {
+    "canonical_id": 8272,
+    "n_pages_total": 7,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "0": 1,
+      "70": 5
+    }
+  },
+  {
+    "canonical_id": 8302,
+    "n_pages_total": 11,
+    "n_pages_assigned": 9,
+    "topic_counts": {
+      "0": 1,
+      "6": 8
+    }
+  },
+  {
+    "canonical_id": 8318,
+    "n_pages_total": 16,
+    "n_pages_assigned": 14,
+    "topic_counts": {
+      "0": 1,
+      "52": 13
+    }
+  },
+  {
+    "canonical_id": 8375,
+    "n_pages_total": 43,
+    "n_pages_assigned": 34,
+    "topic_counts": {
+      "0": 5,
+      "5": 14,
+      "12": 1,
+      "13": 11,
+      "35": 2,
+      "85": 1
+    }
+  },
+  {
+    "canonical_id": 8403,
+    "n_pages_total": 19,
+    "n_pages_assigned": 15,
+    "topic_counts": {
+      "0": 1,
+      "5": 1,
+      "85": 13
+    }
+  },
+  {
+    "canonical_id": 8410,
+    "n_pages_total": 20,
+    "n_pages_assigned": 16,
+    "topic_counts": {
+      "0": 3,
+      "8": 1,
+      "47": 10,
+      "48": 2
+    }
+  },
+  {
+    "canonical_id": 8437,
+    "n_pages_total": 9,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "63": 6
+    }
+  },
+  {
+    "canonical_id": 8513,
+    "n_pages_total": 37,
+    "n_pages_assigned": 28,
+    "topic_counts": {
+      "0": 4,
+      "5": 24
+    }
+  },
+  {
+    "canonical_id": 8556,
+    "n_pages_total": 52,
+    "n_pages_assigned": 27,
+    "topic_counts": {
+      "0": 6,
+      "27": 18,
+      "28": 1,
+      "59": 2
+    }
+  },
+  {
+    "canonical_id": 8558,
+    "n_pages_total": 40,
+    "n_pages_assigned": 21,
+    "topic_counts": {
+      "0": 3,
+      "6": 9,
+      "109": 9
+    }
+  },
+  {
+    "canonical_id": 8589,
+    "n_pages_total": 46,
+    "n_pages_assigned": 9,
+    "topic_counts": {
+      "0": 7,
+      "2": 1,
+      "8": 1
+    }
+  },
+  {
+    "canonical_id": 8643,
+    "n_pages_total": 10,
+    "n_pages_assigned": 7,
+    "topic_counts": {
+      "1": 7
+    }
+  },
+  {
+    "canonical_id": 8709,
+    "n_pages_total": 13,
+    "n_pages_assigned": 13,
+    "topic_counts": {
+      "0": 2,
+      "70": 11
+    }
+  },
+  {
+    "canonical_id": 8725,
+    "n_pages_total": 21,
+    "n_pages_assigned": 16,
+    "topic_counts": {
+      "0": 1,
+      "23": 1,
+      "76": 14
+    }
+  },
+  {
+    "canonical_id": 8732,
+    "n_pages_total": 39,
+    "n_pages_assigned": 10,
+    "topic_counts": {
+      "25": 8,
+      "84": 2
+    }
+  },
+  {
+    "canonical_id": 8768,
+    "n_pages_total": 18,
+    "n_pages_assigned": 12,
+    "topic_counts": {
+      "0": 3,
+      "19": 2,
+      "21": 7
+    }
+  },
+  {
+    "canonical_id": 8845,
+    "n_pages_total": 7,
+    "n_pages_assigned": 7,
+    "topic_counts": {
+      "3": 7
+    }
+  },
+  {
+    "canonical_id": 8867,
+    "n_pages_total": 29,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 4,
+      "6": 1
+    }
+  },
+  {
+    "canonical_id": 8869,
+    "n_pages_total": 34,
+    "n_pages_assigned": 12,
+    "topic_counts": {
+      "0": 10,
+      "3": 1,
+      "6": 1
+    }
+  },
+  {
+    "canonical_id": 8872,
+    "n_pages_total": 14,
+    "n_pages_assigned": 10,
+    "topic_counts": {
+      "7": 1,
+      "96": 9
+    }
+  },
+  {
+    "canonical_id": 8900,
+    "n_pages_total": 28,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "0": 4,
+      "12": 2
+    }
+  },
+  {
+    "canonical_id": 8914,
+    "n_pages_total": 16,
+    "n_pages_assigned": 14,
+    "topic_counts": {
+      "0": 2,
+      "101": 12
+    }
+  },
+  {
+    "canonical_id": 8925,
+    "n_pages_total": 17,
+    "n_pages_assigned": 17,
+    "topic_counts": {
+      "0": 2,
+      "13": 15
+    }
+  },
+  {
+    "canonical_id": 9094,
+    "n_pages_total": 17,
+    "n_pages_assigned": 15,
+    "topic_counts": {
+      "0": 2,
+      "25": 12,
+      "39": 1
+    }
+  },
+  {
+    "canonical_id": 9119,
+    "n_pages_total": 19,
+    "n_pages_assigned": 16,
+    "topic_counts": {
+      "0": 2,
+      "4": 1,
+      "69": 12,
+      "97": 1
+    }
+  },
+  {
+    "canonical_id": 9180,
+    "n_pages_total": 8,
+    "n_pages_assigned": 7,
+    "topic_counts": {
+      "81": 7
+    }
+  },
+  {
+    "canonical_id": 9189,
+    "n_pages_total": 31,
+    "n_pages_assigned": 9,
+    "topic_counts": {
+      "0": 3,
+      "2": 1,
+      "25": 1,
+      "48": 1,
+      "54": 3
+    }
+  },
+  {
+    "canonical_id": 9207,
+    "n_pages_total": 16,
+    "n_pages_assigned": 9,
+    "topic_counts": {
+      "0": 2,
+      "4": 2,
+      "12": 4,
+      "75": 1
+    }
+  },
+  {
+    "canonical_id": 9217,
+    "n_pages_total": 21,
+    "n_pages_assigned": 13,
+    "topic_counts": {
+      "0": 2,
+      "7": 9,
+      "105": 2
+    }
+  },
+  {
+    "canonical_id": 9244,
+    "n_pages_total": 28,
+    "n_pages_assigned": 26,
+    "topic_counts": {
+      "0": 5,
+      "30": 2,
+      "52": 1,
+      "113": 18
+    }
+  },
+  {
+    "canonical_id": 9255,
+    "n_pages_total": 42,
+    "n_pages_assigned": 27,
+    "topic_counts": {
+      "0": 6,
+      "8": 20,
+      "24": 1
+    }
+  },
+  {
+    "canonical_id": 9303,
+    "n_pages_total": 15,
+    "n_pages_assigned": 7,
+    "topic_counts": {
+      "2": 7
+    }
+  },
+  {
+    "canonical_id": 9329,
+    "n_pages_total": 24,
+    "n_pages_assigned": 22,
+    "topic_counts": {
+      "0": 2,
+      "13": 20
+    }
+  },
+  {
+    "canonical_id": 9383,
+    "n_pages_total": 42,
+    "n_pages_assigned": 17,
+    "topic_counts": {
+      "0": 3,
+      "6": 11,
+      "14": 1,
+      "38": 1,
+      "51": 1
+    }
+  },
+  {
+    "canonical_id": 9420,
+    "n_pages_total": 49,
+    "n_pages_assigned": 12,
+    "topic_counts": {
+      "0": 4,
+      "10": 1,
+      "55": 7
+    }
+  },
+  {
+    "canonical_id": 9506,
+    "n_pages_total": 58,
+    "n_pages_assigned": 22,
+    "topic_counts": {
+      "0": 4,
+      "5": 11,
+      "11": 5,
+      "12": 2
+    }
+  },
+  {
+    "canonical_id": 9616,
+    "n_pages_total": 24,
+    "n_pages_assigned": 23,
+    "topic_counts": {
+      "0": 2,
+      "44": 21
+    }
+  },
+  {
+    "canonical_id": 9647,
+    "n_pages_total": 9,
+    "n_pages_assigned": 9,
+    "topic_counts": {
+      "57": 9
+    }
+  },
+  {
+    "canonical_id": 9730,
+    "n_pages_total": 28,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "0": 3,
+      "4": 1,
+      "88": 2
+    }
+  },
+  {
+    "canonical_id": 9749,
+    "n_pages_total": 11,
+    "n_pages_assigned": 11,
+    "topic_counts": {
+      "0": 1,
+      "41": 10
+    }
+  },
+  {
+    "canonical_id": 9861,
+    "n_pages_total": 24,
+    "n_pages_assigned": 17,
+    "topic_counts": {
+      "0": 2,
+      "77": 15
+    }
+  },
+  {
+    "canonical_id": 9920,
+    "n_pages_total": 39,
+    "n_pages_assigned": 7,
+    "topic_counts": {
+      "0": 3,
+      "12": 1,
+      "57": 1,
+      "80": 2
+    }
+  },
+  {
+    "canonical_id": 10066,
+    "n_pages_total": 20,
+    "n_pages_assigned": 9,
+    "topic_counts": {
+      "0": 4,
+      "70": 5
+    }
+  },
+  {
+    "canonical_id": 10067,
+    "n_pages_total": 16,
+    "n_pages_assigned": 14,
+    "topic_counts": {
+      "0": 2,
+      "20": 7,
+      "70": 5
+    }
+  },
+  {
+    "canonical_id": 10076,
+    "n_pages_total": 11,
+    "n_pages_assigned": 8,
+    "topic_counts": {
+      "0": 1,
+      "7": 1,
+      "14": 5,
+      "24": 1
+    }
+  },
+  {
+    "canonical_id": 10091,
+    "n_pages_total": 16,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 1,
+      "6": 2,
+      "77": 2
+    }
+  },
+  {
+    "canonical_id": 10141,
+    "n_pages_total": 28,
+    "n_pages_assigned": 28,
+    "topic_counts": {
+      "0": 1,
+      "1": 27
+    }
+  },
+  {
+    "canonical_id": 10149,
+    "n_pages_total": 43,
+    "n_pages_assigned": 31,
+    "topic_counts": {
+      "0": 10,
+      "2": 10,
+      "26": 1,
+      "29": 1,
+      "36": 7,
+      "88": 2
+    }
+  },
+  {
+    "canonical_id": 10256,
+    "n_pages_total": 26,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 3,
+      "105": 2
+    }
+  },
+  {
+    "canonical_id": 10271,
+    "n_pages_total": 21,
+    "n_pages_assigned": 20,
+    "topic_counts": {
+      "0": 3,
+      "30": 17
+    }
+  },
+  {
+    "canonical_id": 10302,
+    "n_pages_total": 20,
+    "n_pages_assigned": 15,
+    "topic_counts": {
+      "0": 1,
+      "2": 9,
+      "21": 5
+    }
+  },
+  {
+    "canonical_id": 10367,
+    "n_pages_total": 24,
+    "n_pages_assigned": 23,
+    "topic_counts": {
+      "0": 1,
+      "35": 22
+    }
+  },
+  {
+    "canonical_id": 10385,
+    "n_pages_total": 33,
+    "n_pages_assigned": 8,
+    "topic_counts": {
+      "0": 3,
+      "2": 4,
+      "12": 1
+    }
+  },
+  {
+    "canonical_id": 10452,
+    "n_pages_total": 24,
+    "n_pages_assigned": 21,
+    "topic_counts": {
+      "0": 3,
+      "30": 18
+    }
+  },
+  {
+    "canonical_id": 10468,
+    "n_pages_total": 30,
+    "n_pages_assigned": 30,
+    "topic_counts": {
+      "0": 3,
+      "1": 27
+    }
+  },
+  {
+    "canonical_id": 10569,
+    "n_pages_total": 14,
+    "n_pages_assigned": 9,
+    "topic_counts": {
+      "0": 1,
+      "1": 6,
+      "55": 2
+    }
+  },
+  {
+    "canonical_id": 10618,
+    "n_pages_total": 39,
+    "n_pages_assigned": 21,
+    "topic_counts": {
+      "0": 3,
+      "52": 1,
+      "56": 17
+    }
+  },
+  {
+    "canonical_id": 10676,
+    "n_pages_total": 27,
+    "n_pages_assigned": 17,
+    "topic_counts": {
+      "0": 4,
+      "1": 1,
+      "91": 12
+    }
+  },
+  {
+    "canonical_id": 10726,
+    "n_pages_total": 12,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 1,
+      "33": 1,
+      "48": 1,
+      "54": 2
+    }
+  },
+  {
+    "canonical_id": 10839,
+    "n_pages_total": 22,
+    "n_pages_assigned": 20,
+    "topic_counts": {
+      "0": 2,
+      "25": 9,
+      "65": 9
+    }
+  },
+  {
+    "canonical_id": 10858,
+    "n_pages_total": 17,
+    "n_pages_assigned": 9,
+    "topic_counts": {
+      "0": 2,
+      "4": 1,
+      "50": 6
+    }
+  },
+  {
+    "canonical_id": 10879,
+    "n_pages_total": 32,
+    "n_pages_assigned": 21,
+    "topic_counts": {
+      "0": 4,
+      "45": 1,
+      "76": 1,
+      "119": 15
+    }
+  },
+  {
+    "canonical_id": 10882,
+    "n_pages_total": 13,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "40": 5
+    }
+  },
+  {
+    "canonical_id": 10972,
+    "n_pages_total": 16,
+    "n_pages_assigned": 16,
+    "topic_counts": {
+      "0": 2,
+      "9": 14
+    }
+  },
+  {
+    "canonical_id": 11068,
+    "n_pages_total": 22,
+    "n_pages_assigned": 22,
+    "topic_counts": {
+      "0": 1,
+      "20": 21
+    }
+  },
+  {
+    "canonical_id": 11165,
+    "n_pages_total": 12,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "0": 1,
+      "17": 5
+    }
+  },
+  {
+    "canonical_id": 11271,
+    "n_pages_total": 28,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 2,
+      "11": 1,
+      "38": 1,
+      "73": 1
+    }
+  },
+  {
+    "canonical_id": 11278,
+    "n_pages_total": 39,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "0": 1,
+      "17": 4,
+      "110": 1
+    }
+  },
+  {
+    "canonical_id": 11316,
+    "n_pages_total": 48,
+    "n_pages_assigned": 48,
+    "topic_counts": {
+      "0": 6,
+      "53": 42
+    }
+  },
+  {
+    "canonical_id": 11343,
+    "n_pages_total": 22,
+    "n_pages_assigned": 18,
+    "topic_counts": {
+      "0": 3,
+      "59": 2,
+      "67": 13
+    }
+  },
+  {
+    "canonical_id": 11429,
+    "n_pages_total": 22,
+    "n_pages_assigned": 13,
+    "topic_counts": {
+      "0": 1,
+      "11": 2,
+      "59": 3,
+      "67": 7
+    }
+  },
+  {
+    "canonical_id": 11436,
+    "n_pages_total": 18,
+    "n_pages_assigned": 8,
+    "topic_counts": {
+      "0": 2,
+      "2": 1,
+      "28": 1,
+      "61": 1,
+      "73": 1,
+      "83": 2
+    }
+  },
+  {
+    "canonical_id": 11495,
+    "n_pages_total": 12,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "60": 4,
+      "75": 2
+    }
+  },
+  {
+    "canonical_id": 11524,
+    "n_pages_total": 22,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 3,
+      "10": 1,
+      "37": 1
+    }
+  },
+  {
+    "canonical_id": 11606,
+    "n_pages_total": 16,
+    "n_pages_assigned": 9,
+    "topic_counts": {
+      "0": 1,
+      "5": 5,
+      "30": 3
+    }
+  },
+  {
+    "canonical_id": 11614,
+    "n_pages_total": 16,
+    "n_pages_assigned": 10,
+    "topic_counts": {
+      "0": 2,
+      "48": 8
+    }
+  },
+  {
+    "canonical_id": 11636,
+    "n_pages_total": 14,
+    "n_pages_assigned": 11,
+    "topic_counts": {
+      "0": 1,
+      "2": 2,
+      "25": 7,
+      "54": 1
+    }
+  },
+  {
+    "canonical_id": 11699,
+    "n_pages_total": 27,
+    "n_pages_assigned": 7,
+    "topic_counts": {
+      "0": 2,
+      "2": 1,
+      "7": 4
+    }
+  },
+  {
+    "canonical_id": 11725,
+    "n_pages_total": 21,
+    "n_pages_assigned": 16,
+    "topic_counts": {
+      "0": 4,
+      "4": 10,
+      "78": 2
+    }
+  },
+  {
+    "canonical_id": 11730,
+    "n_pages_total": 32,
+    "n_pages_assigned": 19,
+    "topic_counts": {
+      "0": 1,
+      "20": 18
+    }
+  },
+  {
+    "canonical_id": 11786,
+    "n_pages_total": 25,
+    "n_pages_assigned": 25,
+    "topic_counts": {
+      "0": 5,
+      "4": 1,
+      "34": 17,
+      "69": 2
+    }
+  },
+  {
+    "canonical_id": 11816,
+    "n_pages_total": 27,
+    "n_pages_assigned": 9,
+    "topic_counts": {
+      "0": 1,
+      "2": 7,
+      "38": 1
+    }
+  },
+  {
+    "canonical_id": 11823,
+    "n_pages_total": 16,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 2,
+      "76": 3
+    }
+  },
+  {
+    "canonical_id": 11855,
+    "n_pages_total": 29,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "0": 3,
+      "2": 3
+    }
+  },
+  {
+    "canonical_id": 12025,
+    "n_pages_total": 26,
+    "n_pages_assigned": 24,
+    "topic_counts": {
+      "0": 3,
+      "47": 21
+    }
+  },
+  {
+    "canonical_id": 12270,
+    "n_pages_total": 16,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "0": 2,
+      "81": 4
+    }
+  },
+  {
+    "canonical_id": 12278,
+    "n_pages_total": 11,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "6": 6
+    }
+  },
+  {
+    "canonical_id": 12432,
+    "n_pages_total": 12,
+    "n_pages_assigned": 11,
+    "topic_counts": {
+      "6": 1,
+      "40": 10
+    }
+  },
+  {
+    "canonical_id": 12512,
+    "n_pages_total": 17,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 2,
+      "20": 2,
+      "70": 1
+    }
+  },
+  {
+    "canonical_id": 12523,
+    "n_pages_total": 14,
+    "n_pages_assigned": 11,
+    "topic_counts": {
+      "9": 1,
+      "74": 10
+    }
+  },
+  {
+    "canonical_id": 12563,
+    "n_pages_total": 41,
+    "n_pages_assigned": 33,
+    "topic_counts": {
+      "0": 4,
+      "1": 29
+    }
+  },
+  {
+    "canonical_id": 12587,
+    "n_pages_total": 55,
+    "n_pages_assigned": 45,
+    "topic_counts": {
+      "0": 4,
+      "10": 23,
+      "60": 18
+    }
+  },
+  {
+    "canonical_id": 12676,
+    "n_pages_total": 15,
+    "n_pages_assigned": 8,
+    "topic_counts": {
+      "0": 1,
+      "5": 5,
+      "11": 2
+    }
+  },
+  {
+    "canonical_id": 12717,
+    "n_pages_total": 25,
+    "n_pages_assigned": 13,
+    "topic_counts": {
+      "0": 3,
+      "30": 5,
+      "32": 2,
+      "83": 3
+    }
+  },
+  {
+    "canonical_id": 12848,
+    "n_pages_total": 26,
+    "n_pages_assigned": 16,
+    "topic_counts": {
+      "0": 1,
+      "1": 14,
+      "30": 1
+    }
+  },
+  {
+    "canonical_id": 12913,
+    "n_pages_total": 14,
+    "n_pages_assigned": 14,
+    "topic_counts": {
+      "0": 1,
+      "3": 13
+    }
+  },
+  {
+    "canonical_id": 12950,
+    "n_pages_total": 30,
+    "n_pages_assigned": 10,
+    "topic_counts": {
+      "0": 10
+    }
+  },
+  {
+    "canonical_id": 12986,
+    "n_pages_total": 43,
+    "n_pages_assigned": 12,
+    "topic_counts": {
+      "2": 11,
+      "90": 1
+    }
+  },
+  {
+    "canonical_id": 13000,
+    "n_pages_total": 19,
+    "n_pages_assigned": 13,
+    "topic_counts": {
+      "0": 3,
+      "41": 10
+    }
+  },
+  {
+    "canonical_id": 13032,
+    "n_pages_total": 14,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 1,
+      "3": 4
+    }
+  },
+  {
+    "canonical_id": 13080,
+    "n_pages_total": 13,
+    "n_pages_assigned": 13,
+    "topic_counts": {
+      "36": 13
+    }
+  },
+  {
+    "canonical_id": 13115,
+    "n_pages_total": 7,
+    "n_pages_assigned": 7,
+    "topic_counts": {
+      "8": 1,
+      "15": 1,
+      "24": 5
+    }
+  },
+  {
+    "canonical_id": 13151,
+    "n_pages_total": 22,
+    "n_pages_assigned": 16,
+    "topic_counts": {
+      "7": 13,
+      "51": 3
+    }
+  },
+  {
+    "canonical_id": 13235,
+    "n_pages_total": 16,
+    "n_pages_assigned": 14,
+    "topic_counts": {
+      "0": 2,
+      "9": 12
+    }
+  },
+  {
+    "canonical_id": 13287,
+    "n_pages_total": 21,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 3,
+      "11": 2
+    }
+  },
+  {
+    "canonical_id": 13657,
+    "n_pages_total": 9,
+    "n_pages_assigned": 9,
+    "topic_counts": {
+      "0": 1,
+      "70": 8
+    }
+  },
+  {
+    "canonical_id": 13678,
+    "n_pages_total": 12,
+    "n_pages_assigned": 10,
+    "topic_counts": {
+      "0": 1,
+      "10": 2,
+      "14": 1,
+      "16": 6
+    }
+  },
+  {
+    "canonical_id": 13870,
+    "n_pages_total": 18,
+    "n_pages_assigned": 17,
+    "topic_counts": {
+      "0": 1,
+      "15": 15,
+      "107": 1
+    }
+  },
+  {
+    "canonical_id": 13900,
+    "n_pages_total": 32,
+    "n_pages_assigned": 24,
+    "topic_counts": {
+      "0": 3,
+      "11": 1,
+      "55": 20
+    }
+  },
+  {
+    "canonical_id": 14100,
+    "n_pages_total": 11,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "0": 1,
+      "11": 1,
+      "38": 1,
+      "59": 3
+    }
+  },
+  {
+    "canonical_id": 14203,
+    "n_pages_total": 20,
+    "n_pages_assigned": 20,
+    "topic_counts": {
+      "31": 20
+    }
+  },
+  {
+    "canonical_id": 14204,
+    "n_pages_total": 22,
+    "n_pages_assigned": 22,
+    "topic_counts": {
+      "0": 2,
+      "23": 20
+    }
+  },
+  {
+    "canonical_id": 14230,
+    "n_pages_total": 19,
+    "n_pages_assigned": 18,
+    "topic_counts": {
+      "0": 3,
+      "23": 15
+    }
+  },
+  {
+    "canonical_id": 14287,
+    "n_pages_total": 39,
+    "n_pages_assigned": 12,
+    "topic_counts": {
+      "0": 4,
+      "2": 7,
+      "7": 1
+    }
+  },
+  {
+    "canonical_id": 14318,
+    "n_pages_total": 17,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "0": 1,
+      "1": 1,
+      "7": 4
+    }
+  },
+  {
+    "canonical_id": 14349,
+    "n_pages_total": 17,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 1,
+      "16": 4
+    }
+  },
+  {
+    "canonical_id": 14414,
+    "n_pages_total": 19,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "0": 2,
+      "2": 3,
+      "36": 1
+    }
+  },
+  {
+    "canonical_id": 14450,
+    "n_pages_total": 15,
+    "n_pages_assigned": 11,
+    "topic_counts": {
+      "0": 1,
+      "16": 1,
+      "73": 9
+    }
+  },
+  {
+    "canonical_id": 14731,
+    "n_pages_total": 21,
+    "n_pages_assigned": 21,
+    "topic_counts": {
+      "0": 3,
+      "23": 18
+    }
+  },
+  {
+    "canonical_id": 14774,
+    "n_pages_total": 26,
+    "n_pages_assigned": 12,
+    "topic_counts": {
+      "0": 1,
+      "9": 1,
+      "24": 2,
+      "67": 1,
+      "98": 1,
+      "104": 6
+    }
+  },
+  {
+    "canonical_id": 14877,
+    "n_pages_total": 19,
+    "n_pages_assigned": 13,
+    "topic_counts": {
+      "87": 13
+    }
+  },
+  {
+    "canonical_id": 15022,
+    "n_pages_total": 22,
+    "n_pages_assigned": 19,
+    "topic_counts": {
+      "0": 1,
+      "10": 1,
+      "73": 17
+    }
+  },
+  {
+    "canonical_id": 15104,
+    "n_pages_total": 26,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "0": 5,
+      "16": 1
+    }
+  },
+  {
+    "canonical_id": 15241,
+    "n_pages_total": 26,
+    "n_pages_assigned": 18,
+    "topic_counts": {
+      "0": 1,
+      "108": 17
+    }
+  },
+  {
+    "canonical_id": 15375,
+    "n_pages_total": 15,
+    "n_pages_assigned": 9,
+    "topic_counts": {
+      "0": 1,
+      "49": 8
+    }
+  },
+  {
+    "canonical_id": 15463,
+    "n_pages_total": 15,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 2,
+      "10": 1,
+      "16": 1,
+      "67": 1
+    }
+  },
+  {
+    "canonical_id": 15707,
+    "n_pages_total": 19,
+    "n_pages_assigned": 14,
+    "topic_counts": {
+      "0": 3,
+      "50": 11
+    }
+  },
+  {
+    "canonical_id": 15774,
+    "n_pages_total": 31,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 3,
+      "38": 1,
+      "83": 1
+    }
+  },
+  {
+    "canonical_id": 15937,
+    "n_pages_total": 13,
+    "n_pages_assigned": 11,
+    "topic_counts": {
+      "0": 1,
+      "6": 6,
+      "7": 1,
+      "10": 1,
+      "46": 1,
+      "77": 1
+    }
+  },
+  {
+    "canonical_id": 15992,
+    "n_pages_total": 29,
+    "n_pages_assigned": 25,
+    "topic_counts": {
+      "0": 2,
+      "2": 1,
+      "115": 22
+    }
+  },
+  {
+    "canonical_id": 16011,
+    "n_pages_total": 11,
+    "n_pages_assigned": 8,
+    "topic_counts": {
+      "1": 8
+    }
+  },
+  {
+    "canonical_id": 16049,
+    "n_pages_total": 29,
+    "n_pages_assigned": 22,
+    "topic_counts": {
+      "0": 2,
+      "9": 19,
+      "60": 1
+    }
+  },
+  {
+    "canonical_id": 16096,
+    "n_pages_total": 36,
+    "n_pages_assigned": 10,
+    "topic_counts": {
+      "0": 1,
+      "61": 9
+    }
+  },
+  {
+    "canonical_id": 16342,
+    "n_pages_total": 19,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 3,
+      "36": 1,
+      "115": 1
+    }
+  },
+  {
+    "canonical_id": 16451,
+    "n_pages_total": 17,
+    "n_pages_assigned": 17,
+    "topic_counts": {
+      "0": 17
+    }
+  },
+  {
+    "canonical_id": 16528,
+    "n_pages_total": 15,
+    "n_pages_assigned": 12,
+    "topic_counts": {
+      "0": 1,
+      "70": 11
+    }
+  },
+  {
+    "canonical_id": 16612,
+    "n_pages_total": 20,
+    "n_pages_assigned": 12,
+    "topic_counts": {
+      "0": 4,
+      "48": 8
+    }
+  },
+  {
+    "canonical_id": 16862,
+    "n_pages_total": 27,
+    "n_pages_assigned": 7,
+    "topic_counts": {
+      "0": 2,
+      "8": 1,
+      "38": 4
+    }
+  },
+  {
+    "canonical_id": 16963,
+    "n_pages_total": 19,
+    "n_pages_assigned": 7,
+    "topic_counts": {
+      "0": 1,
+      "1": 5,
+      "5": 1
+    }
+  },
+  {
+    "canonical_id": 17188,
+    "n_pages_total": 21,
+    "n_pages_assigned": 21,
+    "topic_counts": {
+      "0": 5,
+      "47": 16
+    }
+  },
+  {
+    "canonical_id": 17378,
+    "n_pages_total": 33,
+    "n_pages_assigned": 7,
+    "topic_counts": {
+      "0": 4,
+      "59": 1,
+      "78": 2
+    }
+  },
+  {
+    "canonical_id": 17567,
+    "n_pages_total": 16,
+    "n_pages_assigned": 12,
+    "topic_counts": {
+      "7": 12
+    }
+  },
+  {
+    "canonical_id": 17580,
+    "n_pages_total": 25,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 4,
+      "81": 1
+    }
+  },
+  {
+    "canonical_id": 17630,
+    "n_pages_total": 24,
+    "n_pages_assigned": 15,
+    "topic_counts": {
+      "0": 2,
+      "1": 13
+    }
+  },
+  {
+    "canonical_id": 17829,
+    "n_pages_total": 18,
+    "n_pages_assigned": 11,
+    "topic_counts": {
+      "0": 2,
+      "24": 9
+    }
+  },
+  {
+    "canonical_id": 17842,
+    "n_pages_total": 19,
+    "n_pages_assigned": 19,
+    "topic_counts": {
+      "0": 2,
+      "10": 7,
+      "32": 10
+    }
+  },
+  {
+    "canonical_id": 17858,
+    "n_pages_total": 11,
+    "n_pages_assigned": 10,
+    "topic_counts": {
+      "4": 10
+    }
+  },
+  {
+    "canonical_id": 17912,
+    "n_pages_total": 22,
+    "n_pages_assigned": 15,
+    "topic_counts": {
+      "0": 2,
+      "5": 13
+    }
+  },
+  {
+    "canonical_id": 17929,
+    "n_pages_total": 31,
+    "n_pages_assigned": 18,
+    "topic_counts": {
+      "0": 3,
+      "43": 6,
+      "67": 9
+    }
+  },
+  {
+    "canonical_id": 18007,
+    "n_pages_total": 21,
+    "n_pages_assigned": 20,
+    "topic_counts": {
+      "0": 4,
+      "33": 16
+    }
+  },
+  {
+    "canonical_id": 18041,
+    "n_pages_total": 21,
+    "n_pages_assigned": 13,
+    "topic_counts": {
+      "0": 2,
+      "9": 4,
+      "102": 3,
+      "119": 4
+    }
+  },
+  {
+    "canonical_id": 18314,
+    "n_pages_total": 21,
+    "n_pages_assigned": 17,
+    "topic_counts": {
+      "0": 3,
+      "47": 14
+    }
+  },
+  {
+    "canonical_id": 18336,
+    "n_pages_total": 15,
+    "n_pages_assigned": 5,
+    "topic_counts": {
+      "0": 2,
+      "5": 1,
+      "37": 1,
+      "76": 1
+    }
+  },
+  {
+    "canonical_id": 18445,
+    "n_pages_total": 24,
+    "n_pages_assigned": 6,
+    "topic_counts": {
+      "0": 5,
+      "6": 1
+    }
+  },
+  {
+    "canonical_id": 18476,
+    "n_pages_total": 18,
+    "n_pages_assigned": 12,
+    "topic_counts": {
+      "0": 2,
+      "32": 10
+    }
+  },
+  {
+    "canonical_id": 18572,
+    "n_pages_total": 32,
+    "n_pages_assigned": 29,
+    "topic_counts": {
+      "0": 3,
+      "11": 2,
+      "28": 10,
+      "45": 13,
+      "113": 1
+    }
+  },
+  {
+    "canonical_id": 18897,
+    "n_pages_total": 29,
+    "n_pages_assigned": 13,
+    "topic_counts": {
+      "0": 4,
+      "21": 1,
+      "29": 8
+    }
+  },
+  {
+    "canonical_id": 19202,
+    "n_pages_total": 21,
+    "n_pages_assigned": 8,
+    "topic_counts": {
+      "0": 2,
+      "12": 1,
+      "99": 5
+    }
+  },
+  {
+    "canonical_id": 19283,
+    "n_pages_total": 21,
+    "n_pages_assigned": 20,
+    "topic_counts": {
+      "0": 4,
+      "113": 16
+    }
+  },
+  {
+    "canonical_id": 19397,
+    "n_pages_total": 22,
+    "n_pages_assigned": 20,
+    "topic_counts": {
+      "0": 2,
+      "37": 16,
+      "76": 2
+    }
+  },
+  {
+    "canonical_id": 19425,
+    "n_pages_total": 17,
+    "n_pages_assigned": 14,
+    "topic_counts": {
+      "34": 13,
+      "44": 1
+    }
+  },
+  {
+    "canonical_id": 19443,
+    "n_pages_total": 20,
+    "n_pages_assigned": 20,
+    "topic_counts": {
+      "0": 1,
+      "8": 19
+    }
+  },
+  {
+    "canonical_id": 19446,
+    "n_pages_total": 22,
+    "n_pages_assigned": 20,
+    "topic_counts": {
+      "0": 3,
+      "3": 17
+    }
+  },
+  {
+    "canonical_id": 19531,
+    "n_pages_total": 11,
+    "n_pages_assigned": 9,
+    "topic_counts": {
+      "0": 1,
+      "56": 8
+    }
+  },
+  {
+    "canonical_id": 19579,
+    "n_pages_total": 22,
+    "n_pages_assigned": 17,
+    "topic_counts": {
+      "0": 2,
+      "9": 1,
+      "12": 9,
+      "43": 5
+    }
+  },
+  {
+    "canonical_id": 19728,
+    "n_pages_total": 17,
+    "n_pages_assigned": 13,
+    "topic_counts": {
+      "0": 1,
+      "11": 2,
+      "38": 1,
+      "59": 8,
+      "84": 1
+    }
+  },
+  {
+    "canonical_id": 19790,
+    "n_pages_total": 23,
+    "n_pages_assigned": 23,
+    "topic_counts": {
+      "0": 2,
+      "20": 21
+    }
+  },
+  {
+    "canonical_id": 19886,
+    "n_pages_total": 26,
+    "n_pages_assigned": 19,
+    "topic_counts": {
+      "0": 4,
+      "1": 1,
+      "10": 2,
+      "30": 12
+    }
+  },
+  {
+    "canonical_id": 20037,
+    "n_pages_total": 20,
+    "n_pages_assigned": 18,
+    "topic_counts": {
+      "0": 1,
+      "13": 17
+    }
+  },
+  {
+    "canonical_id": 20046,
+    "n_pages_total": 19,
+    "n_pages_assigned": 19,
+    "topic_counts": {
+      "0": 3,
+      "27": 2,
+      "58": 14
+    }
+  },
+  {
+    "canonical_id": 20105,
+    "n_pages_total": 16,
+    "n_pages_assigned": 16,
+    "topic_counts": {
+      "0": 2,
+      "11": 1,
+      "12": 1,
+      "95": 12
+    }
+  },
+  {
+    "canonical_id": 20111,
+    "n_pages_total": 26,
+    "n_pages_assigned": 26,
+    "topic_counts": {
+      "0": 1,
+      "1": 24,
+      "7": 1
+    }
+  },
+  {
+    "canonical_id": 20216,
+    "n_pages_total": 18,
+    "n_pages_assigned": 7,
+    "topic_counts": {
+      "12": 1,
+      "96": 4,
+      "99": 2
+    }
+  },
+  {
+    "canonical_id": 20451,
+    "n_pages_total": 28,
+    "n_pages_assigned": 9,
+    "topic_counts": {
+      "0": 2,
+      "37": 1,
+      "76": 6
+    }
+  },
+  {
+    "canonical_id": 20527,
+    "n_pages_total": 11,
+    "n_pages_assigned": 10,
+    "topic_counts": {
+      "0": 2,
+      "43": 8
+    }
+  },
+  {
+    "canonical_id": 20586,
+    "n_pages_total": 20,
+    "n_pages_assigned": 19,
+    "topic_counts": {
+      "0": 2,
+      "85": 17
+    }
+  },
+  {
+    "canonical_id": 20679,
+    "n_pages_total": 17,
+    "n_pages_assigned": 14,
+    "topic_counts": {
+      "0": 2,
+      "20": 11,
+      "48": 1
+    }
+  },
+  {
+    "canonical_id": 20853,
+    "n_pages_total": 13,
+    "n_pages_assigned": 11,
+    "topic_counts": {
+      "0": 2,
+      "33": 9
+    }
+  },
+  {
+    "canonical_id": 20865,
+    "n_pages_total": 25,
+    "n_pages_assigned": 14,
+    "topic_counts": {
+      "0": 3,
+      "3": 10,
+      "77": 1
+    }
+  },
+  {
+    "canonical_id": 20922,
+    "n_pages_total": 15,
+    "n_pages_assigned": 9,
+    "topic_counts": {
+      "0": 1,
+      "12": 7,
+      "49": 1
+    }
+  },
+  {
+    "canonical_id": 21027,
+    "n_pages_total": 16,
+    "n_pages_assigned": 12,
+    "topic_counts": {
+      "0": 1,
+      "49": 11
+    }
+  },
+  {
+    "canonical_id": 23628,
+    "n_pages_total": 89,
+    "n_pages_assigned": 42,
+    "topic_counts": {
+      "0": 2,
+      "2": 1,
+      "4": 9,
+      "6": 2,
+      "17": 6,
+      "63": 12,
+      "64": 6,
+      "72": 4
+    }
+  }
+]

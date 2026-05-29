@@ -1,0 +1,3663 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<!-- Umami (shared website ID with japanese-lit-studies; this project is filtered by URL path) -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="58776889-f9f7-40d4-95b9-517bb6d68e53"></script>
+<!-- GoatCounter -->
+<script data-goatcounter="https://complit.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All Four Channels at Once</title>
+<style>
+:root {
+  --font-ui: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  --font-prose: Georgia, "Times New Roman", serif;
+  --accent: #2c5282;
+  --bg: #ffffff;
+  --bg-elev: #f7f7f8;
+  --bg-elev-2: #ececef;
+  --fg: #1f2937;
+  --fg-muted: #6b7280;
+  --border: #e5e7eb;
+  --shadow: 0 2px 8px rgba(0,0,0,0.06);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.10);
+  --pmla: #c0392b;
+  --cl: #2c5282;
+  --cls: #27ae60;
+  --mixed: #6b7280;
+  --citation: #6b46c1;
+  --review: #d97706;
+  --advisor: #475569;
+  /* Per-type edge opacity. Citation is the dominant class (91% of edges)
+     and recedes; review (rare, evaluative) and advisor (rare,
+     institutional) earn more visual weight per occurrence. */
+  --edge-opacity-citation: 0.12;
+  --edge-opacity-review:   0.65;
+  --edge-opacity-advisor:  0.45;
+  --edge-color-citation:   #6b46c1;
+  --edge-color-review:     #d97706;
+  --edge-color-advisor:    #475569;
+  --edge-color-copanel:    #0d9488;
+  --edge-opacity-copanel:  0.55;
+  --boundary: #f59e0b;
+  --boundary-strong: #b45309;
+  --pin-color: #00f0ff;
+  --node-stroke: #1f2937;
+  --error-bg: #fef2f2;
+  --error-fg: #991b1b;
+  --error-border: #fecaca;
+}
+/* Dark palette is applied via either:
+   - [data-theme="dark"] (manual override)
+   - prefers-color-scheme: dark + no manual data-theme attr (system mode) */
+[data-theme="dark"],
+:root:not([data-theme]) {
+  /* placeholder so the next media block can scope its rules under
+     :root:not([data-theme]) without duplicating */
+}
+[data-theme="dark"] {
+  --accent: #60a5fa;
+  --bg: #0f172a;
+  --bg-elev: #1e293b;
+  --bg-elev-2: #334155;
+  --fg: #f9fafb;
+  --fg-muted: #9ca3af;
+  --border: #334155;
+  --shadow: 0 2px 8px rgba(0,0,0,0.30);
+  --shadow-lg: 0 8px 24px rgba(0,0,0,0.45);
+  --node-stroke: #f9fafb;
+  --error-bg: #2a1010;
+  --error-fg: #fca5a5;
+  --error-border: #7a1d1d;
+  --edge-opacity-citation: 0.22;
+  --edge-opacity-review:   0.75;
+  --edge-opacity-advisor:  0.60;
+  --edge-opacity-copanel:  0.65;
+  --edge-color-advisor: #94a3b8;
+  --edge-color-copanel: #14b8a6;
+  --pin-color: #00ffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --accent: #60a5fa;
+    --bg: #0f172a;
+    --bg-elev: #1e293b;
+    --bg-elev-2: #334155;
+    --fg: #f9fafb;
+    --fg-muted: #9ca3af;
+    --border: #334155;
+    --shadow: 0 2px 8px rgba(0,0,0,0.30);
+    --shadow-lg: 0 8px 24px rgba(0,0,0,0.45);
+    --node-stroke: #f9fafb;
+    --error-bg: #2a1010;
+    --error-fg: #fca5a5;
+    --error-border: #7a1d1d;
+    --edge-opacity-citation: 0.22;
+    --edge-opacity-review:   0.75;
+    --edge-opacity-advisor:  0.60;
+    --edge-opacity-copanel:  0.65;
+    --edge-color-advisor: #94a3b8;
+    --edge-color-copanel: #14b8a6;
+    --pin-color: #00ffff;
+  }
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; height: 100%; }
+body {
+  font-family: var(--font-ui);
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 14px;
+  line-height: 1.45;
+  overflow: hidden;
+}
+
+/* --- header --- */
+#header {
+  position: fixed; top: 0; left: 0; right: 0; height: 80px;
+  background: var(--bg); border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; padding: 0 18px; z-index: 50;
+  gap: 18px;
+}
+#header-title-block {
+  display: flex; flex-direction: column; justify-content: center; gap: 2px;
+  flex: 1 1 auto; min-width: 0;
+}
+#header h1 {
+  margin: 0; font-size: 16px; font-weight: 600; letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+#tagline {
+  margin: 0;
+  font-family: var(--font-prose);
+  font-size: 13px;
+  color: var(--fg-muted);
+  line-height: 1.3;
+  max-height: calc(2 * 1.3em);
+  overflow: hidden;
+}
+#header #search-wrap { flex: 0 1 360px; max-width: 360px; position: relative; }
+#search-input {
+  width: 100%; padding: 7px 12px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--bg-elev);
+  color: var(--fg); font-size: 13px; font-family: inherit;
+}
+#search-input:focus { outline: none; border-color: var(--accent); }
+
+/* --- search dropdown --- */
+#search-dropdown {
+  position: absolute; top: calc(100% + 4px); left: 0; right: 0;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--shadow-lg);
+  max-height: 320px; overflow-y: auto;
+  z-index: 80;
+  font-size: 13px;
+}
+#search-dropdown.show { display: block; }
+.search-result {
+  padding: 7px 12px;
+  cursor: pointer;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 8px;
+  color: var(--fg);
+}
+.search-result:last-child { border-bottom: none; }
+.search-result:hover, .search-result.active { background: var(--bg-elev); }
+.search-result-main { flex: 1 1 auto; min-width: 0; }
+.search-result-name {
+  font-weight: 500;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.search-result-meta {
+  font-size: 11px; color: var(--fg-muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.search-result-badge {
+  flex-shrink: 0;
+  padding: 1px 6px; border-radius: 3px;
+  font-size: 9.5px; font-weight: 600;
+  background: var(--bg-elev-2); color: var(--fg-muted);
+  white-space: nowrap;
+}
+.search-result-badge.in-default {
+  background: var(--accent); color: white;
+}
+.search-result-badge.outside {
+  background: var(--bg-elev-2); color: var(--fg-muted);
+}
+.search-empty {
+  padding: 12px; color: var(--fg-muted);
+  font-style: italic; text-align: center;
+}
+#header .right-controls {
+  margin-left: auto; display: flex; align-items: center; gap: 8px;
+}
+.icon-btn {
+  background: none; border: 1px solid var(--border); border-radius: 8px;
+  padding: 6px 10px; cursor: pointer; color: var(--fg);
+  font-size: 13px; font-family: inherit;
+}
+.icon-btn:hover { background: var(--bg-elev); }
+.icon-btn.pin-active {
+  background: var(--pin-color);
+  border-color: var(--pin-color);
+  color: #0f172a;       /* dark text reads cleanly on cyan */
+  font-weight: 600;
+}
+.icon-btn.pin-active:hover {
+  background: var(--pin-color);
+  filter: brightness(0.92);
+}
+
+/* --- export menu --- */
+#export-menu {
+  position: absolute; top: calc(100% + 4px); right: 0;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: var(--shadow-lg);
+  padding: 4px;
+  width: 320px;
+  z-index: 80;
+  display: none;
+}
+#export-menu.show { display: block; }
+.export-row {
+  display: block; width: 100%;
+  background: none; border: none;
+  text-align: left;
+  padding: 9px 11px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit; font-size: 12.5px;
+  color: var(--fg);
+}
+.export-row:hover:not(:disabled) { background: var(--bg-elev); }
+.export-row:disabled {
+  opacity: 0.5; cursor: not-allowed;
+}
+.export-row-title {
+  font-weight: 600; margin-bottom: 2px; font-size: 13px;
+}
+.export-row-meta {
+  font-size: 11px; color: var(--fg-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- main canvas area --- */
+#network-canvas-container {
+  position: fixed; top: 80px; left: 0; right: 0; bottom: 200px;
+  overflow: hidden;
+  cursor: grab;
+}
+#net-canvas, #net-svg {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+}
+#net-svg { pointer-events: none; }
+
+/* --- side panel --- */
+#side-panel {
+  position: fixed; top: 80px; right: 0; bottom: 200px; width: 380px;
+  background: var(--bg); border-left: 1px solid var(--border);
+  box-shadow: var(--shadow-lg); z-index: 40;
+  transform: translateX(100%); transition: transform 0.22s ease-out;
+  display: flex; flex-direction: column;
+}
+#side-panel.open { transform: translateX(0); }
+#side-panel-content { flex: 1; overflow-y: auto; padding: 16px 18px; }
+
+/* --- onboarding panel --- */
+.onboarding-prose {
+  font-family: var(--font-prose);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--fg);
+  margin: 0 0 10px 0;
+}
+.onboarding-prose:last-of-type { margin-bottom: 0; }
+#onboarding-panel {
+  position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+  box-shadow: var(--shadow-lg); padding: 24px 28px;
+  width: min(560px, calc(100% - 40px)); max-height: calc(100% - 100px);
+  overflow-y: auto; z-index: 60;
+}
+#onboarding-panel.hidden { display: none; }
+
+/* --- controls rail --- */
+#controls-rail {
+  position: fixed; bottom: 0; left: 0; right: 0; height: 124px;
+  background: var(--bg); border-top: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  padding: 8px 18px; gap: 4px; z-index: 30;
+}
+.rail-row {
+  display: flex; align-items: center; gap: 16px;
+  min-width: 0;
+}
+.rail-row-1 { flex: 0 0 auto; }
+.rail-row-2 { flex: 0 0 auto; }
+.rail-row-3 { flex: 1 1 auto; min-height: 0; overflow: hidden; }
+#rail-left {
+  display: flex; flex-direction: column; gap: 4px;
+  flex: 0 0 auto;
+}
+#legend {
+  /* Two stacked rows: nodes row on top, edges row on bottom.
+     Each row flows its entries left-to-right and wraps if narrow. */
+  display: flex; flex-direction: column;
+  gap: 3px;
+  font-size: 11px; color: var(--fg);
+  min-width: 0;
+}
+.legend-section {
+  display: flex; flex-wrap: wrap; align-items: center;
+  gap: 2px 14px;
+  min-width: 0;
+}
+.legend-section-label {
+  font-size: 9.5px;
+  color: var(--fg-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  margin-right: 4px;
+  flex-shrink: 0;
+}
+.legend-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;       /* never collapse a swatch+label pair */
+  overflow: visible;
+}
+.legend-swatch {
+  display: inline-block; width: 11px; height: 11px; border-radius: 50%;
+  border: 0.5px solid var(--node-stroke);
+  flex-shrink: 0;
+}
+.legend-swatch.boundary {
+  background: var(--bg);
+  border: 1.5px solid var(--boundary);
+}
+.legend-swatch.hollow {
+  background: var(--bg);
+  border: 1.8px solid var(--fg-muted);
+}
+.edge-swatch {
+  display: inline-block;
+  width: 18px; height: 0;
+  border-top-style: solid;
+  border-top-width: 2px;
+  flex-shrink: 0;
+}
+.edge-swatch.advisor { border-top-color: var(--edge-color-advisor); }
+#phase0-status {
+  font-size: 11px; color: var(--fg-muted);
+}
+/* Phase 6: edge-type toggle chips */
+#edge-chips {
+  display: flex; gap: 6px; align-items: center; flex-wrap: wrap;
+}
+.edge-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 4px 11px;
+  font-size: 12px;
+  font-family: inherit;
+  color: var(--fg);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.12s, border-color 0.12s;
+}
+.edge-chip .chip-check {
+  width: 11px; display: inline-block; text-align: center;
+  font-weight: 700; color: var(--chip-color, var(--fg-muted));
+}
+.edge-chip .chip-count {
+  color: var(--fg-muted);
+  font-variant-numeric: tabular-nums;
+  font-size: 11px;
+}
+.edge-chip.on {
+  background: color-mix(in srgb, var(--chip-color) 16%, var(--bg));
+  border-color: var(--chip-color);
+}
+.edge-chip.on:hover {
+  background: color-mix(in srgb, var(--chip-color) 24%, var(--bg));
+}
+.edge-chip:not(.on) .chip-check { visibility: hidden; }
+.edge-chip:not(.on) { color: var(--fg-muted); }
+.edge-chip:not(.on):hover { background: var(--bg-elev); }
+
+/* Phase 6: decade slider + playback */
+#decade-row { gap: 12px; }
+.rail-btn {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 4px 11px;
+  font-size: 12px;
+  font-family: inherit;
+  color: var(--fg);
+  cursor: pointer;
+  white-space: nowrap;
+  min-width: 32px; text-align: center;
+}
+.rail-btn:hover { background: var(--bg-elev); }
+.rail-btn.active {
+  background: var(--accent); color: white; border-color: var(--accent);
+  font-weight: 600;
+}
+#play-btn { font-size: 14px; line-height: 1; padding: 4px 9px; }
+#decade-slider {
+  flex: 1 1 320px; max-width: 480px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+#decade-slider:disabled { opacity: 0.5; cursor: not-allowed; }
+#decade-label {
+  font-size: 12px; font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  min-width: 56px;
+  color: var(--fg);
+}
+
+/* Phase 6 tuning: edge thickness control */
+#thickness-control {
+  display: flex; align-items: center; gap: 8px;
+  margin-left: auto;
+  flex: 0 0 auto;
+}
+.thickness-label {
+  font-size: 11px;
+  color: var(--fg-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+#thickness-slider {
+  width: 110px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+#thickness-readout {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  color: var(--fg);
+  min-width: 36px;
+}
+
+/* Phase 6: dedicated decade-caption band, sits ABOVE the controls rail */
+#decade-band {
+  position: fixed; left: 0; right: 0; bottom: 124px;
+  height: 76px;
+  background: var(--bg-elev);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 8px 24px;
+  z-index: 25;
+}
+#decade-band-label {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+  margin-bottom: 4px;
+  transition: opacity 180ms ease;
+}
+#decade-band-text {
+  font-family: var(--font-prose);
+  font-size: 18px;
+  font-style: italic;
+  line-height: 1.35;
+  color: var(--fg);
+  text-align: center;
+  max-width: 800px;
+  transition: opacity 180ms ease;
+}
+#decade-band-label.fading,
+#decade-band-text.fading { opacity: 0; }
+
+/* --- theme toggle --- */
+#theme-toggle {
+  font-family: var(--font-ui);
+  min-width: 38px; text-align: center;
+}
+
+#footer {
+  position: fixed; right: 16px; bottom: 204px;
+  font-size: 11px; color: var(--fg-muted);
+  pointer-events: none; z-index: 20;
+}
+
+/* --- SVG overlay groups --- */
+.node-label {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  fill: var(--fg);
+  pointer-events: none;
+  paint-order: stroke fill;
+  stroke: var(--bg);
+  stroke-width: 2.5px;
+  stroke-linejoin: round;
+}
+.node-halo {
+  fill: none;
+  stroke: var(--boundary);
+  stroke-width: 2px;
+  pointer-events: none;
+}
+
+/* --- hover tooltip (HTML overlay; sits above SVG) --- */
+#tooltip {
+  position: fixed; left: 0; top: 0;
+  pointer-events: none;
+  background: var(--fg); color: var(--bg);
+  padding: 7px 11px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-family: var(--font-ui);
+  box-shadow: var(--shadow);
+  z-index: 70;
+  display: none;
+  max-width: 280px;
+  line-height: 1.35;
+}
+#tooltip.show { display: block; }
+.tt-name { font-weight: 600; font-size: 12.5px; margin-bottom: 1px; }
+.tt-meta { opacity: 0.78; margin-bottom: 3px; }
+.tt-stats {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 10.5px;
+  white-space: normal;
+}
+.tt-bc {
+  display: inline-block; padding: 0 5px; margin-left: 6px;
+  border-radius: 3px;
+  background: var(--boundary); color: #1f2937;
+  font-size: 9.5px; font-weight: 600;
+  vertical-align: middle;
+}
+
+/* --- Phase 4: side panel internals --- */
+.panel-header {
+  padding: 14px 18px 12px;
+  border-bottom: 1px solid var(--border);
+}
+.ph-row {
+  display: flex; align-items: flex-start; gap: 8px;
+  margin-bottom: 6px;
+}
+.ph-name {
+  margin: 0; font-size: 17px; font-weight: 600; line-height: 1.25;
+  flex: 1 1 auto; min-width: 0;
+}
+.ph-name .bc-chip {
+  display: inline-block; vertical-align: middle;
+  font-size: 9.5px; font-weight: 600;
+  background: var(--boundary); color: #1f2937;
+  padding: 1px 6px; margin-left: 6px; border-radius: 3px;
+}
+.ph-actions { display: flex; gap: 6px; flex-shrink: 0; }
+.ph-meta {
+  font-size: 11px; color: var(--fg-muted);
+  text-transform: uppercase; letter-spacing: 0.04em;
+  margin: 4px 0 0;
+}
+.ph-summary {
+  font-family: var(--font-prose);
+  font-size: 13px; line-height: 1.45; color: var(--fg);
+  margin-top: 6px;
+}
+.ph-role-note {
+  font-family: var(--font-prose);
+  font-size: 12px; font-style: italic;
+  color: var(--fg-muted);
+  margin-top: 4px;
+}
+
+.tabs-bar {
+  display: flex; flex-wrap: wrap;
+  gap: 0 2px;
+  position: sticky; top: 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  padding: 0 12px;
+  z-index: 5;
+}
+.tab-btn {
+  background: none; border: none;
+  padding: 9px 8px;
+  font-size: 11.5px; color: var(--fg-muted);
+  cursor: pointer;
+  font-family: inherit;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  white-space: nowrap;
+}
+.tab-btn:hover { color: var(--fg); }
+.tab-btn.active {
+  color: var(--fg);
+  border-bottom-color: var(--accent);
+}
+#panel-pane {
+  padding: 14px 18px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+#panel-pane h3 {
+  margin: 0 0 8px 0; font-size: 11px;
+  color: var(--fg-muted); text-transform: uppercase;
+  letter-spacing: 0.04em; font-weight: 600;
+}
+#panel-pane h3:not(:first-child) { margin-top: 14px; }
+#panel-pane .empty-msg {
+  color: var(--fg-muted); font-style: italic; padding: 6px 0;
+}
+.deg-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 4px 14px;
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+.deg-row { display: flex; justify-content: space-between; gap: 8px; }
+.deg-row .deg-label { color: var(--fg-muted); }
+.deg-row .deg-value {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.entry-list {
+  list-style: none; margin: 0; padding: 0;
+  display: flex; flex-direction: column;
+}
+.entry-row {
+  display: flex; gap: 8px; align-items: baseline;
+  padding: 4px 0;
+  border-bottom: 1px dotted var(--border);
+}
+.entry-row:last-child { border-bottom: none; }
+.entry-year {
+  font-variant-numeric: tabular-nums;
+  font-size: 11px; color: var(--fg-muted);
+  flex: 0 0 36px;
+}
+.entry-main { flex: 1 1 auto; min-width: 0; word-wrap: break-word; }
+.entry-name {
+  cursor: pointer; color: var(--accent);
+  background: none; border: none; padding: 0;
+  font: inherit; text-align: left;
+}
+.entry-name:hover { text-decoration: underline; }
+.entry-weight {
+  font-size: 11px; color: var(--fg-muted);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+.journal-swatch {
+  display: inline-block; width: 8px; height: 8px;
+  border-radius: 50%; margin-right: 5px;
+  vertical-align: middle;
+}
+.col-2 {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.link-chips {
+  display: flex; flex-wrap: wrap; gap: 8px;
+}
+.link-chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px 10px;
+  background: var(--bg-elev); color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  font-size: 11.5px;
+  text-decoration: none;
+}
+.link-chip:hover { background: var(--bg-elev-2); }
+.outside-default-notice {
+  background: var(--bg-elev);
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  margin-bottom: 12px;
+  color: var(--fg-muted);
+}
+
+/* Connections tab — small ego SVG */
+.ego-svg { display: block; margin: 0 auto; }
+.ego-link { fill: none; }
+.ego-node { cursor: pointer; stroke-width: 0.5px; }
+.ego-node.focal {
+  stroke: var(--boundary-strong);
+  stroke-width: 2px;
+}
+.ego-label {
+  font-size: 9.5px; pointer-events: none;
+  fill: var(--fg);
+  paint-order: stroke fill;
+  stroke: var(--bg); stroke-width: 2.5px;
+  stroke-linejoin: round;
+}
+
+/* Lineage tab */
+.lineage-tree {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+}
+.lineage-row {
+  font-size: 12px;
+  padding: 5px 10px;
+  background: var(--bg-elev);
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  max-width: 100%;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.lineage-row.focal {
+  background: var(--accent); color: white; border-color: var(--accent);
+  font-weight: 600;
+}
+.lineage-link {
+  width: 1px; height: 10px; background: var(--border); margin: 0;
+}
+.lineage-descendants {
+  display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;
+  margin-top: 4px;
+}
+
+/* Halo for selected/pinned nodes */
+.node-halo[data-mode="selected"] {
+  stroke: var(--boundary-strong);
+  stroke-width: 2.5px;
+  fill: none;
+  opacity: 1;
+}
+.node-halo[data-mode="pinned"] {
+  stroke: var(--pin-color);
+  stroke-width: 4px;
+  fill: none;
+  opacity: 1;
+  filter: url(#pin-glow);
+}
+
+/* --- Phase 4: edge popup (persistent, click-to-close) --- */
+#edge-popup {
+  position: fixed; left: 0; top: 0;
+  background: var(--bg); color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px 11px;
+  font-size: 12px;
+  font-family: var(--font-ui);
+  box-shadow: var(--shadow-lg);
+  z-index: 75;
+  display: none;
+  max-width: 320px;
+  pointer-events: auto;
+}
+#edge-popup.show { display: block; }
+.ep-header {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  gap: 8px;
+  font-weight: 600;
+  margin-bottom: 5px;
+  line-height: 1.3;
+}
+.ep-title { flex: 1 1 auto; min-width: 0; }
+.ep-close {
+  background: none; border: none; cursor: pointer;
+  font-size: 16px; line-height: 1; color: var(--fg-muted);
+  padding: 0 2px; flex-shrink: 0;
+}
+.ep-close:hover { color: var(--fg); }
+.ep-chip {
+  display: inline-block; padding: 1px 6px;
+  border-radius: 3px; font-size: 9.5px; font-weight: 600;
+  margin-bottom: 6px; color: white;
+}
+.ep-body {
+  font-size: 12px; line-height: 1.4; color: var(--fg);
+}
+
+/* --- error banner --- */
+.error-banner {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+  background: var(--error-bg); color: var(--error-fg);
+  border-bottom: 1px solid var(--error-border);
+  padding: 10px 16px; font-size: 13px; font-weight: 500;
+  font-family: var(--font-ui);
+}
+
+/* --- mobile fallback --- */
+@media (max-width: 800px) {
+  body::before {
+    content: "This visualization is best viewed on a desktop browser. Mobile support is limited.";
+    display: block; padding: 14px 16px;
+    background: var(--bg-elev-2); color: var(--fg);
+    font-family: var(--font-ui); font-size: 13px;
+    border-bottom: 1px solid var(--border);
+  }
+  #header { top: auto; }
+}
+</style>
+<script src="./d3.v7.min.js"></script>
+</head>
+<body>
+<a href="../index.html" class="cl-backlink" aria-label="Back to all visualizations" style="position:fixed;z-index:2147483646;bottom:212px;left:14px;display:inline-flex;align-items:center;font:600 12.5px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:inherit;text-decoration:none;padding:6px 12px;background:rgba(127,127,127,.16);border:1px solid rgba(127,127,127,.42);border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 1px 4px rgba(0,0,0,.12);opacity:.92;">← Back to all visualizations</a>
+
+
+<div id="header">
+  <div id="header-title-block">
+    <h1>All Four Channels at Once</h1>
+    <p id="tagline">Scholars in comparative literature connected by citations, book reviews, advising relationships, and shared conference panels, 1949&ndash;2022.</p>
+  </div>
+  <div id="search-wrap">
+    <input id="search-input" type="text" autocomplete="off"
+           placeholder="Search any of the 11,806 scholars…">
+    <div id="search-dropdown" style="display:none"></div>
+  </div>
+  <div class="right-controls">
+    <button id="reset-view" class="icon-btn"
+            title="Reset view (fit to viewport)" aria-label="Reset view">↻</button>
+    <div id="export-wrap" style="position:relative;">
+      <button id="export-btn" class="icon-btn"
+              title="Export network data as CSV" aria-label="Export">⬇</button>
+      <div id="export-menu" aria-hidden="true"></div>
+    </div>
+    <button id="theme-toggle" class="icon-btn"
+            title="Cycle theme: light → dark → system">◐</button>
+    <button id="help-btn" class="icon-btn" title="Open help / onboarding (?)">?</button>
+  </div>
+</div>
+
+<div id="network-canvas-container">
+  <canvas id="net-canvas"></canvas>
+  <svg id="net-svg" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <filter id="pin-glow" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="3" result="blur"/>
+        <feMerge>
+          <feMergeNode in="blur"/>
+          <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+      </filter>
+    </defs>
+    <g id="halos-group"></g>
+    <g id="labels-group"></g>
+  </svg>
+  <div id="tooltip" role="tooltip" aria-hidden="true"></div>
+  <div id="edge-popup" role="dialog" aria-hidden="true"></div>
+</div>
+
+<aside id="side-panel" aria-hidden="true">
+  <div id="side-panel-content"><!-- populated on click --></div>
+</aside>
+
+<div id="onboarding-panel">
+  <h2 style="margin:0 0 8px 0; font-size: 18px;">All Four Channels at Once</h2>
+  <p class="onboarding-prose">
+    This network shows scholars in American comparative literature as
+    visible through two flagship journals — Comparative Literature
+    (1949–) and Comparative Literature Studies (1961–). Each dot is one
+    scholar, colored by the journal where they most often appear. Lines
+    connect scholars who cited each other (purple), who reviewed each
+    other's books (amber), who have an
+    advisor–student relationship (slate), or who co-presented at ACLA conference
+    seminars (teal).
+  </p>
+  <p class="onboarding-prose">
+    Solid dots are scholars who published research articles in our
+    journals; hollow rings are scholars present in the corpus only
+    because they were cited, reviewed, or wrote book reviews — without
+    contributing research articles.
+  </p>
+  <p class="onboarding-prose">
+    Click any scholar to see their full record. Search to find anyone
+    in the larger 11,806-scholar roster — including those not currently
+    visible on the canvas.
+  </p>
+  <div id="onboarding-search-wrap" style="margin: 12px 0;">
+    <input id="onboarding-search-input" type="text" autocomplete="off"
+           style="width:100%; padding:8px 12px; border-radius:8px;
+                  border:1px solid var(--border); background:var(--bg-elev);
+                  color:var(--fg); font-size:13px; font-family:inherit;"
+           placeholder="Search any scholar…">
+  </div>
+  <p style="margin: 16px 0 6px; font-size: 12px; color: var(--fg-muted); text-transform: uppercase; letter-spacing: 0.04em;">Start with…</p>
+  <div id="exemplar-buttons" style="display:flex; flex-wrap:wrap; gap:6px;">
+    <!-- buttons populated after data load to verify cids exist -->
+  </div>
+  <div style="margin-top: 18px;">
+    <button id="onboarding-dismiss" class="icon-btn"
+            style="background: var(--accent); color: white; border-color: var(--accent);">
+      Browse the full network
+    </button>
+  </div>
+</div>
+
+<div id="controls-rail">
+  <div class="rail-row rail-row-1">
+    <div id="rail-left">
+      <div id="legend">
+        <div class="legend-section">
+          <div class="legend-section-label">Nodes (journal)</div>
+          <div class="legend-row">
+            <span class="legend-swatch" style="background: #c0392b;"></span>
+            <span>PMLA</span>
+          </div>
+          <div class="legend-row">
+            <span class="legend-swatch" style="background: #2c5282;"></span>
+            <span>Comp Lit</span>
+          </div>
+          <div class="legend-row">
+            <span class="legend-swatch" style="background: #27ae60;"></span>
+            <span>CLS</span>
+          </div>
+          <div class="legend-row">
+            <span class="legend-swatch boundary"></span>
+            <span>Boundary-crosser</span>
+          </div>
+          <div class="legend-row">
+            <span class="legend-swatch hollow"></span>
+            <span>Cited or reviewed only (hollow ring)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="edge-chips" aria-label="Edge type toggles">
+      <!-- 4 chips, populated by Phase 6 setupEdgeChips() -->
+    </div>
+  </div>
+  <div class="rail-row rail-row-2" id="decade-row">
+    <button id="all-decades-btn" class="rail-btn active"
+            title="Show edges from every decade">All decades</button>
+    <button id="play-btn" class="rail-btn"
+            title="Play decades 1940s → 2020s (Space)">▶</button>
+    <input id="decade-slider" type="range" min="0" max="8" step="1" value="0"
+           aria-label="Decade slider">
+    <span id="decade-label">All</span>
+    <div id="thickness-control" title="Edge stroke thickness multiplier">
+      <span class="thickness-label">Edge thickness</span>
+      <input id="thickness-slider" type="range" min="0.5" max="3" step="0.1" value="1.5"
+             aria-label="Edge thickness">
+      <span id="thickness-readout">1.5×</span>
+    </div>
+  </div>
+  <div class="rail-row rail-row-3">
+    <div id="phase0-status" style="margin-left:auto;">Phase 0 skeleton — waiting for data to load…</div>
+  </div>
+</div>
+
+<div id="decade-band">
+  <div id="decade-band-label">ALL DECADES</div>
+  <div id="decade-band-text"></div>
+</div>
+
+<div id="footer">
+  Hover for a name. Click for the full record. <span style="margin: 0 6px; opacity:.5;">|</span>
+  Press <kbd>?</kbd> for help.
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  // ============================== THEME (apply synchronously — no FOUC)
+  const THEME_KEY = 'viz-theme';                  // localStorage key
+  const THEME_CYCLE = ['light', 'dark', 'system'];
+  function loadTheme() {
+    try {
+      const v = localStorage.getItem(THEME_KEY);
+      return (v === 'light' || v === 'dark' || v === 'system') ? v : 'system';
+    } catch (_) { return 'system'; }
+  }
+  function saveTheme(t) {
+    try { localStorage.setItem(THEME_KEY, t); } catch (_) {}
+  }
+  function applyTheme(t) {
+    const html = document.documentElement;
+    if (t === 'system') html.removeAttribute('data-theme');
+    else html.setAttribute('data-theme', t);
+  }
+  function themeIcon(t) {
+    return t === 'light' ? '☀' : t === 'dark' ? '☾' : '◐';
+  }
+  function themeTitle(t) {
+    const next = THEME_CYCLE[(THEME_CYCLE.indexOf(t) + 1) % THEME_CYCLE.length];
+    return 'Theme: ' + t + ' (click for ' + next + ')';
+  }
+  // Apply persisted theme NOW so first paint is correct.
+  applyTheme(loadTheme());
+
+  // ============================== STATE
+  const STATE = {
+    nodes: null,           // nodes_default.json (full per-node attrs)
+    searchable: null,      // nodes_searchable.json (lite, full roster)
+    edges: {},             // {citation: [...], review: [...], advisor: [...], egoonly: [...], combined: [...]}
+    layout: null,          // {cid: {x,y}}
+    nodesById: new Map(),  // canonical_id -> default node
+    selected: null,        // canonical_id of currently-selected node
+    pinned: new Set(),     // canonical_ids of pinned scholars (max 3)
+    edgeTypeVisible: { citation: true, review: true, advisor: true, copanel: true },
+    decade: 'all',         // 'all' or '1980s' etc.
+    playing: false,
+    edgeThickness: 1.5,    // user-tunable multiplier; persisted in localStorage
+  };
+  // expose for console debugging only
+  window.__VIZ_STATE = STATE;
+
+  // ============================== UTILS
+  function showErrorBanner(msg) {
+    const b = document.createElement('div');
+    b.className = 'error-banner';
+    b.textContent = msg;
+    document.body.appendChild(b);
+  }
+
+  function safeRender(name, fn) {
+    return function () {
+      try {
+        return fn.apply(null, arguments);
+      } catch (err) {
+        console.error('[' + name + '] render error:', err);
+        const target = document.getElementById('phase0-status');
+        if (target) {
+          target.style.color = 'var(--error-fg)';
+          target.textContent = '[' + name + '] ' + err.message;
+        }
+        return null;
+      }
+    };
+  }
+
+  // ============================== DATA LOAD
+  const FETCH_TARGETS = [
+    ['nodes',             './nodes_default.json'],
+    ['searchable',        './nodes_searchable.json'],
+    ['edges_combined',    './edges_combined.json'],
+    ['edges_citation',    './edges_citation.json'],
+    ['edges_review',      './edges_review.json'],
+    ['edges_advisor',     './edges_advisor.json'],
+    ['edges_copanel',     './edges_copanel.json'],
+    ['edges_egoonly',     './edges_egoonly.json'],
+    ['edges_egoonly_acla','./edges_egoonly_acla.json'],
+    ['layout',            './layout_default.json'],
+  ];
+
+  Promise.all(FETCH_TARGETS.map(function (pair) {
+    return fetch(pair[1]).then(function (r) {
+      if (!r.ok) throw new Error(pair[1] + ': HTTP ' + r.status);
+      return r.json();
+    }).then(function (j) { return [pair[0], j]; });
+  })).then(function (entries) {
+    const data = Object.fromEntries(entries);
+
+    STATE.nodes = data.nodes;
+    STATE.searchable = data.searchable;
+    STATE.edges = {
+      combined: data.edges_combined,
+      citation: data.edges_citation,
+      review:   data.edges_review,
+      advisor:  data.edges_advisor,
+      copanel:  data.edges_copanel,
+      egoonly:  data.edges_egoonly,
+      egoonly_acla: data.edges_egoonly_acla,
+    };
+    STATE.layout = data.layout;
+
+    STATE.nodes.forEach(function (n) { STATE.nodesById.set(n.canonical_id, n); });
+
+    // ---- pre-compute per-cid lookup maps for the edge hot loop
+    STATE.layoutByCid = new Map();
+    Object.keys(STATE.layout).forEach(function (k) {
+      STATE.layoutByCid.set(parseInt(k, 10), STATE.layout[k]);
+    });
+    STATE.radiusByCid = new Map();
+    STATE.nodes.forEach(function (n) {
+      STATE.radiusByCid.set(n.canonical_id, nodeRadius(n));
+    });
+
+    // ---- partition combined edges by edge_type for batched rendering
+    STATE.edgesByType = { citation: [], review: [], advisor: [], copanel: [] };
+    STATE.edges.combined.forEach(function (e) {
+      const bin = STATE.edgesByType[e.edge_type];
+      if (bin) bin.push(e);
+    });
+
+    // ---- init logging
+    console.log('[init] default nodes loaded:', STATE.nodes.length);
+    console.log('[init] searchable nodes loaded:', STATE.searchable.length);
+    console.log('[init] edges loaded:', {
+      citation: STATE.edges.citation.length,
+      review:   STATE.edges.review.length,
+      advisor:  STATE.edges.advisor.length,
+      egoonly:  STATE.edges.egoonly.length,
+      combined: STATE.edges.combined.length,
+    });
+
+    const layoutPositions = Object.values(STATE.layout);
+    const xs = layoutPositions.map(function (p) { return p.x; });
+    const ys = layoutPositions.map(function (p) { return p.y; });
+    console.log('[init] layout positions:', layoutPositions.length,
+                'x=[' + Math.min.apply(null, xs).toFixed(1) + ', ' + Math.max.apply(null, xs).toFixed(1) + ']',
+                'y=[' + Math.min.apply(null, ys).toFixed(1) + ', ' + Math.max.apply(null, ys).toFixed(1) + ']');
+
+    // ---- boundary-crosser tier counts
+    const bcHigh = STATE.nodes.filter(function (n) { return n.boundary_crosser_confidence === 'high'; }).length;
+    const bcReg  = STATE.nodes.filter(function (n) { return n.boundary_crosser_confidence === 'regular'; }).length;
+    console.log('[init] boundary-crossers in default:', bcHigh + bcReg, '(' + bcHigh + ' high, ' + bcReg + ' regular)');
+
+    // ---- exemplar buttons (verify cids exist, substitute if not)
+    populateExemplars();
+    bindOnboardingControls();
+    bindHelpButton();
+    bindThemeToggle();
+
+    // ---- skeleton-phase status
+    const status = document.getElementById('phase0-status');
+    if (status) status.textContent =
+      'Phase 0 skeleton ready. ' + STATE.nodes.length + ' default nodes / ' +
+      STATE.edges.combined.length + ' combined edges / ' +
+      Object.keys(STATE.layout).length + ' layout positions loaded.';
+
+    init();
+  }).catch(function (err) {
+    console.error('[fetch] data load error:', err);
+    showErrorBanner('DATA LOAD ERROR — see console (' + err.message + ')');
+  });
+
+  // ============================== EXEMPLARS (Phase 5 stub for Phase 0)
+  function populateExemplars() {
+    const wanted = [
+      'Erich Auerbach', 'René Wellek', 'Edward W. Said',
+      'Gayatri Chakravorty Spivak', 'Paul de Man', 'Wai Chee Dimock'
+    ];
+    const container = document.getElementById('exemplar-buttons');
+    if (!container) return;
+    const found = [];
+    wanted.forEach(function (name) {
+      const hit = STATE.nodes.find(function (n) { return n.display_name === name; });
+      if (hit) {
+        found.push(hit);
+      } else {
+        const sn = name.split(' ').slice(-1)[0].toLowerCase();
+        const fuzzy = STATE.nodes.find(function (n) {
+          return n.surname && n.surname.toLowerCase() === sn;
+        });
+        if (fuzzy) found.push(fuzzy);
+      }
+    });
+    if (found.length === 0) {
+      container.textContent = '(no exemplars matched; data may be incomplete)';
+      return;
+    }
+    container.innerHTML = '';
+    found.forEach(function (n) {
+      const b = document.createElement('button');
+      b.className = 'icon-btn';
+      b.textContent = n.display_name;
+      b.dataset.cid = n.canonical_id;
+      b.addEventListener('click', function () {
+        document.getElementById('onboarding-panel').classList.add('hidden');
+        chooseFromSearch(n.canonical_id);
+      });
+      container.appendChild(b);
+    });
+  }
+
+  // ============================== PHASE 5 — search + pan/zoom + ego mode
+
+  function panZoomToCid(cid, k) {
+    const p = STATE.layoutByCid.get(cid);
+    if (!p || !STATE.zoomBehavior) return;
+    if (k === undefined) k = 2.0;
+    const canvas = document.getElementById('net-canvas');
+    const dpr = window.devicePixelRatio || 1;
+    const cssW = canvas.width / dpr;
+    const cssH = canvas.height / dpr;
+    const tx = cssW / 2 - p.x * k;
+    const ty = cssH / 2 - p.y * k;
+    const target = d3.zoomIdentity.translate(tx, ty).scale(k);
+    d3.select(document.getElementById('network-canvas-container'))
+      .transition().duration(420)
+      .call(STATE.zoomBehavior.transform, target);
+  }
+
+  // Single entry point for selecting a scholar by cid from search /
+  // exemplar / connection-tab click. Routes default vs searchable-only.
+  function chooseFromSearch(cid) {
+    cid = parseInt(cid, 10);
+    if (STATE.nodesById.has(cid)) {
+      panZoomToCid(cid);
+      // Defer selection slightly so the zoom transition is in flight first.
+      setTimeout(function () { selectNodeByCid(cid); }, 80);
+    } else {
+      // Searchable-only: load lite dossier and show the outside-default
+      // panel. STATE.selected stays null (no canvas position to halo).
+      loadDossier(cid).then(function (d) {
+        if (!d) return;
+        STATE.selected = null;        // no canvas selection
+        STATE.outsideDefaultCid = cid;
+        populateSidePanel(d);
+        openSidePanel();
+      });
+    }
+  }
+
+  // Scoring: surname-startswith (rank 0) > display_name-startswith (rank 1)
+  // > display_name-contains (rank 2). Within a rank, shorter name first.
+  // Returns up to `limit` results.
+  function searchRoster(query, limit) {
+    if (limit === undefined) limit = 8;
+    const q = (query || '').trim().toLowerCase();
+    if (q.length === 0) return [];
+    const results = [];
+    const all = STATE.searchable;
+    for (let i = 0; i < all.length; i++) {
+      const n = all[i];
+      const sur = (n.surname || '').toLowerCase();
+      const nm  = (n.display_name || '').toLowerCase();
+      let rank;
+      if (sur.startsWith(q))      rank = 0;
+      else if (nm.startsWith(q))  rank = 1;
+      else if (nm.indexOf(q) >= 0) rank = 2;
+      else continue;
+      results.push({ n: n, rank: rank, len: nm.length });
+    }
+    results.sort(function (a, b) {
+      if (a.rank !== b.rank) return a.rank - b.rank;
+      if (a.len  !== b.len ) return a.len  - b.len;
+      return (a.n.surname || '').localeCompare(b.n.surname || '');
+    });
+    return results.slice(0, limit).map(function (r) { return r.n; });
+  }
+
+  function renderSearchDropdown(query, dropdownEl) {
+    dropdownEl.innerHTML = '';
+    const matches = searchRoster(query, 8);
+    if (matches.length === 0) {
+      dropdownEl.innerHTML = '<div class="search-empty">No matches.</div>';
+      dropdownEl.classList.add('show');
+      dropdownEl.style.display = 'block';
+      return;
+    }
+    matches.forEach(function (n, idx) {
+      const row = document.createElement('div');
+      row.className = 'search-result';
+      row.dataset.cid = n.canonical_id;
+      row.dataset.idx = idx;
+      const isDefault = STATE.nodesById.has(n.canonical_id);
+      const span = (n.first_year && n.last_year)
+        ? n.first_year + '–' + n.last_year : '';
+      const journal = (n.primary_journal || '').toString();
+      const journalLabel = journal === 'pmla' ? 'PMLA'
+                         : journal === 'comp_lit' ? 'CL'
+                         : journal === 'comp_lit_studies' ? 'CLS'
+                         : '—';
+      const meta = [journalLabel, span].filter(Boolean).join(' · ');
+      row.innerHTML =
+        '<div class="search-result-main">' +
+          '<div class="search-result-name">' + escapeHtml(n.display_name || ('cid ' + n.canonical_id)) + '</div>' +
+          '<div class="search-result-meta">' + escapeHtml(meta) + '</div>' +
+        '</div>' +
+        (isDefault
+          ? '<span class="search-result-badge in-default">visible</span>'
+          : '<span class="search-result-badge outside">searchable</span>');
+      row.addEventListener('mousedown', function (ev) {
+        // mousedown — fires before the input's blur which would close the dropdown
+        ev.preventDefault();
+        const cid = parseInt(row.dataset.cid, 10);
+        closeSearchDropdown();
+        clearSearchInputs();
+        chooseFromSearch(cid);
+      });
+      dropdownEl.appendChild(row);
+    });
+    dropdownEl.classList.add('show');
+    dropdownEl.style.display = 'block';
+  }
+
+  function closeSearchDropdown() {
+    const a = document.getElementById('search-dropdown');
+    if (a) { a.classList.remove('show'); a.style.display = 'none'; a.innerHTML = ''; }
+  }
+
+  function clearSearchInputs() {
+    const h = document.getElementById('search-input');
+    const o = document.getElementById('onboarding-search-input');
+    if (h) h.value = '';
+    if (o) o.value = '';
+  }
+
+  function setupSearch() {
+    const headerInput = document.getElementById('search-input');
+    const dropdown    = document.getElementById('search-dropdown');
+    const onboardInput = document.getElementById('onboarding-search-input');
+    if (!headerInput || !dropdown) return;
+
+    let activeIdx = -1;
+    function setActive(idx) {
+      const rows = dropdown.querySelectorAll('.search-result');
+      if (rows.length === 0) return;
+      activeIdx = ((idx % rows.length) + rows.length) % rows.length;
+      rows.forEach(function (r, i) { r.classList.toggle('active', i === activeIdx); });
+      const cur = rows[activeIdx];
+      if (cur && cur.scrollIntoView) cur.scrollIntoView({ block: 'nearest' });
+    }
+
+    function onInput(ev) {
+      const q = ev.target.value;
+      if (!q || q.trim().length === 0) {
+        closeSearchDropdown();
+        return;
+      }
+      // Mirror onboarding input → header input so both stay in sync
+      if (ev.target === onboardInput && headerInput) headerInput.value = q;
+      if (ev.target === headerInput && onboardInput) onboardInput.value = q;
+      renderSearchDropdown(q, dropdown);
+      activeIdx = -1;
+    }
+
+    function onKey(ev) {
+      if (ev.key === 'Escape') {
+        closeSearchDropdown();
+        clearSearchInputs();
+        ev.target.blur();
+        return;
+      }
+      const rows = dropdown.querySelectorAll('.search-result');
+      if (rows.length === 0) return;
+      if (ev.key === 'ArrowDown') {
+        ev.preventDefault();
+        setActive(activeIdx + 1);
+      } else if (ev.key === 'ArrowUp') {
+        ev.preventDefault();
+        setActive(activeIdx - 1);
+      } else if (ev.key === 'Enter') {
+        ev.preventDefault();
+        const idx = (activeIdx >= 0 ? activeIdx : 0);
+        const cid = parseInt(rows[idx].dataset.cid, 10);
+        closeSearchDropdown();
+        clearSearchInputs();
+        // Dismiss onboarding if visible (user committed via onboarding search).
+        document.getElementById('onboarding-panel').classList.add('hidden');
+        chooseFromSearch(cid);
+      }
+    }
+
+    headerInput.addEventListener('input', onInput);
+    headerInput.addEventListener('keydown', onKey);
+    headerInput.addEventListener('blur', function () {
+      // Delay so a click on a dropdown row registers first via its mousedown.
+      setTimeout(closeSearchDropdown, 150);
+    });
+
+    if (onboardInput) {
+      onboardInput.addEventListener('input', onInput);
+      onboardInput.addEventListener('keydown', onKey);
+      // Onboarding-search dropdown shares the same #search-dropdown anchor in
+      // the header. The visual position works because the header is fixed and
+      // visible whenever the onboarding panel is up.
+    }
+  }
+
+  // "Show ego-network anyway" — for a searchable-only scholar, expand the
+  // lite dossier to include a Connections tab synthesized from
+  // edges_egoonly + edges_egoonly_acla.
+  function showEgoForOutsideDefault(cid) {
+    cid = parseInt(cid, 10);
+    const ego = collectEgoForCid(cid);
+    if (!ego || ego.length === 0) {
+      const status = document.getElementById('phase0-status');
+      if (status) {
+        const orig = status.textContent;
+        status.textContent = 'No cross-pool edges found for this scholar.';
+        setTimeout(function () { status.textContent = orig; }, 1800);
+      }
+      return;
+    }
+    // Synthesize a richer dossier with ego_neighbors and re-populate.
+    loadDossier(cid).then(function (d) {
+      if (!d) return;
+      d.ego_neighbors = ego;
+      // Mark non-lite for tab purposes — populateSidePanel inspects
+      // overview.is_searchable_only; clear that flag temporarily.
+      const wasLite = d.overview && d.overview.is_searchable_only;
+      if (d.overview) d.overview.is_searchable_only = false;
+      populateSidePanel(d);
+      // Switch to Connections tab
+      showTab('connections', d);
+      if (d.overview && wasLite) d.overview.is_searchable_only = true;
+    });
+  }
+
+  // ============================== CSV EXPORT (Scopes A / B / C)
+
+  const NODE_CSV_COLS = [
+    'canonical_id','display_name','surname','given_names',
+    'primary_journal','node_role','era_of_peak_activity',
+    'first_year','last_year','is_boundary_crosser',
+    'phd_institution','phd_year','current_affiliation',
+    'n_articles','n_reviews_written','n_reviews_received',
+    'n_citations_made','n_citations_received','n_acla_seminars',
+    'citation_degree','review_degree','advisor_degree',
+    'copanel_degree','total_degree',
+    'wikidata_q','openalex_id','orcid','academictree_id',
+  ];
+  const EDGE_CSV_COLS = [
+    'source_cid','source_name','target_cid','target_name',
+    'edge_type','subtype','weight','first_year','last_year','decade',
+  ];
+  const CSV_HEADER_COMMENT =
+    '# Comparative Literature Field Network — derived from JSTOR Text\n' +
+    '# Analysis Support corpus and public bibliographic sources.\n' +
+    '# Compiled 2026 by Jonathan Abel (Penn State). Subject to JSTOR\n' +
+    '# Terms; non-commercial scholarly use only. See methods_summary.txt\n' +
+    '# for full provenance.\n';
+
+  function csvField(v) {
+    if (v === null || v === undefined) return '';
+    const s = String(v);
+    // RFC 4180: quote if contains comma, quote, or newline.
+    if (/[",\n\r]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+  function csvRow(arr) {
+    return arr.map(csvField).join(',');
+  }
+
+  // Pull a node's full row regardless of default vs searchable membership.
+  function nodeRowData(cid) {
+    cid = parseInt(cid, 10);
+    const full = STATE.nodesById.get(cid);
+    if (full) {
+      const ext = full.external_ids || {};
+      const counts = full.counts || {};
+      const degs = full.degrees || {};
+      return {
+        canonical_id: cid,
+        display_name: full.display_name,
+        surname: full.surname,
+        given_names: full.given_names,
+        primary_journal: full.primary_journal,
+        node_role: full.node_role,
+        era_of_peak_activity: full.era_of_peak_activity,
+        first_year: full.first_year,
+        last_year: full.last_year,
+        is_boundary_crosser: full.is_boundary_crosser ? 'true' : 'false',
+        phd_institution: full.phd_institution,
+        phd_year: full.phd_year,
+        current_affiliation: full.current_affiliation,
+        n_articles: counts.n_articles,
+        n_reviews_written: counts.n_reviews_written,
+        n_reviews_received: counts.n_reviews_received,
+        n_citations_made: counts.n_citations_made,
+        n_citations_received: counts.n_citations_received,
+        n_acla_seminars: counts.n_acla_seminars,
+        citation_degree: degs.citation,
+        review_degree: degs.review,
+        advisor_degree: degs.advisor,
+        copanel_degree: degs.copanel,
+        total_degree: degs.total,
+        wikidata_q: ext.wikidata_q,
+        openalex_id: ext.openalex_id,
+        orcid: ext.orcid,
+        academictree_id: ext.academictree_id,
+      };
+    }
+    const lite = _searchableByCid.get(cid);
+    if (lite) {
+      // Searchable-only nodes have only minimal metadata.
+      return {
+        canonical_id: cid,
+        display_name: lite.display_name,
+        surname: lite.surname,
+        given_names: lite.given_names,
+        primary_journal: lite.primary_journal,
+        node_role: lite.node_role,
+        first_year: lite.first_year,
+        last_year: lite.last_year,
+        is_boundary_crosser: lite.is_boundary_crosser ? 'true' : 'false',
+        n_acla_seminars: lite.n_acla_seminars,
+      };
+    }
+    return null;
+  }
+
+  function buildNodesCsv(cids) {
+    const lines = [CSV_HEADER_COMMENT, csvRow(NODE_CSV_COLS)];
+    cids.forEach(function (cid) {
+      const r = nodeRowData(cid);
+      if (!r) return;
+      lines.push(csvRow(NODE_CSV_COLS.map(function (col) { return r[col]; })));
+    });
+    return '﻿' + lines.join('\n') + '\n';   // UTF-8 BOM
+  }
+
+  function buildEdgesCsv(edges) {
+    const lines = [CSV_HEADER_COMMENT, csvRow(EDGE_CSV_COLS)];
+    edges.forEach(function (e) {
+      lines.push(csvRow([
+        e.source, nameByCid(e.source),
+        e.target, nameByCid(e.target),
+        e.edge_type, e.subtype, e.weight,
+        e.first_year, e.last_year, e.decade,
+      ]));
+    });
+    return '﻿' + lines.join('\n') + '\n';
+  }
+
+  function buildMethodsTxt() {
+    const today = new Date().toISOString();
+    return CSV_HEADER_COMMENT + '\n' +
+      'Compiled at: ' + today + '\n\n' +
+      'Provenance:\n' +
+      ' - Node roster: derived from authors_raw_clean (citing + reviewed roles)\n' +
+      '   in PMLA / Comparative Literature / Comparative Literature Studies,\n' +
+      '   1949–2022, deduped to 11,806 canonical scholars. The visualization\'s\n' +
+      '   default-set is the top-1,033 by total degree (citation + review +\n' +
+      '   advisor + ACLA copanel).\n\n' +
+      ' - Edges:\n' +
+      '   * citation: HIGH+MEDIUM bucket rows from cited_authors_resolved,\n' +
+      '     joined to article-author for the citing-side canonical.\n' +
+      '   * review: reviewer (article-author of an is_review=1 item) →\n' +
+      '     reviewed-book-author, joined on item_id.\n' +
+      '   * advisor: subtypes = direct_lineage (Academic Tree relations 1+2),\n' +
+      '     shared_advisor (sibling students), shared_institution (PhD\n' +
+      '     within ±10 years).\n' +
+      '   * copanel: ACLA presenters in the same (seminar, year) after a\n' +
+      '     mega-cap=30 filter to drop OCR-collated rows. Subtypes:\n' +
+      '     presenter_presenter, organizer_presenter.\n\n' +
+      ' - Layout: Fruchterman-Reingold force-directed (igraph), 300 iters,\n' +
+      '   normalized to a 2000x1500 viewport.\n\n' +
+      'Node-role taxonomy (5-category strict):\n' +
+      '   author / cited_and_reviewed / cited_only / reviewed_only / reviewer_only\n\n' +
+      'JSTOR Terms: this dataset is for non-commercial scholarly use only.\n';
+  }
+
+  function focusCids() {
+    const set = new Set();
+    if (STATE.selected !== null) set.add(STATE.selected);
+    STATE.pinned.forEach(function (c) { set.add(c); });
+    return Array.from(set);
+  }
+
+  function neighborCidsOf(cidSet) {
+    const result = new Set(cidSet);
+    const allEdges = (STATE.edges.combined || [])
+      .concat(STATE.edges.egoonly || [])
+      .concat(STATE.edges.egoonly_acla || []);
+    for (let i = 0; i < allEdges.length; i++) {
+      const e = allEdges[i];
+      const a = e.source, b = e.target;
+      if (cidSet.has(a)) result.add(b);
+      else if (cidSet.has(b)) result.add(a);
+    }
+    return result;
+  }
+
+  function edgesIncidentTo(cidSet) {
+    const allEdges = (STATE.edges.combined || [])
+      .concat(STATE.edges.egoonly || [])
+      .concat(STATE.edges.egoonly_acla || []);
+    const out = [];
+    for (let i = 0; i < allEdges.length; i++) {
+      const e = allEdges[i];
+      if (cidSet.has(e.source) || cidSet.has(e.target)) out.push(e);
+    }
+    return out;
+  }
+
+  function flashStatus(msg, ms) {
+    const status = document.getElementById('phase0-status');
+    if (!status) return;
+    const orig = status.textContent;
+    status.textContent = msg;
+    setTimeout(function () { status.textContent = orig; }, ms || 1800);
+  }
+
+  function downloadFile(filename, content, mime) {
+    const blob = new Blob([content], { type: (mime || 'text/csv;charset=utf-8') });
+    const url  = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+  }
+
+  function todayYmd() {
+    const d = new Date();
+    return d.getFullYear() + String(d.getMonth() + 1).padStart(2, '0')
+                            + String(d.getDate()).padStart(2, '0');
+  }
+
+  function exportScopeA() {
+    const cids = focusCids();
+    if (cids.length === 0) return;
+    const csv = buildNodesCsv(cids);
+    const fn = 'comp_lit_network_focus_' + cids.length + '_scholars_' + todayYmd() + '.csv';
+    downloadFile(fn, csv);
+    flashStatus('Exported ' + cids.length + ' focus scholar' + (cids.length === 1 ? '' : 's') + '.');
+  }
+
+  function exportScopeB() {
+    const focus = new Set(focusCids());
+    if (focus.size === 0) return;
+    const all = neighborCidsOf(focus);
+    const allArr = Array.from(all);
+    const inc = edgesIncidentTo(focus);
+    const ymd = todayYmd();
+    flashStatus('Downloading 2 files…', 2400);
+    downloadFile('comp_lit_network_focus_neighbors_' + ymd + '_nodes.csv',
+                 buildNodesCsv(allArr));
+    setTimeout(function () {
+      downloadFile('comp_lit_network_focus_neighbors_' + ymd + '_edges.csv',
+                   buildEdgesCsv(inc));
+    }, 250);
+  }
+
+  function exportScopeC() {
+    const allCids = STATE.nodes.map(function (n) { return n.canonical_id; });
+    const allEdges = STATE.edges.combined || [];
+    const ymd = todayYmd();
+    flashStatus('Downloading 3 files…', 2700);
+    downloadFile('comp_lit_network_full_' + ymd + '_nodes.csv',
+                 buildNodesCsv(allCids));
+    setTimeout(function () {
+      downloadFile('comp_lit_network_full_' + ymd + '_edges.csv',
+                   buildEdgesCsv(allEdges));
+    }, 250);
+    setTimeout(function () {
+      downloadFile('comp_lit_network_full_' + ymd + '_methods_summary.txt',
+                   buildMethodsTxt(), 'text/plain;charset=utf-8');
+    }, 500);
+  }
+
+  // Build / refresh the export menu's contents and bind handlers.
+  function refreshExportMenu() {
+    const menu = document.getElementById('export-menu');
+    if (!menu) return;
+    const focus = focusCids();
+    const focusN = focus.length;
+    const focusSet = new Set(focus);
+    const neighbors = focusN > 0 ? neighborCidsOf(focusSet) : new Set();
+    const incEdges  = focusN > 0 ? edgesIncidentTo(focusSet) : [];
+    const totalNodes = STATE.nodes.length;
+    const totalEdges = (STATE.edges.combined || []).length;
+
+    const aDisabled = focusN === 0;
+    const aTitle = aDisabled ? 'Select or pin a scholar first' : '';
+    const bDisabled = focusN === 0;
+    const bTitle = bDisabled ? 'Select or pin a scholar first' : '';
+
+    menu.innerHTML =
+      '<button class="export-row" id="export-A" ' +
+        (aDisabled ? 'disabled title="' + aTitle + '"' : '') + '>' +
+        '<div class="export-row-title">Focus set only</div>' +
+        '<div class="export-row-meta">' +
+          (focusN === 0 ? 'no scholars in focus' :
+           focusN + ' scholar' + (focusN === 1 ? '' : 's') + ' · single nodes.csv') +
+        '</div>' +
+      '</button>' +
+      '<button class="export-row" id="export-B" ' +
+        (bDisabled ? 'disabled title="' + bTitle + '"' : '') + '>' +
+        '<div class="export-row-title">Focus set + direct neighbors</div>' +
+        '<div class="export-row-meta">' +
+          (focusN === 0 ? 'no scholars in focus' :
+           neighbors.size + ' scholars + ' + incEdges.length + ' edges · 2 CSVs') +
+        '</div>' +
+      '</button>' +
+      '<button class="export-row" id="export-C">' +
+        '<div class="export-row-title">Full default network</div>' +
+        '<div class="export-row-meta">' +
+          totalNodes + ' scholars + ' + totalEdges + ' edges · 2 CSVs + methods.txt' +
+        '</div>' +
+      '</button>';
+
+    const bA = menu.querySelector('#export-A');
+    const bB = menu.querySelector('#export-B');
+    const bC = menu.querySelector('#export-C');
+    if (bA && !aDisabled) bA.addEventListener('click', function () { closeExportMenu(); exportScopeA(); });
+    if (bB && !bDisabled) bB.addEventListener('click', function () { closeExportMenu(); exportScopeB(); });
+    if (bC) bC.addEventListener('click', function () { closeExportMenu(); exportScopeC(); });
+  }
+
+  function openExportMenu() {
+    const menu = document.getElementById('export-menu');
+    if (!menu) return;
+    refreshExportMenu();
+    menu.classList.add('show'); menu.style.display = 'block';
+    menu.setAttribute('aria-hidden', 'false');
+  }
+  function closeExportMenu() {
+    const menu = document.getElementById('export-menu');
+    if (!menu) return;
+    menu.classList.remove('show'); menu.style.display = 'none';
+    menu.setAttribute('aria-hidden', 'true');
+  }
+
+  function setupExportMenu() {
+    const btn = document.getElementById('export-btn');
+    if (!btn) return;
+    btn.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      const menu = document.getElementById('export-menu');
+      if (menu && menu.classList.contains('show')) closeExportMenu();
+      else openExportMenu();
+    });
+    // Close on outside click
+    document.addEventListener('click', function (ev) {
+      const menu = document.getElementById('export-menu');
+      if (!menu || !menu.classList.contains('show')) return;
+      if (menu.contains(ev.target) || ev.target === btn) return;
+      closeExportMenu();
+    });
+  }
+
+  function collectEgoForCid(cid) {
+    const partners = new Map();   // partner_cid -> {weight, edge_type, subtype}
+    const sources = [];
+    if (STATE.edges.egoonly) sources.push(STATE.edges.egoonly);
+    // edges_egoonly_acla is loaded conditionally (Phase 2c output).
+    if (STATE.edges.egoonly_acla) sources.push(STATE.edges.egoonly_acla);
+    for (let s = 0; s < sources.length; s++) {
+      const arr = sources[s];
+      for (let i = 0; i < arr.length; i++) {
+        const e = arr[i];
+        let other = null;
+        if (e.source === cid) other = e.target;
+        else if (e.target === cid) other = e.source;
+        if (other === null) continue;
+        const cur = partners.get(other) || { weight: 0, edge_type: e.edge_type, subtype: e.subtype };
+        cur.weight += (e.weight || 1);
+        partners.set(other, cur);
+      }
+    }
+    const list = [];
+    partners.forEach(function (v, k) {
+      list.push({
+        neighbor_cid: k,
+        neighbor_name: nameByCid(k),
+        edge_type: v.edge_type,
+        subtype: v.subtype,
+        weight: v.weight,
+      });
+    });
+    list.sort(function (a, b) { return b.weight - a.weight; });
+    return list.slice(0, 50);
+  }
+
+  function bindOnboardingControls() {
+    const dismiss = document.getElementById('onboarding-dismiss');
+    if (dismiss) {
+      dismiss.addEventListener('click', function () {
+        document.getElementById('onboarding-panel').classList.add('hidden');
+      });
+    }
+  }
+
+  function bindHelpButton() {
+    const help = document.getElementById('help-btn');
+    if (help) {
+      help.addEventListener('click', function () {
+        document.getElementById('onboarding-panel').classList.remove('hidden');
+      });
+    }
+  }
+
+  function bindThemeToggle() {
+    const btn = document.getElementById('theme-toggle');
+    if (!btn) return;
+    function refreshBtn() {
+      const t = loadTheme();
+      btn.textContent = themeIcon(t);
+      btn.setAttribute('title', themeTitle(t));
+      btn.setAttribute('aria-label', themeTitle(t));
+    }
+    refreshBtn();
+    btn.addEventListener('click', function () {
+      const cur = loadTheme();
+      const next = THEME_CYCLE[(THEME_CYCLE.indexOf(cur) + 1) % THEME_CYCLE.length];
+      saveTheme(next);
+      applyTheme(next);
+      refreshBtn();
+      // Stroke colors flip with theme — repaint the canvas.
+      if (typeof redraw === 'function') redraw();
+    });
+  }
+
+  // ============================== CANVAS / TRANSFORM
+  const LAYOUT_W = 2000;   // export_data.py viewport
+  const LAYOUT_H = 1500;
+  const FIT_PAD  = 50;     // px padding inside canvas viewport
+
+  function darkMode() {
+    const t = document.documentElement.getAttribute('data-theme');
+    if (t === 'dark')  return true;
+    if (t === 'light') return false;
+    // No explicit override → follow system.
+    return window.matchMedia &&
+           window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+
+  const JOURNAL_FILL = {
+    'pmla':             '#c0392b',
+    'comp_lit':         '#2c5282',
+    'comp_lit_studies': '#27ae60',
+  };
+  const JOURNAL_FILL_FALLBACK = '#6b7280';
+
+  function journalFill(j) {
+    return JOURNAL_FILL[j] || JOURNAL_FILL_FALLBACK;
+  }
+
+  function nodeRadius(n) {
+    const d = (n.degrees && n.degrees.total) || 0;
+    const r = Math.log(d + 1) * 2.0;
+    return Math.max(3, Math.min(12, r));
+  }
+
+  function resizeCanvas() {
+    const canvas = document.getElementById('net-canvas');
+    if (!canvas) return;
+    const dpr = window.devicePixelRatio || 1;
+    const rect = canvas.parentElement.getBoundingClientRect();
+    canvas.width  = Math.floor(rect.width  * dpr);
+    canvas.height = Math.floor(rect.height * dpr);
+    canvas.style.width  = rect.width  + 'px';
+    canvas.style.height = rect.height + 'px';
+
+    // SVG overlay matches canvas CSS box
+    const svg = document.getElementById('net-svg');
+    if (svg) {
+      svg.setAttribute('width',  rect.width);
+      svg.setAttribute('height', rect.height);
+      svg.setAttribute('viewBox', '0 0 ' + rect.width + ' ' + rect.height);
+    }
+  }
+
+  function computeFitTransform() {
+    const canvas = document.getElementById('net-canvas');
+    if (!canvas) return d3.zoomIdentity;
+    const dpr  = window.devicePixelRatio || 1;
+    const cssW = canvas.width  / dpr;
+    const cssH = canvas.height / dpr;
+    const sx = (cssW - 2 * FIT_PAD) / LAYOUT_W;
+    const sy = (cssH - 2 * FIT_PAD) / LAYOUT_H;
+    const k  = Math.min(sx, sy);
+    const tx = (cssW - LAYOUT_W * k) / 2;
+    const ty = (cssH - LAYOUT_H * k) / 2;
+    return d3.zoomIdentity.translate(tx, ty).scale(k);
+  }
+
+  // ============================== REDRAW
+  // Redraw is the single entry point. Subsequent phases append behavior
+  // (edges, halos) but always call redraw() to repaint everything.
+  // STATE.interacting=true (during pan/zoom) skips edges entirely and
+  // labels are hidden — only the 1,033 colored circles render. Full
+  // quality returns 150ms after the gesture ends (debounced).
+  let _prevRedrawMode = null;
+  const redraw = safeRender('redraw', function () {
+    const canvas = document.getElementById('net-canvas');
+    if (!canvas || !STATE.nodes || !STATE.layout) return;
+    const ctx = canvas.getContext('2d');
+    const dpr = window.devicePixelRatio || 1;
+    const t0 = performance.now();
+
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const tx = STATE.transform || d3.zoomIdentity;
+    ctx.translate(tx.x, tx.y);
+    ctx.scale(tx.k, tx.k);
+
+    // Precompute the set of nodes that have at least one incident edge in
+    // the active decade — used by renderNodes to dim non-active nodes
+    // during decade-filtered views and playback. Computed against the
+    // FINAL decade (STATE.decade) regardless of any in-progress edge fade.
+    STATE._activeNodeSet = computeActiveNodeSet();
+
+    if (!STATE.interacting) {
+      // Phase 6 tuning: cross-fade edges between decades.
+      const fadeFrom = STATE._fadeFromDecade;
+      const fadeProg = STATE._fadeProgress;
+      const fading = fadeFrom !== undefined && fadeFrom !== null &&
+                     typeof fadeProg === 'number' && fadeProg < 1;
+      if (fading) {
+        const savedDec = STATE.decade;
+        STATE.decade = fadeFrom;
+        renderEdges(ctx, tx, 1 - fadeProg);
+        STATE.decade = savedDec;
+        renderEdges(ctx, tx, fadeProg);
+      } else {
+        renderEdges(ctx, tx);
+      }
+    }
+    renderNodes(ctx, tx);
+
+    const dt = performance.now() - t0;
+    const mode = STATE.interacting ? 'interactive' : 'full';
+    // Log first frame of each mode-transition so the console isn't flooded
+    // mid-gesture; one interactive sample + one full-quality sample per gesture.
+    if (mode !== _prevRedrawMode) {
+      console.log('[redraw]', mode, dt.toFixed(1), 'ms',
+                  STATE.interacting ? '(nodes only)'
+                                    : '(' + STATE.nodes.length + ' nodes + ' +
+                                      STATE.edges.combined.length + ' edges)');
+      _prevRedrawMode = mode;
+    }
+  });
+
+  // RAF throttle: scheduleRedraw() coalesces calls to one per frame.
+  let _pendingFrame = null;
+  function scheduleRedraw() {
+    if (_pendingFrame !== null) return;
+    _pendingFrame = requestAnimationFrame(function () {
+      _pendingFrame = null;
+      redraw();
+    });
+  }
+
+  // ============================== EDGES (Phase 2)
+  // Stroke width: log(weight+1) clamped [1.2, 4.0]. The 1.2 floor is
+  // the key: it guarantees ≥1 full pixel on standard displays, restoring
+  // color saturation that was lost at the previous 0.8 px width. 94% of
+  // edges are weight=1 in this corpus, so a small set of width buckets
+  // is sufficient — single Path2D per type at the floor + one extra
+  // batch per type for any edges with width > floor.
+  const EDGE_WIDTH_MIN = 1.2;
+  const EDGE_WIDTH_MAX = 4.0;
+  function edgeWidth(w) {
+    const v = Math.log((w || 1) + 1);
+    if (v < EDGE_WIDTH_MIN) return EDGE_WIDTH_MIN;
+    if (v > EDGE_WIDTH_MAX) return EDGE_WIDTH_MAX;
+    return v;
+  }
+  const ARROW_HEAD_LEN_CSS_PX = 5.0;
+  const ARROW_HEAD_WIDTH_CSS_PX = 4.0;
+
+  function cssVar(name) {
+    return getComputedStyle(document.documentElement)
+      .getPropertyValue(name).trim();
+  }
+  function cssVarFloat(name, fallback) {
+    const v = parseFloat(cssVar(name));
+    return isFinite(v) ? v : fallback;
+  }
+
+  function renderEdges(ctx, t, alphaMul) {
+    if (!STATE.edgesByType) return;
+    if (typeof alphaMul !== 'number') alphaMul = 1;
+    const k = t.k;
+    const halfArrowW = (ARROW_HEAD_WIDTH_CSS_PX / 2) / k;
+    const arrowLen   = ARROW_HEAD_LEN_CSS_PX / k;
+
+    // Theme-aware: edge color and per-type opacity via CSS variables.
+    const palette = {
+      citation: cssVar('--edge-color-citation') || '#6b46c1',
+      review:   cssVar('--edge-color-review')   || '#d97706',
+      advisor:  cssVar('--edge-color-advisor')  || '#475569',
+      copanel:  cssVar('--edge-color-copanel')  || '#0d9488',
+    };
+    const opacity = {
+      citation: cssVarFloat('--edge-opacity-citation', 0.12),
+      review:   cssVarFloat('--edge-opacity-review',   0.65),
+      advisor:  cssVarFloat('--edge-opacity-advisor',  0.45),
+      copanel:  cssVarFloat('--edge-opacity-copanel',  0.55),
+    };
+    const decadeFilter = STATE.decade && STATE.decade !== 'all' ? STATE.decade : null;
+    const thickMul = (typeof STATE.edgeThickness === 'number' && STATE.edgeThickness > 0)
+                       ? STATE.edgeThickness : 1;
+
+    // Bin edges by width-tier within each type so a single Path2D batch
+    // can use one lineWidth. With weights mostly = 1, most edges land
+    // at the floor (1.2 px); a handful of high-weight edges get their
+    // log-scaled width up to the 4.0 ceiling.
+    const sel = STATE.selected;
+    const pinnedSet = STATE.pinned;
+    const hasPinned = pinnedSet && pinnedSet.size > 0;
+    const HIGHLIGHT_OPACITY = 0.95;
+    const HIGHLIGHT_WIDTH_CSS_PX = 2.4;
+    const PINNED_OPACITY = 0.75;
+    const PINNED_WIDTH_CSS_PX = 1.8;
+
+    let totalAmbient = 0, totalHighlight = 0, totalPinned = 0;
+    const perTypeBreakdown = {};
+
+    ['citation', 'review', 'advisor', 'copanel'].forEach(function (typeKey) {
+      // Phase 6: skip entirely if this edge type is toggled off.
+      if (STATE.edgeTypeVisible && STATE.edgeTypeVisible[typeKey] === false) return;
+      const edges = STATE.edgesByType[typeKey] || [];
+      if (edges.length === 0) return;
+
+      // Three pools per type:
+      //   (a) ambient — incident to neither selected nor pinned, faintest
+      //   (b) pinned-only highlight — incident to a pinned scholar but
+      //       NOT to the current selection (parked-for-comparison context)
+      //   (c) selected highlight — incident to the current selection,
+      //       brightest. Selection wins over pinned when an edge is
+      //       incident to both.
+      const buckets = new Map();
+      function bucketFor(width) {
+        const q = Math.round(width / 0.4) * 0.4;
+        if (!buckets.has(q)) buckets.set(q, { line: new Path2D(), arrow: new Path2D() });
+        return buckets.get(q);
+      }
+      const hiLine   = new Path2D();
+      const hiArrow  = new Path2D();
+      const pinLine  = new Path2D();
+      const pinArrow = new Path2D();
+      let hasHighlight = false, hasPinHighlight = false;
+      let typeAmbient = 0, typeHighlight = 0, typePinned = 0;
+
+      for (let i = 0; i < edges.length; i++) {
+        const e = edges[i];
+        // Phase 6: decade filter — pure-decade view (no cumulative).
+        if (decadeFilter && e.decade !== decadeFilter) continue;
+        const sp = STATE.layoutByCid.get(e.source);
+        const tp = STATE.layoutByCid.get(e.target);
+        if (!sp || !tp) continue;
+        const dx = tp.x - sp.x, dy = tp.y - sp.y;
+        const d  = Math.hypot(dx, dy);
+        if (d < 0.5) continue;
+        const ux = dx / d, uy = dy / d;
+        const sR = STATE.radiusByCid.get(e.source) || 4;
+        const tR = STATE.radiusByCid.get(e.target) || 4;
+        if (d <= sR + tR + 1) continue;
+
+        const sx = sp.x + ux * sR;
+        const sy = sp.y + uy * sR;
+        const tx = tp.x - ux * tR;
+        const ty = tp.y - uy * tR;
+
+        const isSelectedIncident =
+          sel !== null && (e.source === sel || e.target === sel);
+        const isPinnedIncident =
+          hasPinned && (pinnedSet.has(e.source) || pinnedSet.has(e.target));
+
+        // Add the line and (if directed) arrowhead to whichever pool wins.
+        let lineP, arrowP;
+        if (isSelectedIncident) {
+          lineP = hiLine; arrowP = hiArrow;
+          hasHighlight = true; typeHighlight += 1;
+        } else if (isPinnedIncident) {
+          lineP = pinLine; arrowP = pinArrow;
+          hasPinHighlight = true; typePinned += 1;
+        } else {
+          // Sub-treatment: organizer_presenter copanel edges get 2× stroke
+          // (analytically richer dyad per project history). Bucketed
+          // separately within the same edge-type batch.
+          let w = edgeWidth(e.weight);
+          if (typeKey === 'copanel' && e.subtype === 'organizer_presenter') w *= 2;
+          const b = bucketFor(w);
+          lineP = b.line; arrowP = b.arrow;
+          typeAmbient += 1;
+        }
+
+        lineP.moveTo(sx, sy);
+        lineP.lineTo(tx, ty);
+        if (e.directed) {
+          const bx = tx - ux * arrowLen;
+          const by = ty - uy * arrowLen;
+          const px = -uy, py = ux;
+          arrowP.moveTo(tx, ty);
+          arrowP.lineTo(bx + px * halfArrowW, by + py * halfArrowW);
+          arrowP.lineTo(bx - px * halfArrowW, by - py * halfArrowW);
+          arrowP.closePath();
+        }
+      }
+
+      // Render order: ambient (back) → pinned-only → selected (top)
+      ctx.strokeStyle = palette[typeKey];
+      ctx.fillStyle   = palette[typeKey];
+
+      ctx.globalAlpha = opacity[typeKey] * alphaMul;
+      buckets.forEach(function (b, widthCssPx) {
+        ctx.lineWidth = (widthCssPx * thickMul) / k;
+        ctx.stroke(b.line);
+        ctx.fill(b.arrow);
+      });
+
+      if (hasPinHighlight) {
+        ctx.globalAlpha = PINNED_OPACITY * alphaMul;
+        ctx.lineWidth   = (PINNED_WIDTH_CSS_PX * thickMul) / k;
+        ctx.stroke(pinLine);
+        ctx.fill(pinArrow);
+      }
+
+      if (hasHighlight) {
+        ctx.globalAlpha = HIGHLIGHT_OPACITY * alphaMul;
+        ctx.lineWidth   = (HIGHLIGHT_WIDTH_CSS_PX * thickMul) / k;
+        ctx.stroke(hiLine);
+        ctx.fill(hiArrow);
+      }
+
+      totalAmbient += typeAmbient;
+      totalHighlight += typeHighlight;
+      totalPinned += typePinned;
+      perTypeBreakdown[typeKey] = {
+        ambient: typeAmbient, highlight: typeHighlight, pinned: typePinned
+      };
+    });
+    ctx.globalAlpha = 1.0;
+  }
+
+  // Returns null when no decade filter active, else a Set of cids
+  // that have at least one incident edge in the current decade across
+  // all currently-visible edge types.
+  function computeActiveNodeSet() {
+    const dec = STATE.decade && STATE.decade !== 'all' ? STATE.decade : null;
+    if (!dec) return null;
+    const set = new Set();
+    const types = ['citation', 'review', 'advisor', 'copanel'];
+    for (let ti = 0; ti < types.length; ti++) {
+      const k = types[ti];
+      if (STATE.edgeTypeVisible && STATE.edgeTypeVisible[k] === false) continue;
+      const arr = STATE.edgesByType[k] || [];
+      for (let i = 0; i < arr.length; i++) {
+        const e = arr[i];
+        if (e.decade !== dec) continue;
+        set.add(e.source);
+        set.add(e.target);
+      }
+    }
+    return set;
+  }
+
+  function renderNodes(ctx, t) {
+    const isDark = darkMode();
+    const bgFill = cssVar('--bg') || (isDark ? '#0f172a' : '#ffffff');
+    const baseStroke = isDark ? '#f9fafb' : '#1f2937';
+    const baseStrokeW    = 0.5 / t.k;
+    const hollowStrokeW  = 1.8 / t.k;
+    const boundaryStroke = '#f59e0b';
+    const boundaryStrokeW = 1.5 / t.k;
+
+    const activeSet = STATE._activeNodeSet;     // null = no decade filter
+    const DIM_OPACITY = 0.25;
+
+    for (let i = 0; i < STATE.nodes.length; i++) {
+      const n = STATE.nodes[i];
+      const pos = STATE.layout[String(n.canonical_id)];
+      if (!pos) continue;
+      const r = nodeRadius(n);
+      const journalColor = journalFill(n.primary_journal);
+      const role = n.node_role;
+      const isAuthor = !role || role === 'author' || role === 'unknown';
+
+      // Phase 6 tuning: dim non-active nodes during decade-filtered view.
+      const isDim = activeSet && !activeSet.has(n.canonical_id);
+      ctx.globalAlpha = isDim ? DIM_OPACITY : 1.0;
+
+      ctx.beginPath();
+      ctx.arc(pos.x, pos.y, r, 0, Math.PI * 2);
+      ctx.fillStyle = isAuthor ? journalColor : bgFill;
+      ctx.fill();
+
+      if (n.is_boundary_crosser) {
+        ctx.lineWidth = boundaryStrokeW;
+        ctx.strokeStyle = boundaryStroke;
+      } else if (!isAuthor) {
+        ctx.lineWidth = hollowStrokeW;
+        ctx.strokeStyle = journalColor;
+      } else {
+        ctx.lineWidth = baseStrokeW;
+        ctx.strokeStyle = baseStroke;
+      }
+      ctx.stroke();
+    }
+    ctx.globalAlpha = 1.0;   // reset for any subsequent canvas ops
+  }
+
+  // ============================== HIT TESTING + LABELS + TOOLTIP (Phase 3)
+  function buildQuadtree() {
+    // Layout coords; one entry per node that has a layout position.
+    const points = [];
+    for (let i = 0; i < STATE.nodes.length; i++) {
+      const n = STATE.nodes[i];
+      const p = STATE.layoutByCid.get(n.canonical_id);
+      if (!p) continue;
+      points.push({ cid: n.canonical_id, x: p.x, y: p.y, node: n });
+    }
+    STATE.quadtree = d3.quadtree()
+      .x(function (d) { return d.x; })
+      .y(function (d) { return d.y; })
+      .addAll(points);
+  }
+
+  // Top-100-by-degree labels.
+  //   buildLabels()           — collision avoidance + DOM creation. Runs at
+  //                             init and on viewport resize. Collision is
+  //                             computed at the current transform so that
+  //                             a wider window can show more labels.
+  //   updateLabelPositions()  — cheap per-zoom translation. Just rewrites
+  //                             x/y on existing <text> nodes.
+  let _labelEls = [];        // [{cid, el}]
+
+  const buildLabels = safeRender('buildLabels', function () {
+    const g = document.getElementById('labels-group');
+    if (!g || !STATE.nodes) return;
+    while (g.firstChild) g.removeChild(g.firstChild);
+    _labelEls = [];
+
+    const t = STATE.transform || d3.zoomIdentity;
+    const top = STATE.nodes.slice().sort(function (a, b) {
+      return (b.degrees.total || 0) - (a.degrees.total || 0);
+    }).slice(0, 100);
+
+    const CHAR_W = 5.6;     // avg char width at 10px font
+    const LABEL_H = 11;
+    const placed = [];
+    const accepted = [];
+
+    for (let i = 0; i < top.length; i++) {
+      const n = top[i];
+      const p = STATE.layoutByCid.get(n.canonical_id);
+      if (!p) continue;
+      const sx = p.x * t.k + t.x;
+      const sy = p.y * t.k + t.y;
+      const r  = (STATE.radiusByCid.get(n.canonical_id) || 4) * t.k;
+      const labelX = sx + r + 4;
+      const labelY = sy + 3.5;
+      const w = (n.display_name || '').length * CHAR_W;
+      const box = { x: labelX, y: labelY - 9, w: w, h: LABEL_H };
+
+      let overlap = false;
+      for (let j = 0; j < placed.length; j++) {
+        const q = placed[j];
+        if (box.x < q.x + q.w && box.x + box.w > q.x &&
+            box.y < q.y + q.h && box.y + box.h > q.y) { overlap = true; break; }
+      }
+      if (!overlap) {
+        placed.push(box);
+        accepted.push({ cid: n.canonical_id, x: labelX, y: labelY, text: n.display_name });
+      }
+    }
+
+    const NS = 'http://www.w3.org/2000/svg';
+    for (let i = 0; i < accepted.length; i++) {
+      const a = accepted[i];
+      const text = document.createElementNS(NS, 'text');
+      text.setAttribute('x', a.x);
+      text.setAttribute('y', a.y);
+      text.setAttribute('class', 'node-label');
+      text.setAttribute('data-cid', a.cid);
+      text.textContent = a.text;
+      g.appendChild(text);
+      _labelEls.push({ cid: a.cid, el: text });
+    }
+    STATE.labelCount = accepted.length;
+  });
+
+  const updateLabelPositions = safeRender('updateLabelPositions', function () {
+    if (_labelEls.length === 0) return;
+    const t = STATE.transform || d3.zoomIdentity;
+    for (let i = 0; i < _labelEls.length; i++) {
+      const item = _labelEls[i];
+      const p = STATE.layoutByCid.get(item.cid);
+      if (!p) continue;
+      const r = (STATE.radiusByCid.get(item.cid) || 4) * t.k;
+      const sx = p.x * t.k + t.x;
+      const sy = p.y * t.k + t.y;
+      item.el.setAttribute('x', sx + r + 4);
+      item.el.setAttribute('y', sy + 3.5);
+    }
+  });
+
+  // Tooltip (HTML element)
+  function showTooltip(node, mouseX, mouseY) {
+    const el = document.getElementById('tooltip');
+    if (!el) return;
+    const journal = (node.primary_journal || 'mixed').toUpperCase();
+    const era = node.era_of_peak_activity || 'unknown';
+    const c = node.counts || {};
+    const bc = node.is_boundary_crosser
+      ? '<span class="tt-bc">boundary-crosser</span>' : '';
+    el.innerHTML =
+      '<div class="tt-name">' + escapeHtml(node.display_name) + bc + '</div>' +
+      '<div class="tt-meta">' + journal + ' · peak ' + era + '</div>' +
+      '<div class="tt-stats">' +
+        'deg ' + (node.degrees && node.degrees.total || 0) +
+        ' · arts ' + (c.n_articles || 0) +
+        ' · rev recv ' + (c.n_reviews_received || 0) +
+        ' · cited ' + (c.n_citations_received || 0) +
+      '</div>';
+    el.classList.add('show');
+    el.setAttribute('aria-hidden', 'false');
+    // Position offset from cursor; flip if near right/bottom edge.
+    const pad = 14;
+    const rect = el.getBoundingClientRect();
+    let x = mouseX + pad;
+    let y = mouseY + pad;
+    if (x + rect.width > window.innerWidth - 6) x = mouseX - pad - rect.width;
+    if (y + rect.height > window.innerHeight - 6) y = mouseY - pad - rect.height;
+    el.style.transform = 'translate(' + x + 'px, ' + y + 'px)';
+  }
+  function hideTooltip() {
+    const el = document.getElementById('tooltip');
+    if (!el) return;
+    el.classList.remove('show');
+    el.setAttribute('aria-hidden', 'true');
+  }
+  function escapeHtml(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  // ============================== ZOOM + PAN (pre-Phase-4 add)
+  const INTERACTION_END_DEBOUNCE = 150;
+  let _interactionEndTimer = null;
+
+  function setupZoom() {
+    const container = document.getElementById('network-canvas-container');
+    if (!container) return;
+    const sel = d3.select(container);
+
+    STATE.zoomBehavior = d3.zoom()
+      .scaleExtent([0.3, 8])
+      // Let small-movement clicks through. Without this, d3.zoom's
+      // drag-detection consumes the click event even when the user
+      // didn't actually drag, so our click handler never fires.
+      .clickDistance(4)
+      .on('start', function (ev) {
+        // Programmatic transforms have no sourceEvent — ignore them so we
+        // don't enter "interactive" mode at init.
+        if (!ev.sourceEvent) return;
+        clearTimeout(_interactionEndTimer);
+        STATE.interacting = true;
+        hideTooltip();
+        const labelsG = document.getElementById('labels-group');
+        if (labelsG) labelsG.style.visibility = 'hidden';
+        if (ev.sourceEvent.type === 'mousedown' ||
+            ev.sourceEvent.type === 'pointerdown') {
+          container.style.cursor = 'grabbing';
+        }
+      })
+      .on('zoom', function (ev) {
+        STATE.transform = ev.transform;
+        if (STATE.interacting) {
+          // RAF-throttled, nodes-only redraw — never more than 1 paint per frame.
+          scheduleRedraw();
+        } else {
+          // Programmatic transitions (e.g., resetView) — full quality each step.
+          redraw();
+          updateLabelPositions();
+          updateHalos();
+        }
+      })
+      .on('end', function (ev) {
+        if (!ev.sourceEvent) return;
+        container.style.cursor = '';
+        // Debounce so quick repeated gestures don't strobe edges in/out.
+        clearTimeout(_interactionEndTimer);
+        _interactionEndTimer = setTimeout(function () {
+          STATE.interacting = false;
+          redraw();                        // full-quality with edges
+          updateLabelPositions();
+          updateHalos();                   // pin/selection halos track transform
+          const labelsG = document.getElementById('labels-group');
+          if (labelsG) labelsG.style.visibility = '';
+        }, INTERACTION_END_DEBOUNCE);
+      });
+
+    sel.call(STATE.zoomBehavior);
+    // Sync internal zoom state with the initial fit transform we already
+    // computed; this fires a 'zoom' event but with no sourceEvent so the
+    // start/end handlers correctly skip toggling STATE.interacting.
+    sel.call(STATE.zoomBehavior.transform, STATE.transform);
+  }
+
+  function resetView() {
+    const container = document.getElementById('network-canvas-container');
+    if (!container || !STATE.zoomBehavior) return;
+    const fit = computeFitTransform();
+    d3.select(container).transition().duration(280)
+      .call(STATE.zoomBehavior.transform, fit);
+  }
+
+  function bindResetButton() {
+    const btn = document.getElementById('reset-view');
+    if (btn) btn.addEventListener('click', resetView);
+  }
+
+  function setupHover() {
+    const container = document.getElementById('network-canvas-container');
+    const canvas = document.getElementById('net-canvas');
+    if (!container || !canvas || !STATE.quadtree) return;
+    let lastHitCid = null;
+
+    container.addEventListener('mousemove', function (ev) {
+      const t = STATE.transform || d3.zoomIdentity;
+      const rect = canvas.getBoundingClientRect();
+      const mx = ev.clientX - rect.left;
+      const my = ev.clientY - rect.top;
+      const lx = (mx - t.x) / t.k;
+      const ly = (my - t.y) / t.k;
+      const r = 15 / t.k;            // 15 CSS-px hit radius
+      const hit = STATE.quadtree.find(lx, ly, r);
+      if (hit) {
+        if (hit.cid !== lastHitCid) {
+          lastHitCid = hit.cid;
+          container.style.cursor = 'pointer';
+        }
+        showTooltip(hit.node, ev.clientX, ev.clientY);
+      } else {
+        if (lastHitCid !== null) {
+          lastHitCid = null;
+          container.style.cursor = '';
+        }
+        hideTooltip();
+      }
+    });
+    container.addEventListener('mouseleave', function () {
+      lastHitCid = null;
+      container.style.cursor = '';
+      hideTooltip();
+    });
+  }
+
+  // ============================== PHASE 4 — selection, panel, edge popup
+  const SIDE_PANEL_TABS = [
+    'overview','connections','lineage',
+    'publications','reviews','citations','links'
+  ];
+  const TAB_LABELS = {
+    overview: 'Overview', connections: 'Connections', lineage: 'Lineage',
+    publications: 'Publications', reviews: 'Reviews',
+    citations: 'Citations', links: 'Links',
+  };
+  const PIN_MAX = 3;
+  const _dossierCache = new Map();   // cid -> dossier object
+  const _searchableByCid = new Map(); // cid -> lite searchable record
+
+  // Dossiers bundled into one keyed JSON for static deploy; lazily loaded once
+  // on the first dossier interaction (not at page load), then cached per-cid.
+  var _bundlePromise = null;
+  function _loadDossierBundle() {
+    if (!_bundlePromise) {
+      _bundlePromise = fetch('./dossiers_bundle.json')
+        .then(function (r) { return r.ok ? r.json() : {}; })
+        .catch(function () { return {}; });
+    }
+    return _bundlePromise;
+  }
+  function loadDossier(cid) {
+    if (_dossierCache.has(cid)) return Promise.resolve(_dossierCache.get(cid));
+    return _loadDossierBundle().then(function (bundle) {
+      var d = (bundle && (bundle[cid] != null ? bundle[cid] : bundle[String(cid)])) || null;
+      if (d) _dossierCache.set(cid, d);
+      return d;
+    });
+  }
+
+  function nameByCid(cid) {
+    const n = STATE.nodesById.get(cid);
+    if (n) return n.display_name;
+    const s = _searchableByCid.get(cid);
+    if (s) return s.display_name;
+    return 'cid:' + cid;
+  }
+
+  function journalLabel(j) {
+    if (!j) return '';
+    if (j === 'pmla') return 'PMLA';
+    if (j === 'comp_lit') return 'CL';
+    if (j === 'comp_lit_studies') return 'CLS';
+    return j.toUpperCase();
+  }
+
+  // ---------- segment hit testing
+  function distPointToSegment(px, py, ax, ay, bx, by) {
+    const dx = bx - ax, dy = by - ay;
+    const len2 = dx * dx + dy * dy;
+    if (len2 === 0) return Math.hypot(px - ax, py - ay);
+    let u = ((px - ax) * dx + (py - ay) * dy) / len2;
+    if (u < 0) u = 0; else if (u > 1) u = 1;
+    return Math.hypot(px - (ax + u * dx), py - (ay + u * dy));
+  }
+
+  function findEdgeAt(lx, ly, hitRadius) {
+    const edges = STATE.edges.combined;
+    let best = null, bestDist = Infinity, bestMidDist = Infinity;
+    for (let i = 0; i < edges.length; i++) {
+      const e = edges[i];
+      const sp = STATE.layoutByCid.get(e.source);
+      const tp = STATE.layoutByCid.get(e.target);
+      if (!sp || !tp) continue;
+      const d = distPointToSegment(lx, ly, sp.x, sp.y, tp.x, tp.y);
+      if (d > hitRadius) continue;
+      const mx = (sp.x + tp.x) / 2, my = (sp.y + tp.y) / 2;
+      const md = Math.hypot(lx - mx, ly - my);
+      if (d < bestDist - 0.001 ||
+          (Math.abs(d - bestDist) < 0.001 && md < bestMidDist)) {
+        best = e; bestDist = d; bestMidDist = md;
+      }
+    }
+    return best;
+  }
+
+  // ---------- selection + pin
+  function selectNodeByCid(cid) {
+    if (cid === STATE.selected) return;
+    STATE.selected = cid;
+    closeEdgePopup();
+    loadDossier(cid).then(function (d) {
+      if (d && STATE.selected === cid) {
+        populateSidePanel(d);
+        openSidePanel();
+      }
+    });
+    redraw();
+    updateHalos();
+  }
+
+  function deselectNode() {
+    if (STATE.selected === null) return;
+    STATE.selected = null;
+    closeSidePanel();
+    redraw();
+    updateHalos();
+  }
+
+  function togglePin(cid) {
+    if (STATE.pinned.has(cid)) {
+      STATE.pinned.delete(cid);
+    } else if (STATE.pinned.size < PIN_MAX) {
+      STATE.pinned.add(cid);
+    } else {
+      // at cap; visual hint via temporary status flash
+      const status = document.getElementById('phase0-status');
+      if (status) {
+        const orig = status.textContent;
+        status.textContent = 'Pin limit (' + PIN_MAX + ') reached — unpin one first.';
+        setTimeout(function () { status.textContent = orig; }, 1800);
+      }
+      return;
+    }
+    updateHalos();
+    refreshPinButton();
+    redraw();   // pinned scholars' edges enter/leave the highlight pool
+  }
+
+  function refreshPinButton() {
+    const btn = document.getElementById('pin-btn');
+    if (!btn) return;
+    const cid = STATE.selected;
+    if (cid === null) return;
+    const isPinned = STATE.pinned.has(cid);
+    btn.textContent = isPinned ? 'Unpin' : 'Pin';
+    btn.classList.toggle('pin-active', isPinned);
+  }
+
+  // ---------- halos (selection + pinned), tracks transform
+  function updateHalos() {
+    const g = document.getElementById('halos-group');
+    if (!g) return;
+    while (g.firstChild) g.removeChild(g.firstChild);
+    const t = STATE.transform || d3.zoomIdentity;
+    const NS = 'http://www.w3.org/2000/svg';
+    // Pin halo sits OUTSIDE selection halo so a pinned-and-selected node
+    // shows both rings concentrically (cyan glow outermost, amber inner).
+    const drawHalo = function (cid, mode) {
+      const p = STATE.layoutByCid.get(cid);
+      if (!p) return;
+      const r = (STATE.radiusByCid.get(cid) || 4) * t.k;
+      const sx = p.x * t.k + t.x;
+      const sy = p.y * t.k + t.y;
+      const offset = (mode === 'pinned') ? 8 : 5;
+      const halo = document.createElementNS(NS, 'circle');
+      halo.setAttribute('cx', sx);
+      halo.setAttribute('cy', sy);
+      halo.setAttribute('r', r + offset);
+      halo.setAttribute('class', 'node-halo');
+      halo.setAttribute('data-mode', mode);
+      g.appendChild(halo);
+    };
+    // Draw all pinned halos first (outermost ring, cyan glow). Then the
+    // current selection halo on top (inner ring, amber). When a node is
+    // both pinned and selected, both halos render concentrically.
+    STATE.pinned.forEach(function (cid) { drawHalo(cid, 'pinned'); });
+    if (STATE.selected !== null) drawHalo(STATE.selected, 'selected');
+  }
+
+  // ---------- side panel: open/close + render
+  function openSidePanel() {
+    const panel = document.getElementById('side-panel');
+    if (panel) {
+      panel.classList.add('open');
+      panel.setAttribute('aria-hidden', 'false');
+    }
+  }
+  function closeSidePanel() {
+    const panel = document.getElementById('side-panel');
+    if (panel) {
+      panel.classList.remove('open');
+      panel.setAttribute('aria-hidden', 'true');
+    }
+  }
+
+  function populateSidePanel(dossier) {
+    const content = document.getElementById('side-panel-content');
+    if (!content) return;
+    content.innerHTML = '';
+
+    content.appendChild(renderPanelHeader(dossier));
+    const isLite = dossier.overview && dossier.overview.is_searchable_only;
+    if (isLite) {
+      const notice = document.createElement('div');
+      notice.className = 'outside-default-notice';
+      notice.innerHTML =
+        'This scholar is in our roster but below the visualization\'s ' +
+        'degree threshold. Limited information shown.<br>' +
+        '<button class="icon-btn" id="show-ego-btn" ' +
+        'style="margin-top:8px;font-size:12px;">' +
+        'Show ego-network anyway →</button>';
+      content.appendChild(renderTabsBar(dossier, ['overview','links']));
+      const pane = document.createElement('div');
+      pane.id = 'panel-pane';
+      pane.appendChild(notice);
+      content.appendChild(pane);
+      showTab('overview', dossier);
+      const btn = pane.querySelector('#show-ego-btn');
+      if (btn) btn.addEventListener('click', function () {
+        showEgoForOutsideDefault(dossier.canonical_id);
+      });
+      return;
+    }
+    content.appendChild(renderTabsBar(dossier, SIDE_PANEL_TABS));
+    const pane = document.createElement('div');
+    pane.id = 'panel-pane';
+    content.appendChild(pane);
+    showTab('overview', dossier);
+  }
+
+  const ROLE_NOTES = {
+    reviewer_only:      'Present in the corpus as reviewer only',
+    cited_only:         'Present in the corpus through citation only',
+    reviewed_only:      'Present in the corpus through review only',
+    cited_and_reviewed: 'Present in the corpus through citation and review only',
+  };
+
+  function renderPanelHeader(dossier) {
+    const div = document.createElement('div');
+    div.className = 'panel-header';
+    const ov = dossier.overview || {};
+    const isBC = ov.is_boundary_crosser;
+    const isPinned = STATE.pinned.has(dossier.canonical_id);
+    const metaParts = [];
+    if (ov.primary_journal) metaParts.push(journalLabel(ov.primary_journal));
+    if (ov.era_of_peak_activity) metaParts.push('peak ' + ov.era_of_peak_activity);
+    if (ov.first_year && ov.last_year) metaParts.push(ov.first_year + '–' + ov.last_year);
+
+    // Role note pulled from the live STATE node (dossier was generated
+    // pre-amendment so doesn't carry node_role). Falls back to lite
+    // searchable record for outside-default scholars.
+    const cid = dossier.canonical_id;
+    const liveNode = STATE.nodesById.get(cid) || _searchableByCid.get(cid);
+    const role = liveNode && liveNode.node_role;
+    const roleNote = ROLE_NOTES[role] || '';
+
+    div.innerHTML =
+      '<div class="ph-row">' +
+        '<h2 class="ph-name">' + escapeHtml(ov.name || ('cid ' + dossier.canonical_id)) +
+        (isBC ? ' <span class="bc-chip">boundary-crosser</span>' : '') +
+        '</h2>' +
+        '<div class="ph-actions">' +
+          '<button id="pin-btn" class="icon-btn' + (isPinned ? ' pin-active' : '') + '">' + (isPinned ? 'Unpin' : 'Pin') + '</button>' +
+          '<button id="close-panel-btn" class="icon-btn" aria-label="Close panel">×</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="ph-meta">' + escapeHtml(metaParts.join(' · ')) + '</div>' +
+      (roleNote ? '<div class="ph-role-note">' + escapeHtml(roleNote) + '</div>' : '') +
+      (ov.summary ? '<div class="ph-summary">' + escapeHtml(ov.summary) + '</div>' : '');
+
+    div.querySelector('#close-panel-btn').addEventListener('click', deselectNode);
+    div.querySelector('#pin-btn').addEventListener('click', function () {
+      togglePin(dossier.canonical_id);
+    });
+    return div;
+  }
+
+  function renderTabsBar(dossier, tabs) {
+    const div = document.createElement('div');
+    div.className = 'tabs-bar';
+    tabs.forEach(function (t) {
+      const btn = document.createElement('button');
+      btn.className = 'tab-btn';
+      btn.dataset.tab = t;
+      btn.textContent = TAB_LABELS[t] || t;
+      btn.addEventListener('click', function () { showTab(t, dossier); });
+      div.appendChild(btn);
+    });
+    return div;
+  }
+
+  function showTab(name, dossier) {
+    const pane = document.getElementById('panel-pane');
+    if (!pane) return;
+    pane.innerHTML = '';
+    const tabsBar = pane.parentElement.querySelector('.tabs-bar');
+    if (tabsBar) {
+      tabsBar.querySelectorAll('.tab-btn').forEach(function (b) {
+        b.classList.toggle('active', b.dataset.tab === name);
+      });
+    }
+    try {
+      switch (name) {
+        case 'overview':     renderOverviewTab(dossier, pane); break;
+        case 'connections':  renderConnectionsTab(dossier, pane); break;
+        case 'lineage':      renderLineageTab(dossier, pane); break;
+        case 'publications': renderPublicationsTab(dossier, pane); break;
+        case 'reviews':      renderReviewsTab(dossier, pane); break;
+        case 'citations':    renderCitationsTab(dossier, pane); break;
+        case 'links':        renderLinksTab(dossier, pane); break;
+      }
+    } catch (err) {
+      console.error('[tab ' + name + '] render error:', err);
+      pane.innerHTML = '<div class="empty-msg">Tab failed to render: ' +
+                       escapeHtml(err.message) + '</div>';
+    }
+  }
+
+  // ---------- tab renderers
+  function renderOverviewTab(dossier, pane) {
+    const ov = dossier.overview || {};
+    const counts = dossier.counts || {};
+    const degs = dossier.degrees || {};
+    pane.innerHTML =
+      '<h3>Activity</h3>' +
+      '<div class="deg-grid">' +
+        '<div class="deg-row"><span class="deg-label">Articles</span><span class="deg-value">' + (counts.n_articles || 0) + '</span></div>' +
+        '<div class="deg-row"><span class="deg-label">Reviews written</span><span class="deg-value">' + (counts.n_reviews_written || 0) + '</span></div>' +
+        '<div class="deg-row"><span class="deg-label">Reviews received</span><span class="deg-value">' + (counts.n_reviews_received || 0) + '</span></div>' +
+        '<div class="deg-row"><span class="deg-label">Citations made</span><span class="deg-value">' + (counts.n_citations_made || 0) + '</span></div>' +
+        '<div class="deg-row"><span class="deg-label">Citations received</span><span class="deg-value">' + (counts.n_citations_received || 0) + '</span></div>' +
+        '<div class="deg-row"><span class="deg-label">ACLA seminars</span><span class="deg-value">' + (counts.n_acla_seminars || 0) + '</span></div>' +
+      '</div>' +
+      '<h3>Network degree</h3>' +
+      '<div class="deg-grid">' +
+        '<div class="deg-row"><span class="deg-label">Citation</span><span class="deg-value">' + (degs.citation || 0) + '</span></div>' +
+        '<div class="deg-row"><span class="deg-label">Review</span><span class="deg-value">' + (degs.review || 0) + '</span></div>' +
+        '<div class="deg-row"><span class="deg-label">Advisor</span><span class="deg-value">' + (degs.advisor || 0) + '</span></div>' +
+        '<div class="deg-row"><span class="deg-label">Total</span><span class="deg-value">' + (degs.total || 0) + '</span></div>' +
+      '</div>';
+    if (ov.phd_institution || ov.phd_year || ov.current_affiliation) {
+      const bits = [];
+      if (ov.phd_institution) bits.push('PhD: ' + escapeHtml(ov.phd_institution) +
+        (ov.phd_year ? ' (' + ov.phd_year + ')' : ''));
+      if (ov.current_affiliation) bits.push('Current: ' + escapeHtml(ov.current_affiliation));
+      const div = document.createElement('div');
+      div.innerHTML = '<h3>Affiliation</h3><div>' + bits.join('<br>') + '</div>';
+      pane.appendChild(div);
+    }
+  }
+
+  function renderConnectionsTab(dossier, pane) {
+    const neighbors = (dossier.ego_neighbors || []).slice(0, 50);
+    if (neighbors.length === 0) {
+      pane.innerHTML = '<div class="empty-msg">No connections in the visualization\'s edge set.</div>';
+      return;
+    }
+    pane.innerHTML = '<h3>50 highest-weight neighbors</h3>';
+    const W = 320, H = 280;
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'ego-svg');
+    svg.setAttribute('width', W);
+    svg.setAttribute('height', H);
+    pane.appendChild(svg);
+
+    const focalCid = dossier.canonical_id;
+    const seen = new Map();
+    seen.set(focalCid, { id: focalCid, focal: true, name: nameByCid(focalCid) });
+    const links = [];
+    neighbors.forEach(function (n) {
+      if (!seen.has(n.neighbor_cid)) {
+        seen.set(n.neighbor_cid, {
+          id: n.neighbor_cid, focal: false,
+          name: n.neighbor_name || nameByCid(n.neighbor_cid),
+        });
+      }
+      links.push({
+        source: focalCid, target: n.neighbor_cid,
+        edge_type: n.edge_type, weight: n.weight,
+      });
+    });
+    const nodes = Array.from(seen.values());
+    const palette = {
+      citation: cssVar('--edge-color-citation') || '#6b46c1',
+      review:   cssVar('--edge-color-review')   || '#d97706',
+      advisor:  cssVar('--edge-color-advisor')  || '#475569',
+    };
+
+    const sim = d3.forceSimulation(nodes)
+      .force('link', d3.forceLink(links).id(function (d) { return d.id; }).distance(36).strength(0.6))
+      .force('charge', d3.forceManyBody().strength(-44))
+      .force('center', d3.forceCenter(W / 2, H / 2))
+      .force('collide', d3.forceCollide(7))
+      .stop();
+    for (let i = 0; i < 220; i++) sim.tick();
+
+    // Clamp to viewport
+    nodes.forEach(function (d) {
+      d.x = Math.max(8, Math.min(W - 8, d.x));
+      d.y = Math.max(8, Math.min(H - 8, d.y));
+    });
+
+    // Links
+    links.forEach(function (l) {
+      const line = document.createElementNS(NS, 'line');
+      line.setAttribute('x1', l.source.x); line.setAttribute('y1', l.source.y);
+      line.setAttribute('x2', l.target.x); line.setAttribute('y2', l.target.y);
+      line.setAttribute('class', 'ego-link');
+      line.setAttribute('stroke', palette[l.edge_type] || '#999');
+      line.setAttribute('stroke-opacity', '0.55');
+      line.setAttribute('stroke-width', '1.2');
+      svg.appendChild(line);
+    });
+    // Nodes
+    nodes.forEach(function (d) {
+      const fill = d.focal
+        ? (cssVar('--accent') || '#2c5282')
+        : (function () {
+            const pn = STATE.nodesById.get(d.id);
+            if (!pn) return '#6b7280';
+            const j = pn.primary_journal;
+            if (j === 'pmla') return '#c0392b';
+            if (j === 'comp_lit') return '#2c5282';
+            if (j === 'comp_lit_studies') return '#27ae60';
+            return '#6b7280';
+          })();
+      const c = document.createElementNS(NS, 'circle');
+      c.setAttribute('cx', d.x); c.setAttribute('cy', d.y);
+      c.setAttribute('r', d.focal ? 6 : 4);
+      c.setAttribute('class', 'ego-node' + (d.focal ? ' focal' : ''));
+      c.setAttribute('fill', fill);
+      c.setAttribute('stroke', cssVar('--node-stroke') || '#1f2937');
+      svg.appendChild(c);
+      if (!d.focal) {
+        c.addEventListener('click', function () {
+          // Switch selection to this neighbor (if in default set)
+          if (STATE.nodesById.has(d.id)) selectNodeByCid(d.id);
+          else loadDossier(d.id).then(function (lite) {
+            if (lite) {
+              STATE.selected = d.id;
+              populateSidePanel(lite);
+              openSidePanel();
+            }
+          });
+        });
+      }
+      // label only for top-8 by weight
+      if (!d.focal) {
+        const idx = neighbors.findIndex(function (n) { return n.neighbor_cid === d.id; });
+        if (idx >= 0 && idx < 8) {
+          const txt = document.createElementNS(NS, 'text');
+          txt.setAttribute('x', d.x + 6); txt.setAttribute('y', d.y + 3);
+          txt.setAttribute('class', 'ego-label');
+          txt.textContent = d.name;
+          svg.appendChild(txt);
+        }
+      } else {
+        const txt = document.createElementNS(NS, 'text');
+        txt.setAttribute('x', d.x + 8); txt.setAttribute('y', d.y + 3);
+        txt.setAttribute('class', 'ego-label');
+        txt.setAttribute('font-weight', '600');
+        txt.textContent = d.name;
+        svg.appendChild(txt);
+      }
+    });
+  }
+
+  function renderLineageTab(dossier, pane) {
+    const lin = dossier.lineage;
+    if (!lin || (!lin.ancestors || lin.ancestors.length === 0) &&
+                (!lin.descendants || lin.descendants.length === 0)) {
+      pane.innerHTML =
+        '<div class="empty-msg">No advisor data available — this scholar ' +
+        'is not in our Academic Tree match set.</div>';
+      return;
+    }
+    pane.innerHTML = '<h3>Doctoral lineage (Academic Tree)</h3>';
+    const tree = document.createElement('div');
+    tree.className = 'lineage-tree';
+    const ancestors = (lin.ancestors || []).slice().sort(function (a, b) {
+      return (b.generations_up || 0) - (a.generations_up || 0);
+    });
+    ancestors.forEach(function (a) {
+      const row = document.createElement('div');
+      row.className = 'lineage-row';
+      row.title = a.generations_up + ' generation' + (a.generations_up === 1 ? '' : 's') + ' up';
+      row.textContent = a.ancestor_name || ('Q' + a.ancestor_qid);
+      tree.appendChild(row);
+      const link = document.createElement('div');
+      link.className = 'lineage-link';
+      tree.appendChild(link);
+    });
+    const focalRow = document.createElement('div');
+    focalRow.className = 'lineage-row focal';
+    focalRow.textContent = (dossier.overview && dossier.overview.name) || ('cid ' + dossier.canonical_id);
+    tree.appendChild(focalRow);
+
+    const descs = lin.descendants || [];
+    if (descs.length > 0) {
+      const link = document.createElement('div');
+      link.className = 'lineage-link';
+      tree.appendChild(link);
+      const descRow = document.createElement('div');
+      descRow.className = 'lineage-descendants';
+      descs.forEach(function (d) {
+        const r = document.createElement('button');
+        r.className = 'entry-name lineage-row';
+        r.style.cursor = 'pointer';
+        r.textContent = d.descendant_name || ('cid ' + d.descendant_cid);
+        r.addEventListener('click', function () {
+          if (STATE.nodesById.has(d.descendant_cid)) selectNodeByCid(d.descendant_cid);
+        });
+        descRow.appendChild(r);
+      });
+      tree.appendChild(descRow);
+    }
+    pane.appendChild(tree);
+  }
+
+  function renderPublicationsTab(dossier, pane) {
+    const pubs = (dossier.publications_timeline || []).slice().sort(function (a, b) {
+      return (a.year || 0) - (b.year || 0);
+    });
+    if (pubs.length === 0) {
+      pane.innerHTML = '<div class="empty-msg">No publications recorded in the corpus.</div>';
+      return;
+    }
+    pane.innerHTML = '<h3>' + pubs.length + ' publication' + (pubs.length === 1 ? '' : 's') + '</h3>';
+    const ul = document.createElement('ul');
+    ul.className = 'entry-list';
+    pubs.forEach(function (p) {
+      const li = document.createElement('li');
+      li.className = 'entry-row';
+      const swatch =
+        '<span class="journal-swatch" style="background:' +
+        (p.journal === 'pmla' ? '#c0392b' :
+         p.journal === 'comp_lit' ? '#2c5282' :
+         p.journal === 'comp_lit_studies' ? '#27ae60' : '#6b7280') + '"></span>';
+      const title = p.title ? escapeHtml(p.title) :
+        (p.is_review ? '<em>(book review, no title in corpus)</em>'
+                     : '<em>(no title)</em>');
+      li.innerHTML =
+        '<span class="entry-year">' + (p.year || '?') + '</span>' +
+        '<span class="entry-main">' + swatch +
+          '<span style="color: var(--fg-muted); font-size: 11px;">' +
+          journalLabel(p.journal) + (p.is_review ? ' · review' : '') + '</span><br>' +
+          title +
+        '</span>';
+      ul.appendChild(li);
+    });
+    pane.appendChild(ul);
+  }
+
+  function renderReviewsTab(dossier, pane) {
+    const recv = dossier.reviews_received || [];
+    const writ = dossier.reviews_written || [];
+    if (recv.length === 0 && writ.length === 0) {
+      pane.innerHTML = '<div class="empty-msg">No reviews recorded in the corpus.</div>';
+      return;
+    }
+    pane.innerHTML = '<div class="col-2">' +
+      '<div><h3>Received (' + recv.length + ')</h3><div id="rec-recv"></div></div>' +
+      '<div><h3>Written (' + writ.length + ')</h3><div id="rec-writ"></div></div>' +
+    '</div>';
+    function ulFor(arr, who, otherKey, otherNameKey) {
+      if (arr.length === 0) return '<div class="empty-msg">none</div>';
+      const ul = document.createElement('ul');
+      ul.className = 'entry-list';
+      arr.forEach(function (r) {
+        const li = document.createElement('li');
+        li.className = 'entry-row';
+        const otherCid = r[otherKey];
+        const otherName = r[otherNameKey] || nameByCid(otherCid);
+        const yearTxt = r.year || '?';
+        const jTxt = journalLabel(r.journal);
+        li.innerHTML =
+          '<span class="entry-year">' + yearTxt + '</span>' +
+          '<span class="entry-main">' +
+            '<button class="entry-name" data-cid="' + otherCid + '">' +
+              escapeHtml(otherName) + '</button>' +
+            '<span style="color: var(--fg-muted); font-size: 11px;"> · ' + jTxt + '</span>' +
+          '</span>';
+        ul.appendChild(li);
+      });
+      return ul;
+    }
+    const recvNode = ulFor(recv, 'reviewer', 'reviewer_cid', 'reviewer_name');
+    const writNode = ulFor(writ, 'reviewed', 'reviewed_cid', 'reviewed_name');
+    if (typeof recvNode === 'string') pane.querySelector('#rec-recv').innerHTML = recvNode;
+    else pane.querySelector('#rec-recv').appendChild(recvNode);
+    if (typeof writNode === 'string') pane.querySelector('#rec-writ').innerHTML = writNode;
+    else pane.querySelector('#rec-writ').appendChild(writNode);
+    pane.querySelectorAll('.entry-name').forEach(function (b) {
+      b.addEventListener('click', function () {
+        const cid = parseInt(b.dataset.cid, 10);
+        if (STATE.nodesById.has(cid)) selectNodeByCid(cid);
+      });
+    });
+  }
+
+  function renderCitationsTab(dossier, pane) {
+    const made = dossier.citations_top_made || [];
+    const recv = dossier.citations_top_received || [];
+    if (made.length === 0 && recv.length === 0) {
+      pane.innerHTML = '<div class="empty-msg">No citation events to or from this scholar.</div>';
+      return;
+    }
+    pane.innerHTML = '<div class="col-2">' +
+      '<div><h3>Top cited BY (top 20)</h3><div id="cit-made"></div></div>' +
+      '<div><h3>Top cited (top 20)</h3><div id="cit-recv"></div></div>' +
+    '</div>';
+    function ulCol(arr, cidKey, nameKey) {
+      if (arr.length === 0) return '<div class="empty-msg">none</div>';
+      const ul = document.createElement('ul');
+      ul.className = 'entry-list';
+      arr.forEach(function (r) {
+        const cid = r[cidKey];
+        const nm = r[nameKey] || nameByCid(cid);
+        const li = document.createElement('li');
+        li.className = 'entry-row';
+        li.innerHTML =
+          '<span class="entry-main">' +
+            '<button class="entry-name" data-cid="' + cid + '">' +
+              escapeHtml(nm) + '</button>' +
+          '</span>' +
+          '<span class="entry-weight">' + (r.weight || 1) + '×</span>';
+        ul.appendChild(li);
+      });
+      return ul;
+    }
+    const m = ulCol(made, 'cited_cid', 'cited_name');
+    const r = ulCol(recv, 'citing_cid', 'citing_name');
+    if (typeof m === 'string') pane.querySelector('#cit-made').innerHTML = m;
+    else pane.querySelector('#cit-made').appendChild(m);
+    if (typeof r === 'string') pane.querySelector('#cit-recv').innerHTML = r;
+    else pane.querySelector('#cit-recv').appendChild(r);
+    pane.querySelectorAll('.entry-name').forEach(function (b) {
+      b.addEventListener('click', function () {
+        const cid = parseInt(b.dataset.cid, 10);
+        if (STATE.nodesById.has(cid)) selectNodeByCid(cid);
+      });
+    });
+  }
+
+  function renderLinksTab(dossier, pane) {
+    const links = dossier.external_links || {};
+    const items = [
+      ['Wikidata',     links.wikidata],
+      ['OpenAlex',     links.openalex],
+      ['ORCID',        links.orcid],
+      ['Academic Tree',links.academictree],
+      ['ISBN search',  links.isbn_search],
+    ].filter(function (kv) { return !!kv[1]; });
+    if (items.length === 0) {
+      pane.innerHTML =
+        '<div class="empty-msg">No external identifiers matched for this scholar.</div>';
+      return;
+    }
+    pane.innerHTML = '<h3>External identifiers</h3>';
+    const wrap = document.createElement('div');
+    wrap.className = 'link-chips';
+    items.forEach(function (kv) {
+      const a = document.createElement('a');
+      a.className = 'link-chip';
+      a.href = kv[1]; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.textContent = kv[0];
+      wrap.appendChild(a);
+    });
+    pane.appendChild(wrap);
+  }
+
+  // ---------- edge popup
+  function showEdgePopup(edge, mouseX, mouseY) {
+    STATE.edgePopupEdge = edge;
+    const popup = document.getElementById('edge-popup');
+    if (!popup) return;
+    const sName = nameByCid(edge.source);
+    const tName = nameByCid(edge.target);
+    const arrow = edge.directed ? '→' : '—';
+    const palette = {
+      citation: cssVar('--edge-color-citation') || '#6b46c1',
+      review:   cssVar('--edge-color-review')   || '#d97706',
+      advisor:  cssVar('--edge-color-advisor')  || '#475569',
+    };
+    const labels = {
+      citation: 'Citation',
+      review:   'Review',
+      advisor:  'Same PhD program',
+    };
+
+    let body = '';
+    if (edge.edge_type === 'citation') {
+      const w = edge.weight || 1;
+      const dec = edge.decade ? ' in the ' + edge.decade : '';
+      const yr = edge.year ? ' (' + edge.year + ')' : '';
+      body = escapeHtml(sName) + ' cited ' + escapeHtml(tName) + ' ' +
+             w + ' time' + (w !== 1 ? 's' : '') + dec + yr + '.';
+    } else if (edge.edge_type === 'review') {
+      const j = edge.journal ? ' in ' + journalLabel(edge.journal) : '';
+      const yr = edge.year ? ' in ' + edge.year : '';
+      const w = edge.weight || 1;
+      body = escapeHtml(sName) + ' reviewed ' + escapeHtml(tName) + "'s book" +
+             (w > 1 ? 's (' + w + ' reviews)' : '') + j + yr + '.';
+    } else if (edge.edge_type === 'advisor') {
+      if (edge.subtype === 'direct_lineage') {
+        body = escapeHtml(sName) + ' was the doctoral advisor of ' +
+               escapeHtml(tName) + ' (Academic Tree).';
+      } else if (edge.subtype === 'shared_advisor') {
+        body = escapeHtml(sName) + ' and ' + escapeHtml(tName) +
+               ' shared a doctoral advisor (Academic Tree).';
+      } else if (edge.subtype === 'shared_institution') {
+        const inst = edge.institution || 'the same institution';
+        const sNode = STATE.nodesById.get(edge.source);
+        const tNode = STATE.nodesById.get(edge.target);
+        const sY = sNode && sNode.phd_year;
+        const tY = tNode && tNode.phd_year;
+        const yearsTxt = (sY && tY) ? ' in ' + sY + '/' + tY : '';
+        body = escapeHtml(sName) + ' and ' + escapeHtml(tName) +
+               ' both got PhDs at ' + escapeHtml(inst) + yearsTxt +
+               ' (within ±5 years).';
+      } else {
+        body = escapeHtml(sName) + ' and ' + escapeHtml(tName) +
+               ' share an advisor relationship.';
+      }
+    }
+
+    popup.innerHTML =
+      '<div class="ep-header">' +
+        '<span class="ep-title">' + escapeHtml(sName) + ' ' + arrow + ' ' + escapeHtml(tName) + '</span>' +
+        '<button class="ep-close" aria-label="Close">×</button>' +
+      '</div>' +
+      '<span class="ep-chip" style="background:' + palette[edge.edge_type] + ';">' +
+        labels[edge.edge_type] + '</span>' +
+      '<div class="ep-body">' + body + '</div>';
+
+    popup.classList.add('show');
+    popup.setAttribute('aria-hidden', 'false');
+    const close = popup.querySelector('.ep-close');
+    if (close) close.addEventListener('click', closeEdgePopup);
+
+    // Position with edge-of-viewport flip
+    const rect = popup.getBoundingClientRect();
+    const pad = 12;
+    let x = mouseX + pad, y = mouseY + pad;
+    if (x + rect.width > window.innerWidth - 6)
+      x = mouseX - pad - rect.width;
+    if (y + rect.height > window.innerHeight - 6)
+      y = mouseY - pad - rect.height;
+    popup.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+  }
+
+  function closeEdgePopup() {
+    STATE.edgePopupEdge = null;
+    const popup = document.getElementById('edge-popup');
+    if (!popup) return;
+    popup.classList.remove('show');
+    popup.setAttribute('aria-hidden', 'true');
+  }
+
+  // ---------- click dispatch on canvas
+  function setupClickHandler() {
+    const container = document.getElementById('network-canvas-container');
+    const canvas = document.getElementById('net-canvas');
+    if (!container || !canvas) return;
+
+    // d3.zoom.clickDistance(4) suppresses click events when the cursor
+    // moved more than 4 px between mousedown and mouseup, so the click
+    // listener only fires for real clicks. No need for our own
+    // mousedown/downPos tracking.
+    container.addEventListener('click', function (ev) {
+      handleCanvasClick(ev);
+    });
+  }
+
+  function handleCanvasClick(ev) {
+    const canvas = document.getElementById('net-canvas');
+    const rect = canvas.getBoundingClientRect();
+    const mx = ev.clientX - rect.left;
+    const my = ev.clientY - rect.top;
+    const t = STATE.transform || d3.zoomIdentity;
+    const lx = (mx - t.x) / t.k;
+    const ly = (my - t.y) / t.k;
+
+    // Node first (15 CSS px)
+    const nodeHit = STATE.quadtree && STATE.quadtree.find(lx, ly, 15 / t.k);
+    if (nodeHit) {
+      selectNodeByCid(nodeHit.cid);
+      return;
+    }
+    // Edge next (8 CSS px — slightly forgiving for thin antialiased strokes)
+    const edgeHit = findEdgeAt(lx, ly, 8 / t.k);
+    if (edgeHit) {
+      showEdgePopup(edgeHit, ev.clientX, ev.clientY);
+      return;
+    }
+    // Empty space
+    closeEdgePopup();
+    if (STATE.selected !== null) deselectNode();
+  }
+
+  // ---------- cursor priority on hover (extend Phase 3's setupHover)
+  // We hook into the existing mousemove flow by replacing setupHover below.
+  // Kept the original hover function as setupNodeHover; cursor priority
+  // (pointer over node > crosshair over edge > grab over empty) is folded
+  // into the same listener.
+  function setupHoverWithEdgeCursor() {
+    const container = document.getElementById('network-canvas-container');
+    const canvas = document.getElementById('net-canvas');
+    if (!container || !canvas || !STATE.quadtree) return;
+    let lastHitCid = null;
+    let lastEdgeHit = false;
+
+    container.addEventListener('mousemove', function (ev) {
+      if (STATE.interacting) return;       // suppressed during pan/zoom
+      if (STATE.playing) { hideTooltip(); return; }   // suppressed during decade playback
+      const t = STATE.transform || d3.zoomIdentity;
+      const rect = canvas.getBoundingClientRect();
+      const mx = ev.clientX - rect.left;
+      const my = ev.clientY - rect.top;
+      const lx = (mx - t.x) / t.k;
+      const ly = (my - t.y) / t.k;
+
+      // Node hit (15 px)
+      const nodeHit = STATE.quadtree.find(lx, ly, 15 / t.k);
+      if (nodeHit) {
+        if (nodeHit.cid !== lastHitCid) {
+          lastHitCid = nodeHit.cid;
+          container.style.cursor = 'pointer';
+        }
+        showTooltip(nodeHit.node, ev.clientX, ev.clientY);
+        lastEdgeHit = false;
+        return;
+      }
+      lastHitCid = null;
+      hideTooltip();
+
+      // Edge hit (8 px in CSS px) — matches the click-time threshold.
+      const edgeHit = findEdgeAt(lx, ly, 8 / t.k);
+      if (edgeHit) {
+        if (!lastEdgeHit) container.style.cursor = 'crosshair';
+        lastEdgeHit = true;
+      } else {
+        if (lastEdgeHit || container.style.cursor === 'pointer') container.style.cursor = '';
+        lastEdgeHit = false;
+      }
+    });
+    container.addEventListener('mouseleave', function () {
+      lastHitCid = null;
+      lastEdgeHit = false;
+      container.style.cursor = '';
+      hideTooltip();
+    });
+  }
+
+  // ---------- Esc handler (panel + popup close) + Phase 6 keyboard shortcuts
+  function setupKeyboardPhase4() {
+    document.addEventListener('keydown', function (ev) {
+      // Don't hijack typing in input fields
+      const tag = ev.target && ev.target.tagName;
+      const isTyping = tag === 'INPUT' || tag === 'TEXTAREA';
+
+      if (ev.key === 'Escape') {
+        if (STATE.edgePopupEdge) { closeEdgePopup(); return; }
+        if (STATE.selected !== null) { deselectNode(); return; }
+      }
+      if (isTyping) return;
+
+      // Phase 6 shortcuts
+      if (ev.key === 'ArrowLeft')  { ev.preventDefault(); decadeStep(-1); return; }
+      if (ev.key === 'ArrowRight') { ev.preventDefault(); decadeStep(+1); return; }
+      if (ev.key === ' ')          { ev.preventDefault(); togglePlayback(); return; }
+      if (ev.key === '1') { toggleEdgeType('citation'); return; }
+      if (ev.key === '2') { toggleEdgeType('review');   return; }
+      if (ev.key === '3') { toggleEdgeType('advisor');  return; }
+      if (ev.key === '4') { toggleEdgeType('copanel');  return; }
+    });
+  }
+
+  // ============================== PHASE 6 — chip toggles, decade slider, playback
+  const DECADES = ['1940s','1950s','1960s','1970s','1980s','1990s','2000s','2010s','2020s'];
+  const DECADE_CAPTIONS = {
+    'all':   "The full network across 1949–2022. Toggle through individual decades or press play to watch the field reshape itself over time.",
+    '1940s': "The American Comparative Literature Association forms (1942). Comparative Literature launches at Oregon (1949) under René Wellek and others returning from European wartime displacement.",
+    '1950s': "Postwar professionalization. Comparative Literature consolidates as a US discipline, building infrastructure for the trans-Atlantic study of European traditions.",
+    '1960s': "Comparative Literature Studies launches at Penn State (1963). The field begins a structural turn — Frye's Anatomy of Criticism (1957) shapes the decade.",
+    '1970s': "Theory enters: structuralism, semiotics, the Yale School. Comparative literature becomes the field where continental theory gets translated and metabolized.",
+    '1980s': "Postcolonial criticism arrives. Said's Orientalism (1978) reverberates field-wide. Spivak's translations of Derrida anchor a new disciplinary self-understanding.",
+    '1990s': "Theory wars peak. The Bernheimer Report (1993) reframes the field as multilingual cultural studies. Critical regionalism and area-studies conversations ascend.",
+    '2000s': "World literature reframes the discipline (Damrosch, Moretti, Casanova). The MLA position paper era; comparative literature becomes a methodology rather than a coverage area.",
+    '2010s': "Method debates: surface reading, distant reading, the postcritical turn. The methodological self-naming this corpus's analysis tracks reaches its peak.",
+    '2020s': "Field reckonings: race, climate, decolonization. Recent scholarship still entering the corpus; visible patterns here will sharpen as more publications get indexed.",
+  };
+  const PLAYBACK_INTERVAL_MS = 1800;
+  let _playbackTimer = null;
+
+  // ---------- chip bar
+  const CHIP_TYPES = [
+    { key: 'citation', label: 'Citation', color: '#6b46c1' },
+    { key: 'review',   label: 'Review',   color: '#d97706' },
+    { key: 'advisor',  label: 'Same PhD program', color: 'var(--edge-color-advisor)' },
+    { key: 'copanel',  label: 'Co-panelist', color: 'var(--edge-color-copanel)' },
+  ];
+
+  function buildEdgeChips() {
+    const wrap = document.getElementById('edge-chips');
+    if (!wrap) return;
+    wrap.innerHTML = '';
+    CHIP_TYPES.forEach(function (t) {
+      const btn = document.createElement('button');
+      btn.className = 'edge-chip on';
+      btn.dataset.type = t.key;
+      btn.style.setProperty('--chip-color', t.color);
+      btn.innerHTML =
+        '<span class="chip-check">✓</span>' +
+        '<span class="chip-label">' + t.label + '</span>' +
+        ' <span class="chip-count">0</span>';
+      btn.addEventListener('click', function () { toggleEdgeType(t.key); });
+      wrap.appendChild(btn);
+    });
+    updateChipCounts();
+    updateChipStates();
+  }
+
+  function updateChipCounts() {
+    const dec = STATE.decade && STATE.decade !== 'all' ? STATE.decade : null;
+    CHIP_TYPES.forEach(function (t) {
+      const all = STATE.edgesByType[t.key] || [];
+      const n = dec ? all.filter(function (e) { return e.decade === dec; }).length : all.length;
+      const el = document.querySelector('.edge-chip[data-type="' + t.key + '"] .chip-count');
+      if (el) el.textContent = n.toLocaleString();
+    });
+  }
+
+  function updateChipStates() {
+    CHIP_TYPES.forEach(function (t) {
+      const btn = document.querySelector('.edge-chip[data-type="' + t.key + '"]');
+      if (!btn) return;
+      const on = STATE.edgeTypeVisible[t.key] !== false;
+      btn.classList.toggle('on', on);
+    });
+  }
+
+  function toggleEdgeType(typeKey) {
+    if (!STATE.edgeTypeVisible) STATE.edgeTypeVisible = {};
+    STATE.edgeTypeVisible[typeKey] = STATE.edgeTypeVisible[typeKey] === false;
+    updateChipStates();
+    redraw();
+    updateHashFromState();
+  }
+
+  // ---------- decade slider + caption + All-decades toggle
+  const FADE_DURATION_MS = 200;
+  function _advanceFade(ts) {
+    STATE._fadeRaf = null;
+    if (STATE._fadeStart === undefined || STATE._fadeStart === null) return;
+    const elapsed = ts - STATE._fadeStart;
+    if (elapsed >= FADE_DURATION_MS) {
+      STATE._fadeFromDecade = null;
+      STATE._fadeStart = null;
+      STATE._fadeProgress = 1;
+      redraw();
+      return;
+    }
+    STATE._fadeProgress = elapsed / FADE_DURATION_MS;
+    redraw();
+    STATE._fadeRaf = requestAnimationFrame(_advanceFade);
+  }
+
+  function setDecade(decadeOrAll, opts) {
+    opts = opts || {};
+    // Trigger 200ms cross-fade if decade actually changed.
+    if (STATE.decade !== decadeOrAll && STATE.decade) {
+      STATE._fadeFromDecade = STATE.decade;
+      STATE._fadeStart = performance.now();
+      STATE._fadeProgress = 0;
+      if (!STATE._fadeRaf) STATE._fadeRaf = requestAnimationFrame(_advanceFade);
+    }
+    STATE.decade = decadeOrAll;
+    const slider = document.getElementById('decade-slider');
+    const allBtn = document.getElementById('all-decades-btn');
+    const label  = document.getElementById('decade-label');
+    if (decadeOrAll === 'all') {
+      if (slider) slider.disabled = true;
+      if (allBtn) allBtn.classList.add('active');
+      if (label)  label.textContent = 'All';
+    } else {
+      if (slider) {
+        slider.disabled = false;
+        slider.value = String(DECADES.indexOf(decadeOrAll));
+      }
+      if (allBtn) allBtn.classList.remove('active');
+      if (label)  label.textContent = decadeOrAll;
+    }
+    updateCaption();
+    updateChipCounts();
+    redraw();
+    if (!opts.skipHash) updateHashFromState();
+  }
+
+  function decadeStep(delta) {
+    let idx;
+    if (STATE.decade === 'all') {
+      idx = delta > 0 ? 0 : DECADES.length - 1;
+    } else {
+      idx = DECADES.indexOf(STATE.decade) + delta;
+      if (idx < 0 || idx >= DECADES.length) return;
+    }
+    setDecade(DECADES[idx]);
+  }
+
+  function updateCaption() {
+    const textEl  = document.getElementById('decade-band-text');
+    const labelEl = document.getElementById('decade-band-label');
+    if (!textEl) return;
+    const text = DECADE_CAPTIONS[STATE.decade] || '';
+    const labelText = (STATE.decade === 'all' ? 'All decades' : STATE.decade).toUpperCase();
+    // 200ms cross-fade for the prose surface — feels load-bearing rather than reactive.
+    textEl.classList.add('fading');
+    if (labelEl) labelEl.classList.add('fading');
+    setTimeout(function () {
+      textEl.textContent = text;
+      if (labelEl) labelEl.textContent = labelText;
+      textEl.classList.remove('fading');
+      if (labelEl) labelEl.classList.remove('fading');
+    }, 100);
+  }
+
+  function setupDecadeControls() {
+    const slider = document.getElementById('decade-slider');
+    const allBtn = document.getElementById('all-decades-btn');
+    const playBtn = document.getElementById('play-btn');
+    if (slider) {
+      slider.addEventListener('input', function () {
+        const idx = parseInt(slider.value, 10);
+        setDecade(DECADES[idx]);
+      });
+    }
+    if (allBtn) {
+      allBtn.addEventListener('click', function () { setDecade('all'); });
+    }
+    if (playBtn) {
+      playBtn.addEventListener('click', togglePlayback);
+    }
+
+    // Edge thickness slider — load persisted value, then bind live update.
+    const thickSlider = document.getElementById('thickness-slider');
+    const thickReadout = document.getElementById('thickness-readout');
+    let saved = null;
+    try { saved = parseFloat(localStorage.getItem('viz-edge-thickness')); } catch (_) {}
+    if (saved && isFinite(saved) && saved >= 0.5 && saved <= 3) {
+      STATE.edgeThickness = saved;
+      if (thickSlider) thickSlider.value = String(saved);
+    }
+    if (thickReadout) thickReadout.textContent = STATE.edgeThickness.toFixed(1) + '×';
+    if (thickSlider) {
+      thickSlider.addEventListener('input', function () {
+        const v = parseFloat(thickSlider.value);
+        if (!isFinite(v)) return;
+        STATE.edgeThickness = v;
+        if (thickReadout) thickReadout.textContent = v.toFixed(1) + '×';
+        try { localStorage.setItem('viz-edge-thickness', String(v)); } catch (_) {}
+        redraw();
+      });
+    }
+
+    // Initial caption
+    updateCaption();
+  }
+
+  // ---------- playback
+  function togglePlayback() {
+    if (STATE.playing) stopPlayback();
+    else startPlayback();
+  }
+
+  function startPlayback() {
+    if (STATE.playing) return;
+    STATE.playing = true;
+    const playBtn = document.getElementById('play-btn');
+    if (playBtn) {
+      playBtn.textContent = '■';
+      playBtn.title = 'Stop playback (Space)';
+    }
+    // If we're at "all" or 2020s, restart from 1940s
+    let startIdx;
+    if (STATE.decade === 'all' || STATE.decade === DECADES[DECADES.length - 1]) {
+      startIdx = 0;
+    } else {
+      startIdx = DECADES.indexOf(STATE.decade);
+      if (startIdx < 0) startIdx = 0;
+    }
+    setDecade(DECADES[startIdx]);
+
+    let idx = startIdx;
+    _playbackTimer = setInterval(function () {
+      idx += 1;
+      if (idx >= DECADES.length) { stopPlayback(); return; }
+      setDecade(DECADES[idx]);
+    }, PLAYBACK_INTERVAL_MS);
+  }
+
+  function stopPlayback() {
+    STATE.playing = false;
+    if (_playbackTimer) { clearInterval(_playbackTimer); _playbackTimer = null; }
+    const playBtn = document.getElementById('play-btn');
+    if (playBtn) {
+      playBtn.textContent = '▶';
+      playBtn.title = 'Play decades 1940s → 2020s (Space)';
+    }
+  }
+
+  // ---------- URL hash (Phase 7 will extend; Phase 6 needs decade only)
+  function updateHashFromState() {
+    const params = new URLSearchParams();
+    if (STATE.decade && STATE.decade !== 'all') params.set('decade', STATE.decade);
+    const off = [];
+    CHIP_TYPES.forEach(function (t) {
+      if (STATE.edgeTypeVisible[t.key] === false) off.push(t.key);
+    });
+    if (off.length) params.set('off', off.join(','));
+    const h = params.toString();
+    history.replaceState(null, '', h ? '#' + h : window.location.pathname);
+  }
+
+  function readHashIntoState() {
+    const h = (window.location.hash || '').replace(/^#/, '');
+    if (!h) return;
+    const params = new URLSearchParams(h);
+    const dec = params.get('decade');
+    if (dec && (DECADES.indexOf(dec) >= 0 || dec === 'all')) {
+      setDecade(dec, { skipHash: true });
+    }
+    const off = params.get('off');
+    if (off) {
+      off.split(',').forEach(function (k) {
+        if (STATE.edgeTypeVisible.hasOwnProperty(k)) STATE.edgeTypeVisible[k] = false;
+      });
+      updateChipStates();
+      redraw();
+    }
+  }
+
+  // Recompute transform on viewport resize, then repaint + relabel.
+  let _resizeTimer = null;
+  window.addEventListener('resize', function () {
+    clearTimeout(_resizeTimer);
+    _resizeTimer = setTimeout(function () {
+      resizeCanvas();
+      STATE.transform = computeFitTransform();
+      redraw();
+      buildLabels();
+    }, 80);
+  });
+  // Repaint on light/dark scheme change (stroke colors flip).
+  if (window.matchMedia) {
+    const mq = window.matchMedia('(prefers-color-scheme: dark)');
+    if (mq.addEventListener) mq.addEventListener('change', function () { redraw(); });
+  }
+
+  // ============================== INIT (per-phase rendering plugged in here)
+  const init = safeRender('init', function () {
+    // Phase 1: canvas-resident static node render.
+    resizeCanvas();
+    STATE.transform = computeFitTransform();
+    redraw();
+
+    // Phase 3: hit-test index, persistent labels, hover behavior.
+    buildQuadtree();
+    buildLabels();
+    setupHoverWithEdgeCursor();      // Phase 4: cursor priority over edges
+
+    // Pre-Phase-4 add: zoom/pan + reset button.
+    setupZoom();
+    bindResetButton();
+
+    // Phase 4: click dispatch + Esc + searchable name index for popups.
+    STATE.searchable.forEach(function (s) { _searchableByCid.set(s.canonical_id, s); });
+    setupClickHandler();
+    setupKeyboardPhase4();
+
+    // Phase 5: search + export
+    setupSearch();
+    setupExportMenu();
+
+    // Phase 6: chip toggles, decade slider, playback
+    buildEdgeChips();
+    setupDecadeControls();
+    readHashIntoState();
+
+    // Visible-status confirmation for the bottom rail.
+    const status = document.getElementById('phase0-status');
+    if (status) {
+      const bcCount = STATE.nodes.filter(function (n) { return n.is_boundary_crosser; }).length;
+      const ec = STATE.edgesByType;
+      status.textContent =
+        STATE.nodes.length + ' nodes · ' +
+        bcCount + ' boundary-crossers · ' +
+        ec.citation.length + ' citation · ' +
+        ec.review.length + ' review · ' +
+        ec.advisor.length + ' advisor edges · ' +
+        (STATE.labelCount || 0) + ' labels';
+    }
+
+    // Subsequent phases will plug renderers in here:
+    //   - Phase 2: renderEdges() (called inside redraw())
+    //   - Phase 3: setupHover() + setupLabels()
+    //   - Phase 4: setupClickHandler() + setupSidePanel()
+    //   - Phase 5: setupSearch()
+    //   - Phase 6: setupControlsRail()
+    //   - Phase 7: setupHashState() + setupKeyboard()
+  });
+
+})();
+</script>
+<footer class="deploy-attribution" style="margin:2.5rem auto 1.5rem;max-width:64ch;padding:1rem 1.25rem 0;border-top:1px solid rgba(127,127,127,.28);font:13px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#888;">
+  <p style="margin:0 0 .4rem;"><strong style="font-weight:600;">Sources:</strong> Comparative Literature, Comparative Literature Studies, PMLA, ProQuest dissertations, ACLA conference programs</p>
+  <p style="margin:0;">Corpus full text via JSTOR Text Analysis; job-market figures via the MLA Office of Research; dissertation records via ProQuest. Derived data &copy; Jonathan E. Abel, CC BY 4.0.</p>
+</footer>
+<!-- Statcounter (project 13262168) -->
+<script type="text/javascript">var sc_project=13262168;var sc_invisible=1;var sc_security="44b42268";</script>
+<script type="text/javascript" src="https://www.statcounter.com/counter/counter.js" async></script>
+<noscript><div class="statcounter"><a title="web counter" href="https://statcounter.com/" target="_blank"><img class="statcounter" src="https://c.statcounter.com/13262168/0/44b42268/1/" alt="web counter" referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
+<!-- End of Statcounter Code -->
+<!-- IPinfo -> Umami custom event (institutional-visitor enrichment) -->
+<script>
+  window.addEventListener('load', function() {
+    fetch('https://ipinfo.io/json?token=992f2d449061e3')
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        if (typeof umami !== 'undefined' && data.org) {
+          umami.track('organization', {
+            org: data.org,
+            city: data.city || '',
+            region: data.region || '',
+            country: data.country || ''
+          });
+        }
+      })
+      .catch(function() {});
+  });
+</script>
+</body>
+</html>

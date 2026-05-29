@@ -1,0 +1,3597 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<!-- Umami (shared website ID with japanese-lit-studies; this project is filtered by URL path) -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="58776889-f9f7-40d4-95b9-517bb6d68e53"></script>
+<!-- GoatCounter -->
+<script data-goatcounter="https://complit.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who Knows Whom: The Current Contact Network</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --bg-secondary: #f7f8fa;
+    --text: #1a202c;
+    --text-muted: #718096;
+    --border: #e2e8f0;
+    --accent: #2c5282;
+    --node-default: #4a5568;
+    --node-stroke: #2d3748;
+    --edge-advisor: #6b46c1;
+    --edge-copanel: #475569;
+    --topbar-bg: rgba(255,255,255,0.85);
+    --pill-bg: #edf2f7;
+    --pill-text: #2d3748;
+    --pill-pmla-bg: #fbd38d;
+    --pill-pmla-text: #744210;
+    /* Publication-mode colors — kept as JS constants for CL/CLS, but "Both" needs a
+       theme-aware variable so its fuchsia accent reads cleanly in light + dark. */
+    --pub-both: #c026d3;
+    --pub-both-stroke: #86198f;
+    --shadow: 0 4px 12px rgba(0,0,0,0.08);
+    --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    --font-prose: Georgia, "Times New Roman", serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d1117;
+      --bg-secondary: #161b22;
+      --text: #e6edf3;
+      --text-muted: #8b949e;
+      --border: #30363d;
+      --accent: #60a5fa;
+      --node-default: #94a3b8;
+      --node-stroke: #cbd5e0;
+      --edge-advisor: #a78bfa;
+      --edge-copanel: #94a3b8;
+      --topbar-bg: rgba(13,17,23,0.85);
+      --pill-bg: #21262d;
+      --pill-text: #c9d1d9;
+      --pill-pmla-bg: #5d4326;
+      --pill-pmla-text: #fbd38d;
+      --pub-both: #f0abfc;
+      --pub-both-stroke: #f5d0fe;
+      --shadow: 0 4px 12px rgba(0,0,0,0.4);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; overflow: hidden; }
+  body {
+    font-family: var(--font-ui);
+    color: var(--text);
+    background: var(--bg);
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  #topbar {
+    position: sticky;
+    top: 0;
+    height: 48px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    background: var(--topbar-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 10;
+  }
+  #topbar h1 {
+    margin: 0;
+    font-family: var(--font-prose);
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  #status {
+    color: var(--text-muted);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  #status.error { color: #e53e3e; }
+
+  /* search */
+  #search-container,
+  #topic-search-container {
+    position: relative;
+    max-width: 280px;
+    flex: 1 1 auto;
+    margin: 0 8px;
+  }
+  #scholar-search,
+  #topic-search {
+    width: 100%;
+    padding: 6px 10px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-size: 14px;
+    font-family: var(--font-ui);
+    color: var(--text);
+    outline: none;
+  }
+  #scholar-search:focus,
+  #topic-search:focus {
+    border-color: var(--accent);
+  }
+  #search-results,
+  #topic-search-results {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    max-height: 320px;
+    overflow-y: auto;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    box-shadow: var(--shadow);
+    list-style: none;
+    margin: 0;
+    padding: 4px 0;
+    z-index: 150;
+  }
+  #search-results li,
+  #topic-search-results li {
+    padding: 6px 10px;
+    cursor: pointer;
+    font-family: var(--font-ui);
+    font-size: 13px;
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+  }
+  #search-results li:hover,
+  #search-results li.selected,
+  #topic-search-results li:hover,
+  #topic-search-results li.selected {
+    background: var(--bg-secondary);
+  }
+  #search-results li .secondary,
+  #topic-search-results li .secondary {
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-left: 8px;
+    flex: 1 1 auto;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* search pulse on focused node */
+  .search-pulse {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 2;
+    pointer-events: none;
+  }
+
+  /* color-mode legend */
+  #controls select {
+    width: 100%;
+    padding: 4px 6px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text);
+    font-family: var(--font-ui);
+    font-size: 12px;
+    cursor: pointer;
+  }
+  #color-legend {
+    margin-top: 8px;
+    font-family: var(--font-ui);
+    font-size: 11px;
+    color: var(--text);
+  }
+  #color-legend .legend-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 2px 0;
+  }
+  #color-legend .legend-swatch {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    border: 1px solid var(--node-stroke);
+  }
+  #color-legend .legend-swatch.ring-only {
+    background: var(--node-default);
+    border-width: 3px;
+    border-style: solid;
+  }
+  #color-legend .legend-bar {
+    width: 100%;
+    height: 12px;
+    border-radius: 6px;
+    margin-top: 4px;
+    background: linear-gradient(to right,
+      var(--node-default), #fef3c7, #fde68a, #fbbf24, #f59e0b, #dc2626, #7f1d1d);
+  }
+  #color-legend .legend-bar-labels {
+    display: flex;
+    justify-content: space-between;
+    color: var(--text-muted);
+    font-size: 10px;
+    margin-top: 2px;
+  }
+  #color-legend .legend-text {
+    color: var(--text-muted);
+    font-style: italic;
+  }
+  #color-legend .legend-pair {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  #color-legend .legend-section-title {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--text-muted);
+    margin-top: 6px;
+    margin-bottom: 2px;
+    font-weight: 600;
+  }
+
+  /* spotlight CSS class — labels force-shown when in spotlight neighborhood */
+  .node-label.force-visible { display: block !important; }
+
+  /* Edge hit-testing — visible lines pass clicks through; hit-layer collects them */
+  #edges-copanel .vis-layer line,
+  #edges-advisor .vis-layer line { pointer-events: none; }
+  #edges-copanel .hit-layer line,
+  #edges-advisor .hit-layer line {
+    pointer-events: stroke;
+    cursor: pointer;
+  }
+  /* Selected-edge visual override */
+  line.edge-selected {
+    stroke: #fbbf24 !important;
+    stroke-opacity: 1.0 !important;
+  }
+  line.edge-selected.edge-vis-advisor { stroke-width: 3.4 !important; }
+  line.edge-selected.edge-vis-copanel { stroke-width: 2.2 !important; }
+
+  /* Edge-info floating panel */
+  #edge-info {
+    position: absolute;
+    min-width: 240px;
+    max-width: 360px;
+    background: var(--bg-secondary);
+    color: var(--text);
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-family: var(--font-ui);
+    font-size: 12px;
+    line-height: 1.45;
+    box-shadow: 0 6px 22px rgba(0,0,0,0.4);
+    z-index: 60;
+  }
+  #edge-info.hidden { display: none; }
+  #edge-info .ei-title {
+    font-family: var(--font-prose);
+    font-size: 14px;
+    line-height: 1.35;
+    margin-bottom: 4px;
+    color: var(--text);
+  }
+  #edge-info .ei-kind {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+  }
+  #edge-info .ei-meta {
+    color: var(--text-muted);
+    font-size: 11px;
+    margin-top: 2px;
+  }
+  #edge-info button.ei-close {
+    position: absolute;
+    top: 4px;
+    right: 6px;
+    background: transparent;
+    border: 0;
+    color: var(--text-muted);
+    font-size: 16px;
+    cursor: pointer;
+    line-height: 1;
+  }
+  #edge-info button.ei-close:hover { color: var(--text); }
+  #edge-info ul.ei-seminar-list {
+    list-style: none;
+    padding: 0;
+    margin: 6px 0 0 0;
+    max-height: 220px;
+    overflow-y: auto;
+    border-top: 1px solid var(--text-muted);
+    padding-top: 6px;
+  }
+  #edge-info ul.ei-seminar-list li {
+    font-size: 11px;
+    line-height: 1.4;
+    padding: 2px 0;
+    color: var(--text);
+  }
+  #edge-info ul.ei-seminar-list .ei-seminar-year {
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    margin-right: 4px;
+  }
+  #edge-info ul.ei-seminar-list .ei-seminar-title { color: var(--text); }
+
+  /* topic banner */
+  .topic-banner {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fbbf24;
+    color: #1a202c;
+    border: 1px solid #d97706;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-family: var(--font-ui);
+    font-size: 13px;
+    line-height: 1.45;
+    z-index: 50;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.35);
+    max-width: 80%;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .topic-banner em { color: #1a202c; font-style: italic; }
+  .topic-banner button {
+    border: none;
+    background: transparent;
+    color: #78350f;
+    font-size: 20px;
+    font-weight: bold;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 4px;
+  }
+  .topic-banner button:hover { color: #1a202c; }
+
+  /* filter subgroups */
+  .filter-subgroup {
+    margin: 8px 0;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--border);
+  }
+  .filter-subgroup:last-of-type { border-bottom: none; }
+  .filter-heading {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--text-muted);
+    margin: 0 0 4px 0;
+  }
+  .filter-helper {
+    font-family: var(--font-ui);
+    font-size: 10px;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 4px;
+  }
+  .filter-helper select {
+    padding: 2px 4px;
+    font-size: 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    color: var(--text);
+    margin-left: 4px;
+  }
+  #filters-fieldset label {
+    display: block;
+    font-family: var(--font-ui);
+    font-size: 12px;
+    margin: 3px 0;
+    cursor: pointer;
+    position: relative;
+  }
+  #filters-fieldset input[type="search"] {
+    width: 100%;
+    margin-top: 2px;
+    padding: 4px 6px;
+    font-size: 12px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    color: var(--text);
+    font-family: var(--font-ui);
+    outline: none;
+  }
+  #filters-fieldset input[type="search"]:focus {
+    border-color: var(--accent);
+  }
+  #filters-fieldset input[type="range"] {
+    width: 100%;
+    margin: 2px 0;
+  }
+  #filter-phd-results, #filter-work-results {
+    position: absolute;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    max-height: 240px;
+    overflow-y: auto;
+    list-style: none;
+    margin: 0;
+    padding: 4px 0;
+    z-index: 150;
+    box-shadow: var(--shadow);
+    width: 100%;
+    top: calc(100% + 2px);
+    left: 0;
+  }
+  #filter-phd-results li, #filter-work-results li {
+    padding: 4px 8px;
+    cursor: pointer;
+    font-family: var(--font-ui);
+    font-size: 12px;
+  }
+  #filter-phd-results li:hover, #filter-work-results li:hover,
+  #filter-phd-results li.selected, #filter-work-results li.selected {
+    background: var(--bg-secondary);
+  }
+  #filter-phd-results li.clear-option, #filter-work-results li.clear-option {
+    color: var(--text-muted);
+    font-style: italic;
+    border-bottom: 1px dashed var(--border);
+  }
+  #filter-phd-results .secondary, #filter-work-results .secondary {
+    color: var(--text-muted);
+    font-size: 10px;
+    margin-left: 4px;
+  }
+  #decade-display {
+    font-family: var(--font-ui);
+    font-size: 12px;
+    margin-bottom: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+  #filter-clear {
+    width: 100%;
+    margin-top: 8px;
+    padding: 4px 8px;
+    font-family: var(--font-ui);
+    font-size: 11px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    cursor: pointer;
+    color: var(--text);
+  }
+  #filter-clear:hover { background: var(--bg); }
+
+  /* one-time methods tip near topic search input */
+  #topic-tip {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    background: var(--bg);
+    border: 1px solid var(--accent);
+    border-radius: 4px;
+    padding: 8px 10px;
+    font-size: 11px;
+    color: var(--text);
+    z-index: 160;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  #topic-tip button {
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    margin-left: auto;
+  }
+  #layout {
+    display: grid;
+    grid-template-columns: 220px 1fr 0;
+    height: calc(100vh - 48px);
+    transition: grid-template-columns 0.18s ease;
+  }
+  body.with-panel #layout {
+    grid-template-columns: 220px 1fr 320px;
+  }
+  #controls {
+    padding: 12px;
+    background: var(--bg-secondary);
+    border-right: 1px solid var(--border);
+    overflow-y: auto;
+  }
+  #controls fieldset {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin: 0 0 12px 0;
+    padding: 8px 10px 10px;
+    background: var(--bg);
+  }
+  #controls legend {
+    padding: 0 4px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+  #controls label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 4px 0;
+    cursor: pointer;
+    font-size: 12px;
+  }
+  #controls .slider-row { margin: 6px 0 2px; }
+  #controls .slider-row label {
+    display: block;
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-bottom: 2px;
+  }
+  #controls .slider-row .slider-value {
+    color: var(--text);
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+  }
+  #controls input[type="range"] { width: 100%; margin: 0; }
+  #controls button {
+    width: 100%;
+    padding: 6px 10px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: var(--font-ui);
+    font-size: 12px;
+    font-weight: 500;
+    margin-top: 6px;
+  }
+  #controls button:hover { filter: brightness(1.1); }
+  #controls button.secondary {
+    background: var(--bg-secondary);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  #controls .stat-row {
+    display: flex;
+    justify-content: space-between;
+    margin: 2px 0;
+    font-size: 11px;
+  }
+  #controls .stat-row span:first-child { color: var(--text-muted); }
+  #controls .stat-row span:last-child { font-variant-numeric: tabular-nums; font-weight: 500; }
+  #controls .perf-warn {
+    font-size: 10px;
+    color: var(--text-muted);
+    font-style: italic;
+    margin: 2px 0 0 22px;
+  }
+  #canvas-container {
+    position: relative;
+    overflow: hidden;
+    background: var(--bg);
+  }
+  #canvas {
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+  }
+  #canvas:active { cursor: grabbing; }
+
+  /* node labels */
+  .node-label {
+    font-family: var(--font-ui);
+    font-size: 11px;
+    fill: var(--text);
+    paint-order: stroke;
+    stroke: var(--bg);
+    stroke-width: 3px;
+    stroke-linejoin: round;
+    pointer-events: none;
+    user-select: none;
+  }
+  .label-extra { display: none; }
+  body.show-all-labels .label-extra { display: block; }
+
+  /* fixed-node ring */
+  .fixed-ring {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1;
+    stroke-dasharray: 3 2;
+    pointer-events: none;
+  }
+
+  /* side panel */
+  #side-panel {
+    grid-column: 3;
+    background: var(--bg-secondary);
+    border-left: 1px solid var(--border);
+    overflow-y: auto;
+    padding: 16px;
+    position: relative;
+  }
+  body:not(.with-panel) #side-panel { display: none; }
+  #side-panel-close {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 26px;
+    height: 26px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+  #side-panel-close:hover {
+    background: var(--border);
+    color: var(--text);
+  }
+  #sp-name {
+    margin: 0 30px 10px 0;
+    font-family: var(--font-prose);
+    font-size: 18px;
+    font-weight: 500;
+  }
+  #sp-content { font-size: 13px; }
+  #sp-content .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 12px;
+  }
+  #sp-content .pill {
+    background: var(--pill-bg);
+    color: var(--pill-text);
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-weight: 600;
+  }
+  #sp-content .pill.type-member {
+    background: #1e40af; color: #ffffff;
+  }
+  #sp-content .pill.type-advisor-only {
+    background: #ca8a04; color: #ffffff;
+  }
+  #sp-content .pill.type-substrate {
+    background: #475569; color: #ffffff;
+  }
+  #sp-content .pill.type-nonmember-advisor {
+    background: #6b46c1; color: #ffffff;
+  }
+  #sp-content .pill.type-acla-external {
+    background: #0d9488; color: #ffffff;
+  }
+  #sp-content .meta.diss-title {
+    font-family: var(--font-prose);
+    font-style: italic;
+    margin: 6px 0 8px 12px;
+    color: var(--text-muted);
+    font-size: 12px;
+  }
+  #sp-content .pill.pmla {
+    background: var(--pill-pmla-bg);
+    color: var(--pill-pmla-text);
+  }
+  #sp-content .meta {
+    margin: 4px 0;
+    font-size: 12px;
+  }
+  #sp-content .meta-label {
+    color: var(--text-muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  #sp-content .contacts-section {
+    margin-top: 14px;
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+  }
+  #sp-content .contacts-section h3 {
+    margin: 8px 0 4px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+  #sp-content .contact-link {
+    display: block;
+    padding: 3px 0;
+    color: var(--accent);
+    cursor: pointer;
+    font-size: 12px;
+  }
+  #sp-content .contact-link:hover { text-decoration: underline; }
+  #sp-content .contact-link .meta-suffix {
+    color: var(--text-muted);
+    font-size: 11px;
+    margin-left: 6px;
+  }
+  #sp-content .empty-section { color: var(--text-muted); font-size: 11px; font-style: italic; }
+
+  /* Phase 2b.6: dyad browser */
+  #sp-content .btn-compare,
+  #sp-content .btn-dyad-clear {
+    width: 100%;
+    padding: 6px 10px;
+    background: var(--bg-secondary);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: var(--font-ui);
+    font-size: 12px;
+    font-weight: 500;
+  }
+  #sp-content .btn-compare {
+    margin-top: 14px;
+  }
+  #sp-content .btn-compare.armed {
+    background: var(--accent);
+    color: white;
+    border-color: var(--accent);
+  }
+  #sp-content .btn-compare:hover,
+  #sp-content .btn-dyad-clear:hover { filter: brightness(1.05); }
+  #sp-content .btn-dyad-clear { margin: 0 0 12px; }
+  #sp-content .dyad-row {
+    font-size: 12px;
+    padding: 3px 0;
+  }
+  #sp-content .dyad-decade-header {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin: 8px 0 2px;
+  }
+  #sp-content .dyad-event {
+    font-size: 12px;
+    padding: 3px 0;
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  #sp-content .dyad-year {
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+    color: var(--text);
+    flex: 0 0 36px;
+  }
+  #sp-content .dyad-titles {
+    color: var(--text);
+    font-style: italic;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+  #sp-content .dyad-empty {
+    color: var(--text-muted);
+    font-size: 12px;
+    font-style: italic;
+    padding: 12px 0;
+    line-height: 1.5;
+  }
+
+  /* hover tip */
+  #hover-tip {
+    position: absolute;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 6px 10px;
+    font-size: 12px;
+    pointer-events: none;
+    z-index: 200;
+    box-shadow: var(--shadow);
+    max-width: 320px;
+    white-space: nowrap;
+    color: var(--text);
+  }
+  /* Phase 2b.5: temporal animation */
+  g.node.temporal-inactive { opacity: 0.12; transition: opacity 0.18s ease; }
+  text.node-label.temporal-inactive { opacity: 0.18; transition: opacity 0.18s ease; }
+  line.temporal-inactive { stroke-opacity: 0.04 !important; }
+  #year-display {
+    font-family: var(--font-ui);
+    font-size: 12px;
+    margin-bottom: 4px;
+    font-variant-numeric: tabular-nums;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  #year-display .year-label {
+    color: var(--text-muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  #year-display .year-value { color: var(--text); font-weight: 500; }
+  .year-buttons { display: flex; gap: 6px; margin-top: 6px; }
+  .year-buttons button { margin-top: 0 !important; flex: 1 1 0; }
+  #btn-year-off { flex: 0 0 64px !important; }
+  #btn-year-play.playing {
+    background: var(--accent) !important;
+    color: white !important;
+    border-color: var(--accent) !important;
+  }
+
+  /* Phase 2b.7: playback speed + decade jumps */
+  .year-speed-row {
+    display: flex; align-items: center; gap: 6px;
+    margin-top: 6px;
+    font-size: 11px;
+    color: var(--text-muted);
+  }
+  .year-speed-row label { font-variant-numeric: tabular-nums; }
+  .year-speed-row select {
+    background: var(--bg); color: var(--text);
+    border: 1px solid var(--panel-border);
+    border-radius: 4px; padding: 2px 4px; font: inherit;
+  }
+  .year-decade-row {
+    display: flex; gap: 4px; margin-top: 6px;
+  }
+  .year-decade-row button {
+    flex: 1 1 0; margin-top: 0 !important;
+    font-size: 11px; padding: 3px 6px !important;
+    font-variant-numeric: tabular-nums;
+  }
+  .year-decade-row button.active {
+    background: var(--accent) !important;
+    color: white !important; border-color: var(--accent) !important;
+  }
+
+  /* Phase 2b.7: dyad seminar hulls */
+  #dyad-hulls polygon.dyad-hull {
+    fill: var(--accent);
+    fill-opacity: 0.06;
+    stroke: var(--accent);
+    stroke-opacity: 0.32;
+    stroke-width: 1.2;
+    stroke-dasharray: 4 3;
+    pointer-events: none;
+  }
+  #dyad-hulls .dyad-hull-label {
+    fill: var(--accent);
+    fill-opacity: 0.7;
+    font-size: 9px;
+    font-family: var(--font-ui);
+    pointer-events: none;
+    paint-order: stroke;
+    stroke: var(--bg);
+    stroke-width: 2.5;
+  }
+
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<a href="../index.html" class="cl-backlink" aria-label="Back to all visualizations" style="position:fixed;z-index:2147483646;bottom:14px;left:14px;display:inline-flex;align-items:center;font:600 12.5px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:inherit;text-decoration:none;padding:6px 12px;background:rgba(127,127,127,.16);border:1px solid rgba(127,127,127,.42);border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 1px 4px rgba(0,0,0,.12);opacity:.92;">← Back to all visualizations</a>
+
+  <header id="topbar">
+    <h1>Who Knows Whom: The Current Contact Network</h1>
+    <div id="search-container">
+      <input
+        type="search"
+        id="scholar-search"
+        placeholder="Search scholars by name…"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <ul id="search-results" class="hidden"></ul>
+    </div>
+    <div id="topic-search-container">
+      <input
+        type="search"
+        id="topic-search"
+        placeholder="Search topics by keyword…"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <ul id="topic-search-results" class="hidden"></ul>
+    </div>
+    <div id="status">loading…</div>
+  </header>
+  <div id="layout">
+    <aside id="controls">
+      <fieldset>
+        <legend>Color mode</legend>
+        <select id="color-mode">
+          <option value="default" selected>Neutral</option>
+          <option value="publication">Publication venue</option>
+          <option value="reviewer">Reviewer venue</option>
+          <option value="reviewed">Reviewed venue</option>
+          <option value="pub-reviewed">Publication + Reviewed (combined)</option>
+          <option value="phd-institution">PhD institution</option>
+          <option value="work-institution">Work institution</option>
+          <option value="institution-any">Institution (any affiliation)</option>
+          <option value="acla">ACLA activity intensity</option>
+        </select>
+        <div id="color-legend"></div>
+      </fieldset>
+
+      <fieldset id="filters-fieldset">
+        <legend>Filters</legend>
+
+        <div class="filter-subgroup">
+          <h4 class="filter-heading">Activity</h4>
+          <label><input type="checkbox" id="filter-pub_cl"> Published in CL</label>
+          <label><input type="checkbox" id="filter-pub_cls"> Published in CLS</label>
+          <label><input type="checkbox" id="filter-reviewer_cl"> Reviewed for CL</label>
+          <label><input type="checkbox" id="filter-reviewer_cls"> Reviewed for CLS</label>
+          <label><input type="checkbox" id="filter-reviewed_cl"> Book reviewed in CL</label>
+          <label><input type="checkbox" id="filter-reviewed_cls"> Book reviewed in CLS</label>
+          <div class="filter-helper">
+            Match mode:
+            <select id="filter-activity-mode">
+              <option value="any">match ANY checked</option>
+              <option value="all">match ALL checked</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-subgroup">
+          <h4 class="filter-heading">Institution</h4>
+          <label>PhD:
+            <input type="search" id="filter-phd-institution"
+                   placeholder="any" autocomplete="off" spellcheck="false">
+            <ul id="filter-phd-results" class="hidden"></ul>
+          </label>
+          <label>Work:
+            <input type="search" id="filter-work-institution"
+                   placeholder="any" autocomplete="off" spellcheck="false">
+            <ul id="filter-work-results" class="hidden"></ul>
+          </label>
+        </div>
+
+        <div class="filter-subgroup">
+          <h4 class="filter-heading">Decade range</h4>
+          <div id="decade-display">1990 – 2020</div>
+          <input type="range" id="decade-min" min="1990" max="2020" step="10" value="1990">
+          <input type="range" id="decade-max" min="1990" max="2020" step="10" value="2020">
+          <div class="filter-helper">
+            Filters co-panel edges only (advisor edges have insufficient temporal anchoring).
+          </div>
+        </div>
+
+        <div class="filter-subgroup">
+          <h4 class="filter-heading">Node types</h4>
+          <label>
+            <input type="checkbox" id="filter-show-substrate" checked>
+            Substrate advisees (dissertations + external)
+          </label>
+          <label>
+            <input type="checkbox" id="filter-show-nonmember-advisor" checked>
+            Non-member advisors
+          </label>
+          <label>
+            <input type="checkbox" id="filter-show-acla-external" checked>
+            ACLA-external seminar partners
+          </label>
+          <label>
+            <input type="checkbox" id="filter-show-isolates">
+            Isolated nodes (no edges)
+          </label>
+          <label>
+            <input type="checkbox" id="filter-highlight-advisor-only">
+            Highlight advisor-only members
+          </label>
+        </div>
+
+        <div class="filter-subgroup">
+          <h4 class="filter-heading">Visibility</h4>
+          <label>
+            <input type="checkbox" id="filter-show-pmla-only">
+            Show PMLA-only scholars (hidden by default)
+          </label>
+        </div>
+
+        <button id="filter-clear" type="button">Clear all filters</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Year animation</legend>
+        <div id="year-display">
+          <span class="year-label">Year:</span>
+          <span class="year-value" id="year-value">— (off)</span>
+        </div>
+        <input type="range" id="year-slider" min="1990" max="2026" step="1" value="1990">
+        <div class="year-buttons">
+          <button id="btn-year-play" class="secondary" type="button">Play</button>
+          <button id="btn-year-off" class="secondary" type="button">Off</button>
+        </div>
+        <div class="year-speed-row">
+          <label for="sel-year-speed">Speed</label>
+          <select id="sel-year-speed">
+            <option value="500">0.5 s / year</option>
+            <option value="1000" selected>1 s / year</option>
+            <option value="2000">2 s / year</option>
+          </select>
+        </div>
+        <div class="year-decade-row" id="year-decade-row">
+          <button data-decade="1990" class="secondary" type="button">1990</button>
+          <button data-decade="2000" class="secondary" type="button">2000</button>
+          <button data-decade="2010" class="secondary" type="button">2010</button>
+          <button data-decade="2020" class="secondary" type="button">2020</button>
+        </div>
+        <div class="filter-helper">
+          Off by default. Scrub, play, or jump to a decade to fade scholars + co-panel/advisor links in and out of activity. Composes with the filters above.
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Edge channels</legend>
+        <label><input type="checkbox" id="toggle-copanel" checked> ACLA co-panel</label>
+        <label><input type="checkbox" id="toggle-advisor" checked> Advisor lineage</label>
+        <div class="slider-row">
+          <label>Co-panel link strength: <span class="slider-value" id="lbl-copanel-strength">0.30</span></label>
+          <input type="range" id="slider-copanel-strength" min="0" max="1" step="0.05" value="0.30">
+        </div>
+        <div class="slider-row">
+          <label>Advisor link strength: <span class="slider-value" id="lbl-advisor-strength">0.50</span></label>
+          <input type="range" id="slider-advisor-strength" min="0" max="1" step="0.05" value="0.50">
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Institutional gravity</legend>
+        <label><input type="checkbox" id="toggle-phd-gravity"> PhD institution</label>
+        <label><input type="checkbox" id="toggle-work-gravity"> Work institution</label>
+        <div class="slider-row">
+          <label>PhD anchor strength: <span class="slider-value" id="lbl-phd-strength">0.10</span></label>
+          <input type="range" id="slider-phd-strength" min="0" max="0.5" step="0.02" value="0.10">
+        </div>
+        <div class="slider-row">
+          <label>Work anchor strength: <span class="slider-value" id="lbl-work-strength">0.10</span></label>
+          <input type="range" id="slider-work-strength" min="0" max="0.5" step="0.02" value="0.10">
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Layout</legend>
+        <div class="slider-row">
+          <label>Repulsion strength: <span class="slider-value" id="lbl-repulsion">-80</span></label>
+          <input type="range" id="slider-repulsion" min="-300" max="-10" step="10" value="-80">
+        </div>
+        <button id="btn-restart">Restart simulation</button>
+        <button id="btn-reset-view" class="secondary">Reset view</button>
+      </fieldset>
+
+      <fieldset>
+        <legend>Labels</legend>
+        <label><input type="checkbox" id="toggle-all-labels"> Show all labels</label>
+        <div class="perf-warn">Performance warning: showing all labels can be slow.</div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Status</legend>
+        <div class="stat-row"><span>Nodes total</span><span id="stat-nodes">0</span></div>
+        <div class="stat-row"><span>Visible nodes</span><span id="stat-visible">0</span></div>
+        <div class="stat-row"><span>Advisor edges</span><span id="stat-advisor">0</span></div>
+        <div class="stat-row"><span>Copanel edges</span><span id="stat-copanel">0</span></div>
+        <div class="stat-row"><span>Sim alpha</span><span id="stat-alpha">0.000</span></div>
+        <div class="stat-row"><span>Fixed nodes</span><span id="stat-fixed">0</span></div>
+      </fieldset>
+    </aside>
+
+    <main id="canvas-container">
+      <svg id="canvas" viewBox="0 0 2000 1500" preserveAspectRatio="xMidYMid meet">
+        <g id="viewport">
+          <g id="dyad-hulls"></g>
+          <g id="edges-copanel">
+            <g class="vis-layer"></g>
+            <g class="hit-layer"></g>
+          </g>
+          <g id="edges-advisor">
+            <g class="vis-layer"></g>
+            <g class="hit-layer"></g>
+          </g>
+          <g id="nodes"></g>
+          <g id="labels"></g>
+        </g>
+      </svg>
+    </main>
+
+    <aside id="side-panel">
+      <button id="side-panel-close" aria-label="Close">×</button>
+      <h2 id="sp-name"></h2>
+      <div id="sp-content"></div>
+    </aside>
+  </div>
+
+  <div id="hover-tip" class="hidden"></div>
+  <div id="edge-info" class="hidden"></div>
+
+<script src="./d3.v7.min.js"></script>
+<script>
+(async function main() {
+  const statusEl = document.getElementById("status");
+  const setStatus = (msg, isErr) => {
+    statusEl.textContent = msg;
+    statusEl.classList.toggle("error", !!isErr);
+  };
+
+  // ----- load -----
+  let nodesData, advisorEdges, copanelEdges, schoolColors, anchorsData,
+      topicVectors, topicKeywords;
+  try {
+    [nodesData, advisorEdges, copanelEdges, schoolColors, anchorsData,
+     topicVectors, topicKeywords] = await Promise.all([
+      d3.json("./nodes_viz3.json"),
+      d3.json("./edges_advisor_viz3.json"),
+      d3.json("./edges_copanel_viz3.json"),
+      d3.json("./school_colors.json"),
+      d3.json("./institution_anchors.json"),
+      d3.json("./topic_vectors.json"),
+      d3.json("./topic_keywords.json"),
+    ]);
+  } catch (err) {
+    console.error("data load failed:", err);
+    setStatus("Data load failed: " + err.message, true);
+    return;
+  }
+  setStatus(`loaded: ${nodesData.length} nodes, ${advisorEdges.length} advisor, ${copanelEdges.length} copanel`);
+
+  // ----- build node + link arrays -----
+  // Phase 4a rebuild: primary key is the string `node_id` ("cid:NNN" / "pq:DOCID").
+  // Member nodes still carry numeric `canonical_id`; substrate (pq:) carries pq_doc_id only.
+  const nodes = nodesData.map(n => ({...n}));
+  const nodeById = new Map(nodes.map(n => [n.node_id, n]));
+  const nodeByCanonical = new Map();
+  for (const n of nodes) {
+    if (n.canonical_id != null) nodeByCanonical.set(n.canonical_id, n);
+  }
+
+  const links = [];
+  for (const e of advisorEdges) {
+    links.push({
+      source: e.source, target: e.target, channel: "advisor",
+      decade: e.decade, year: e.year, seminar_id: null,
+      paper_titles_short: null,
+      advisor_cid: e.advisor_cid, advisor_in_pool: e.advisor_in_pool,
+      source_provenance: e.source_provenance,
+      match_provenance: e.match_provenance,
+    });
+  }
+  for (const e of copanelEdges) {
+    links.push({
+      source: e.source, target: e.target, channel: "copanel",
+      weight: e.weight || 1,
+      year_min: e.year_min, year_max: e.year_max,
+      decade_min: e.decade_min, decade_max: e.decade_max,
+      shared_seminars: e.shared_seminars || [],
+    });
+  }
+
+  // ----- adjacency for side panel "direct contacts" -----
+  // adj.advisor: node_id -> Set<node_id> (direction-aware: advisees vs advisors)
+  // adj.copanel: node_id -> Map<node_id, count>
+  const adj = {
+    advisorOf: new Map(),  // node_id -> Set<advisee node_id>
+    advisedBy: new Map(),  // node_id -> Set<advisor node_id>
+    copanel: new Map(),
+  };
+  const ensureSet = (m, k) => { if (!m.has(k)) m.set(k, new Set()); return m.get(k); };
+  const ensureMap = (m, k) => { if (!m.has(k)) m.set(k, new Map()); return m.get(k); };
+  for (const e of advisorEdges) {
+    // e.source = advisee node_id ; e.target = advisor node_id ("cid:" + advisor_cid)
+    ensureSet(adj.advisedBy, e.source).add(e.target);
+    ensureSet(adj.advisorOf, e.target).add(e.source);
+  }
+  for (const e of copanelEdges) {
+    // Aggregated edges: increment by `weight` so adj-counts == total shared seminars per partner.
+    const w = e.weight || 1;
+    const a = ensureMap(adj.copanel, e.source);
+    a.set(e.target, (a.get(e.target) || 0) + w);
+    const b = ensureMap(adj.copanel, e.target);
+    b.set(e.source, (b.get(e.source) || 0) + w);
+  }
+
+  // ----- anchor maps -----
+  const phdAnchorByName = new Map();
+  for (const a of anchorsData.phd_anchors) phdAnchorByName.set(a.institution, {x: a.x, y: a.y});
+  const workAnchorByName = new Map();
+  for (const a of anchorsData.work_anchors) workAnchorByName.set(a.institution, {x: a.x, y: a.y});
+
+  // ----- school color maps (from school_colors.json) -----
+  const phdColorByName = new Map();
+  for (const r of schoolColors.phd_top20) phdColorByName.set(r.institution, r.color);
+  const workColorByName = new Map();
+  for (const r of schoolColors.work_top20) workColorByName.set(r.institution, r.color);
+
+  // Union "major comp-lit institution" set + canonical color (workplace color wins on overlap).
+  const majorColorByName = new Map();
+  for (const r of schoolColors.phd_top20) majorColorByName.set(r.institution, r.color);
+  for (const r of schoolColors.work_top20) majorColorByName.set(r.institution, r.color);
+  // Union ranked list for legend: total affiliation count = phd_n + work_n per institution name.
+  const majorTotalsByName = new Map();
+  for (const r of schoolColors.phd_top20) {
+    majorTotalsByName.set(r.institution, (majorTotalsByName.get(r.institution) || 0) + (r.n || 0));
+  }
+  for (const r of schoolColors.work_top20) {
+    majorTotalsByName.set(r.institution, (majorTotalsByName.get(r.institution) || 0) + (r.n || 0));
+  }
+  const majorRanked = [...majorColorByName.entries()]
+    .map(([institution, color]) => ({institution, color, n: majorTotalsByName.get(institution) || 0}))
+    .sort((a, b) => b.n - a.n || a.institution.localeCompare(b.institution));
+
+  // ----- topic data: scholars-per-topic (≥10% threshold) and topic-keywords-by-id -----
+  const scholarsByTopic = new Map();   // topic_id (number) -> Set<canonical_id>
+  const topicVectorByCid = new Map();  // canonical_id -> vector record
+  for (const v of topicVectors) {
+    topicVectorByCid.set(v.canonical_id, v);
+    const total = v.n_pages_assigned || 0;
+    if (total === 0) continue;
+    for (const [tidStr, cnt] of Object.entries(v.topic_counts || {})) {
+      if (cnt / total >= 0.10) {
+        const tid = parseInt(tidStr, 10);
+        if (!scholarsByTopic.has(tid)) scholarsByTopic.set(tid, new Set());
+        scholarsByTopic.get(tid).add(v.canonical_id);
+      }
+    }
+  }
+  const topicById = new Map();
+  for (const t of topicKeywords) topicById.set(t.topic_id, t);
+
+  const N_TOPIC_COVERED = topicVectors.length;
+  const N_TOPIC_UNCOVERED = nodesData.length - N_TOPIC_COVERED;
+  console.log(`topic coverage: ${N_TOPIC_COVERED} of ${nodesData.length} scholars`);
+
+  document.getElementById("stat-nodes").textContent = nodes.length;
+  document.getElementById("stat-advisor").textContent = advisorEdges.length;
+  document.getElementById("stat-copanel").textContent = copanelEdges.length;
+
+  // ----- degree -----
+  const degree = new Map();
+  for (const n of nodes) degree.set(n.node_id, 0);
+  for (const l of links) {
+    degree.set(l.source, (degree.get(l.source) || 0) + 1);
+    degree.set(l.target, (degree.get(l.target) || 0) + 1);
+  }
+  const degBuckets = {0:0, 1:0, "2-5":0, "6-20":0, "21+":0};
+  for (const v of degree.values()) {
+    if (v === 0) degBuckets[0]++;
+    else if (v === 1) degBuckets[1]++;
+    else if (v <= 5) degBuckets["2-5"]++;
+    else if (v <= 20) degBuckets["6-20"]++;
+    else degBuckets["21+"]++;
+  }
+  const top5 = nodes
+    .map(n => ({name: n.display_name, deg: degree.get(n.node_id) || 0}))
+    .sort((a, b) => b.deg - a.deg).slice(0, 5);
+  console.log("nodes:", nodes.length, "advisor:", advisorEdges.length, "copanel:", copanelEdges.length);
+  console.log("degree distribution:", degBuckets);
+  console.log("top-5 highest-degree nodes:", top5);
+
+  // Top-30 labels for default visible set (members only — substrate/external get labels on demand)
+  const top30Set = new Set(nodes
+    .filter(n => n.node_type === "member")
+    .map(n => ({nid: n.node_id, deg: degree.get(n.node_id) || 0}))
+    .sort((a, b) => b.deg - a.deg).slice(0, 30).map(d => d.nid));
+
+  // Isolate set — nodes with deg=0 (default-hidden behind toggle)
+  const isolateSet = new Set();
+  for (const n of nodes) if ((degree.get(n.node_id) || 0) === 0) isolateSet.add(n.node_id);
+  console.log(`isolates: ${isolateSet.size}`);
+
+  // ----- runtime state -----
+  const state = {
+    copanelOn: true, advisorOn: true,
+    phdGravityOn: false, workGravityOn: false,
+    copanelLinkStrength: 0.30, advisorLinkStrength: 0.50,
+    phdAnchorStrength: 0.10, workAnchorStrength: 0.10,
+    repulsionStrength: -80,
+    fixedNodes: new Set(),
+    selectedNodeId: null,
+    zoomScale: 1,
+    colorMode: "default",
+  };
+
+  // ----- color palettes per Phase 2b.2.1 -----
+  // "Both" uses a fuchsia accent via CSS var so it adapts to dark mode and is unambiguously
+  // distinct from CL (blue), CLS (green), PMLA-only pill (amber), advisor-edge purple,
+  // and the spotlight gold stroke.
+  const PUB_COLORS = { cl: "#2c5282", cls: "#27ae60", both: "var(--pub-both)" };
+  const REVIEWER_COLORS = { cl: "#d97706", cls: "#ea580c", both: "#b45309" };
+  const REVIEWED_COLORS = { cl: "#b91c1c", cls: "#ca8a04", both: "#9f1239" };
+  // Phase 4a rebuild — node-type accent colors (independent of colorMode)
+  const NODE_TYPE_COLORS = {
+    substrate_advisee_pqdt:        "#9ca3af",  // light gray — dissertation substrate
+    substrate_advisee_cid_external:"#cbd5e1",  // lighter gray — external cid advisees
+    nonmember_advisor:             "#6b46c1",  // purple, matching --edge-advisor
+    acla_external:                 "#0d9488",  // teal — ACLA-external partners
+  };
+  const ADVISOR_ONLY_HIGHLIGHT = "#fde047";  // soft yellow for advisor_sufficient members
+  const ACLA_BUCKETS = [
+    {min: 30, color: "#7f1d1d", label: "30+"},
+    {min: 20, color: "#dc2626", label: "20–29"},
+    {min: 13, color: "#f59e0b", label: "13–19"},
+    {min: 8,  color: "#fbbf24", label: "8–12"},
+    {min: 4,  color: "#fde68a", label: "4–7"},
+    {min: 1,  color: "#fef3c7", label: "1–3"},
+    {min: 0,  color: null,      label: "0"}, // null → var(--node-default)
+  ];
+  const NEUTRAL_FILL = "var(--node-default)";
+  const NEUTRAL_STROKE = "var(--node-stroke)";
+
+  function pubFill(n) {
+    if (n.pub_cl && n.pub_cls) return PUB_COLORS.both;
+    if (n.pub_cl) return PUB_COLORS.cl;
+    if (n.pub_cls) return PUB_COLORS.cls;
+    return NEUTRAL_FILL;
+  }
+  function reviewerStroke(n) {
+    if (n.reviewer_cl && n.reviewer_cls) return REVIEWER_COLORS.both;
+    if (n.reviewer_cl) return REVIEWER_COLORS.cl;
+    if (n.reviewer_cls) return REVIEWER_COLORS.cls;
+    return NEUTRAL_STROKE;
+  }
+  function reviewedStroke(n) {
+    if (n.reviewed_cl && n.reviewed_cls) return REVIEWED_COLORS.both;
+    if (n.reviewed_cl) return REVIEWED_COLORS.cl;
+    if (n.reviewed_cls) return REVIEWED_COLORS.cls;
+    return NEUTRAL_STROKE;
+  }
+  function aclaFill(n) {
+    const k = n.n_acla_presentations || 0;
+    for (const b of ACLA_BUCKETS) {
+      if (k >= b.min) return b.color === null ? NEUTRAL_FILL : b.color;
+    }
+    return NEUTRAL_FILL;
+  }
+
+  // Union "any affiliation" lookup. Tiebreak: workplace > PhD.
+  function unionInstColor(n) {
+    if (n.work_institution) {
+      const c = majorColorByName.get(n.work_institution);
+      if (c) return c;
+    }
+    if (n.phd_institution) {
+      const c = majorColorByName.get(n.phd_institution);
+      if (c) return c;
+    }
+    return null;
+  }
+
+  // Non-member node-type override: only members participate in colorMode coloring.
+  function nodeTypeFill(n) {
+    if (n.node_type === "substrate_advisee") {
+      return n.substrate_origin === "cid_external"
+        ? NODE_TYPE_COLORS.substrate_advisee_cid_external
+        : NODE_TYPE_COLORS.substrate_advisee_pqdt;
+    }
+    if (n.node_type === "nonmember_advisor") return NODE_TYPE_COLORS.nonmember_advisor;
+    if (n.node_type === "acla_external") return NODE_TYPE_COLORS.acla_external;
+    return null;
+  }
+
+  function fillForMode(n, mode) {
+    const override = nodeTypeFill(n);
+    if (override) return override;
+    // Member highlight: advisor_sufficient soft-yellow when toggled
+    if (filterState.highlightAdvisorOnly && n.admission_basis === "advisor_sufficient") {
+      return ADVISOR_ONLY_HIGHLIGHT;
+    }
+    if (mode === "publication" || mode === "pub-reviewed") return pubFill(n);
+    if (mode === "phd-institution") {
+      const c = phdColorByName.get(n.phd_institution);
+      return c ? c.primary : NEUTRAL_FILL;
+    }
+    if (mode === "work-institution") {
+      const c = workColorByName.get(n.work_institution);
+      return c ? c.primary : NEUTRAL_FILL;
+    }
+    if (mode === "institution-any") {
+      const c = unionInstColor(n);
+      return c ? c.primary : NEUTRAL_FILL;
+    }
+    if (mode === "acla") return aclaFill(n);
+    return NEUTRAL_FILL;
+  }
+  function strokeForMode(n, mode) {
+    if (n.node_type === "nonmember_advisor") return "#4c1d95";  // darker purple ring
+    if (n.node_type === "acla_external") return "#0f766e";       // darker teal ring
+    if (n.node_type === "substrate_advisee") return "#94a3b8";   // soft gray ring
+    if (mode === "reviewer") return reviewerStroke(n);
+    if (mode === "reviewed" || mode === "pub-reviewed") return reviewedStroke(n);
+    if (mode === "phd-institution") {
+      const c = phdColorByName.get(n.phd_institution);
+      return c ? c.stroke : NEUTRAL_STROKE;
+    }
+    if (mode === "work-institution") {
+      const c = workColorByName.get(n.work_institution);
+      return c ? c.stroke : NEUTRAL_STROKE;
+    }
+    if (mode === "institution-any") {
+      const c = unionInstColor(n);
+      return c ? c.stroke : NEUTRAL_STROKE;
+    }
+    return NEUTRAL_STROKE;
+  }
+  function strokeWidthForMode(n, mode) {
+    // Non-member rings stand out structurally
+    if (n.node_type === "nonmember_advisor") return 1.5;
+    if (n.node_type === "acla_external") return 1.0;
+    if (n.node_type === "substrate_advisee") return 0.4;
+    if (mode === "reviewer") {
+      return (n.reviewer_cl || n.reviewer_cls) ? 2.0 : 0.5;
+    }
+    if (mode === "reviewed") {
+      return (n.reviewed_cl || n.reviewed_cls) ? 2.0 : 0.5;
+    }
+    if (mode === "pub-reviewed") {
+      return (n.reviewed_cl || n.reviewed_cls) ? 2.0 : 0.5;
+    }
+    if (mode === "phd-institution" || mode === "work-institution" || mode === "institution-any") return 1.5;
+    return 0.5;
+  }
+
+  // ----- helper functions -----
+  const linkStrengthFn = (l) => {
+    if (l.channel === "advisor") return state.advisorOn ? state.advisorLinkStrength : 0;
+    return state.copanelOn ? state.copanelLinkStrength : 0;
+  };
+  const linkDistanceFn = (l) => l.channel === "advisor" ? 60 : 100;
+  const phdAnchorPt = (n) => n.phd_institution ? phdAnchorByName.get(n.phd_institution) : null;
+  const workAnchorPt = (n) => n.work_institution ? workAnchorByName.get(n.work_institution) : null;
+  const phdAnchorX = (n) => { const p = phdAnchorPt(n); return p ? p.x : 1000; };
+  const phdAnchorY = (n) => { const p = phdAnchorPt(n); return p ? p.y : 750; };
+  const workAnchorX = (n) => { const p = workAnchorPt(n); return p ? p.x : 1000; };
+  const workAnchorY = (n) => { const p = workAnchorPt(n); return p ? p.y : 750; };
+  const phdAnchorStrengthFn = (n) => {
+    if (!state.phdGravityOn) return 0;
+    if (!n.phd_institution || !phdAnchorByName.has(n.phd_institution)) return 0;
+    return state.phdAnchorStrength;
+  };
+  const workAnchorStrengthFn = (n) => {
+    if (!state.workGravityOn) return 0;
+    if (!n.work_institution || !workAnchorByName.has(n.work_institution)) return 0;
+    return state.workAnchorStrength;
+  };
+
+  const maxDeg = Math.max(1, ...degree.values());
+  const radiusOf = (n) => {
+    const d = degree.get(n.node_id) || 0;
+    const v = Math.sqrt(d) / Math.sqrt(maxDeg);
+    // Per-type base size: substrate/external smaller than members so the genealogy reads
+    if (n.node_type === "substrate_advisee") return 2 + v * 4;
+    if (n.node_type === "acla_external")     return 2.5 + v * 4;
+    if (n.node_type === "nonmember_advisor") return 3.5 + v * 6;
+    return 3 + v * 7;
+  };
+  const fillOpacityOf = (n) => n.is_pmla_only ? 0.45 : 1.0;
+
+  // ----- simulation -----
+  // Perf safeguards for ~7,500 nodes: faster decay so initial settle finishes, lower
+  // velocityDecay so motion damps; collide raised for the larger crowd.
+  const simulation = d3.forceSimulation(nodes)
+    .force("link", d3.forceLink(links)
+      .id(d => d.node_id)
+      .strength(linkStrengthFn)
+      .distance(linkDistanceFn))
+    .force("charge", d3.forceManyBody().strength(() => state.repulsionStrength))
+    .force("center", d3.forceCenter(1000, 750).strength(0.02))
+    .force("collide", d3.forceCollide(6))
+    .force("phd-x", d3.forceX(phdAnchorX).strength(phdAnchorStrengthFn))
+    .force("phd-y", d3.forceY(phdAnchorY).strength(phdAnchorStrengthFn))
+    .force("work-x", d3.forceX(workAnchorX).strength(workAnchorStrengthFn))
+    .force("work-y", d3.forceY(workAnchorY).strength(workAnchorStrengthFn))
+    .alphaDecay(0.04)
+    .velocityDecay(0.55);
+
+  // Pre-settle: tick a few times before first render so the initial mount isn't a hot jumble.
+  for (let i = 0; i < 60; i++) simulation.tick();
+
+  // ----- copanel weight encoding -----
+  // Aggregated edges carry `weight` = # shared seminars. Visible thickness + base opacity
+  // both scale with weight; toggle-off (0.04) and spotlight dimming (0.04) override the
+  // base opacity exactly as they did with the old flat encoding.
+  function copanelStrokeWidth(w) {
+    // 1.0 + 1.5*(w-1), capped at 7.0 → w1=1.0 w2=2.5 w3=4.0 w4=5.5 w>=5=7.0
+    if (w == null || w < 1) w = 1;
+    return Math.min(1.0 + 1.5 * (w - 1), 7.0);
+  }
+  function copanelStrokeOpacity(w) {
+    if (w == null || w < 1) w = 1;
+    if (w === 1) return 0.22;
+    if (w === 2) return 0.45;
+    if (w === 3) return 0.65;
+    return 0.85;  // w >= 4
+  }
+
+  // ----- rendering -----
+  const svg = d3.select("#canvas");
+  const viewport = svg.select("#viewport");
+  const gCopanel = viewport.select("#edges-copanel");
+  const gAdvisor = viewport.select("#edges-advisor");
+  const gNodes = viewport.select("#nodes");
+  const gLabels = viewport.select("#labels");
+
+  const copanelLinks = links.filter(l => l.channel === "copanel");
+  const advisorLinks = links.filter(l => l.channel === "advisor");
+
+  const copanelSel = gCopanel.select(".vis-layer").selectAll("line")
+    .data(copanelLinks)
+    .join("line")
+    .attr("stroke", "var(--edge-copanel)")
+    .attr("stroke-width", l => copanelStrokeWidth(l.weight))
+    .attr("stroke-opacity", l => state.copanelOn ? copanelStrokeOpacity(l.weight) : 0.04);
+
+  const advisorSel = gAdvisor.select(".vis-layer").selectAll("line")
+    .data(advisorLinks)
+    .join("line")
+    .attr("stroke", "var(--edge-advisor)")
+    .attr("stroke-width", 1.2)
+    .attr("stroke-opacity", state.advisorOn ? 0.6 : 0.05);
+
+  // Hit-layer: transparent wide lines on top of the visible ones for click hit-testing.
+  // pointer-events: stroke means clicks within the 7px stroke land on this element.
+  // The vis-layer below has pointer-events: none so it never intercepts clicks.
+  const copanelHitSel = gCopanel.select(".hit-layer").selectAll("line")
+    .data(copanelLinks)
+    .join("line")
+    .attr("class", "edge-hit edge-hit-copanel")
+    .attr("stroke", "transparent")
+    .attr("stroke-width", 7);
+  const advisorHitSel = gAdvisor.select(".hit-layer").selectAll("line")
+    .data(advisorLinks)
+    .join("line")
+    .attr("class", "edge-hit edge-hit-advisor")
+    .attr("stroke", "transparent")
+    .attr("stroke-width", 7);
+
+  // node groups: each is <g><circle/></g>; fixed nodes get a sibling <circle.fixed-ring>
+  const nodeSel = gNodes.selectAll("g.node")
+    .data(nodes, d => d.node_id)
+    .join(enter => {
+      const g = enter.append("g").attr("class", d => "node node-type-" + d.node_type);
+      g.append("circle")
+        .attr("class", "node-circle")
+        .attr("r", radiusOf)
+        .attr("fill", "var(--node-default)")
+        .attr("fill-opacity", fillOpacityOf)
+        .attr("stroke", "var(--node-stroke)")
+        .attr("stroke-width", 0.5)
+        .style("cursor", "pointer");
+      return g;
+    });
+
+  // labels — one per node; substrate/external nodes get labels only when spotlighted
+  const labelSel = gLabels.selectAll("text")
+    .data(nodes, d => d.node_id)
+    .join("text")
+    .attr("class", d => {
+      if (d.node_type === "substrate_advisee" || d.node_type === "acla_external") return "node-label label-extra";
+      return "node-label " + (top30Set.has(d.node_id) ? "label-top" : "label-extra");
+    })
+    .text(d => d.display_name);
+
+  // ----- zoom + pan -----
+  const zoom = d3.zoom()
+    .scaleExtent([0.25, 8])
+    .on("zoom", (event) => {
+      viewport.attr("transform", event.transform);
+      state.zoomScale = event.transform.k;
+      // inverse-scale label font so they stay near 12px on screen
+      labelSel.attr("font-size", (12 / event.transform.k) + "px");
+    });
+  svg.call(zoom);
+
+  // ----- drag (Phase 2b.1.2 fix) -----
+  // clickDistance(3): allow 3px of jitter without swallowing the subsequent click event,
+  // so single-click → openSidePanel still fires reliably.
+  const drag = d3.drag()
+    .clickDistance(3)
+    .on("start", (event, d) => {
+      simulation.alphaTarget(0.3).alpha(0.3).restart();
+      converged = false;
+      d.fx = d.x; d.fy = d.y;
+    })
+    .on("drag", (event, d) => {
+      d.fx = event.x; d.fy = event.y;
+    })
+    .on("end", (event, d) => {
+      simulation.alphaTarget(0);
+      // only release if not user-fixed via dblclick
+      if (!state.fixedNodes.has(d.node_id)) {
+        d.fx = null; d.fy = null;
+      }
+    });
+  nodeSel.call(drag);
+
+  // ----- node interactions -----
+  nodeSel.select("circle.node-circle")
+    .on("mouseover", (event, d) => {
+      const tip = document.getElementById("hover-tip");
+      tip.textContent = d.display_name;
+      tip.classList.remove("hidden");
+      tip.style.left = (event.pageX + 12) + "px";
+      tip.style.top = (event.pageY + 12) + "px";
+    })
+    .on("mousemove", (event) => {
+      const tip = document.getElementById("hover-tip");
+      tip.style.left = (event.pageX + 12) + "px";
+      tip.style.top = (event.pageY + 12) + "px";
+    })
+    .on("mouseout", () => {
+      document.getElementById("hover-tip").classList.add("hidden");
+    })
+    .on("click", (event, d) => {
+      event.stopPropagation();
+      if (selectedLink !== null) clearEdgeInfo();
+      // Phase 2b.7: shift-click as alternate dyad entry — pair clicked node with whoever
+      // is currently in the side panel. Same render path as compare-mode pick.
+      if (event.shiftKey && state.selectedNodeId && state.selectedNodeId !== d.node_id) {
+        const anchor = nodeById.get(state.selectedNodeId);
+        if (anchor) {
+          renderDyadView(anchor, d);
+          if (dyadCompareMode) exitCompareMode();
+          return;
+        }
+      }
+      openSidePanel(d);
+      setSpotlightNode(d);
+    })
+    .on("dblclick", (event, d) => {
+      event.stopPropagation();
+      toggleFixed(d);
+    });
+
+  // ----- fixed-node ring marker -----
+  function refreshFixedRings() {
+    const ringData = nodes.filter(n => state.fixedNodes.has(n.node_id));
+    const rings = gNodes.selectAll("circle.fixed-ring")
+      .data(ringData, d => d.node_id)
+      .join(
+        enter => enter.append("circle")
+          .attr("class", "fixed-ring")
+          .attr("r", d => radiusOf(d) + 4),
+        update => update,
+        exit => exit.remove()
+      );
+    // position handled in tick
+    document.getElementById("stat-fixed").textContent = state.fixedNodes.size;
+  }
+
+  function toggleFixed(d) {
+    if (state.fixedNodes.has(d.node_id)) {
+      state.fixedNodes.delete(d.node_id);
+      d.fx = null; d.fy = null;
+    } else {
+      state.fixedNodes.add(d.node_id);
+      d.fx = d.x; d.fy = d.y;
+    }
+    refreshFixedRings();
+  }
+
+  // ----- side panel -----
+  const sidePanel = document.getElementById("side-panel");
+  const spName = document.getElementById("sp-name");
+  const spContent = document.getElementById("sp-content");
+
+  // Phase 2b.6: dyad-browser mode
+  let sidePanelMode = "single";   // "single" | "dyad"
+  let dyadAnchor = null;          // node A
+  let dyadOther = null;           // node B
+  let dyadCompareMode = false;    // true while picking second scholar via topbar search
+
+  document.getElementById("side-panel-close").addEventListener("click", () => {
+    document.body.classList.remove("with-panel");
+    state.selectedNodeId = null;
+    sidePanelMode = "single";
+    dyadAnchor = null;
+    dyadOther = null;
+    exitCompareMode();
+    clearDyadHulls();
+    if (spotlightMode !== null) clearSpotlight();
+  });
+
+  function openSidePanel(node) {
+    state.selectedNodeId = node.node_id;
+    document.body.classList.add("with-panel");
+    // Reset to single-scholar view (covers re-entry from contact-link clicks too)
+    sidePanelMode = "single";
+    dyadOther = null;
+    clearDyadHulls();
+    exitCompareMode();
+    spName.textContent = node.display_name || "(unnamed)";
+
+    // Node-type pill (always first) + activity pills
+    const pills = [];
+    if (node.node_type === "member") {
+      pills.push({label: "MEMBER", cls: "type-member"});
+      if (node.admission_basis === "advisor_sufficient") pills.push({label: "advisor-only basis", cls: "type-advisor-only"});
+      else if (node.admission_basis === "multi_signal") pills.push({label: "multi-signal", cls: "type-member"});
+    } else if (node.node_type === "substrate_advisee") {
+      if (node.substrate_origin === "pqdt") pills.push({label: "DISSERTATION", cls: "type-substrate"});
+      else pills.push({label: "EXTERNAL ADVISEE", cls: "type-substrate"});
+    } else if (node.node_type === "nonmember_advisor") {
+      pills.push({label: "NON-MEMBER ADVISOR", cls: "type-nonmember-advisor"});
+    } else if (node.node_type === "acla_external") {
+      pills.push({label: "ACLA-EXTERNAL", cls: "type-acla-external"});
+    }
+    if (node.pub_cl)       pills.push({label: "PUB CL", cls: ""});
+    if (node.pub_cls)      pills.push({label: "PUB CLS", cls: ""});
+    if (node.reviewer_cl)  pills.push({label: "REVIEWER CL", cls: ""});
+    if (node.reviewer_cls) pills.push({label: "REVIEWER CLS", cls: ""});
+    if (node.reviewed_cl)  pills.push({label: "REVIEWED CL", cls: ""});
+    if (node.reviewed_cls) pills.push({label: "REVIEWED CLS", cls: ""});
+    if (node.is_pmla_only) pills.push({label: "PMLA-only", cls: "pmla"});
+
+    let html = "";
+    if (pills.length) {
+      html += '<div class="pills">';
+      for (const p of pills) html += `<span class="pill ${p.cls}">${escapeHtml(p.label)}</span>`;
+      html += '</div>';
+    }
+
+    // Dissertation metadata (substrate + cid-external members)
+    if (node.diss_title || node.diss_institution || node.diss_year) {
+      const parts = [];
+      if (node.diss_institution) parts.push(node.diss_institution);
+      if (node.diss_year) parts.push(String(node.diss_year));
+      if (node.phd_department) parts.push(node.phd_department);
+      const meta = parts.join(", ");
+      html += `<div class="meta"><span class="meta-label">Dissertation:</span> ${escapeHtml(meta || "—")}</div>`;
+      if (node.diss_title) html += `<div class="meta diss-title">${escapeHtml(node.diss_title)}</div>`;
+      if (node.degree_type && node.degree_type !== "Doctor of Philosophy (Ph.D.)") {
+        html += `<div class="meta"><span class="meta-label">Degree:</span> ${escapeHtml(node.degree_type)}</div>`;
+      }
+    }
+
+    // PhD line (for members + nonmember advisors that have phd_institution)
+    if (node.node_type !== "substrate_advisee" || node.substrate_origin === "cid_external") {
+      if (node.phd_institution || node.phd_year) {
+        const phd = formatPhd(node);
+        html += `<div class="meta"><span class="meta-label">PhD:</span> ${escapeHtml(phd)}</div>`;
+      }
+    }
+
+    // Work line (omit if null)
+    if (node.work_institution) {
+      const yr = node.work_institution_year ? ` (${node.work_institution_year})` : "";
+      html += `<div class="meta"><span class="meta-label">Work:</span> ${escapeHtml(node.work_institution)}${escapeHtml(yr)}</div>`;
+    }
+
+    // Career range
+    if (node.first_seen_year != null && node.last_seen_year != null
+        && node.node_type !== "substrate_advisee") {
+      html += `<div class="meta"><span class="meta-label">Career range:</span> ${node.first_seen_year} – ${node.last_seen_year}</div>`;
+    }
+
+    // ACLA presentations
+    if (node.n_acla_presentations > 0) {
+      html += `<div class="meta"><span class="meta-label">ACLA presentations:</span> ${node.n_acla_presentations}</div>`;
+    }
+
+    // Direct contacts — direction-aware now that advisor edges have known direction
+    html += '<div class="contacts-section">';
+    const advisees = adj.advisorOf.get(node.node_id);
+    const advisors = adj.advisedBy.get(node.node_id);
+
+    html += '<h3>Advised</h3>';
+    if (advisees && advisees.size) {
+      const sorted = [...advisees]
+        .map(nid => nodeById.get(nid)).filter(Boolean)
+        .sort((a, b) => (a.display_name || "").localeCompare(b.display_name || ""));
+      for (const n of sorted) {
+        html += `<a class="contact-link" data-nid="${escapeHtml(n.node_id)}">${escapeHtml(n.display_name || "(unnamed)")}</a>`;
+      }
+    } else {
+      html += '<div class="empty-section">none</div>';
+    }
+
+    html += '<h3>Advised by</h3>';
+    if (advisors && advisors.size) {
+      const sorted = [...advisors]
+        .map(nid => nodeById.get(nid)).filter(Boolean)
+        .sort((a, b) => (a.display_name || "").localeCompare(b.display_name || ""));
+      for (const n of sorted) {
+        html += `<a class="contact-link" data-nid="${escapeHtml(n.node_id)}">${escapeHtml(n.display_name || "(unnamed)")}</a>`;
+      }
+    } else {
+      html += '<div class="empty-section">none</div>';
+    }
+
+    html += '<h3>Co-panel partners</h3>';
+    const copanelContacts = adj.copanel.get(node.node_id);
+    if (copanelContacts && copanelContacts.size) {
+      const sorted = [...copanelContacts.entries()]
+        .map(([nid, count]) => ({node: nodeById.get(nid), count}))
+        .filter(x => x.node)
+        .sort((a, b) => b.count - a.count || (a.node.display_name || "").localeCompare(b.node.display_name || ""));
+      for (const {node: n, count} of sorted) {
+        const suffix = count > 1 ? ` <span class="meta-suffix">(${count} seminars)</span>` : "";
+        html += `<a class="contact-link" data-nid="${escapeHtml(n.node_id)}">${escapeHtml(n.display_name || "(unnamed)")}${suffix}</a>`;
+      }
+    } else {
+      html += '<div class="empty-section">none</div>';
+    }
+    html += '</div>';
+
+    // Phase 2b.6: dyad compare affordance (members + cid-external scholars only — pq:substrate
+    // has no career-trajectory data so dyad-compare isn't meaningful)
+    if (node.canonical_id != null) {
+      html += '<button type="button" class="btn-compare" id="sp-btn-compare">Compare with another scholar…</button>';
+    }
+
+    spContent.innerHTML = html;
+
+    // Wire contact-link clicks (data-nid carries the string node_id)
+    spContent.querySelectorAll(".contact-link").forEach(el => {
+      el.addEventListener("click", (e) => {
+        e.preventDefault();
+        const nid = el.getAttribute("data-nid");
+        const n = nodeById.get(nid);
+        if (n) {
+          openSidePanel(n);
+          setSpotlightNode(n);
+        }
+      });
+    });
+
+    // Wire compare button
+    const cmpBtn = document.getElementById("sp-btn-compare");
+    if (cmpBtn) {
+      cmpBtn.addEventListener("click", () => {
+        if (dyadCompareMode) exitCompareMode();
+        else enterCompareMode(node);
+      });
+    }
+  }
+
+  // ----- Phase 2b.6: dyad compare mode + render -----
+  // Reuses the existing topbar #scholar-search autocomplete to pick the second scholar.
+  function enterCompareMode(anchorNode) {
+    dyadCompareMode = true;
+    dyadAnchor = anchorNode;
+    const input = document.getElementById("scholar-search");
+    if (input) {
+      input.placeholder =
+        `Pick second scholar to compare with ${anchorNode.display_name}…`;
+      input.focus();
+    }
+    const btn = document.getElementById("sp-btn-compare");
+    if (btn) {
+      btn.classList.add("armed");
+      btn.textContent = "Cancel comparison";
+    }
+  }
+  function exitCompareMode() {
+    dyadCompareMode = false;
+    const input = document.getElementById("scholar-search");
+    if (input) input.placeholder = "Search scholars by name…";
+    const btn = document.getElementById("sp-btn-compare");
+    if (btn) {
+      btn.classList.remove("armed");
+      btn.textContent = "Compare with another scholar…";
+    }
+  }
+
+  // Order-insensitive dyad lookup; reads raw input arrays (not the d3-mutated `links`).
+  function findDyadContacts(nidA, nidB) {
+    const copanelEvents = copanelEdges.filter(e =>
+      (e.source === nidA && e.target === nidB) ||
+      (e.source === nidB && e.target === nidA)
+    );
+    const advisorRels = advisorEdges.filter(e =>
+      (e.source === nidA && e.target === nidB) ||
+      (e.source === nidB && e.target === nidA)
+    );
+    return { copanelEvents, advisorRels };
+  }
+
+  function renderDyadView(nodeA, nodeB) {
+    try {
+      sidePanelMode = "dyad";
+      dyadAnchor = nodeA;
+      dyadOther = nodeB;
+      // Do NOT touch spotlight / colorMode / temporalState — additive only.
+      spName.textContent = `${nodeA.display_name} ↔ ${nodeB.display_name}`;
+
+      const { copanelEvents, advisorRels } =
+        findDyadContacts(nodeA.node_id, nodeB.node_id);
+
+      let html = '';
+      html += `<button type="button" class="btn-dyad-clear" id="sp-btn-dyad-clear">` +
+              `← Back to ${escapeHtml(nodeA.display_name)}</button>`;
+
+      if (copanelEvents.length === 0 && advisorRels.length === 0) {
+        html += `<div class="dyad-empty">No documented co-panel or advisor contact between ` +
+                `<strong>${escapeHtml(nodeA.display_name)}</strong> and ` +
+                `<strong>${escapeHtml(nodeB.display_name)}</strong>.</div>`;
+      } else {
+        // Advisor relationship section
+        html += '<div class="contacts-section">';
+        html += '<h3>Advisor relationship</h3>';
+        if (advisorRels.length === 0) {
+          html += '<div class="empty-section">none</div>';
+        } else {
+          for (const r of advisorRels) {
+            // In the new edge schema, r.source = advisee node_id, r.target = "cid:advisor"
+            const advisee = nodeById.get(r.source);
+            const advisor = nodeById.get(r.target);
+            if (advisor && advisee) {
+              let line = `${escapeHtml(advisor.display_name)} advised ${escapeHtml(advisee.display_name)}`;
+              if (r.year != null) line += ` <span class="meta-suffix">(${r.year})</span>`;
+              if (r.source_provenance) line += ` <span class="meta-suffix">[${escapeHtml(r.source_provenance)}]</span>`;
+              html += `<div class="dyad-row">${line}</div>`;
+            }
+          }
+        }
+        html += '</div>';
+
+        // Co-panel events grouped by decade — flatten shared_seminars across matching edges
+        // (aggregated edges → typically 0 or 1 edge per dyad; each carries N seminars).
+        const seminars = [];
+        for (const e of copanelEvents) {
+          for (const s of (e.shared_seminars || [])) seminars.push(s);
+        }
+        html += '<div class="contacts-section">';
+        html += `<h3>Co-panel events (${seminars.length})</h3>`;
+        if (seminars.length === 0) {
+          html += '<div class="empty-section">none</div>';
+        } else {
+          const byDecade = new Map();
+          for (const s of seminars) {
+            const dec = (s.year != null) ? Math.floor(s.year / 10) * 10 : null;
+            const key = dec != null ? dec : 'unknown';
+            if (!byDecade.has(key)) byDecade.set(key, []);
+            byDecade.get(key).push(s);
+          }
+          const decades = [...byDecade.keys()].sort((a, b) => {
+            const ax = a === 'unknown' ? Infinity : a;
+            const bx = b === 'unknown' ? Infinity : b;
+            return ax - bx;
+          });
+          for (const dec of decades) {
+            const list = byDecade.get(dec).slice().sort((a, b) => (a.year || 0) - (b.year || 0));
+            html += `<div class="dyad-decade-header">${dec === 'unknown' ? 'unknown' : dec + 's'}</div>`;
+            for (const s of list) {
+              html += '<div class="dyad-event">';
+              html += `<span class="dyad-year">${s.year != null ? s.year : '—'}</span>`;
+              if (s.panel_title) {
+                html += `<span class="dyad-titles">${escapeHtml(s.panel_title)}</span>`;
+              }
+              if (s.seminar_id != null) {
+                html += ` <span class="meta-suffix">seminar ${escapeHtml(String(s.seminar_id))}</span>`;
+              }
+              html += '</div>';
+            }
+          }
+        }
+        html += '</div>';
+      }
+
+      spContent.innerHTML = html;
+
+      document.getElementById("sp-btn-dyad-clear").addEventListener("click", () => {
+        sidePanelMode = "single";
+        dyadOther = null;
+        clearDyadHulls();
+        openSidePanel(nodeA);
+      });
+
+      // Phase 2b.7: shared-seminar hulls overlay
+      drawDyadHulls(copanelEvents);
+    } catch (err) {
+      console.error("renderDyadView failed:", err);
+      setStatus("Dyad view failed: " + err.message, true);
+    }
+  }
+
+  // Phase 2b.7: hull layer ops — convex polygon around all scholars who
+  // were on at least one seminar the dyad shared. One polygon per shared seminar.
+  function clearDyadHulls() {
+    d3.select("#dyad-hulls").selectAll("*").remove();
+  }
+  function drawDyadHulls(dyadCopanelEvents) {
+    clearDyadHulls();
+    if (!dyadCopanelEvents || dyadCopanelEvents.length === 0) return;
+    // Collect shared seminar_ids from the dyad
+    const sharedSemIds = new Set();
+    for (const e of dyadCopanelEvents) {
+      for (const s of (e.shared_seminars || [])) {
+        if (s.seminar_id != null) sharedSemIds.add(s.seminar_id);
+      }
+    }
+    if (sharedSemIds.size === 0) return;
+
+    // For each shared seminar, walk all copanel edges and collect endpoint node_ids
+    // whose shared_seminars list contains that seminar_id.
+    const seminarMembers = new Map();   // seminar_id -> Set<node_id>
+    for (const e of copanelEdges) {
+      const sems = e.shared_seminars || [];
+      for (const s of sems) {
+        if (sharedSemIds.has(s.seminar_id)) {
+          if (!seminarMembers.has(s.seminar_id)) {
+            seminarMembers.set(s.seminar_id, {nodes: new Set(), title: s.panel_title, year: s.year});
+          }
+          const rec = seminarMembers.get(s.seminar_id);
+          rec.nodes.add(e.source);
+          rec.nodes.add(e.target);
+        }
+      }
+    }
+
+    const layer = d3.select("#dyad-hulls");
+    let hullsDrawn = 0;
+    for (const [seminarId, rec] of seminarMembers) {
+      // Resolve node positions (only nodes currently rendered)
+      const pts = [];
+      for (const nid of rec.nodes) {
+        const n = nodeById.get(nid);
+        if (n && Number.isFinite(n.x) && Number.isFinite(n.y)) {
+          pts.push([n.x, n.y]);
+        }
+      }
+      if (pts.length < 2) continue;
+      // d3.polygonHull requires >=3 points and non-collinear; pad with a tiny epsilon offset
+      // for 2-member seminars so we at least get a thin polygon.
+      let hull;
+      if (pts.length === 2) {
+        const [a, b] = pts;
+        const eps = 4;
+        hull = [a, [a[0]+eps, a[1]-eps], b, [b[0]+eps, b[1]+eps]];
+      } else {
+        hull = d3.polygonHull(pts) || pts;
+      }
+      // Inflate hull slightly so nodes aren't sitting on the boundary
+      const inflated = inflateHull(hull, 10);
+      layer.append("polygon")
+        .attr("class", "dyad-hull")
+        .attr("points", inflated.map(p => p[0] + "," + p[1]).join(" "));
+      // year-only mini-label at hull centroid
+      const cx = inflated.reduce((s,p)=>s+p[0],0)/inflated.length;
+      const cy = inflated.reduce((s,p)=>s+p[1],0)/inflated.length;
+      layer.append("text")
+        .attr("class", "dyad-hull-label")
+        .attr("x", cx).attr("y", cy)
+        .attr("text-anchor", "middle")
+        .text(rec.year != null ? String(rec.year) : "?");
+      hullsDrawn++;
+    }
+    if (hullsDrawn === 0) return;
+    // raise hull layer's last children for stacking already correct (it's bottom-of-viewport
+    // so hulls sit behind edges — intentional, keeps the edges legible).
+  }
+  function inflateHull(hull, pad) {
+    if (hull.length < 2) return hull;
+    const cx = hull.reduce((s,p)=>s+p[0],0)/hull.length;
+    const cy = hull.reduce((s,p)=>s+p[1],0)/hull.length;
+    return hull.map(([x,y]) => {
+      const dx = x - cx, dy = y - cy;
+      const len = Math.hypot(dx, dy) || 1;
+      return [x + dx/len*pad, y + dy/len*pad];
+    });
+  }
+
+  function formatPhd(n) {
+    const parts = [];
+    if (n.phd_institution) parts.push(n.phd_institution);
+    if (n.phd_year) parts.push(String(n.phd_year));
+    return parts.join(", ");
+  }
+
+  function escapeHtml(s) {
+    if (s == null) return "";
+    return String(s).replace(/[&<>"']/g, ch => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[ch]);
+  }
+
+  // ----- tick -----
+  const alphaEl = document.getElementById("stat-alpha");
+  let tickCount = 0;
+  let converged = false;
+  simulation.on("tick", () => {
+    copanelSel
+      .attr("x1", l => l.source.x).attr("y1", l => l.source.y)
+      .attr("x2", l => l.target.x).attr("y2", l => l.target.y);
+    advisorSel
+      .attr("x1", l => l.source.x).attr("y1", l => l.source.y)
+      .attr("x2", l => l.target.x).attr("y2", l => l.target.y);
+    copanelHitSel
+      .attr("x1", l => l.source.x).attr("y1", l => l.source.y)
+      .attr("x2", l => l.target.x).attr("y2", l => l.target.y);
+    advisorHitSel
+      .attr("x1", l => l.source.x).attr("y1", l => l.source.y)
+      .attr("x2", l => l.target.x).attr("y2", l => l.target.y);
+    nodeSel.attr("transform", d => `translate(${d.x},${d.y})`);
+    labelSel.attr("x", d => d.x + 8).attr("y", d => d.y + 4);
+    gNodes.selectAll("circle.fixed-ring")
+      .attr("cx", d => d.x).attr("cy", d => d.y);
+    if (!converged) {
+      tickCount++;
+      if (tickCount % 5 === 0) {
+        alphaEl.textContent = simulation.alpha().toFixed(3);
+      }
+      if (simulation.alpha() < 0.01) {
+        converged = true;
+        alphaEl.textContent = simulation.alpha().toFixed(3);
+        console.log("simulation_converged");
+      }
+    }
+  });
+
+  // ----- control wiring -----
+  const logState = () => {
+    console.log(
+      `state: copanel=${state.copanelOn ? "ON" : "OFF"} link=${state.copanelLinkStrength.toFixed(2)}` +
+      ` advisor=${state.advisorOn ? "ON" : "OFF"} link=${state.advisorLinkStrength.toFixed(2)}` +
+      ` phd=${state.phdGravityOn ? "ON" : "OFF"} work=${state.workGravityOn ? "ON" : "OFF"}` +
+      ` repulsion=${state.repulsionStrength} alpha=${simulation.alpha().toFixed(3)}`
+    );
+  };
+
+  const reheat = () => {
+    converged = false;
+    simulation.alpha(0.3).restart();
+    logState();
+  };
+
+  const refreshForces = () => {
+    simulation.force("link").strength(linkStrengthFn);
+    simulation.force("charge").strength(() => state.repulsionStrength);
+    simulation.force("phd-x").strength(phdAnchorStrengthFn);
+    simulation.force("phd-y").strength(phdAnchorStrengthFn);
+    simulation.force("work-x").strength(workAnchorStrengthFn);
+    simulation.force("work-y").strength(workAnchorStrengthFn);
+  };
+
+  document.getElementById("toggle-copanel").addEventListener("change", e => {
+    state.copanelOn = e.target.checked;
+    copanelSel.attr("stroke-opacity", l => state.copanelOn ? copanelStrokeOpacity(l.weight) : 0.04);
+    refreshForces(); reheat();
+  });
+  document.getElementById("toggle-advisor").addEventListener("change", e => {
+    state.advisorOn = e.target.checked;
+    advisorSel.attr("stroke-opacity", state.advisorOn ? 0.6 : 0.05);
+    refreshForces(); reheat();
+  });
+  document.getElementById("toggle-phd-gravity").addEventListener("change", e => {
+    state.phdGravityOn = e.target.checked;
+    refreshForces(); reheat();
+  });
+  document.getElementById("toggle-work-gravity").addEventListener("change", e => {
+    state.workGravityOn = e.target.checked;
+    refreshForces(); reheat();
+  });
+
+  const wireSlider = (id, lblId, key, fixed) => {
+    const el = document.getElementById(id);
+    const lbl = document.getElementById(lblId);
+    el.addEventListener("input", e => {
+      state[key] = parseFloat(e.target.value);
+      lbl.textContent = state[key].toFixed(fixed);
+      refreshForces(); reheat();
+    });
+  };
+  wireSlider("slider-copanel-strength", "lbl-copanel-strength", "copanelLinkStrength", 2);
+  wireSlider("slider-advisor-strength", "lbl-advisor-strength", "advisorLinkStrength", 2);
+  wireSlider("slider-phd-strength", "lbl-phd-strength", "phdAnchorStrength", 2);
+  wireSlider("slider-work-strength", "lbl-work-strength", "workAnchorStrength", 2);
+
+  document.getElementById("slider-repulsion").addEventListener("input", e => {
+    state.repulsionStrength = parseInt(e.target.value, 10);
+    document.getElementById("lbl-repulsion").textContent = state.repulsionStrength;
+    refreshForces();
+    converged = false;
+    simulation.alpha(0.3).restart();
+  });
+
+  document.getElementById("btn-restart").addEventListener("click", () => {
+    converged = false;
+    simulation.alpha(0.4).restart();
+    console.log("manual_restart");
+  });
+
+  document.getElementById("btn-reset-view").addEventListener("click", () => {
+    svg.transition().duration(300).call(zoom.transform, d3.zoomIdentity);
+  });
+
+  document.getElementById("toggle-all-labels").addEventListener("change", e => {
+    document.body.classList.toggle("show-all-labels", e.target.checked);
+  });
+
+  // ----- Phase 2b.2.1: color mode -----
+  function applyColorMode(animated) {
+    const m = state.colorMode;
+    const sel = nodeSel.select("circle.node-circle");
+    const target = animated ? sel.transition().duration(200) : sel;
+    target
+      .attr("fill", n => fillForMode(n, m))
+      .attr("stroke", n => strokeForMode(n, m))
+      .attr("stroke-width", n => strokeWidthForMode(n, m));
+    renderLegend();
+  }
+
+  function legendSwatch(color, label, ringOnly) {
+    const swatchStyle = ringOnly
+      ? `style="border-color: ${color};"`
+      : `style="background: ${color};"`;
+    const cls = ringOnly ? "legend-swatch ring-only" : "legend-swatch";
+    return `<div class="legend-row"><div class="${cls}" ${swatchStyle}></div>` +
+           `<div>${escapeHtml(label)}</div></div>`;
+  }
+
+  function renderLegend() {
+    const m = state.colorMode;
+    const el = document.getElementById("color-legend");
+    // Always-on node-type legend (independent of colorMode)
+    let h = `<div class="legend-section-title">Node type</div>`
+      + legendSwatch("var(--node-default)", "Member (filled by color mode)")
+      + legendSwatch(NODE_TYPE_COLORS.substrate_advisee_pqdt, "Dissertation substrate (pq:)")
+      + legendSwatch(NODE_TYPE_COLORS.substrate_advisee_cid_external, "External advisee (cid:)")
+      + legendSwatch(NODE_TYPE_COLORS.nonmember_advisor, "Non-member advisor")
+      + legendSwatch(NODE_TYPE_COLORS.acla_external, "ACLA-external partner")
+      + `<div class="legend-section-title" style="margin-top:8px;">Color mode</div>`;
+    if (m === "default") {
+      h += `<div class="legend-text">Single neutral color. PMLA-only nodes at 45% opacity.</div>`;
+    } else if (m === "publication") {
+      h += legendSwatch(PUB_COLORS.cl, "CL only")
+        + legendSwatch(PUB_COLORS.cls, "CLS only")
+        + legendSwatch(PUB_COLORS.both, "Both CL + CLS")
+        + legendSwatch("var(--node-default)", "No CL/CLS publications");
+    } else if (m === "reviewer") {
+      h += `<div class="legend-section-title">Ring color (fill is neutral)</div>`
+        + legendSwatch(REVIEWER_COLORS.cl, "Reviewer in CL", true)
+        + legendSwatch(REVIEWER_COLORS.cls, "Reviewer in CLS", true)
+        + legendSwatch(REVIEWER_COLORS.both, "Reviewer in both", true);
+    } else if (m === "reviewed") {
+      h += `<div class="legend-section-title">Ring color (fill is neutral)</div>`
+        + legendSwatch(REVIEWED_COLORS.cl, "Reviewed in CL", true)
+        + legendSwatch(REVIEWED_COLORS.cls, "Reviewed in CLS", true)
+        + legendSwatch(REVIEWED_COLORS.both, "Reviewed in both", true);
+    } else if (m === "pub-reviewed") {
+      h += `<div class="legend-section-title">Fill — Publication</div>`
+        + legendSwatch(PUB_COLORS.cl, "CL only")
+        + legendSwatch(PUB_COLORS.cls, "CLS only")
+        + legendSwatch(PUB_COLORS.both, "Both")
+        + `<div class="legend-section-title">Ring — Reviewed</div>`
+        + legendSwatch(REVIEWED_COLORS.cl, "Reviewed in CL", true)
+        + legendSwatch(REVIEWED_COLORS.cls, "Reviewed in CLS", true)
+        + legendSwatch(REVIEWED_COLORS.both, "Both", true);
+    } else if (m === "phd-institution") {
+      h += `<div class="legend-section-title">Top 10 PhD institutions</div>`;
+      const top10 = schoolColors.phd_top20.slice(0, 10);
+      for (const r of top10) {
+        h += legendSwatch(r.color.primary, `${r.institution} (${r.n})`);
+      }
+      h += `<div class="legend-text">Others rendered as neutral.</div>`;
+    } else if (m === "work-institution") {
+      h += `<div class="legend-section-title">Top 10 work institutions</div>`;
+      const top10 = schoolColors.work_top20.slice(0, 10);
+      for (const r of top10) {
+        h += legendSwatch(r.color.primary, `${r.institution} (${r.n})`);
+      }
+      h += `<div class="legend-text">Others rendered as neutral.</div>`;
+    } else if (m === "institution-any") {
+      h += `<div class="legend-section-title">Major institutions (any affiliation)</div>`;
+      const top10 = majorRanked.slice(0, 10);
+      for (const r of top10) {
+        h += legendSwatch(r.color.primary, `${r.institution} (${r.n})`);
+      }
+      h += `<div class="legend-text">Union of PhD + work top-20. Workplace wins on overlap. Others rendered as neutral.</div>`;
+    } else if (m === "acla") {
+      h += `<div class="legend-section-title">ACLA presentations</div>`
+        + `<div class="legend-bar"></div>`
+        + `<div class="legend-bar-labels">`
+        +   `<span>0</span><span>1</span><span>5</span><span>10</span><span>20</span><span>30+</span>`
+        + `</div>`;
+    }
+    // Advisor-only highlight legend addendum
+    if (filterState.highlightAdvisorOnly) {
+      h += `<div class="legend-section-title" style="margin-top:8px;">Advisor-only highlight</div>`
+        + legendSwatch(ADVISOR_ONLY_HIGHLIGHT, "Members admitted by advisor_sufficient");
+    }
+    el.innerHTML = h;
+  }
+
+  document.getElementById("color-mode").addEventListener("change", (e) => {
+    state.colorMode = e.target.value;
+    applyColorMode(true);
+    if (spotlightMode !== null) applySpotlight();  // preserve spotlight under new colors
+  });
+
+  // Legend is rendered by the initial applyColorMode(false) call near end-of-script,
+  // after filterState is declared — don't call renderLegend() here (TDZ).
+
+  // ----- Phase 2b.2.2: click spotlight -----
+  let spotlightMode = null;          // "node" | "topic" | null
+  let spotlightFocal = null;          // node_id (node mode only)
+  let spotlightNeighbors = new Set(); // node_ids (focal + neighbors / topic-matches)
+  let spotlightEdges = new Set();     // link references (node mode only)
+
+  function getNeighborhood(focalId) {
+    const neighbors = new Set([focalId]);
+    const neighborEdges = new Set();
+    for (const link of links) {
+      const sid = (link.source && link.source.node_id !== undefined) ? link.source.node_id : link.source;
+      const tid = (link.target && link.target.node_id !== undefined) ? link.target.node_id : link.target;
+      if (sid === focalId) { neighbors.add(tid); neighborEdges.add(link); }
+      else if (tid === focalId) { neighbors.add(sid); neighborEdges.add(link); }
+    }
+    return { neighbors, neighborEdges };
+  }
+
+  function setSpotlightNode(node) {
+    const { neighbors, neighborEdges } = getNeighborhood(node.node_id);
+    spotlightMode = "node";
+    spotlightFocal = node.node_id;
+    spotlightNeighbors = neighbors;
+    spotlightEdges = neighborEdges;
+    applySpotlight();
+  }
+
+  // Labels to force-visible during topic spotlight (top-K by degree among matches).
+  let topicLabelSet = new Set();
+  const TOPIC_LABEL_CAP = 30;
+
+  function setSpotlightTopic(topicId, matchingCids, label) {
+    // matchingCids are numeric canonical_ids from scholarsByTopic (topic data is members-only).
+    const matchingNodeIds = new Set();
+    let resolvedMembers = 0, unresolvedCids = 0;
+    for (const cid of matchingCids) {
+      const n = nodeByCanonical.get(cid);
+      if (n) { matchingNodeIds.add(n.node_id); resolvedMembers++; }
+      else { unresolvedCids++; }
+    }
+    console.log(
+      `topic ${topicId} '${label}': scholarsByTopic=${matchingCids.size}; ` +
+      `resolved to AU members=${resolvedMembers}; unresolved (not in new AU)=${unresolvedCids}`
+    );
+
+    // Induced subgraph: edges where BOTH endpoints are matched
+    const matchedEdges = new Set();
+    for (const link of links) {
+      const sid = (link.source && typeof link.source === "object") ? link.source.node_id : link.source;
+      const tid = (link.target && typeof link.target === "object") ? link.target.node_id : link.target;
+      if (matchingNodeIds.has(sid) && matchingNodeIds.has(tid)) matchedEdges.add(link);
+    }
+    console.log(`  induced subgraph: ${matchedEdges.size} edges among matched scholars`);
+
+    // Label cap: top-K matched by total degree
+    topicLabelSet = new Set();
+    if (matchingNodeIds.size > 0) {
+      const ranked = [...matchingNodeIds]
+        .map(nid => ({nid, d: degree.get(nid) || 0}))
+        .sort((a, b) => b.d - a.d);
+      const k = Math.min(TOPIC_LABEL_CAP, ranked.length);
+      for (let i = 0; i < k; i++) topicLabelSet.add(ranked[i].nid);
+    }
+
+    if (selectedLink !== null) clearEdgeInfo();
+    spotlightMode = "topic";
+    spotlightFocal = null;
+    spotlightNeighbors = matchingNodeIds;
+    spotlightEdges = matchedEdges;
+    applySpotlight();
+    showTopicBanner(label, matchingNodeIds.size, matchingCids.size);
+
+    // Zoom to the relational core — induced-subgraph nodes (matched nodes w/ ≥1 induced edge)
+    // Fallback: centroid-trim the matched set so scattered outliers don't dictate the zoom.
+    if (matchingNodeIds.size > 0) {
+      const coreSet = new Set();
+      for (const edge of matchedEdges) {
+        const sid = (edge.source && typeof edge.source === "object") ? edge.source.node_id : edge.source;
+        const tid = (edge.target && typeof edge.target === "object") ? edge.target.node_id : edge.target;
+        coreSet.add(sid);
+        coreSet.add(tid);
+      }
+      let fitSet;
+      if (coreSet.size >= 3) {
+        fitSet = coreSet;
+        console.log(`  zoom target: induced-subgraph core (${fitSet.size} nodes)`);
+      } else {
+        fitSet = centroidTrim(matchingNodeIds, 0.85);
+        console.log(`  zoom target: centroid-trimmed matched set (${fitSet.size}/${matchingNodeIds.size} after 85th-pct trim)`);
+      }
+      zoomToFitNodes(fitSet);
+    }
+  }
+
+  // Drop matched nodes beyond the `pct`-th percentile of distance from the matched centroid.
+  // Used as a fallback when the induced subgraph is too small (<3 nodes) to anchor the view.
+  function centroidTrim(nodeIdSet, pct) {
+    const pts = [];
+    for (const nid of nodeIdSet) {
+      const n = nodeById.get(nid);
+      if (n && n.x != null && n.y != null) pts.push({nid, x: n.x, y: n.y});
+    }
+    if (pts.length === 0) return new Set();
+    if (pts.length <= 3) return new Set(pts.map(p => p.nid));
+    const cx = pts.reduce((s, p) => s + p.x, 0) / pts.length;
+    const cy = pts.reduce((s, p) => s + p.y, 0) / pts.length;
+    const withDist = pts.map(p => ({...p, d: Math.hypot(p.x - cx, p.y - cy)}));
+    const sortedD = [...withDist].map(p => p.d).sort((a, b) => a - b);
+    const cutoffIdx = Math.max(0, Math.floor(sortedD.length * pct) - 1);
+    const cutoff = sortedD[cutoffIdx];
+    return new Set(withDist.filter(p => p.d <= cutoff).map(p => p.nid));
+  }
+
+  function clearSpotlight() {
+    const wasTopic = spotlightMode === "topic";
+    spotlightMode = null;
+    spotlightFocal = null;
+    spotlightNeighbors = new Set();
+    spotlightEdges = new Set();
+    topicLabelSet = new Set();
+    applySpotlight();
+    removeTopicBanner();
+    if (wasTopic) restoreZoom();
+    clearEdgeInfo();
+  }
+
+  // ----- zoom-to-fit helpers (used by topic spotlight) -----
+  let prevZoomTransform = null;
+  function zoomToFitNodes(nodeIdSet) {
+    if (!nodeIdSet || nodeIdSet.size === 0) return;
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    for (const nid of nodeIdSet) {
+      const n = nodeById.get(nid);
+      if (!n || n.x == null || n.y == null) continue;
+      if (n.x < minX) minX = n.x;
+      if (n.y < minY) minY = n.y;
+      if (n.x > maxX) maxX = n.x;
+      if (n.y > maxY) maxY = n.y;
+    }
+    if (!isFinite(minX)) return;
+    const w0 = maxX - minX, h0 = maxY - minY;
+    const padX = Math.max(40, w0 * 0.15);
+    const padY = Math.max(40, h0 * 0.15);
+    minX -= padX; maxX += padX; minY -= padY; maxY += padY;
+    const w = maxX - minX, h = maxY - minY;
+    const VW = 2000, VH = 1500;
+    const k = Math.min(VW / w, VH / h, 4);  // cap zoom at 4×
+    const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
+    const tx = VW / 2 - cx * k, ty = VH / 2 - cy * k;
+    prevZoomTransform = d3.zoomTransform(svg.node());
+    svg.transition().duration(650).call(zoom.transform, d3.zoomIdentity.translate(tx, ty).scale(k));
+  }
+  function restoreZoom() {
+    if (prevZoomTransform) {
+      svg.transition().duration(450).call(zoom.transform, prevZoomTransform);
+      prevZoomTransform = null;
+    }
+  }
+
+  function applySpotlight() {
+    const sel = nodeSel.select("circle.node-circle");
+    if (spotlightMode === null) {
+      document.body.classList.remove("spotlight-active");
+      sel.transition().duration(180)
+        .attr("opacity", null)
+        .attr("r", radiusOf)
+        .attr("stroke", n => strokeForMode(n, state.colorMode))
+        .attr("stroke-width", n => strokeWidthForMode(n, state.colorMode));
+      copanelSel
+        .attr("stroke-opacity", l => state.copanelOn ? copanelStrokeOpacity(l.weight) : 0.04)
+        .attr("stroke-width", l => copanelStrokeWidth(l.weight));
+      advisorSel
+        .attr("stroke-opacity", state.advisorOn ? 0.6 : 0.05)
+        .attr("stroke-width", 1.2);
+      // Restore uniform hit-targeting — everything clickable
+      copanelHitSel.style("pointer-events", "stroke").attr("stroke-width", 7);
+      advisorHitSel.style("pointer-events", "stroke").attr("stroke-width", 7);
+      labelSel.classed("force-visible", false);
+      return;
+    }
+    const isTopic = spotlightMode === "topic";
+
+    // Zero-match topic — show banner only, do not dim the graph
+    if (isTopic && spotlightNeighbors.size === 0) {
+      document.body.classList.remove("spotlight-active");
+      sel.transition().duration(180)
+        .attr("opacity", null)
+        .attr("r", radiusOf)
+        .attr("stroke", n => strokeForMode(n, state.colorMode))
+        .attr("stroke-width", n => strokeWidthForMode(n, state.colorMode));
+      copanelSel
+        .attr("stroke-opacity", l => state.copanelOn ? copanelStrokeOpacity(l.weight) : 0.04)
+        .attr("stroke-width", l => copanelStrokeWidth(l.weight));
+      advisorSel
+        .attr("stroke-opacity", state.advisorOn ? 0.6 : 0.05)
+        .attr("stroke-width", 1.2);
+      copanelHitSel.style("pointer-events", "stroke").attr("stroke-width", 7);
+      advisorHitSel.style("pointer-events", "stroke").attr("stroke-width", 7);
+      labelSel.classed("force-visible", false);
+      return;
+    }
+
+    document.body.classList.add("spotlight-active");
+    sel.transition().duration(180)
+      .attr("opacity", n => {
+        if (spotlightMode === "node" && n.node_id === spotlightFocal) return 1.0;
+        if (spotlightNeighbors.has(n.node_id)) return 1.0;
+        return isTopic ? 0.08 : 0.15;
+      })
+      .attr("r", n => {
+        const base = radiusOf(n);
+        if (spotlightMode === "node" && n.node_id === spotlightFocal) return base * 1.4;
+        if (spotlightNeighbors.has(n.node_id)) return isTopic ? base * 2.0 + 1 : base * 1.15;
+        return base;
+      })
+      .attr("stroke", n => {
+        if (isTopic && spotlightNeighbors.has(n.node_id)) return "#fbbf24";
+        return strokeForMode(n, state.colorMode);
+      })
+      .attr("stroke-width", n => {
+        if (spotlightMode === "node") {
+          if (n.node_id === spotlightFocal) return 2.5;
+          if (spotlightNeighbors.has(n.node_id)) return 1.5;
+        }
+        if (isTopic && spotlightNeighbors.has(n.node_id)) return 2.5;
+        return strokeWidthForMode(n, state.colorMode);
+      });
+
+    // Edges — in BOTH node-spotlight and topic-induced-subgraph modes, emphasize spotlightEdges
+    if (spotlightMode === "node" || isTopic) {
+      copanelSel
+        .attr("stroke-opacity", l => spotlightEdges.has(l) ? 0.95 : 0.04)
+        .attr("stroke-width", l => spotlightEdges.has(l)
+          ? Math.max(2.0, copanelStrokeWidth(l.weight))
+          : copanelStrokeWidth(l.weight));
+      advisorSel
+        .attr("stroke-opacity", l => spotlightEdges.has(l) ? 0.95 : 0.04)
+        .attr("stroke-width", l => spotlightEdges.has(l) ? 2.8 : 1.2);
+      // Emphasis-aware hit-targeting: faded edges become click-through,
+      // emphasized edges get a wider hit-line so they reliably win on overlap.
+      copanelHitSel
+        .style("pointer-events", l => spotlightEdges.has(l) ? "stroke" : "none")
+        .attr("stroke-width", l => spotlightEdges.has(l) ? 11 : 7);
+      advisorHitSel
+        .style("pointer-events", l => spotlightEdges.has(l) ? "stroke" : "none")
+        .attr("stroke-width", l => spotlightEdges.has(l) ? 11 : 7);
+      // Raise emphasized hit-lines to the end of their group so z-order favors them
+      copanelHitSel.filter(d => spotlightEdges.has(d)).raise();
+      advisorHitSel.filter(d => spotlightEdges.has(d)).raise();
+    } else {
+      copanelSel
+        .attr("stroke-opacity", l => state.copanelOn ? copanelStrokeOpacity(l.weight) : 0.04)
+        .attr("stroke-width", l => copanelStrokeWidth(l.weight));
+      advisorSel
+        .attr("stroke-opacity", state.advisorOn ? 0.6 : 0.05)
+        .attr("stroke-width", 1.2);
+      copanelHitSel.style("pointer-events", "stroke").attr("stroke-width", 7);
+      advisorHitSel.style("pointer-events", "stroke").attr("stroke-width", 7);
+    }
+
+    // Labels — node mode: focal + neighbors. Topic mode: top-K by degree (avoid overlap).
+    labelSel.classed("force-visible", n => {
+      if (spotlightMode === "node" && n.node_id === spotlightFocal) return true;
+      if (spotlightMode === "node") return spotlightNeighbors.has(n.node_id);
+      if (isTopic) return topicLabelSet.has(n.node_id);
+      return false;
+    });
+  }
+
+  // ----- edge-click inspection -----
+  let selectedLink = null;
+  const edgeInfoEl = document.getElementById("edge-info");
+
+  function getLinkEndpoints(l) {
+    const sNode = (l.source && typeof l.source === "object") ? l.source : nodeById.get(l.source);
+    const tNode = (l.target && typeof l.target === "object") ? l.target : nodeById.get(l.target);
+    return { sNode, tNode };
+  }
+
+  function showEdgeInfo(link, mouseEvent) {
+    selectedLink = link;
+    const { sNode, tNode } = getLinkEndpoints(link);
+    if (!sNode || !tNode) return;
+
+    let html = `<button class="ei-close" aria-label="Close">×</button>`;
+    if (link.channel === "advisor") {
+      // advisor edge: source = advisee node_id, target = advisor node_id ("cid:" + advisor_cid)
+      html += `<div class="ei-kind">Advisor relationship</div>`;
+      html += `<div class="ei-title"><strong>${escapeHtml(tNode.display_name || "?")}</strong> advised <strong>${escapeHtml(sNode.display_name || "?")}</strong></div>`;
+      const meta = [];
+      if (link.year != null) meta.push(`PhD ${link.year}`);
+      if (sNode.diss_institution) meta.push(sNode.diss_institution);
+      else if (sNode.phd_institution) meta.push(sNode.phd_institution);
+      if (link.source_provenance) meta.push(`source: ${link.source_provenance}`);
+      if (link.match_provenance && link.match_provenance !== "clean") meta.push(`match: ${link.match_provenance}`);
+      if (meta.length) html += `<div class="ei-meta">${escapeHtml(meta.join(" · "))}</div>`;
+      const noteParts = [];
+      if (tNode.node_type === "nonmember_advisor") noteParts.push("advisor not in AU");
+      if (sNode.node_type === "substrate_advisee" && sNode.substrate_origin === "pqdt") noteParts.push("advisee = PQDT dissertation substrate");
+      if (sNode.node_type === "substrate_advisee" && sNode.substrate_origin === "cid_external") noteParts.push("advisee = AT-lineage cid not in AU");
+      if (noteParts.length) html += `<div class="ei-meta">[${escapeHtml(noteParts.join("; "))}]</div>`;
+    } else {
+      // copanel edge: aggregated across all shared seminars between the pair
+      const sems = (link.shared_seminars || []).slice()
+        .sort((a, b) => (a.year || 0) - (b.year || 0));
+      const n = link.weight || sems.length;
+      const yr = (link.year_min != null && link.year_max != null)
+        ? (link.year_min === link.year_max ? String(link.year_min) : `${link.year_min}–${link.year_max}`)
+        : null;
+      html += `<div class="ei-kind">ACLA co-panel</div>`;
+      html += `<div class="ei-title"><strong>${escapeHtml(sNode.display_name || "?")}</strong> &amp; <strong>${escapeHtml(tNode.display_name || "?")}</strong> co-presented</div>`;
+      const headerParts = [`Co-paneled in ${n} seminar${n === 1 ? "" : "s"}`];
+      if (yr) headerParts.push(yr);
+      html += `<div class="ei-meta">${escapeHtml(headerParts.join(" · "))}</div>`;
+      if (sems.length) {
+        html += `<ul class="ei-seminar-list">`;
+        for (const s of sems) {
+          const y = s.year != null ? s.year : "—";
+          const t = s.panel_title || (s.seminar_id != null ? `seminar ${s.seminar_id}` : "(untitled)");
+          html += `<li><span class="ei-seminar-year">${escapeHtml(String(y))}</span> — <span class="ei-seminar-title">${escapeHtml(t)}</span></li>`;
+        }
+        html += `</ul>`;
+      }
+    }
+    edgeInfoEl.innerHTML = html;
+    edgeInfoEl.classList.remove("hidden");
+
+    // Position the panel near the click point, clamped to viewport
+    const px = mouseEvent ? mouseEvent.pageX : window.innerWidth / 2;
+    const py = mouseEvent ? mouseEvent.pageY : window.innerHeight / 2;
+    const PANEL_W = 360, PANEL_H = 130;
+    const left = Math.min(window.innerWidth - PANEL_W - 10, px + 14);
+    const top  = Math.min(window.innerHeight - PANEL_H - 10, py + 14);
+    edgeInfoEl.style.left = Math.max(8, left) + "px";
+    edgeInfoEl.style.top  = Math.max(8, top) + "px";
+
+    edgeInfoEl.querySelector(".ei-close").addEventListener("click", (e) => {
+      e.stopPropagation();
+      clearEdgeInfo();
+    });
+
+    // Apply selected-edge visual override — clear ALL prior selections across both channels
+    advisorSel.classed("edge-selected", false).classed("edge-vis-advisor", true);
+    copanelSel.classed("edge-selected", false).classed("edge-vis-copanel", true);
+    const visSel = link.channel === "advisor" ? advisorSel : copanelSel;
+    visSel.filter(d => d === link).classed("edge-selected", true);
+  }
+
+  function clearEdgeInfo() {
+    selectedLink = null;
+    edgeInfoEl.classList.add("hidden");
+    edgeInfoEl.innerHTML = "";
+    copanelSel.classed("edge-selected", false);
+    advisorSel.classed("edge-selected", false);
+  }
+
+  // Wire edge click on the hit-layer (transparent wide strokes for hit-testing).
+  // stopPropagation so the click doesn't bubble to svg's clear-spotlight handler.
+  copanelHitSel.on("click", function(event, d) {
+    event.stopPropagation();
+    showEdgeInfo(d, event);
+  });
+  advisorHitSel.on("click", function(event, d) {
+    event.stopPropagation();
+    showEdgeInfo(d, event);
+  });
+
+  // ----- topic banner -----
+  function showTopicBanner(topicLabel, nMatching, nTopicScholars) {
+    removeTopicBanner();
+    const banner = document.createElement("div");
+    banner.id = "topic-banner";
+    banner.className = "topic-banner";
+    const extra = (typeof nTopicScholars === "number" && nTopicScholars !== nMatching)
+      ? ` (of ${nTopicScholars} topic-scholars; ${nTopicScholars - nMatching} not in current AU)`
+      : "";
+    const tail = nMatching === 0
+      ? `<em>No AU members meet the ≥10% concentration threshold for this topic.</em>`
+      : `whose work is concentrated in this topic (≥10% of article pages)${extra}.`;
+    banner.innerHTML =
+      `<span><strong style="font-size:14px">Topic: </strong>` +
+      `<em>'${escapeHtml(topicLabel)}'</em><br>` +
+      `<strong>${nMatching}</strong> scholar${nMatching === 1 ? "" : "s"} highlighted ${tail} ` +
+      `Click anywhere to clear.</span>` +
+      `<button id="topic-banner-close" aria-label="Close">×</button>`;
+    document.getElementById("canvas-container").appendChild(banner);
+    document.getElementById("topic-banner-close").addEventListener("click", clearSpotlight);
+  }
+  function removeTopicBanner() {
+    const b = document.getElementById("topic-banner");
+    if (b) b.remove();
+  }
+
+  // ----- Phase 2b.3: filters -----
+  const filterState = {
+    activity: {
+      pub_cl: false, pub_cls: false,
+      reviewer_cl: false, reviewer_cls: false,
+      reviewed_cl: false, reviewed_cls: false,
+    },
+    activityMode: "any",
+    phdInstitution: null,
+    workInstitution: null,
+    decadeMin: 1990,
+    decadeMax: 2020,
+    showPmlaOnly: false,
+    // Node-type visibility (rebuild)
+    showSubstrate: true,
+    showNonmemberAdvisor: true,
+    showAclaExternal: true,
+    showIsolates: false,
+    // Optional advisor-only-member highlight
+    highlightAdvisorOnly: false,
+  };
+
+  // ----- Phase 2b.5: temporal animation state + activity rules -----
+  const YEAR_MIN = 1990;
+  const YEAR_MAX = 2026;
+  let yearStepMs = 1000;                // ms per year-step during playback (0.5 / 1 / 2 s)
+  const ADVISOR_CAREER_OVERHANG = 30;   // advisor relationship persists this many years past advisee's last_seen_year
+  const PREFERS_REDUCED_MOTION =
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const temporalState = {
+    year: null,        // null → animation off, no fades applied
+    playing: false,
+    playTimer: null,
+  };
+
+  function isNodeActive(n, year) {
+    if (n.first_seen_year == null || n.last_seen_year == null) return true;
+    return year >= n.first_seen_year && year <= n.last_seen_year;
+  }
+  function isCopanelEdgeActive(l, year) {
+    // Aggregated edges: active iff ANY shared seminar happened in `year` (exact match,
+    // not range-painted — heavy multi-year ties only "flash on" for the years they touch).
+    const sems = l.shared_seminars;
+    if (!sems || sems.length === 0) return false;
+    for (let i = 0; i < sems.length; i++) {
+      if (sems[i].year === year) return true;
+    }
+    return false;
+  }
+  function advisorEdgeWindow(l) {
+    // d3.forceLink mutates link.source/target to resolved node objects on first tick.
+    const sNode = (l.source && typeof l.source === "object") ? l.source : nodeById.get(l.source);
+    const tNode = (l.target && typeof l.target === "object") ? l.target : nodeById.get(l.target);
+    const firsts = [sNode && sNode.first_seen_year, tNode && tNode.first_seen_year].filter(x => x != null);
+    const lasts  = [sNode && sNode.last_seen_year,  tNode && tNode.last_seen_year ].filter(x => x != null);
+    // Edge year (PQDT dissertation year) is the most accurate anchor when present
+    if (l.year != null) {
+      const start = l.year;
+      const tail = lasts.length ? Math.max(...lasts) + ADVISOR_CAREER_OVERHANG : start + ADVISOR_CAREER_OVERHANG;
+      return [start, tail];
+    }
+    if (firsts.length === 0 || lasts.length === 0) return null;
+    const start = Math.min(...firsts);
+    const end = Math.max(...lasts) + ADVISOR_CAREER_OVERHANG;
+    return [start, end];
+  }
+  function isAdvisorEdgeActive(l, year) {
+    const w = advisorEdgeWindow(l);
+    // null window → keep visible (null-year edges with no endpoint career data
+    // shouldn't vanish during animation — PI directive)
+    if (w === null) return true;
+    return year >= w[0] && year <= w[1];
+  }
+
+  // Build institution count lists for autocomplete
+  function buildInstitutionList(getter) {
+    const counts = new Map();
+    for (const n of nodes) {
+      const v = getter(n);
+      if (!v) continue;
+      counts.set(v, (counts.get(v) || 0) + 1);
+    }
+    return [...counts.entries()]
+      .map(([institution, n]) => ({institution, n}))
+      .sort((a, b) => b.n - a.n || a.institution.localeCompare(b.institution));
+  }
+  const phdInstitutionList = buildInstitutionList(n => n.phd_institution);
+  const workInstitutionList = buildInstitutionList(n => n.work_institution);
+
+  function isNodeVisible(node) {
+    // Node-type gates
+    if (node.node_type === "substrate_advisee" && !filterState.showSubstrate) return false;
+    if (node.node_type === "nonmember_advisor" && !filterState.showNonmemberAdvisor) return false;
+    if (node.node_type === "acla_external" && !filterState.showAclaExternal) return false;
+    // Isolates default-hidden behind toggle
+    if (!filterState.showIsolates && isolateSet.has(node.node_id)) return false;
+    // PMLA-only (members only)
+    if (node.is_pmla_only && !filterState.showPmlaOnly) return false;
+    // Activity (members only — substrate/external nodes have all flags false anyway)
+    const active = Object.entries(filterState.activity)
+      .filter(([k, v]) => v).map(([k]) => k);
+    if (active.length > 0) {
+      if (filterState.activityMode === "any") {
+        if (!active.some(f => node[f])) return false;
+      } else {
+        if (!active.every(f => node[f])) return false;
+      }
+    }
+    // Institutions
+    if (filterState.phdInstitution &&
+        node.phd_institution !== filterState.phdInstitution) return false;
+    if (filterState.workInstitution &&
+        node.work_institution !== filterState.workInstitution) return false;
+    return true;
+  }
+
+  function applyFilters() {
+    // Compute visibility
+    const visible = new Map();
+    for (const n of nodes) visible.set(n.node_id, isNodeVisible(n));
+
+    // Apply node visibility (circles + labels + fixed-rings)
+    nodeSel.style("display", d => visible.get(d.node_id) ? null : "none");
+    labelSel.style("display", d => visible.get(d.node_id) ? null : "none");
+    gNodes.selectAll("circle.fixed-ring")
+      .style("display", d => visible.get(d.node_id) ? null : "none");
+
+    // Apply edge visibility — both endpoints must be visible
+    const dMin = filterState.decadeMin, dMax = filterState.decadeMax;
+    const linkVisible = (l) => {
+      const sid = (l.source && l.source.node_id !== undefined) ? l.source.node_id : l.source;
+      const tid = (l.target && l.target.node_id !== undefined) ? l.target.node_id : l.target;
+      if (!visible.get(sid) || !visible.get(tid)) return false;
+      return true;
+    };
+    advisorSel.style("display", l => linkVisible(l) ? null : "none");
+    copanelSel.style("display", l => {
+      if (!linkVisible(l)) return "none";
+      // Aggregated edges: range-overlap test on [decade_min, decade_max] vs [dMin, dMax].
+      if (l.decade_min != null && l.decade_max != null
+          && (l.decade_max < dMin || l.decade_min > dMax)) return "none";
+      return null;
+    });
+
+    // Visible-nodes counter
+    let n = 0;
+    for (const v of visible.values()) if (v) n++;
+    document.getElementById("stat-visible").textContent = n;
+
+    // Spotlight interaction: clear if focal hidden
+    if (spotlightMode === "node" && spotlightFocal !== null &&
+        !visible.get(spotlightFocal)) {
+      clearSpotlight();
+    }
+
+    // Modest reheat to let layout breathe
+    converged = false;
+    simulation.alpha(0.15).restart();
+  }
+
+  // Wire activity checkboxes
+  ["pub_cl","pub_cls","reviewer_cl","reviewer_cls","reviewed_cl","reviewed_cls"].forEach(k => {
+    document.getElementById(`filter-${k}`).addEventListener("change", (e) => {
+      filterState.activity[k] = e.target.checked;
+      applyFilters();
+    });
+  });
+  document.getElementById("filter-activity-mode").addEventListener("change", (e) => {
+    filterState.activityMode = e.target.value;
+    applyFilters();
+  });
+
+  // Decade range sliders (prevent inversion)
+  const decadeMinEl = document.getElementById("decade-min");
+  const decadeMaxEl = document.getElementById("decade-max");
+  const decadeDisplayEl = document.getElementById("decade-display");
+  function syncDecadeUI() {
+    decadeDisplayEl.textContent = `${filterState.decadeMin} – ${filterState.decadeMax}`;
+  }
+  decadeMinEl.addEventListener("input", () => {
+    let v = parseInt(decadeMinEl.value, 10);
+    if (v > filterState.decadeMax) {
+      v = filterState.decadeMax;
+      decadeMinEl.value = v;
+    }
+    filterState.decadeMin = v;
+    syncDecadeUI();
+    applyFilters();
+  });
+  decadeMaxEl.addEventListener("input", () => {
+    let v = parseInt(decadeMaxEl.value, 10);
+    if (v < filterState.decadeMin) {
+      v = filterState.decadeMin;
+      decadeMaxEl.value = v;
+    }
+    filterState.decadeMax = v;
+    syncDecadeUI();
+    applyFilters();
+  });
+
+  // PMLA-only visibility toggle
+  document.getElementById("filter-show-pmla-only").addEventListener("change", (e) => {
+    filterState.showPmlaOnly = e.target.checked;
+    applyFilters();
+  });
+
+  // Node-type + isolate visibility toggles (Phase 4a rebuild)
+  document.getElementById("filter-show-substrate").addEventListener("change", (e) => {
+    filterState.showSubstrate = e.target.checked;
+    applyFilters();
+  });
+  document.getElementById("filter-show-nonmember-advisor").addEventListener("change", (e) => {
+    filterState.showNonmemberAdvisor = e.target.checked;
+    applyFilters();
+  });
+  document.getElementById("filter-show-acla-external").addEventListener("change", (e) => {
+    filterState.showAclaExternal = e.target.checked;
+    applyFilters();
+  });
+  document.getElementById("filter-show-isolates").addEventListener("change", (e) => {
+    filterState.showIsolates = e.target.checked;
+    applyFilters();
+  });
+  document.getElementById("filter-highlight-advisor-only").addEventListener("change", (e) => {
+    filterState.highlightAdvisorOnly = e.target.checked;
+    applyColorMode(true);
+  });
+
+  // ----- institution autocomplete (PhD + Work share logic) -----
+  function wireInstitutionFilter(inputId, resultsId, kind) {
+    const input = document.getElementById(inputId);
+    const results = document.getElementById(resultsId);
+    const list = kind === "phd" ? phdInstitutionList : workInstitutionList;
+    const stateKey = kind === "phd" ? "phdInstitution" : "workInstitution";
+
+    function renderItems(matches, includeClear) {
+      let html = "";
+      if (includeClear) {
+        html += `<li class="clear-option" data-action="clear">Clear (any)</li>`;
+      }
+      for (const m of matches) {
+        html += `<li data-institution="${escapeHtml(m.institution)}">` +
+                `${escapeHtml(m.institution)}` +
+                `<span class="secondary">(${m.n})</span></li>`;
+      }
+      results.innerHTML = html;
+      results.classList.remove("hidden");
+    }
+    function showAll() {
+      const includeClear = !!filterState[stateKey];
+      renderItems(list.slice(0, 30), includeClear);
+    }
+    function showFiltered(q) {
+      const filtered = list
+        .filter(item => item.institution.toLowerCase().includes(q))
+        .slice(0, 30);
+      const includeClear = !!filterState[stateKey];
+      renderItems(filtered, includeClear);
+    }
+
+    input.addEventListener("focus", () => {
+      const q = input.value.trim().toLowerCase();
+      if (q.length === 0) showAll();
+      else showFiltered(q);
+    });
+
+    input.addEventListener("input", () => {
+      const q = input.value.trim().toLowerCase();
+      if (q.length === 0) showAll();
+      else showFiltered(q);
+    });
+
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        results.classList.add("hidden");
+        input.blur();
+      }
+    });
+
+    results.addEventListener("click", (e) => {
+      const li = e.target.closest("li");
+      if (!li) return;
+      if (li.dataset.action === "clear") {
+        filterState[stateKey] = null;
+        input.value = "";
+      } else {
+        const inst = li.getAttribute("data-institution");
+        filterState[stateKey] = inst;
+        input.value = inst;
+      }
+      results.classList.add("hidden");
+      applyFilters();
+    });
+
+    return { input, results };
+  }
+  const phdFilter = wireInstitutionFilter("filter-phd-institution", "filter-phd-results", "phd");
+  const workFilter = wireInstitutionFilter("filter-work-institution", "filter-work-results", "work");
+
+  // outside-click closes the institution dropdowns too
+  document.addEventListener("click", (e) => {
+    [phdFilter, workFilter].forEach(({input, results}) => {
+      const wrapper = input.parentElement;
+      if (!wrapper.contains(e.target)) results.classList.add("hidden");
+    });
+  });
+
+  // Clear-all-filters button
+  document.getElementById("filter-clear").addEventListener("click", () => {
+    filterState.activity = {pub_cl:false,pub_cls:false,reviewer_cl:false,
+                            reviewer_cls:false,reviewed_cl:false,reviewed_cls:false};
+    filterState.activityMode = "any";
+    filterState.phdInstitution = null;
+    filterState.workInstitution = null;
+    filterState.decadeMin = 1990;
+    filterState.decadeMax = 2020;
+    filterState.showPmlaOnly = false;
+    filterState.showSubstrate = true;
+    filterState.showNonmemberAdvisor = true;
+    filterState.showAclaExternal = true;
+    filterState.showIsolates = false;
+    filterState.highlightAdvisorOnly = false;
+    // Sync UI
+    ["pub_cl","pub_cls","reviewer_cl","reviewer_cls","reviewed_cl","reviewed_cls"].forEach(k => {
+      document.getElementById(`filter-${k}`).checked = false;
+    });
+    document.getElementById("filter-activity-mode").value = "any";
+    document.getElementById("filter-phd-institution").value = "";
+    document.getElementById("filter-work-institution").value = "";
+    decadeMinEl.value = 1990;
+    decadeMaxEl.value = 2020;
+    syncDecadeUI();
+    document.getElementById("filter-show-pmla-only").checked = false;
+    document.getElementById("filter-show-substrate").checked = true;
+    document.getElementById("filter-show-nonmember-advisor").checked = true;
+    document.getElementById("filter-show-acla-external").checked = true;
+    document.getElementById("filter-show-isolates").checked = false;
+    document.getElementById("filter-highlight-advisor-only").checked = false;
+    applyColorMode(false);
+    applyFilters();
+  });
+
+  // ----- Phase 2b.5: temporal-animation render path + wiring -----
+  const yearSlider = document.getElementById("year-slider");
+  const yearValueEl = document.getElementById("year-value");
+  const playBtn = document.getElementById("btn-year-play");
+  const offBtn = document.getElementById("btn-year-off");
+
+  function applyTemporal() {
+    try {
+      const y = temporalState.year;
+      if (y == null) {
+        nodeSel.classed("temporal-inactive", false);
+        labelSel.classed("temporal-inactive", false);
+        copanelSel.classed("temporal-inactive", false);
+        advisorSel.classed("temporal-inactive", false);
+        return;
+      }
+      nodeSel.classed("temporal-inactive", d => !isNodeActive(d, y));
+      labelSel.classed("temporal-inactive", d => !isNodeActive(d, y));
+      copanelSel.classed("temporal-inactive", l => !isCopanelEdgeActive(l, y));
+      advisorSel.classed("temporal-inactive", l => !isAdvisorEdgeActive(l, y));
+    } catch (err) {
+      console.error("applyTemporal failed:", err);
+      setStatus("Year animation render failed: " + err.message, true);
+    }
+  }
+
+  function syncYearDisplay() {
+    if (temporalState.year == null) {
+      yearValueEl.textContent = "— (off)";
+    } else {
+      yearValueEl.textContent = temporalState.year + (temporalState.playing ? " (playing)" : "");
+    }
+  }
+
+  function gentleReheat() {
+    // Compose with existing simulation; do not fully restart.
+    if (PREFERS_REDUCED_MOTION) return;
+    converged = false;
+    simulation.alpha(Math.max(simulation.alpha(), 0.03)).restart();
+  }
+
+  function setYear(y) {
+    const clamped = Math.max(YEAR_MIN, Math.min(YEAR_MAX, y | 0));
+    temporalState.year = clamped;
+    yearSlider.value = String(clamped);
+    syncYearDisplay();
+    applyTemporal();
+    gentleReheat();
+  }
+
+  function stopPlayback() {
+    if (temporalState.playTimer != null) {
+      clearInterval(temporalState.playTimer);
+      temporalState.playTimer = null;
+    }
+    temporalState.playing = false;
+    playBtn.textContent = "Play";
+    playBtn.classList.remove("playing");
+    syncYearDisplay();
+  }
+
+  function startPlayback() {
+    if (temporalState.playing) return;
+    // If animation is off, opt-in starting at the slider's current position.
+    if (temporalState.year == null) {
+      setYear(parseInt(yearSlider.value, 10) || YEAR_MIN);
+    }
+    temporalState.playing = true;
+    playBtn.textContent = "Pause";
+    playBtn.classList.add("playing");
+    syncYearDisplay();
+    temporalState.playTimer = setInterval(() => {
+      try {
+        const next = (temporalState.year == null ? YEAR_MIN : temporalState.year) + 1;
+        if (next > YEAR_MAX) {
+          stopPlayback();
+          return;
+        }
+        setYear(next);
+      } catch (err) {
+        console.error("temporal tick failed:", err);
+        setStatus("Year animation playback failed: " + err.message, true);
+        stopPlayback();
+      }
+    }, yearStepMs);
+  }
+
+  function turnOffTemporal() {
+    stopPlayback();
+    temporalState.year = null;
+    syncYearDisplay();
+    applyTemporal();
+  }
+
+  yearSlider.addEventListener("input", () => {
+    // Scrubbing manually pauses any in-flight playback (spec).
+    if (temporalState.playing) stopPlayback();
+    const v = parseInt(yearSlider.value, 10);
+    if (Number.isFinite(v)) setYear(v);
+  });
+
+  playBtn.addEventListener("click", () => {
+    if (temporalState.playing) stopPlayback();
+    else startPlayback();
+  });
+
+  offBtn.addEventListener("click", turnOffTemporal);
+
+  // Phase 2b.7: speed select + decade-jump buttons
+  const speedSelect = document.getElementById("sel-year-speed");
+  speedSelect.addEventListener("change", () => {
+    yearStepMs = parseInt(speedSelect.value, 10) || 1000;
+    // If currently playing, restart timer so new cadence takes effect immediately.
+    if (temporalState.playing) {
+      stopPlayback();
+      startPlayback();
+    }
+  });
+
+  const decadeRow = document.getElementById("year-decade-row");
+  decadeRow.addEventListener("click", (e) => {
+    const btn = e.target.closest("button[data-decade]");
+    if (!btn) return;
+    const dec = parseInt(btn.dataset.decade, 10);
+    if (!Number.isFinite(dec)) return;
+    if (temporalState.playing) stopPlayback();
+    setYear(dec);
+    syncDecadeButtons();
+  });
+  function syncDecadeButtons() {
+    const y = temporalState.year;
+    decadeRow.querySelectorAll("button[data-decade]").forEach(b => {
+      const d = parseInt(b.dataset.decade, 10);
+      // active if current year is in this decade
+      b.classList.toggle("active", y != null && y >= d && y < d + 10);
+    });
+  }
+  // sync decade highlighting after any year-set (slider scrub, play tick, decade jump).
+  // setYear is called by name from setInterval / slider / decade-button handlers, so the
+  // monkey-patched binding wins at call time. For Off, the listener captured the original
+  // turnOffTemporal reference at attach time — add a parallel listener instead.
+  const _originalSetYear = setYear;
+  setYear = function(y) { _originalSetYear(y); syncDecadeButtons(); };
+  offBtn.addEventListener("click", syncDecadeButtons);
+  yearSlider.addEventListener("input", syncDecadeButtons);
+  syncDecadeButtons();
+
+  // ----- Phase 2b.1.5: scholar search -----
+  function extractSurname(displayName) {
+    if (!displayName) return "";
+    const tokens = displayName.trim().split(/\s+/);
+    return tokens.length ? tokens[tokens.length - 1].toLowerCase() : "";
+  }
+
+  const searchIndex = nodes.map(n => ({
+    node_id: n.node_id,
+    node_type: n.node_type,
+    display_name: n.display_name || "",
+    haystack: (n.display_name || "").toLowerCase(),
+    surname: extractSurname(n.display_name),
+    phd: n.phd_institution || (n.diss_institution || ""),
+    work: n.work_institution || "",
+  }));
+
+  const searchInput = document.getElementById("scholar-search");
+  const searchResults = document.getElementById("search-results");
+  let searchSelected = -1;
+  let searchMatches = [];
+
+  function rankMatches(query) {
+    const q = query.toLowerCase();
+    const tier = (item) => {
+      if (item.surname.startsWith(q)) return 0;
+      if (item.haystack.startsWith(q)) return 1;
+      return 2;
+    };
+    const matched = [];
+    for (const item of searchIndex) {
+      if (item.haystack.includes(q)) matched.push(item);
+    }
+    matched.sort((a, b) => {
+      const ta = tier(a), tb = tier(b);
+      if (ta !== tb) return ta - tb;
+      return a.display_name.localeCompare(b.display_name);
+    });
+    return matched.slice(0, 12);
+  }
+
+  function renderResults() {
+    if (!searchMatches.length) {
+      searchResults.classList.add("hidden");
+      searchResults.innerHTML = "";
+      searchSelected = -1;
+      return;
+    }
+    const typeLabel = (t) => {
+      if (t === "member") return "";
+      if (t === "substrate_advisee") return "advisee";
+      if (t === "nonmember_advisor") return "non-mbr advisor";
+      if (t === "acla_external") return "ACLA-ext";
+      return t;
+    };
+    let html = "";
+    searchMatches.forEach((m, i) => {
+      const sub = m.phd || m.work || "";
+      const tl = typeLabel(m.node_type);
+      const subParts = [];
+      if (tl) subParts.push(tl);
+      if (sub) subParts.push(sub);
+      const selectedCls = i === searchSelected ? "selected" : "";
+      html += `<li class="${selectedCls}" data-node-id="${escapeHtml(m.node_id)}">` +
+              `<span class="primary">${escapeHtml(m.display_name)}</span>` +
+              (subParts.length ? `<span class="secondary">${escapeHtml(subParts.join(" · "))}</span>` : "") +
+              `</li>`;
+    });
+    searchResults.innerHTML = html;
+    searchResults.classList.remove("hidden");
+  }
+
+  function updateSelection(newIdx) {
+    searchSelected = newIdx;
+    const lis = searchResults.querySelectorAll("li");
+    lis.forEach((li, i) => li.classList.toggle("selected", i === searchSelected));
+    if (searchSelected >= 0 && lis[searchSelected]) {
+      lis[searchSelected].scrollIntoView({block: "nearest"});
+    }
+  }
+
+  function pickResult(nodeIdStr) {
+    const node = nodeById.get(nodeIdStr);
+    if (!node) return;
+    if (dyadCompareMode && dyadAnchor && node.node_id !== dyadAnchor.node_id) {
+      // Phase 2b.6: compare-mode pick → dyad view (no zoom / no spotlight change)
+      renderDyadView(dyadAnchor, node);
+      exitCompareMode();
+    } else {
+      focusOnNode(node);
+    }
+    searchInput.value = "";
+    searchResults.classList.add("hidden");
+    searchResults.innerHTML = "";
+    searchSelected = -1;
+    searchMatches = [];
+  }
+
+  function focusOnNode(node) {
+    openSidePanel(node);
+    setSpotlightNode(node);
+
+    // canvas viewBox is 2000x1500; compute zoom transform centered on node at k=2
+    const targetK = 2.0;
+    const cx = 1000, cy = 750;
+    const t = d3.zoomIdentity
+      .translate(cx - node.x * targetK, cy - node.y * targetK)
+      .scale(targetK);
+    svg.transition().duration(600).call(zoom.transform, t);
+
+    // pulse marker
+    const pulse = viewport.append("circle")
+      .attr("class", "search-pulse")
+      .attr("cx", node.x)
+      .attr("cy", node.y)
+      .attr("r", 18)
+      .attr("opacity", 0.8);
+    pulse.transition().duration(1200)
+      .attr("r", 32)
+      .attr("opacity", 0)
+      .on("end", function() { d3.select(this).remove(); });
+  }
+
+  searchInput.addEventListener("input", () => {
+    const q = searchInput.value.trim().toLowerCase();
+    if (q.length < 2) {
+      searchMatches = [];
+      searchSelected = -1;
+      searchResults.classList.add("hidden");
+      searchResults.innerHTML = "";
+      return;
+    }
+    searchMatches = rankMatches(q);
+    searchSelected = searchMatches.length ? 0 : -1;
+    renderResults();
+  });
+
+  searchInput.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      if (!searchMatches.length) return;
+      updateSelection((searchSelected + 1) % searchMatches.length);
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      if (!searchMatches.length) return;
+      updateSelection((searchSelected - 1 + searchMatches.length) % searchMatches.length);
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      if (!searchMatches.length) return;
+      const idx = searchSelected >= 0 ? searchSelected : 0;
+      pickResult(searchMatches[idx].node_id);
+    } else if (e.key === "Escape") {
+      e.preventDefault();
+      searchInput.value = "";
+      searchMatches = [];
+      searchSelected = -1;
+      searchResults.classList.add("hidden");
+      searchResults.innerHTML = "";
+      if (dyadCompareMode) exitCompareMode();
+      searchInput.blur();
+    }
+  });
+
+  searchResults.addEventListener("click", (e) => {
+    const li = e.target.closest("li");
+    if (!li) return;
+    const nid = li.getAttribute("data-node-id");
+    pickResult(nid);
+  });
+
+  // hide results on outside click
+  document.addEventListener("click", (e) => {
+    const container = document.getElementById("search-container");
+    if (container && !container.contains(e.target)) {
+      searchResults.classList.add("hidden");
+    }
+    const tcontainer = document.getElementById("topic-search-container");
+    if (tcontainer && !tcontainer.contains(e.target)) {
+      topicSearchResults.classList.add("hidden");
+    }
+  });
+
+  // ----- Phase 2b.2.3: topic search -----
+  const topicSearchInput = document.getElementById("topic-search");
+  const topicSearchResults = document.getElementById("topic-search-results");
+  let topicSearchSelected = -1;
+  let topicSearchMatches = [];
+
+  const topicSearchIndex = topicKeywords.map(t => ({
+    topic_id: t.topic_id,
+    label_short: t.topic_label_short || `Topic ${t.topic_id}`,
+    keywords: t.top_keywords || [],
+    haystack: ((t.topic_label_short || "") + " " +
+               (t.top_keywords || []).join(" ")).toLowerCase(),
+  }));
+
+  function rankTopicMatches(query) {
+    const q = query.toLowerCase();
+    const tier = (item) => {
+      if (item.keywords.some(k => k.toLowerCase().startsWith(q))) return 0;
+      if (item.label_short.toLowerCase().startsWith(q)) return 1;
+      return 2;
+    };
+    const matched = topicSearchIndex.filter(t => t.haystack.includes(q));
+    matched.sort((a, b) => {
+      const ta = tier(a), tb = tier(b);
+      if (ta !== tb) return ta - tb;
+      return a.label_short.localeCompare(b.label_short);
+    });
+    return matched.slice(0, 10);
+  }
+
+  function renderTopicResults() {
+    if (!topicSearchMatches.length) {
+      topicSearchResults.classList.add("hidden");
+      topicSearchResults.innerHTML = "";
+      topicSearchSelected = -1;
+      return;
+    }
+    let html = "";
+    topicSearchMatches.forEach((m, i) => {
+      const sub = m.keywords.slice(0, 4).join(", ");
+      const cls = i === topicSearchSelected ? "selected" : "";
+      html += `<li class="${cls}" data-topic-id="${m.topic_id}">` +
+              `<strong>${escapeHtml(m.label_short)}</strong>` +
+              (sub ? `<span class="secondary">${escapeHtml(sub)}</span>` : "") +
+              `</li>`;
+    });
+    topicSearchResults.innerHTML = html;
+    topicSearchResults.classList.remove("hidden");
+  }
+
+  function updateTopicSelection(idx) {
+    topicSearchSelected = idx;
+    const lis = topicSearchResults.querySelectorAll("li");
+    lis.forEach((li, i) => li.classList.toggle("selected", i === topicSearchSelected));
+    if (topicSearchSelected >= 0 && lis[topicSearchSelected]) {
+      lis[topicSearchSelected].scrollIntoView({block: "nearest"});
+    }
+  }
+
+  function pickTopic(topicId) {
+    const t = topicById.get(topicId);
+    if (!t) return;
+    const matchSet = scholarsByTopic.get(topicId) || new Set();
+    setSpotlightTopic(topicId, matchSet, t.topic_label_short || `Topic ${topicId}`);
+    topicSearchInput.value = "";
+    topicSearchResults.classList.add("hidden");
+    topicSearchResults.innerHTML = "";
+    topicSearchSelected = -1;
+    topicSearchMatches = [];
+  }
+
+  topicSearchInput.addEventListener("input", () => {
+    const q = topicSearchInput.value.trim().toLowerCase();
+    if (q.length < 2) {
+      topicSearchMatches = [];
+      topicSearchSelected = -1;
+      topicSearchResults.classList.add("hidden");
+      topicSearchResults.innerHTML = "";
+      return;
+    }
+    topicSearchMatches = rankTopicMatches(q);
+    topicSearchSelected = topicSearchMatches.length ? 0 : -1;
+    renderTopicResults();
+  });
+
+  topicSearchInput.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      if (!topicSearchMatches.length) return;
+      updateTopicSelection((topicSearchSelected + 1) % topicSearchMatches.length);
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      if (!topicSearchMatches.length) return;
+      updateTopicSelection((topicSearchSelected - 1 + topicSearchMatches.length) % topicSearchMatches.length);
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      if (!topicSearchMatches.length) return;
+      const idx = topicSearchSelected >= 0 ? topicSearchSelected : 0;
+      pickTopic(topicSearchMatches[idx].topic_id);
+    } else if (e.key === "Escape") {
+      e.preventDefault();
+      topicSearchInput.value = "";
+      topicSearchMatches = [];
+      topicSearchSelected = -1;
+      topicSearchResults.classList.add("hidden");
+      topicSearchResults.innerHTML = "";
+      topicSearchInput.blur();
+    }
+  });
+
+  topicSearchResults.addEventListener("click", (e) => {
+    const li = e.target.closest("li");
+    if (!li) return;
+    const tid = parseInt(li.getAttribute("data-topic-id"), 10);
+    pickTopic(tid);
+  });
+
+  // ----- Phase 2b.2.3.5: one-time methods tip on topic-search focus -----
+  const TOPIC_TIP_KEY = "viz3_topic_tip_seen";
+  let topicTipShown = false;
+  topicSearchInput.addEventListener("focus", () => {
+    if (topicTipShown) return;
+    if (localStorage.getItem(TOPIC_TIP_KEY)) return;
+    topicTipShown = true;
+    const tip = document.createElement("div");
+    tip.id = "topic-tip";
+    tip.innerHTML = `Topic data covers ${N_TOPIC_COVERED} of ${nodesData.length} scholars (CL/CLS article authors only).<button aria-label="Close">×</button>`;
+    document.getElementById("topic-search-container").appendChild(tip);
+    const closeTip = () => {
+      try { localStorage.setItem(TOPIC_TIP_KEY, "1"); } catch (_) {}
+      if (tip.parentNode) tip.parentNode.removeChild(tip);
+    };
+    tip.querySelector("button").addEventListener("click", (e) => {
+      e.stopPropagation();
+      closeTip();
+    });
+    setTimeout(closeTip, 8000);
+  });
+
+  // ----- Phase 2b.2.2.4: empty-canvas click + global Escape clear spotlight -----
+  // d3.zoom intercepts dblclick by default — disable so node dblclick handler works
+  svg.on("dblclick.zoom", null);
+
+  svg.on("click.spotlight", (event) => {
+    // node click + edge-hit click handlers stopPropagation, so reaching here means empty canvas
+    const tag = (event.target.tagName || "").toLowerCase();
+    if (tag === "svg" || tag === "g" || tag === "rect") {
+      if (selectedLink !== null) clearEdgeInfo();
+      if (spotlightMode !== null) clearSpotlight();
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape") return;
+    const scholarOpen = !searchResults.classList.contains("hidden");
+    const topicOpen = !topicSearchResults.classList.contains("hidden");
+    if (scholarOpen || topicOpen) return;
+    if (selectedLink !== null) clearEdgeInfo();
+    if (spotlightMode !== null) clearSpotlight();
+  });
+
+  // ----- initial paint -----
+  applyColorMode(false);
+  // Phase 2b.3.5: apply default filters (PMLA-only hidden) immediately at load
+  applyFilters();
+
+  setStatus(`ready: ${nodes.length} nodes / ${advisorEdges.length} advisor + ${copanelEdges.length} copanel`);
+})();
+</script>
+<footer class="deploy-attribution" style="margin:2.5rem auto 1.5rem;max-width:64ch;padding:1rem 1.25rem 0;border-top:1px solid rgba(127,127,127,.28);font:13px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#888;">
+  <p style="margin:0 0 .4rem;"><strong style="font-weight:600;">Sources:</strong> Comparative Literature, Comparative Literature Studies, PMLA, ProQuest dissertations, ACLA conference programs</p>
+  <p style="margin:0;">Corpus full text via JSTOR Text Analysis; job-market figures via the MLA Office of Research; dissertation records via ProQuest. Derived data &copy; Jonathan E. Abel, CC BY 4.0.</p>
+</footer>
+<!-- Statcounter (project 13262168) -->
+<script type="text/javascript">var sc_project=13262168;var sc_invisible=1;var sc_security="44b42268";</script>
+<script type="text/javascript" src="https://www.statcounter.com/counter/counter.js" async></script>
+<noscript><div class="statcounter"><a title="web counter" href="https://statcounter.com/" target="_blank"><img class="statcounter" src="https://c.statcounter.com/13262168/0/44b42268/1/" alt="web counter" referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
+<!-- End of Statcounter Code -->
+<!-- IPinfo -> Umami custom event (institutional-visitor enrichment) -->
+<script>
+  window.addEventListener('load', function() {
+    fetch('https://ipinfo.io/json?token=992f2d449061e3')
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        if (typeof umami !== 'undefined' && data.org) {
+          umami.track('organization', {
+            org: data.org,
+            city: data.city || '',
+            region: data.region || '',
+            country: data.country || ''
+          });
+        }
+      })
+      .catch(function() {});
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,1246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<!-- Umami (shared website ID with japanese-lit-studies; this project is filtered by URL path) -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="58776889-f9f7-40d4-95b9-517bb6d68e53"></script>
+<!-- GoatCounter -->
+<script data-goatcounter="https://complit.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<meta charset="utf-8">
+<title>Four Marks of Belonging</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root {
+  --bg:            #fbfaf7;
+  --bg-elev:       #ffffff;
+  --fg:            #1a1a1a;
+  --fg-soft:       #565656;
+  --fg-mute:       #8a8a8a;
+  --rule:          #e6e1d6;
+  --rule-soft:     #efeae0;
+
+  /* Okabe-Ito marker hues (light mode = canonical Okabe-Ito) */
+  --marker-P:      #0072B2;   /* blue   — PhD */
+  --marker-A:      #009E73;   /* green  — ACLA */
+  --marker-J:      #E69F00;   /* orange — article */
+  --marker-R:      #CC79A7;   /* pink   — reviewed book */
+
+  /* k=4 still gets a "core" accent for bars & UI; uses a hot-red as before */
+  --accent:        #b6532a;
+  --accent-hot:    #8a1d10;
+
+  --peripheral:    #8a96a1;
+  --peripheral-soft:#b6c0c8;
+  --threshold-line:#c44a25;
+
+  --node-fill-no:  #8a96a1;
+
+  --link-base-op:  0.55;
+  --link-k1-op:    0.14;
+  --link-k4-op:    0.88;
+  --link-faded-op: 0.05;
+  --link-emph-op:  0.95;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:            #14130f;
+    --bg-elev:       #1d1c18;
+    --fg:            #ebe7dd;
+    --fg-soft:       #b5b0a2;
+    --fg-mute:       #7a766c;
+    --rule:          #2c2a25;
+    --rule-soft:     #232220;
+
+    /* Okabe-Ito brightened for dark-mode contrast (same hues, +luminance) */
+    --marker-P:      #4ba2dc;
+    --marker-A:      #3ec99a;
+    --marker-J:      #ffba33;
+    --marker-R:      #e5a3c5;
+
+    --accent:        #e9794c;
+    --accent-hot:    #ff5036;
+    --peripheral:    #6e7884;
+    --peripheral-soft:#4d555f;
+    --threshold-line:#ff6a40;
+    --node-fill-no:  #6e7884;
+
+    --link-base-op:  0.55;
+    --link-k1-op:    0.12;
+    --link-k4-op:    0.92;
+    --link-faded-op: 0.04;
+    --link-emph-op:  1.00;
+  }
+}
+
+html, body { background: var(--bg); color: var(--fg); margin:0; padding:0; }
+body {
+  font-family: ui-serif, Georgia, "New York", "Iowan Old Style", "Apple Garamond", "Times New Roman", serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+header {
+  padding: 22px 28px 14px;
+  border-bottom: 1px solid var(--rule);
+  background: var(--bg-elev);
+}
+h1 { font-size: 22px; font-weight: 600; margin: 0; letter-spacing: -0.01em; }
+.subtitle { color: var(--fg-soft); font-size: 14px; margin-top: 4px; }
+.dim { color: var(--fg-mute); font-size: 12.5px; }
+
+main {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 0;
+  padding: 0;
+  align-items: stretch;
+}
+@media (max-width: 1100px) {
+  main { grid-template-columns: 1fr; }
+  aside { border-left: none !important; border-top: 1px solid var(--rule); }
+}
+
+#viz-wrap {
+  padding: 20px 24px 28px 28px;
+  min-height: 720px;
+}
+#sankey {
+  width: 100%;
+  height: 720px;
+  display: block;
+}
+
+#upset-wrap {
+  margin-top: 28px;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+}
+#upset-wrap h3 {
+  font-family: ui-sans-serif, -apple-system, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0 0 4px;
+  letter-spacing: -0.005em;
+}
+#upset-wrap .sub {
+  color: var(--fg-soft);
+  font-size: 12.5px;
+  margin-bottom: 12px;
+}
+#upset {
+  width: 100%;
+  height: 430px;
+  display: block;
+}
+.upset-row { cursor: pointer; }
+.upset-bar {
+  fill: var(--accent);
+  fill-opacity: 0.6;
+}
+.upset-bar.k1 { fill: var(--peripheral); fill-opacity: 0.45; }
+.upset-bar.k2 { fill: var(--accent);     fill-opacity: 0.60; }
+.upset-bar.k3 { fill: var(--accent);     fill-opacity: 0.78; }
+.upset-bar.k4 { fill: var(--accent-hot); fill-opacity: 0.92; }
+.upset-row:hover .upset-bar { fill-opacity: 1; }
+.upset-row.active rect.upset-bar { stroke: var(--fg); stroke-width: 1; }
+.upset-row.active .upset-dot.on { stroke: var(--fg); stroke-width: 1.2; }
+.upset-hit { fill: transparent; }
+.upset-dot { stroke: none; }
+.upset-dot.off       { fill: var(--rule); }
+.upset-dot.on.m-P    { fill: var(--marker-P); }
+.upset-dot.on.m-A    { fill: var(--marker-A); }
+.upset-dot.on.m-J    { fill: var(--marker-J); }
+.upset-dot.on.m-R    { fill: var(--marker-R); }
+.upset-dot.row-faded { opacity: 0.55; }
+.upset-link {
+  stroke: var(--fg-mute);
+  stroke-width: 1.5;
+  fill: none;
+  opacity: 0.45;
+}
+.upset-link.row-faded { opacity: 0.30; }
+.upset-count {
+  font-family: ui-sans-serif, -apple-system, sans-serif;
+  font-size: 11.5px;
+  fill: var(--fg);
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+.upset-count.row-faded { fill: var(--fg-mute); }
+.upset-marker-head {
+  font-family: ui-sans-serif, -apple-system, sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  fill: var(--fg-soft);
+  letter-spacing: 0.04em;
+  text-anchor: middle;
+}
+.upset-axis text { fill: var(--fg-mute); font-size: 10px; font-family: ui-sans-serif, sans-serif; }
+.upset-axis line, .upset-axis path { stroke: var(--rule); }
+.upset-separator {
+  stroke: var(--threshold-line);
+  stroke-dasharray: 4 4;
+  stroke-width: 1;
+  opacity: 0.7;
+}
+.upset-separator-label {
+  fill: var(--threshold-line);
+  font-family: ui-sans-serif, -apple-system, sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.threshold-band-bg {
+  fill: var(--accent);
+  opacity: 0.045;
+}
+.threshold-rule {
+  stroke: var(--threshold-line);
+  stroke-dasharray: 3 3;
+  stroke-width: 1;
+  opacity: 0.55;
+}
+.threshold-label {
+  fill: var(--threshold-line);
+  font-family: ui-sans-serif, -apple-system, "Segoe UI", sans-serif;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.stage-label {
+  fill: var(--fg);
+  font-family: ui-sans-serif, -apple-system, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+.stage-sublabel {
+  fill: var(--fg-mute);
+  font-family: ui-sans-serif, -apple-system, sans-serif;
+  font-size: 10.5px;
+  text-anchor: middle;
+  letter-spacing: 0.03em;
+}
+
+.node-rect {
+  stroke: none;
+}
+.node-rect.yes.m-P { fill: var(--marker-P); }
+.node-rect.yes.m-A { fill: var(--marker-A); }
+.node-rect.yes.m-J { fill: var(--marker-J); }
+.node-rect.yes.m-R { fill: var(--marker-R); }
+.node-rect.no      { fill: var(--node-fill-no); opacity: 0.55; }
+.node-label {
+  font-family: ui-sans-serif, -apple-system, sans-serif;
+  font-size: 12px;
+  fill: var(--fg);
+  pointer-events: none;
+}
+.node-count {
+  font-family: ui-sans-serif, -apple-system, sans-serif;
+  font-size: 10.5px;
+  fill: var(--fg-soft);
+  pointer-events: none;
+}
+.node-hit { fill: transparent; cursor: pointer; }
+
+.link {
+  fill: none;
+  pointer-events: stroke;
+  cursor: pointer;
+  transition: opacity 0.12s linear, stroke-width 0.12s linear;
+}
+/* hue = source-stage marker; opacity = signal count k */
+.link.src-P { stroke: var(--marker-P); }
+.link.src-A { stroke: var(--marker-A); }
+.link.src-J { stroke: var(--marker-J); }
+.link.k1    { stroke-opacity: var(--link-k1-op); }
+.link.k2    { stroke-opacity: 0.50; }
+.link.k3    { stroke-opacity: 0.72; }
+.link.k4    { stroke-opacity: var(--link-k4-op); }
+
+.viz-mode-traced .link            { stroke-opacity: var(--link-faded-op) !important; }
+.viz-mode-traced .link.emph       { stroke-opacity: var(--link-emph-op) !important; }
+
+aside {
+  border-left: 1px solid var(--rule);
+  padding: 20px 22px 24px;
+  background: var(--bg-elev);
+  font-size: 13.5px;
+  overflow-y: auto;
+}
+aside h2 {
+  font-family: ui-sans-serif, -apple-system, sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--fg-soft);
+  text-transform: uppercase;
+  margin: 18px 0 8px;
+}
+aside h2:first-child { margin-top: 0; }
+
+.kv-row {
+  display: flex; justify-content: space-between; align-items: baseline;
+  border-bottom: 1px dotted var(--rule-soft);
+  padding: 4px 0;
+}
+.kv-row .v { font-variant-numeric: tabular-nums; color: var(--fg); font-weight: 600; }
+.kv-row .l { color: var(--fg-soft); }
+
+.dist-row {
+  display: grid;
+  grid-template-columns: 30px 1fr 50px;
+  gap: 8px;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+  padding: 2px 0;
+  font-size: 12.5px;
+}
+.dist-row .bar {
+  height: 9px;
+  background: var(--peripheral);
+  opacity: 0.5;
+  border-radius: 1px;
+}
+.dist-row.member .bar { background: var(--accent); opacity: 0.7; }
+.dist-row.core   .bar { background: var(--accent-hot); opacity: 0.9; }
+.dist-row .k   { text-align: right; color: var(--fg-mute); }
+.dist-row .n   { text-align: right; }
+
+.combo-row {
+  display: grid;
+  grid-template-columns: 1fr 50px;
+  gap: 4px;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+  padding: 2px 0;
+  font-size: 12.5px;
+  border-bottom: 1px dotted var(--rule-soft);
+  cursor: pointer;
+}
+.combo-row:hover { background: var(--rule-soft); }
+.combo-row.active { background: var(--rule); }
+.combo-row .n { text-align: right; font-weight: 600; }
+.combo-row .pat-glyphs {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  letter-spacing: 0.2em;
+}
+.glyph-on  { font-weight: 700; }
+.glyph-off { color: var(--fg-mute); }
+.glyph-on.m-P { color: var(--marker-P); }
+.glyph-on.m-A { color: var(--marker-A); }
+.glyph-on.m-J { color: var(--marker-J); }
+.glyph-on.m-R { color: var(--marker-R); }
+
+.marker-row {
+  display: grid;
+  grid-template-columns: 22px 1fr 60px;
+  gap: 8px;
+  padding: 2px 0;
+  align-items: baseline;
+  font-size: 12.5px;
+}
+.marker-glyph {
+  font-family: ui-monospace, monospace;
+  font-weight: 700;
+  text-align: center;
+  color: white;
+  border-radius: 3px;
+  padding: 1px 0;
+}
+.marker-glyph.m-P { background: var(--marker-P); }
+.marker-glyph.m-A { background: var(--marker-A); }
+.marker-glyph.m-J { background: var(--marker-J); }
+.marker-glyph.m-R { background: var(--marker-R); }
+.marker-row .n { text-align: right; font-variant-numeric: tabular-nums; color: var(--fg-soft); }
+
+#inspector {
+  margin-top: 8px;
+  padding: 12px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--bg);
+  min-height: 80px;
+  font-size: 12.5px;
+}
+#inspector .head {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin-bottom: 8px;
+}
+#inspector .pat-title {
+  font-family: ui-monospace, monospace;
+  font-size: 13px;
+  font-weight: 700;
+}
+#inspector .count {
+  font-variant-numeric: tabular-nums;
+  color: var(--fg-soft);
+}
+#inspector .desc {
+  color: var(--fg-soft);
+  font-size: 12px;
+  margin-bottom: 6px;
+}
+#inspector ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 360px;
+  overflow-y: auto;
+  border-top: 1px solid var(--rule-soft);
+  padding-top: 4px;
+}
+#inspector .csvbtn {
+  display: inline-block;
+  font-family: ui-sans-serif, -apple-system, sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  margin: 6px 0 8px;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+}
+#inspector .csvbtn:hover { background: var(--accent-hot); }
+#inspector .csvbtn[disabled] { background: var(--fg-mute); cursor: default; opacity: 0.6; }
+#inspector .listhead {
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-size: 11px; color: var(--fg-mute);
+  margin: 4px 0;
+}
+#inspector .inst-line {
+  font-size: 11.5px;
+  color: var(--fg-soft);
+  line-height: 1.45;
+  margin: 4px 0 8px;
+  padding: 6px 8px;
+  background: var(--rule-soft);
+  border-radius: 3px;
+}
+#inspector .inst-line .lbl {
+  font-family: ui-sans-serif, sans-serif;
+  font-weight: 700;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--fg-mute);
+  margin-right: 6px;
+}
+#inspector .inst-line .item { white-space: nowrap; }
+#inspector .inst-line .n { color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
+#inspector .inst-line .none { color: var(--fg-mute); font-style: italic; }
+#inspector li {
+  padding: 2px 0;
+  border-bottom: 1px dotted var(--rule-soft);
+  font-size: 12.5px;
+}
+#inspector li .yr {
+  color: var(--fg-mute);
+  font-size: 11px;
+  margin-left: 4px;
+}
+
+footer {
+  padding: 14px 28px 22px;
+  font-size: 12px;
+  color: var(--fg-mute);
+  border-top: 1px solid var(--rule);
+  background: var(--bg-elev);
+}
+footer a { color: var(--fg-soft); }
+
+.tooltip {
+  position: fixed;
+  pointer-events: none;
+  background: var(--bg-elev);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 12px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  font-variant-numeric: tabular-nums;
+  z-index: 10;
+  max-width: 320px;
+}
+.tooltip .pat {
+  font-family: ui-monospace, monospace;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+.tooltip .pat .on.m-P { color: var(--marker-P); }
+.tooltip .pat .on.m-A { color: var(--marker-A); }
+.tooltip .pat .on.m-J { color: var(--marker-J); }
+.tooltip .pat .on.m-R { color: var(--marker-R); }
+.tooltip .pat .off    { color: var(--fg-mute); }
+.tooltip .ttl { color: var(--fg-soft); font-size: 11.5px; margin-top: 2px; }
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--fg-soft);
+  cursor: pointer;
+  user-select: none;
+}
+.toggle input { accent-color: var(--accent); }
+</style>
+</head>
+<body>
+<a href="../index.html" class="cl-backlink" aria-label="Back to all visualizations" style="position:fixed;z-index:2147483646;top:14px;right:14px;display:inline-flex;align-items:center;font:600 12.5px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:inherit;text-decoration:none;padding:6px 12px;background:rgba(127,127,127,.16);border:1px solid rgba(127,127,127,.42);border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 1px 4px rgba(0,0,0,.12);opacity:.92;">← Back to all visualizations</a>
+
+
+<header>
+  <h1>Four Marks of Belonging</h1>
+  <div class="subtitle">
+    Four equal markers — comp-lit PhD, ACLA presentation, CL/CLS article, reviewed book.
+    Two or more = member of the field. <span class="dim" id="hdr-totals"></span>
+  </div>
+</header>
+
+<main>
+  <section id="viz-wrap">
+    <svg id="sankey" role="img" aria-label="Embeddedness Sankey"></svg>
+
+    <div id="upset-wrap">
+      <h3>Every combination, sorted by size</h3>
+      <div class="sub">Each row is one of the 15 possible combinations of the four markers. Combinations with two or more markers (members of the field) are above the dashed line; single-marker rows (periphery) are below, faded. Click a row to highlight its ribbon in the Sankey above (and vice-versa).</div>
+      <svg id="upset" role="img" aria-label="UpSet combination chart"></svg>
+    </div>
+  </section>
+
+  <aside>
+    <h2>The four markers</h2>
+    <div id="markers"></div>
+
+    <h2>Embeddedness distribution</h2>
+    <div id="dist"></div>
+    <div class="dim" style="margin-top:6px">≥2 markers = <strong>member</strong>. Bars share a scale.</div>
+
+    <h2>Top combinations</h2>
+    <div id="combos"></div>
+    <div class="dim" style="margin-top:4px">Click any row (or a Sankey path) to inspect scholars.</div>
+
+    <h2>Inspector</h2>
+    <div id="inspector">
+      <div class="head">
+        <span class="pat-title">no path selected</span>
+        <span class="count">click a ribbon or row</span>
+      </div>
+      <div class="desc">A click highlights the full left-to-right ribbon and lists a sample of the scholars travelling it.</div>
+    </div>
+
+    <label class="toggle">
+      <input type="checkbox" id="show-members-only">
+      <span>Show only ≥2-marker ribbons (hide periphery)</span>
+    </label>
+  </aside>
+</main>
+
+<footer>
+  Markers are equal signals; none is a credential gate. The PhD marker only flags scholars whose dissertations are catalogued in ProQuest — some established comparative-literature scholars don't appear in the PhD column because their dissertations weren't catalogued. The chart reflects what is on record, not the full set of who holds a PhD.
+  Universe of <span id="ft-univ"></span> scholars; <span id="ft-mem"></span> are members. DB SHA <span id="ft-sha" style="font-family:ui-monospace,monospace"></span> (read-only).
+</footer>
+
+<div class="tooltip" id="tt" style="display:none"></div>
+
+<script src="d3.v7.min.js"></script>
+<script src="d3-sankey.min.js"></script>
+<script>
+(function(){
+
+const MARKER_KEYS = ["P","A","J","R"];
+const MARKER_LABELS = {
+  P: "Comp-lit PhD",
+  A: "ACLA presentation",
+  J: "CL/CLS article",
+  R: "Reviewed book"
+};
+const STAGE_SUB = {
+  P: "tier_a_binds",
+  A: "acla_panel_participation",
+  J: "CL or CLS, research article",
+  R: "book reviewed in CL/CLS"
+};
+
+const KIND_DESC = {
+  4: "all four markers — visible core",
+  3: "three markers — deeply embedded",
+  2: "two markers — member (entry-level embedded)",
+  1: "single marker — peripheral, present but not embedded"
+};
+
+fetch("data.json").then(r => r.json()).then(render).catch(err => {
+  document.getElementById("sankey").outerHTML =
+    `<pre style="color:#a00;padding:20px">Failed to load data.json: ${err}</pre>`;
+});
+
+function fmtN(n){ return n.toLocaleString(); }
+function patGlyphs(pat, k){
+  const html = MARKER_KEYS.map(c => {
+    const on = pat.indexOf(c) >= 0;
+    return on
+      ? `<span class="glyph-on m-${c}">${c}</span>`
+      : `<span class="glyph-off">·</span>`;
+  }).join("");
+  return `<span class="pat-glyphs">${html}</span>`;
+}
+
+function render(data){
+  const { totals, patterns, scholars, marker_labels, db_sha } = data;
+
+  // --- header / footer fills
+  document.getElementById("hdr-totals").textContent =
+    `${fmtN(totals.universe)} scholars · ${fmtN(totals.members_ge2)} members · ${totals.by_signal_count["4"]} all-four`;
+  document.getElementById("ft-univ").textContent = fmtN(totals.universe);
+  document.getElementById("ft-mem").textContent = fmtN(totals.members_ge2);
+  document.getElementById("ft-sha").textContent  = db_sha.slice(0,16) + "…";
+
+  // --- markers panel
+  const mWrap = document.getElementById("markers");
+  MARKER_KEYS.forEach(c => {
+    const n = totals.by_marker[c];
+    const div = document.createElement("div");
+    div.className = "marker-row";
+    div.innerHTML = `<span class="marker-glyph m-${c}">${c}</span><span>${marker_labels[c]}</span><span class="n">${fmtN(n)}</span>`;
+    mWrap.appendChild(div);
+  });
+
+  // --- distribution panel
+  const distWrap = document.getElementById("dist");
+  const maxK = d3.max([1,2,3,4], k => totals.by_signal_count[String(k)]);
+  [1,2,3,4].forEach(k => {
+    const n = totals.by_signal_count[String(k)];
+    const cls = k === 1 ? "" : (k === 4 ? "member core" : "member");
+    const row = document.createElement("div");
+    row.className = `dist-row ${cls}`;
+    const w = Math.max(2, (n / maxK) * 220);
+    row.innerHTML = `<span class="k">k=${k}</span><span><span class="bar" style="width:${w}px;display:inline-block"></span></span><span class="n">${fmtN(n)}</span>`;
+    distWrap.appendChild(row);
+  });
+
+  // --- combos panel
+  const combosWrap = document.getElementById("combos");
+  patterns.forEach(p => {
+    if (p.n === 0) return;
+    const row = document.createElement("div");
+    row.className = `combo-row`;
+    row.dataset.pattern = p.key;
+    row.innerHTML = `<span class="lbl">${patGlyphs(p.key, p.k)} <span class="dim" style="font-size:11px"> k=${p.k}</span></span><span class="n">${fmtN(p.n)}</span>`;
+    row.addEventListener("click", () => selectPattern(p.key));
+    combosWrap.appendChild(row);
+  });
+
+  // ===================================================================
+  // SANKEY
+  // ===================================================================
+  const svg = d3.select("#sankey");
+  const svgEl = svg.node();
+  const bbox = () => svgEl.getBoundingClientRect();
+  let W = bbox().width, H = 720;
+  svg.attr("viewBox", `0 0 ${W} ${H}`);
+
+  const margin = { top: 56, right: 80, bottom: 28, left: 80 };
+  const innerW = W - margin.left - margin.right;
+  const innerH = H - margin.top - margin.bottom;
+
+  const g = svg.append("g").attr("transform", `translate(${margin.left},${margin.top})`);
+
+  // Build node list: 4 stages × {has, lacks} = 8 nodes.
+  // We store the has/lacks boolean in `has` rather than `value` because
+  // d3-sankey overwrites `value` with the sum of incoming/outgoing link
+  // flows — so a value-based label/class/sort would mislabel every node.
+  const nodeArr = [];
+  MARKER_KEYS.forEach((c, i) => {
+    nodeArr.push({ id: `${c}-yes`, stage: i, has: true,  marker: c });
+    nodeArr.push({ id: `${c}-no`,  stage: i, has: false, marker: c });
+  });
+  const nodeIdx = new Map(nodeArr.map((n, i) => [n.id, i]));
+
+  // Build links: for each non-empty pattern, 3 link objects with shared pattern metadata
+  const linkArr = [];
+  patterns.forEach(p => {
+    if (p.n === 0) return;
+    for (let i = 0; i < 3; i++) {
+      const cs = MARKER_KEYS[i];
+      const ct = MARKER_KEYS[i+1];
+      const src = p[cs] ? `${cs}-yes` : `${cs}-no`;
+      const tgt = p[ct] ? `${ct}-yes` : `${ct}-no`;
+      linkArr.push({
+        source: nodeIdx.get(src),
+        target: nodeIdx.get(tgt),
+        value: p.n,
+        pattern: p.key,
+        k: p.k,
+        segment: i
+      });
+    }
+  });
+
+  // Layout
+  const sankey = d3.sankey()
+    .nodeWidth(14)
+    .nodePadding(36)
+    .extent([[0,0],[innerW, innerH]])
+    .nodeSort((a,b) => Number(b.has) - Number(a.has)) // has above lacks
+    .linkSort((a,b) => b.k - a.k); // higher k above lower k -- creates a visible saturation band
+
+  const graph = sankey({
+    nodes: nodeArr.map(d => Object.assign({}, d)),
+    links: linkArr.map(d => Object.assign({}, d))
+  });
+
+  // Threshold band background: highlight the membership zone (≥2) below the YES nodes
+  // Actual visual cue is the link-stacking sort + per-k color/opacity; we add a soft
+  // band by drawing the bbox of yes-nodes union the area where k≥2 links are stacked.
+  // Simpler & more honest: just place a horizontal rule between k=2-and-up bundle and
+  // k=1 bundle near the J / R stages. We compute that line per stage.
+  // BUT — d3-sankey doesn't guarantee a single horizontal threshold across stages.
+  // Instead we draw a faint horizontal callout label on the right margin only.
+
+  // --- stage labels
+  const stageX = MARKER_KEYS.map(c => {
+    const n = graph.nodes.find(n => n.id === `${c}-yes`);
+    return (n.x0 + n.x1) / 2;
+  });
+  g.append("g").selectAll("text.stage-label")
+    .data(MARKER_KEYS)
+    .join("text")
+    .attr("class","stage-label")
+    .attr("x", (_, i) => stageX[i])
+    .attr("y", -32)
+    .text(c => MARKER_LABELS[c]);
+  g.append("g").selectAll("text.stage-sublabel")
+    .data(MARKER_KEYS)
+    .join("text")
+    .attr("class","stage-sublabel")
+    .attr("x", (_, i) => stageX[i])
+    .attr("y", -16)
+    .text(c => STAGE_SUB[c]);
+
+  // --- links
+  const linkLayer = g.append("g").attr("class","links");
+
+  const linkSel = linkLayer.selectAll("path.link")
+    .data(graph.links, d => `${d.pattern}-${d.segment}`)
+    .join("path")
+    .attr("class", d => `link k${d.k} src-${MARKER_KEYS[d.segment]}`)
+    .attr("d", d3.sankeyLinkHorizontal())
+    .attr("stroke-width", d => Math.max(1, d.width));
+
+  linkSel.on("mousemove", linkHover)
+         .on("mouseleave", clearHover)
+         .on("click", (e,d) => selectPattern(d.pattern));
+
+  // --- nodes
+  const nodeLayer = g.append("g").attr("class","nodes");
+
+  const nodeG = nodeLayer.selectAll("g.node")
+    .data(graph.nodes, d => d.id)
+    .join("g")
+    .attr("class","node")
+    .attr("transform", d => `translate(${d.x0},${d.y0})`);
+
+  nodeG.append("rect")
+    .attr("class", d => `node-rect ${d.has ? 'yes' : 'no'} m-${d.marker}`)
+    .attr("width",  d => d.x1 - d.x0)
+    .attr("height", d => Math.max(1, d.y1 - d.y0));
+
+  // Larger transparent hit-target for nodes
+  nodeG.append("rect")
+    .attr("class","node-hit")
+    .attr("x", -6).attr("y", -2)
+    .attr("width", d => (d.x1 - d.x0) + 12)
+    .attr("height", d => Math.max(1, d.y1 - d.y0) + 4)
+    .on("mousemove", nodeHover)
+    .on("mouseleave", clearHover)
+    .on("click", (e,d) => selectNode(d.id));
+
+  // Node labels: has/lacks + count, placed outboard so they don't overlap ribbons
+  nodeG.append("text")
+    .attr("class","node-label")
+    .attr("x", d => (d.stage === 0 ? -8 : (d.x1 - d.x0) + 8))
+    .attr("y", d => (d.y1 - d.y0) / 2 - 3)
+    .attr("text-anchor", d => d.stage === 0 ? "end" : "start")
+    .attr("dominant-baseline","alphabetic")
+    .text(d => d.has ? "Has " + d.marker : "Lacks " + d.marker);
+
+  nodeG.append("text")
+    .attr("class","node-count")
+    .attr("x", d => (d.stage === 0 ? -8 : (d.x1 - d.x0) + 8))
+    .attr("y", d => (d.y1 - d.y0) / 2 + 11)
+    .attr("text-anchor", d => d.stage === 0 ? "end" : "start")
+    .attr("dominant-baseline","alphabetic")
+    .text(d => fmtN(d.has
+        ? totals.by_marker[d.marker]
+        : totals.universe - totals.by_marker[d.marker]));
+
+  // --- threshold callout text on right (purely informational)
+  g.append("text")
+    .attr("class","threshold-label")
+    .attr("x", innerW + 8)
+    .attr("y", innerH * 0.40)
+    .attr("text-anchor","start")
+    .text("◤ saturated = ≥2 markers");
+  g.append("text")
+    .attr("class","threshold-label")
+    .attr("x", innerW + 8)
+    .attr("y", innerH * 0.40 + 16)
+    .attr("text-anchor","start")
+    .attr("opacity", 0.7)
+    .text("◥ faded = single marker");
+
+  // ===================================================================
+  // INTERACTION
+  // ===================================================================
+  const tt = document.getElementById("tt");
+  function showTip(html, e){
+    tt.innerHTML = html;
+    tt.style.display = "block";
+    const x = Math.min(window.innerWidth - tt.offsetWidth - 12, e.clientX + 14);
+    const y = Math.min(window.innerHeight - tt.offsetHeight - 12, e.clientY + 14);
+    tt.style.left = x + "px";
+    tt.style.top  = y + "px";
+  }
+  function hideTip(){ tt.style.display = "none"; }
+
+  function tipForPattern(p) {
+    const glyphs = MARKER_KEYS.map(c =>
+      p.indexOf(c) >= 0
+        ? `<span class="on m-${c}">${c}</span>`
+        : `<span class="off">·</span>`
+    ).join(" ");
+    const pat = patterns.find(x => x.key === p);
+    const k = pat ? pat.k : 0;
+    const n = pat ? pat.n : 0;
+    return `<div class="pat">${glyphs}</div>
+            <div class="ttl">${KIND_DESC[k] || ''} · n=${fmtN(n)} scholars</div>`;
+  }
+
+  function linkHover(e, d) {
+    setTraced([d.pattern]);
+    showTip(tipForPattern(d.pattern), e);
+  }
+  function nodeHover(e, d) {
+    const pats = patterns.filter(p => {
+      const hasMarker = p[d.marker] === 1;
+      return d.has ? hasMarker : !hasMarker;
+    }).map(p => p.key);
+    setTraced(pats);
+    const total = pats.reduce((s,k) => s + (patterns.find(p=>p.key===k)?.n || 0), 0);
+    showTip(
+      `<div class="pat"><span class="on m-${d.marker}">${d.marker}</span> ${d.has ? "= 1" : "= 0"}</div>
+       <div class="ttl">${MARKER_LABELS[d.marker]} — ${d.has ? "has" : "lacks"} marker · n=${fmtN(total)} scholars on ${pats.length} ribbons</div>`,
+      e
+    );
+  }
+  function clearHover() {
+    if (!selectedPattern) clearTrace();
+    hideTip();
+  }
+
+  function setTraced(patternKeys) {
+    svgEl.classList.add("viz-mode-traced");
+    const keep = new Set(patternKeys);
+    linkSel.classed("emph", d => keep.has(d.pattern));
+    // raise emphasized links to top
+    linkSel.filter(d => keep.has(d.pattern)).raise();
+  }
+  function clearTrace() {
+    svgEl.classList.remove("viz-mode-traced");
+    linkSel.classed("emph", false);
+  }
+
+  // selection (persistent)
+  let selectedPattern = null;
+  function selectPattern(pat) {
+    if (selectedPattern === pat) {
+      selectedPattern = null;
+      clearTrace();
+      updateCombosActive();
+      renderInspectorIdle();
+      return;
+    }
+    selectedPattern = pat;
+    setTraced([pat]);
+    updateCombosActive();
+    renderInspectorForPattern(pat);
+  }
+  function selectNode(nodeId) {
+    const [marker, yn] = nodeId.split("-");
+    const has = yn === "yes";
+    const matching = patterns.filter(p => (p[marker] === 1) === has).map(p => p.key);
+    selectedPattern = null;
+    setTraced(matching);
+    updateCombosActive();
+    renderInspectorForNode(marker, has, matching);
+  }
+  function updateCombosActive(){
+    document.querySelectorAll(".combo-row").forEach(r => {
+      r.classList.toggle("active", r.dataset.pattern === selectedPattern);
+    });
+  }
+
+  // ===================================================================
+  // INSPECTOR
+  // ===================================================================
+  const inspector = document.getElementById("inspector");
+  function renderInspectorIdle(){
+    inspector.innerHTML = `
+      <div class="head"><span class="pat-title">no path selected</span><span class="count">click a ribbon or row</span></div>
+      <div class="desc">A click highlights the full left-to-right ribbon and lists every scholar travelling it. Use the CSV button to export the selected combination.</div>`;
+  }
+
+  // Compact "top PhD institutions" summary line for a scholar list.
+  // Returns HTML string (or empty if no non-null phd_institution among the list).
+  function institutionSummary(list, topK = 6){
+    const counts = new Map();
+    let withInst = 0;
+    list.forEach(s => {
+      if (s.phd_institution) {
+        counts.set(s.phd_institution, (counts.get(s.phd_institution) || 0) + 1);
+        withInst++;
+      }
+    });
+    const totalCidsWithPhd = list.filter(s => s.P === 1).length;
+    if (counts.size === 0) {
+      if (totalCidsWithPhd === 0) {
+        return `<div class="inst-line"><span class="lbl">PhD institutions</span><span class="none">— no PhD-bound scholars in this selection</span></div>`;
+      }
+      return `<div class="inst-line"><span class="lbl">PhD institutions</span><span class="none">— ${totalCidsWithPhd} bound, no institution string recorded</span></div>`;
+    }
+    const top = [...counts.entries()].sort((a,b) => b[1]-a[1]).slice(0, topK);
+    const parts = top.map(([inst,n]) =>
+      `<span class="item">${inst} <span class="n">${n}</span></span>`
+    ).join(" · ");
+    const other = withInst - top.reduce((s,[,n]) => s+n, 0);
+    const moreNote = other > 0 ? ` <span class="item" style="color:var(--fg-mute)">· +${other} more</span>` : "";
+    return `<div class="inst-line"><span class="lbl">Top PhD institutions</span>${parts}${moreNote}</div>`;
+  }
+  function renderInspectorForPattern(pat){
+    const meta = patterns.find(p => p.key === pat);
+    const list = scholars
+      .filter(s => s.pattern === pat)
+      .sort((a,b) => (b.last_seen ?? 0) - (a.last_seen ?? 0));
+    const glyphs = patGlyphs(pat, meta.k);
+    const desc = KIND_DESC[meta.k] || "";
+    inspector.innerHTML = `
+      <div class="head"><span class="pat-title">${glyphs}</span><span class="count">n = ${fmtN(meta.n)}</span></div>
+      <div class="desc">${desc}.</div>
+      ${institutionSummary(list)}
+      <button class="csvbtn" id="csvbtn">Download CSV (${fmtN(meta.n)} scholars)</button>
+      <div class="listhead"><span>all scholars, most-recent first</span><span>${fmtN(list.length)}</span></div>
+      <ul></ul>`;
+    const ul = inspector.querySelector("ul");
+    list.forEach(s => {
+      const li = document.createElement("li");
+      const yrs = (s.first_seen || s.last_seen)
+        ? `<span class="yr">${s.first_seen||"?"}–${s.last_seen||"?"}</span>` : "";
+      const inst = s.phd_institution
+        ? ` <span class="yr">· PhD ${s.phd_institution}${s.phd_year?(", "+s.phd_year):""}</span>` : "";
+      li.innerHTML = `${s.name} ${yrs}${inst}`;
+      ul.appendChild(li);
+    });
+    inspector.querySelector("#csvbtn")
+      .addEventListener("click", () => downloadPatternCSV(pat, list));
+  }
+  function renderInspectorForNode(marker, has, matchingPatterns){
+    const list = scholars.filter(s => s[marker] === (has?1:0))
+      .sort((a,b) => (b.k - a.k) || ((b.last_seen ?? 0) - (a.last_seen ?? 0)));
+    const cidsCount = list.length;
+    inspector.innerHTML = `
+      <div class="head">
+        <span class="pat-title">${has ? "Has" : "Lacks"} ${marker}</span>
+        <span class="count">n = ${fmtN(cidsCount)}</span>
+      </div>
+      <div class="desc">${MARKER_LABELS[marker]} — ${has?"with":"without"} marker. ${matchingPatterns.length} ribbons highlighted; click a single ribbon to drill in.</div>
+      ${institutionSummary(list)}
+      <button class="csvbtn" id="csvbtn">Download CSV (${fmtN(cidsCount)} scholars)</button>
+      <div class="listhead"><span>all scholars, k desc then most-recent</span><span>${fmtN(list.length)}</span></div>
+      <ul></ul>`;
+    const ul = inspector.querySelector("ul");
+    list.forEach(s => {
+      const li = document.createElement("li");
+      const yrs = (s.first_seen || s.last_seen)
+        ? `<span class="yr">${s.first_seen||"?"}–${s.last_seen||"?"}</span>` : "";
+      const inst = s.phd_institution
+        ? ` <span class="yr">· PhD ${s.phd_institution}${s.phd_year?(", "+s.phd_year):""}</span>` : "";
+      li.innerHTML = `<span style="font-family:ui-monospace,monospace;color:var(--fg-mute);font-size:10.5px">${s.pattern} </span>${s.name} ${yrs}${inst}`;
+      ul.appendChild(li);
+    });
+    const slug = `${has?"has":"lacks"}-${marker}`;
+    inspector.querySelector("#csvbtn")
+      .addEventListener("click", () => downloadNodeCSV(slug, list));
+  }
+
+  // ===================================================================
+  // CSV download
+  // ===================================================================
+  function csvCell(v){
+    if (v === null || v === undefined) return "";
+    const s = String(v);
+    if (s.includes(",") || s.includes('"') || s.includes("\n"))
+      return `"${s.replace(/"/g,'""')}"`;
+    return s;
+  }
+  function csvFromScholars(list){
+    const header = ["display_name","signal_count","pattern","has_phd","has_acla","has_article","has_reviewed","phd_institution","phd_year","first_seen","last_seen","cid"];
+    const lines = [header.join(",")];
+    list.forEach(s => {
+      lines.push([
+        csvCell(s.name),
+        s.k,
+        s.pattern,
+        s.P, s.A, s.J, s.R,
+        csvCell(s.phd_institution || ""),
+        s.phd_year ?? "",
+        s.first_seen ?? "",
+        s.last_seen ?? "",
+        s.cid
+      ].join(","));
+    });
+    return lines.join("\n") + "\n";
+  }
+  function triggerDownload(filename, text){
+    const blob = new Blob([text], {type: "text/csv;charset=utf-8"});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = filename;
+    document.body.appendChild(a); a.click();
+    setTimeout(() => { document.body.removeChild(a); URL.revokeObjectURL(url); }, 100);
+  }
+  function downloadPatternCSV(pat, list){
+    const fname = `complit_${pat}_${list.length}scholars.csv`;
+    triggerDownload(fname, csvFromScholars(list));
+  }
+  function downloadNodeCSV(slug, list){
+    const fname = `complit_${slug}_${list.length}scholars.csv`;
+    triggerDownload(fname, csvFromScholars(list));
+  }
+
+  // ===================================================================
+  // Members-only toggle
+  // ===================================================================
+  const toggle = document.getElementById("show-members-only");
+  toggle.addEventListener("change", () => {
+    if (toggle.checked) {
+      linkSel.style("display", d => d.k >= 2 ? null : "none");
+    } else {
+      linkSel.style("display", null);
+    }
+  });
+
+  // ===================================================================
+  // UPSET COMPANION CHART
+  // ===================================================================
+  const upsetSvg = d3.select("#upset");
+  const upsetEl  = upsetSvg.node();
+  const upH = 430;
+  upsetSvg.attr("viewBox", `0 0 ${W} ${upH}`);
+
+  const upMargin = { top: 36, right: 90, bottom: 24, left: 18 };
+  const upInnerW = W - upMargin.left - upMargin.right;
+  const upInnerH = upH - upMargin.top - upMargin.bottom;
+
+  const upG = upsetSvg.append("g").attr("transform", `translate(${upMargin.left},${upMargin.top})`);
+
+  // Sort: k>=2 group desc by n, then a separator gap, then k==1 group desc by n
+  const upMembers = patterns.filter(p => p.k >= 2 && p.n > 0)
+                            .sort((a,b) => b.n - a.n);
+  const upPeriph  = patterns.filter(p => p.k === 1 && p.n > 0)
+                            .sort((a,b) => b.n - a.n);
+  const upRows = [];
+  upMembers.forEach((p,i) => upRows.push({pat:p, group:"member", idx:i}));
+  // marker row for separator
+  const separatorRowIdx = upMembers.length;
+  upPeriph .forEach((p,i) => upRows.push({pat:p, group:"periph", idx:upMembers.length+i}));
+
+  const rowCount  = upRows.length;
+  const sepGap    = 16; // visual gap between groups
+  const rowAreaH  = upInnerH - sepGap;
+  const rowH      = Math.min(22, rowAreaH / rowCount);
+  function rowY(globalIdx){
+    return globalIdx * rowH + (globalIdx >= separatorRowIdx ? sepGap : 0);
+  }
+
+  // Layout: dot-matrix on left, bar on right
+  const dotCols = MARKER_KEYS.length;
+  const dotSpacing = 22;
+  const dotMatrixW = dotCols * dotSpacing;
+  const dotX0 = 8;
+  const barX0 = dotMatrixW + 24;
+  const barAreaW = upInnerW - barX0 - 56;  // leave room for count label
+  const maxN = d3.max(patterns, p => p.n);
+  const xScale = d3.scaleLinear().domain([0, maxN]).range([0, barAreaW]);
+
+  // marker column heads
+  upG.append("g").selectAll("text.upset-marker-head")
+    .data(MARKER_KEYS)
+    .join("text")
+    .attr("class", "upset-marker-head")
+    .attr("x", (_,i) => dotX0 + i*dotSpacing + dotSpacing/2)
+    .attr("y", -18)
+    .text(d => d);
+  upG.append("g").selectAll("text.upset-marker-sub")
+    .data(MARKER_KEYS)
+    .join("text")
+    .attr("class", "stage-sublabel")
+    .attr("x", (_,i) => dotX0 + i*dotSpacing + dotSpacing/2)
+    .attr("y", -6)
+    .style("font-size", "9px")
+    .text(d => MARKER_LABELS[d].split(" ")[0]); // short label
+
+  // top axis for bar area (above the rows)
+  const upAxis = d3.axisTop(xScale).ticks(6).tickFormat(d3.format(","));
+  upG.append("g")
+    .attr("class","upset-axis")
+    .attr("transform", `translate(${barX0},-2)`)
+    .call(upAxis);
+  upG.append("text")
+    .attr("class","stage-sublabel")
+    .attr("x", barX0)
+    .attr("y", -22)
+    .attr("text-anchor","start")
+    .style("font-size","9.5px")
+    .text("n scholars");
+
+  // separator line + label
+  const sepY = upRows[separatorRowIdx-1] ? (rowY(separatorRowIdx-1)+rowH + sepGap/2) : 0;
+  upG.append("line")
+    .attr("class","upset-separator")
+    .attr("x1", 0).attr("x2", upInnerW)
+    .attr("y1", sepY).attr("y2", sepY);
+  upG.append("text")
+    .attr("class","upset-separator-label")
+    .attr("x", 0)
+    .attr("y", sepY - 4)
+    .text("─ member combinations (≥2)");
+  upG.append("text")
+    .attr("class","upset-separator-label")
+    .attr("x", 0)
+    .attr("y", sepY + 11)
+    .attr("opacity", 0.7)
+    .text("─ peripheral (single marker)");
+
+  // rows
+  const rowG = upG.selectAll("g.upset-row")
+    .data(upRows, d => d.pat.key)
+    .join("g")
+    .attr("class","upset-row")
+    .attr("data-pattern", d => d.pat.key)
+    .attr("transform", d => `translate(0,${rowY(d.idx)})`);
+
+  // background hit area covering entire row
+  rowG.append("rect")
+    .attr("class","upset-hit")
+    .attr("x", 0).attr("y", 0)
+    .attr("width", upInnerW).attr("height", rowH);
+
+  // connecting line through filled dots (so the matrix reads as a "set" picker)
+  rowG.append("path")
+    .attr("class", d => "upset-link" + (d.group === "periph" ? " row-faded" : ""))
+    .attr("d", d => {
+      const filled = MARKER_KEYS
+        .map((c,i) => d.pat[c] ? (dotX0 + i*dotSpacing + dotSpacing/2) : null)
+        .filter(v => v !== null);
+      if (filled.length < 2) return "";
+      const y = rowH/2;
+      return `M${filled[0]},${y} L${filled[filled.length-1]},${y}`;
+    });
+
+  // dots
+  rowG.each(function(d){
+    const sel = d3.select(this);
+    MARKER_KEYS.forEach((c,i) => {
+      const on = d.pat[c] === 1;
+      sel.append("circle")
+        .attr("class", `upset-dot ${on?"on":"off"} m-${c} ${d.group==="periph"?"row-faded":""}`)
+        .attr("cx", dotX0 + i*dotSpacing + dotSpacing/2)
+        .attr("cy", rowH/2)
+        .attr("r", on ? 5.5 : 3);
+    });
+  });
+
+  // bar
+  rowG.append("rect")
+    .attr("class", d => `upset-bar k${d.pat.k}`)
+    .attr("x", barX0)
+    .attr("y", rowH/2 - 6)
+    .attr("width", d => Math.max(2, xScale(d.pat.n)))
+    .attr("height", 12);
+
+  // count label
+  rowG.append("text")
+    .attr("class", d => "upset-count" + (d.group === "periph" ? " row-faded" : ""))
+    .attr("x", d => barX0 + Math.max(2, xScale(d.pat.n)) + 6)
+    .attr("y", rowH/2 + 4)
+    .text(d => fmtN(d.pat.n));
+
+  // interactions
+  rowG.on("mousemove", (e,d) => { setTraced([d.pat.key]); showTip(tipForPattern(d.pat.key), e); })
+      .on("mouseleave", clearHover)
+      .on("click",    (e,d) => selectPattern(d.pat.key));
+
+  // Hook UpSet active state into the selection cycle
+  function updateUpsetActive(){
+    upG.selectAll("g.upset-row")
+       .classed("active", d => d.pat.key === selectedPattern);
+  }
+  const prevUpdateCombosActive = updateCombosActive;
+  updateCombosActive = function(){
+    prevUpdateCombosActive();
+    updateUpsetActive();
+  };
+
+  // ===================================================================
+  // Window resize: re-fit width
+  // ===================================================================
+  window.addEventListener("resize", () => {
+    const newW = bbox().width;
+    if (Math.abs(newW - W) < 5) return;
+    // Just refresh viewBox (preserveAspectRatio handles the rest)
+    svg.attr("viewBox", `0 0 ${W} ${H}`);
+  });
+}
+
+})();
+</script>
+
+<footer class="deploy-attribution" style="margin:2.5rem auto 1.5rem;max-width:64ch;padding:1rem 1.25rem 0;border-top:1px solid rgba(127,127,127,.28);font:13px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#888;">
+  <p style="margin:0 0 .4rem;"><strong style="font-weight:600;">Sources:</strong> Comparative Literature, Comparative Literature Studies, PMLA, ProQuest dissertations, ACLA conference programs</p>
+  <p style="margin:0;">Corpus full text via JSTOR Text Analysis; job-market figures via the MLA Office of Research; dissertation records via ProQuest. Derived data &copy; Jonathan E. Abel, CC BY 4.0.</p>
+</footer>
+<!-- Statcounter (project 13262168) -->
+<script type="text/javascript">var sc_project=13262168;var sc_invisible=1;var sc_security="44b42268";</script>
+<script type="text/javascript" src="https://www.statcounter.com/counter/counter.js" async></script>
+<noscript><div class="statcounter"><a title="web counter" href="https://statcounter.com/" target="_blank"><img class="statcounter" src="https://c.statcounter.com/13262168/0/44b42268/1/" alt="web counter" referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
+<!-- End of Statcounter Code -->
+<!-- IPinfo -> Umami custom event (institutional-visitor enrichment) -->
+<script>
+  window.addEventListener('load', function() {
+    fetch('https://ipinfo.io/json?token=992f2d449061e3')
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        if (typeof umami !== 'undefined' && data.org) {
+          umami.track('organization', {
+            org: data.org,
+            city: data.city || '',
+            region: data.region || '',
+            country: data.country || ''
+          });
+        }
+      })
+      .catch(function() {});
+  });
+</script>
+</body>
+</html>

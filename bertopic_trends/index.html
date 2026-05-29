@@ -1,0 +1,906 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<!-- Umami (shared website ID with japanese-lit-studies; this project is filtered by URL path) -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="58776889-f9f7-40d4-95b9-517bb6d68e53"></script>
+<!-- GoatCounter -->
+<script data-goatcounter="https://complit.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BERTopic — Comparative Journals — Topics Over Time</title>
+<style>
+:root {
+  --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+  --font-prose: Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --accent: #2c5282;
+  --bg: #ffffff;
+  --fg: #1a202c;
+  --muted: #4a5568;
+  --grid: #e2e8f0;
+  --panel: rgba(255,255,255,0.92);
+  --border: rgba(0,0,0,0.10);
+  --pmla: #c0392b;
+  --comp_lit: #2c5282;
+  --comp_lit_studies: #27ae60;
+  --bad: #c53030;
+  --good: #2f855a;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #60a5fa;
+    --bg: #0f172a;
+    --fg: #e2e8f0;
+    --muted: #94a3b8;
+    --grid: #1e293b;
+    --panel: rgba(15,23,42,0.92);
+    --border: rgba(255,255,255,0.12);
+    --comp_lit: #60a5fa;
+    --bad: #fc8181;
+    --good: #68d391;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--font-ui); color: var(--fg); background: var(--bg);
+  line-height: 1.5;
+}
+h1, h2, h3 { font-family: var(--font-prose); font-weight: 500; }
+header {
+  position: sticky; top: 0; z-index: 50;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  background: var(--panel); border-bottom: 1px solid var(--border);
+  padding: 12px 24px;
+  display: flex; justify-content: space-between; align-items: baseline;
+  flex-wrap: wrap; gap: 12px;
+}
+header h1 { margin: 0; font-size: 19px; }
+.totals { font-size: 13px; color: var(--muted); }
+.totals .pill { display: inline-block; padding: 2px 8px; border-radius: 10px;
+  background: var(--grid); margin: 0 4px; font-variant-numeric: tabular-nums; }
+.totals .pill.j-pmla { color: var(--pmla); font-weight: 600; }
+.totals .pill.j-comp_lit { color: var(--comp_lit); font-weight: 600; }
+.totals .pill.j-comp_lit_studies { color: var(--comp_lit_studies); font-weight: 600; }
+.totals .pill.curation-yes { background: rgba(47,133,90,0.18); color: var(--good); }
+.totals .pill.curation-no { background: rgba(183,121,31,0.18); color: #b7791f; }
+
+main { max-width: 1200px; margin: 0 auto; padding: 16px 24px 64px; }
+
+.controls {
+  display: flex; gap: 12px; align-items: center;
+  margin: 12px 0 16px; flex-wrap: wrap; font-size: 13px;
+}
+.controls label { display: inline-flex; align-items: center; gap: 6px; }
+.controls select {
+  font-family: var(--font-ui); font-size: 13px;
+  padding: 5px 8px; border: 1px solid var(--border); border-radius: 4px;
+  background: var(--bg); color: var(--fg); min-width: 240px; max-width: 480px;
+}
+.controls fieldset {
+  border: 1px solid var(--border); border-radius: 4px;
+  padding: 4px 10px 6px; margin: 0;
+  display: inline-flex; gap: 10px; align-items: center;
+}
+.controls fieldset legend {
+  color: var(--muted); font-size: 10px;
+  text-transform: uppercase; letter-spacing: 0.05em; padding: 0 4px;
+}
+.controls fieldset label { font-size: 12px; }
+
+.tabs {
+  display: inline-flex; border: 1px solid var(--border); border-radius: 4px;
+  overflow: hidden; margin-right: 12px;
+}
+.tab {
+  background: var(--bg); color: var(--fg); border: 0;
+  border-right: 1px solid var(--border);
+  padding: 6px 14px; cursor: pointer;
+  font-family: var(--font-ui); font-size: 13px;
+}
+.tab:last-child { border-right: 0; }
+.tab.active { background: var(--accent); color: #fff; }
+
+svg { display: block; font-family: var(--font-ui); }
+.axis text { fill: var(--muted); font-size: 11px; }
+.axis path, .axis line { stroke: var(--grid); }
+.grid line { stroke: var(--grid); stroke-dasharray: 2 2; }
+.chart-title { font-family: var(--font-prose); font-size: 14px; fill: var(--fg); }
+.series-line { fill: none; stroke-width: 2; }
+.series-pmla { stroke: var(--pmla); }
+.series-comp_lit { stroke: var(--comp_lit); }
+.series-comp_lit_studies { stroke: var(--comp_lit_studies); }
+.legend text { fill: var(--fg); font-size: 12px; }
+
+.tooltip {
+  position: absolute; pointer-events: none;
+  background: var(--panel); backdrop-filter: blur(8px);
+  border: 1px solid var(--border); border-radius: 4px;
+  padding: 8px 10px; font-size: 12px; line-height: 1.45; color: var(--fg);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.18);
+  white-space: nowrap; opacity: 0; transition: opacity 0.12s; z-index: 100;
+  max-width: 360px;
+}
+.tooltip.visible { opacity: 1; }
+.tt-head { font-family: var(--font-prose); font-size: 13px; margin-bottom: 4px;
+  border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+.tt-row { display: flex; justify-content: space-between; gap: 16px; }
+.tt-row .tt-j { font-size: 11px; }
+.tt-row .tt-v { font-variant-numeric: tabular-nums; font-weight: 600; }
+.tt-terms { font-family: var(--font-mono); font-size: 11px; color: var(--muted);
+  margin-top: 4px; white-space: normal; line-height: 1.4; }
+
+.chart-host { position: relative; width: 100%; }
+#chart-trends    { width: 100%; height: auto; aspect-ratio: 900 / 420; }
+#chart-diffusion { width: 100%; height: auto; aspect-ratio: 900 / 420; }
+#chart-landscape { width: 100%; height: auto; aspect-ratio: 900 / 600; }
+#chart-affinity  { width: 100%; height: auto; }
+
+.section-header {
+  display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px;
+}
+.subtitle { color: var(--muted); font-size: 13px; max-width: 740px; margin-bottom: 12px; }
+
+.topic-banner {
+  border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px;
+  margin: 0 0 12px; background: var(--panel);
+  display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center;
+}
+.topic-banner .label { font-family: var(--font-prose); font-size: 16px; }
+.topic-banner .meta { font-size: 12px; color: var(--muted); }
+.topic-banner .terms {
+  font-family: var(--font-mono); font-size: 11px; color: var(--muted);
+  margin-top: 4px;
+}
+.cat-pill { font-family: var(--font-mono); font-size: 10px;
+  padding: 1px 5px; border-radius: 3px; color: white; vertical-align: middle;
+}
+.cat-method        { background: #6b46c1; }
+.cat-topos         { background: #2c5282; }
+.cat-period        { background: #b7791f; }
+.cat-theme         { background: #319795; }
+.cat-institutional { background: #4a5568; }
+.cat-multilingual  { background: #38a169; }
+.cat-other         { background: #a0aec0; }
+
+#error-banner {
+  background: var(--bad); color: white; padding: 8px 16px;
+  font-family: var(--font-mono); font-size: 12px;
+  position: sticky; top: 60px; z-index: 60; display: none;
+}
+#error-banner.visible { display: block; }
+
+.heatmap-cell { stroke: var(--bg); stroke-width: 1; cursor: pointer; }
+.heatmap-cell:hover { stroke: var(--accent); stroke-width: 2; }
+.heatmap-row-label {
+  font-size: 11px; fill: var(--fg); text-anchor: end; cursor: pointer;
+}
+.heatmap-row-label:hover { fill: var(--accent); }
+.heatmap-col-label { font-size: 11px; fill: var(--muted); }
+
+.first-year-marker {
+  stroke-width: 1.5; stroke-dasharray: 4 3; opacity: 0.6;
+}
+.first-year-label { font-size: 10px; }
+</style>
+</head>
+<body>
+<a href="../index.html" class="cl-backlink" aria-label="Back to all visualizations" style="position:fixed;z-index:2147483646;top:14px;right:14px;display:inline-flex;align-items:center;font:600 12.5px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:inherit;text-decoration:none;padding:6px 12px;background:rgba(127,127,127,.16);border:1px solid rgba(127,127,127,.42);border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 1px 4px rgba(0,0,0,.12);opacity:.92;">← Back to all visualizations</a>
+
+<header>
+  <h1>BERTopic Topic Trends — PMLA · CL · CLS (LaBSE @ 512)</h1>
+  <div class="totals" id="totals"></div>
+</header>
+<div id="error-banner"></div>
+<main>
+
+<div class="controls">
+  <div class="tabs" role="tablist">
+    <button class="tab active" data-view="trends" role="tab">1 · Trends</button>
+    <button class="tab" data-view="diffusion" role="tab">2 · Diffusion</button>
+    <button class="tab" data-view="landscape" role="tab">3 · Landscape</button>
+    <button class="tab" data-view="affinity" role="tab">4 · Affinity matrix</button>
+  </div>
+  <label>topic
+    <select id="topic-select" aria-label="topic"></select>
+  </label>
+  <fieldset id="smooth-fset"><legend>smoothing</legend>
+    <label><input type="radio" name="smooth" value="smoothed" checked> 5-yr mean</label>
+    <label><input type="radio" name="smooth" value="raw"> raw</label>
+  </fieldset>
+  <fieldset id="denom-fset"><legend>denominator</legend>
+    <label><input type="radio" name="denom" value="all" checked> % of all pages</label>
+    <label><input type="radio" name="denom" value="assigned"
+                  title="excludes the 64% of pages assigned to the -1 outlier cluster"> % of assigned only</label>
+  </fieldset>
+</div>
+
+<div id="topic-banner-host"></div>
+
+<section id="view-trends-section">
+  <div class="section-header"><h2>1 · Topic prevalence over time</h2></div>
+  <p class="subtitle">
+    Y-axis: share of pages in that journal-year assigned to the selected topic
+    (denominator = total embedded pages, including outliers). Three lines, one per journal.
+    Topic dropdown is grouped by category.
+  </p>
+  <div class="chart-host">
+    <svg id="chart-trends" viewBox="0 0 900 420" preserveAspectRatio="xMidYMid meet"></svg>
+    <div id="tooltip-trends" class="tooltip"></div>
+  </div>
+</section>
+
+<section id="view-diffusion-section" style="display:none;">
+  <div class="section-header"><h2>2 · Diffusion (first year ≥1% prevalence per journal)</h2></div>
+  <p class="subtitle">
+    For each journal, an annotated marker for the earliest year in which the
+    topic exceeds 1% of that journal's pages. The order in the dropdown is
+    re-sorted by inter-journal lag (most-staggered topics first), so the
+    methodologically "diffusing" topics surface at top.
+  </p>
+  <div class="chart-host">
+    <svg id="chart-diffusion" viewBox="0 0 900 420" preserveAspectRatio="xMidYMid meet"></svg>
+    <div id="tooltip-diffusion" class="tooltip"></div>
+  </div>
+</section>
+
+<section id="view-landscape-section" style="display:none;">
+  <div class="section-header"><h2>3 · Topic landscape (UMAP 2D of topic centroids)</h2></div>
+  <p class="subtitle">
+    Each point is a topic centroid (mean of its pages' embeddings) projected to
+    2D via UMAP. Size = page count. Color = category. Hover for terms; click to
+    pin into the trends view above.
+  </p>
+  <div class="chart-host">
+    <svg id="chart-landscape" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid meet"></svg>
+    <div id="tooltip-landscape" class="tooltip"></div>
+  </div>
+</section>
+
+<section id="view-affinity-section" style="display:none;">
+  <div class="section-header"><h2>4 · Journal–Topic affinity matrix</h2></div>
+  <p class="subtitle">
+    Cell color = topic prevalence in that journal as % of journal's total pages
+    (page-normalized so PMLA's larger size doesn't dominate). Topics sorted by
+    overall page count, descending. Click any cell to pin that topic above.
+  </p>
+  <div class="chart-host">
+    <svg id="chart-affinity" viewBox="0 0 900 800" preserveAspectRatio="xMidYMin meet"></svg>
+    <div id="tooltip-affinity" class="tooltip"></div>
+  </div>
+</section>
+
+</main>
+
+<script src="d3.v7.min.js"></script>
+<script>
+"use strict";
+
+const JOURNALS = ["pmla", "comp_lit", "comp_lit_studies"];
+const JOURNAL_LABELS = {
+  pmla: "PMLA",
+  comp_lit: "Comparative Literature",
+  comp_lit_studies: "Comp Lit Studies",
+};
+const CATEGORY_COLORS = {
+  method: "#6b46c1",
+  topos: "#2c5282",
+  period: "#b7791f",
+  theme: "#319795",
+  institutional: "#4a5568",
+  multilingual: "#38a169",
+  other: "#a0aec0",
+};
+
+let DATA = null;
+let CURRENT_TOPIC = null;
+let CURRENT_VIEW = "trends";
+// Per-(journal,year) total pages assigned to a non-outlier topic.
+// Computed once on load by summing every topic's prevalence counts.
+// Used as the denominator when the "% of assigned only" radio is selected.
+let JOURNAL_YEAR_ASSIGNED = null;
+
+function showError(where, err) {
+  console.error(`[${where}]`, err);
+  const banner = document.getElementById("error-banner");
+  banner.textContent = `[${where}] ${err && err.stack ? err.stack : err}`;
+  banner.classList.add("visible");
+}
+
+function rollingMean(values, k) {
+  const half = Math.floor(k / 2);
+  const out = new Array(values.length).fill(0);
+  for (let i = 0; i < values.length; i++) {
+    let sum = 0, n = 0;
+    const lo = Math.max(0, i - half);
+    const hi = Math.min(values.length - 1, i + half);
+    for (let j = lo; j <= hi; j++) { sum += values[j]; n++; }
+    out[i] = n > 0 ? sum / n : 0;
+  }
+  return out;
+}
+
+function findTopic(tid) {
+  return DATA.topics.find((t) => t.topic_id == tid);
+}
+
+function smoothing() {
+  return document.querySelector("input[name=smooth]:checked").value;
+}
+
+function denomMode() {
+  const el = document.querySelector("input[name=denom]:checked");
+  return el ? el.value : "all";
+}
+
+function buildAssignedTotals() {
+  // For each (journal, year), sum n across all non-noise topics' prevalence rows.
+  const out = {};
+  for (const j of JOURNALS) out[j] = {};
+  for (const t of DATA.topics) {
+    if (t.is_noise) continue;
+    for (const row of t.prevalence) {
+      for (const j of JOURNALS) {
+        const y = row.year;
+        out[j][y] = (out[j][y] || 0) + (row[`${j}_n`] || 0);
+      }
+    }
+  }
+  return out;
+}
+
+// Recompute prevalence pct for a single topic+journal under the chosen denom.
+// Returns numbers in PERCENT.
+function pctSeries(topic, journal) {
+  const mode = denomMode();
+  return topic.prevalence.map((row) => {
+    const n = row[`${journal}_n`] || 0;
+    if (mode === "assigned") {
+      const d = (JOURNAL_YEAR_ASSIGNED[journal] || {})[row.year] || 0;
+      return d > 0 ? (100 * n / d) : 0;
+    } else {
+      // all-pages denominator (the precomputed value in the JSON)
+      return row[`${journal}_pct`] || 0;
+    }
+  });
+}
+
+// ---- View 1: trends ----------------------------------------------------------
+
+function drawTrends() {
+  const t = CURRENT_TOPIC;
+  if (!t) return;
+  const svg = d3.select("#chart-trends");
+  svg.selectAll("*").remove();
+
+  const W = 900, H = 420;
+  const M = { top: 28, right: 30, bottom: 36, left: 54 };
+  const innerW = W - M.left - M.right;
+  const innerH = H - M.top - M.bottom;
+  const g = svg.append("g").attr("transform", `translate(${M.left},${M.top})`);
+
+  const years = t.prevalence.map((d) => d.year);
+  const sm = smoothing() === "smoothed";
+  const denomLabel = denomMode() === "assigned" ? "% of assigned" : "% of all pages";
+  const series = {};
+  let yMax = 0;
+  for (const j of JOURNALS) {
+    let raw = pctSeries(t, j);
+    if (sm) raw = rollingMean(raw, 5);
+    series[j] = raw;
+    const m = Math.max(...raw);
+    if (m > yMax) yMax = m;
+  }
+  yMax = Math.max(yMax, 0.001);
+
+  const x = d3.scaleLinear().domain([years[0], years[years.length - 1]]).range([0, innerW]);
+  const y = d3.scaleLinear().domain([0, yMax]).nice().range([innerH, 0]);
+
+  g.append("g").attr("class", "grid")
+    .selectAll("line").data(y.ticks(5)).join("line")
+    .attr("x1", 0).attr("x2", innerW)
+    .attr("y1", (d) => y(d)).attr("y2", (d) => y(d));
+  g.append("g").attr("class", "axis").attr("transform", `translate(0,${innerH})`)
+    .call(d3.axisBottom(x).tickFormat(d3.format("d")));
+  g.append("g").attr("class", "axis")
+    .call(d3.axisLeft(y).ticks(5).tickFormat((d) => d.toFixed(1) + "%"));
+
+  const line = d3.line().x((_, i) => x(years[i])).y((d) => y(d));
+  for (const j of JOURNALS) {
+    g.append("path").attr("class", `series-line series-${j}`).attr("d", line(series[j]));
+  }
+  g.append("text").attr("class", "chart-title").attr("x", 0).attr("y", -12)
+    .text(`${t.label}  ·  ${t.count.toLocaleString()} pages assigned  ·  ${denomLabel}`);
+
+  // Legend
+  const legend = g.append("g").attr("class", "legend").attr("transform", `translate(${innerW - 220},-14)`);
+  JOURNALS.forEach((j, i) => {
+    const row = legend.append("g").attr("transform", `translate(${i * 76},0)`);
+    row.append("line").attr("class", `series-line series-${j}`)
+      .attr("x1", 0).attr("x2", 20).attr("y1", 0).attr("y2", 0);
+    row.append("text").attr("x", 26).attr("y", 4)
+      .text(j === "comp_lit" ? "CL" : j === "comp_lit_studies" ? "CLS" : "PMLA");
+  });
+
+  // Hover crosshair
+  const tooltip = d3.select("#tooltip-trends");
+  const host = svg.node().parentElement;
+  const focus = g.append("line").attr("y1", 0).attr("y2", innerH)
+    .attr("stroke", "var(--accent)").attr("stroke-dasharray", "2 2").style("display", "none");
+
+  svg.append("rect").attr("x", M.left).attr("y", M.top).attr("width", innerW).attr("height", innerH)
+    .attr("fill", "transparent")
+    .on("mouseout", () => { focus.style("display", "none"); tooltip.classed("visible", false); })
+    .on("mousemove", (event) => {
+      const [mx] = d3.pointer(event, svg.node());
+      const xYear = Math.round(x.invert(mx - M.left));
+      const idx = years.indexOf(xYear);
+      if (idx < 0) return;
+      focus.style("display", null).attr("x1", x(xYear)).attr("x2", x(xYear));
+      let html = `<div class="tt-head">${xYear}</div>`;
+      for (const j of JOURNALS) {
+        const v = series[j][idx];
+        const n = t.prevalence[idx][`${j}_n`];
+        const d = denomMode() === "assigned"
+          ? ((JOURNAL_YEAR_ASSIGNED[j] || {})[xYear] || 0)
+          : (DATA.journal_year_totals[j] || {})[xYear] || 0;
+        html += `<div class="tt-row"><span class="tt-j" style="color:var(--${j})">${JOURNAL_LABELS[j]}</span>` +
+                `<span class="tt-v">${v.toFixed(2)}% (${n}/${d})</span></div>`;
+      }
+      tooltip.html(html).classed("visible", true);
+      const rect = host.getBoundingClientRect();
+      tooltip.style("left", (event.clientX - rect.left + 14) + "px")
+             .style("top", (event.clientY - rect.top + 14) + "px");
+    });
+}
+
+// ---- View 2: diffusion -------------------------------------------------------
+
+function firstYearAbove(topic, journal, threshold_pct) {
+  // Honor the denominator toggle so "1% threshold" means the same thing
+  // visually and arithmetically as the y-axis being shown.
+  const series = pctSeries(topic, journal);
+  for (let i = 0; i < series.length; i++) {
+    if (series[i] >= threshold_pct) return topic.prevalence[i].year;
+  }
+  return null;
+}
+
+function diffusionLag(topic) {
+  const ys = JOURNALS.map((j) => firstYearAbove(topic, j, 1.0)).filter((y) => y !== null);
+  if (ys.length < 2) return -1;
+  return Math.max(...ys) - Math.min(...ys);
+}
+
+function drawDiffusion() {
+  const t = CURRENT_TOPIC;
+  if (!t) return;
+  const svg = d3.select("#chart-diffusion");
+  svg.selectAll("*").remove();
+
+  const W = 900, H = 420;
+  const M = { top: 28, right: 30, bottom: 36, left: 54 };
+  const innerW = W - M.left - M.right;
+  const innerH = H - M.top - M.bottom;
+  const g = svg.append("g").attr("transform", `translate(${M.left},${M.top})`);
+
+  const years = t.prevalence.map((d) => d.year);
+  const sm = smoothing() === "smoothed";
+  const denomLabel = denomMode() === "assigned" ? "% of assigned" : "% of all pages";
+  const series = {};
+  let yMax = 0;
+  for (const j of JOURNALS) {
+    let raw = pctSeries(t, j);
+    if (sm) raw = rollingMean(raw, 5);
+    series[j] = raw;
+    const m = Math.max(...raw);
+    if (m > yMax) yMax = m;
+  }
+  yMax = Math.max(yMax, 0.001);
+
+  const x = d3.scaleLinear().domain([years[0], years[years.length - 1]]).range([0, innerW]);
+  const y = d3.scaleLinear().domain([0, yMax]).nice().range([innerH, 0]);
+
+  g.append("g").attr("class", "grid")
+    .selectAll("line").data(y.ticks(5)).join("line")
+    .attr("x1", 0).attr("x2", innerW)
+    .attr("y1", (d) => y(d)).attr("y2", (d) => y(d));
+  g.append("g").attr("class", "axis").attr("transform", `translate(0,${innerH})`)
+    .call(d3.axisBottom(x).tickFormat(d3.format("d")));
+  g.append("g").attr("class", "axis")
+    .call(d3.axisLeft(y).ticks(5).tickFormat((d) => d.toFixed(1) + "%"));
+
+  // 1% threshold line
+  g.append("line").attr("x1", 0).attr("x2", innerW)
+    .attr("y1", y(1)).attr("y2", y(1))
+    .attr("stroke", "var(--muted)").attr("stroke-dasharray", "2 2").attr("opacity", 0.4);
+  g.append("text").attr("x", innerW - 4).attr("y", y(1) - 4)
+    .attr("text-anchor", "end").attr("font-size", "10px").attr("fill", "var(--muted)")
+    .text("1% threshold");
+
+  const line = d3.line().x((_, i) => x(years[i])).y((d) => y(d));
+  for (const j of JOURNALS) {
+    g.append("path").attr("class", `series-line series-${j}`).attr("d", line(series[j]));
+  }
+
+  // First-year markers
+  const firstYears = {};
+  for (const j of JOURNALS) {
+    const fy = firstYearAbove(t, j, 1.0);
+    firstYears[j] = fy;
+    if (fy === null) continue;
+    g.append("line").attr("class", `first-year-marker series-${j}`)
+      .attr("x1", x(fy)).attr("x2", x(fy))
+      .attr("y1", innerH).attr("y2", 0)
+      .attr("stroke", `var(--${j})`);
+    g.append("text").attr("class", "first-year-label")
+      .attr("x", x(fy) + 4).attr("y", 14 + 12 * JOURNALS.indexOf(j))
+      .attr("fill", `var(--${j})`)
+      .text(`${j === "comp_lit" ? "CL" : j === "comp_lit_studies" ? "CLS" : "PMLA"}: ${fy}`);
+  }
+
+  const lag = diffusionLag(t);
+  g.append("text").attr("class", "chart-title").attr("x", 0).attr("y", -12)
+    .text(`${t.label}  ·  inter-journal lag: ${lag >= 0 ? lag + " yr" : "(insufficient data)"}  ·  ${denomLabel}`);
+}
+
+// ---- View 3: landscape -------------------------------------------------------
+
+function drawLandscape() {
+  const svg = d3.select("#chart-landscape");
+  svg.selectAll("*").remove();
+
+  const W = 900, H = 600;
+  const M = { top: 20, right: 20, bottom: 20, left: 20 };
+  const innerW = W - M.left - M.right;
+  const innerH = H - M.top - M.bottom;
+  const g = svg.append("g").attr("transform", `translate(${M.left},${M.top})`);
+
+  const eligible = DATA.topics.filter((t) => !t.is_noise);
+  const x = d3.scaleLinear()
+    .domain(d3.extent(eligible, (t) => t.x)).range([10, innerW - 10]);
+  const y = d3.scaleLinear()
+    .domain(d3.extent(eligible, (t) => t.y)).range([innerH - 10, 10]);
+  const r = d3.scaleSqrt()
+    .domain([0, d3.max(eligible, (t) => t.count)]).range([3, 26]);
+
+  const tooltip = d3.select("#tooltip-landscape");
+  const host = svg.node().parentElement;
+
+  const dots = g.selectAll(".dot").data(eligible).join("circle")
+    .attr("class", "dot")
+    .attr("cx", (d) => x(d.x))
+    .attr("cy", (d) => y(d.y))
+    .attr("r", (d) => r(d.count))
+    .attr("fill", (d) => CATEGORY_COLORS[d.category] || "#ccc")
+    .attr("opacity", 0.65)
+    .attr("stroke", "var(--bg)").attr("stroke-width", 1)
+    .style("cursor", "pointer")
+    .on("mousemove", (event, d) => {
+      const html = `
+        <div class="tt-head">${d.label}</div>
+        <div class="tt-row"><span class="tt-j">topic_id</span><span class="tt-v">${d.topic_id}</span></div>
+        <div class="tt-row"><span class="tt-j">category</span><span class="tt-v"><span class="cat-pill cat-${d.category}">${d.category}</span></span></div>
+        <div class="tt-row"><span class="tt-j">pages</span><span class="tt-v">${d.count.toLocaleString()}</span></div>
+        <div class="tt-terms">${d.top_terms.slice(0,8).join(", ")}</div>
+      `;
+      tooltip.html(html).classed("visible", true);
+      const rect = host.getBoundingClientRect();
+      tooltip.style("left", (event.clientX - rect.left + 14) + "px")
+             .style("top", (event.clientY - rect.top + 14) + "px");
+    })
+    .on("mouseout", () => tooltip.classed("visible", false))
+    .on("click", (_, d) => { setCurrentTopic(d.topic_id); setView("trends"); });
+
+  // Category legend (top-right)
+  const seenCats = Array.from(new Set(eligible.map((t) => t.category)));
+  const legend = svg.append("g").attr("transform", `translate(${W - 160},10)`);
+  seenCats.forEach((c, i) => {
+    const row = legend.append("g").attr("transform", `translate(0,${i * 16})`);
+    row.append("circle").attr("cx", 8).attr("cy", 6).attr("r", 5)
+      .attr("fill", CATEGORY_COLORS[c]);
+    row.append("text").attr("x", 18).attr("y", 10).attr("font-size", "11px")
+      .attr("fill", "var(--fg)").text(c);
+  });
+}
+
+// ---- View 4: affinity matrix -------------------------------------------------
+
+function drawAffinity() {
+  const svg = d3.select("#chart-affinity");
+  svg.selectAll("*").remove();
+
+  // Use journal_share for each topic; rows sorted by total page count desc; non-noise only
+  const rows = DATA.topics.filter((t) => !t.is_noise).slice()
+    .sort((a, b) => b.count - a.count);
+
+  const labelW = 280;
+  const cellW = 130;
+  const cellH = 16;
+  const pad = 14;
+  const width = labelW + cellW * JOURNALS.length + pad * 2;
+  const height = 40 + cellH * rows.length + pad * 2;
+  svg.attr("viewBox", `0 0 ${width} ${height}`);
+
+  const root = svg.append("g").attr("transform", `translate(${pad},${pad + 30})`);
+
+  // Color scale: white→blue, max set to 90th-pctile across cells to avoid one outlier dominating
+  const cellsAll = [];
+  for (const r of rows) for (const j of JOURNALS) cellsAll.push(r.journal_share[j]);
+  const sortedCells = cellsAll.slice().sort(d3.ascending);
+  const maxVal = Math.max(sortedCells[Math.floor(0.95 * sortedCells.length)] || 0.001, 0.001);
+  const color = d3.scaleSequential(d3.interpolateBlues).domain([0, maxVal]);
+
+  // Column labels
+  root.selectAll(".heatmap-col-label").data(JOURNALS).join("text")
+    .attr("class", "heatmap-col-label")
+    .attr("x", (_, i) => labelW + i * cellW + cellW / 2)
+    .attr("y", -8).attr("text-anchor", "middle")
+    .text((d) => JOURNAL_LABELS[d]);
+
+  const tooltip = d3.select("#tooltip-affinity");
+  const host = svg.node().parentElement;
+
+  const rowG = root.selectAll(".aff-row").data(rows).join("g")
+    .attr("class", "aff-row").attr("transform", (_, i) => `translate(0,${i * cellH})`);
+
+  rowG.append("text").attr("class", "heatmap-row-label")
+    .attr("x", labelW - 8).attr("y", cellH / 2 + 4)
+    .text((d) => d.label.length > 40 ? d.label.slice(0, 38) + "…" : d.label)
+    .on("click", (_, d) => { setCurrentTopic(d.topic_id); setView("trends"); })
+    .style("cursor", "pointer");
+
+  rowG.each(function (rowD) {
+    const cells = JOURNALS.map((j) => ({ topic: rowD, journal: j, value: rowD.journal_share[j] }));
+    d3.select(this).selectAll(".heatmap-cell").data(cells).join("rect")
+      .attr("class", "heatmap-cell")
+      .attr("x", (_, i) => labelW + i * cellW)
+      .attr("y", 0)
+      .attr("width", cellW - 1).attr("height", cellH - 1)
+      .attr("fill", (d) => color(d.value))
+      .style("cursor", "pointer")
+      .on("click", (_, d) => { setCurrentTopic(d.topic.topic_id); setView("trends"); })
+      .on("mousemove", (event, d) => {
+        tooltip.html(
+          `<div class="tt-head">${d.topic.label}</div>
+           <div class="tt-row"><span class="tt-j">${JOURNAL_LABELS[d.journal]}</span>
+             <span class="tt-v">${d.value.toFixed(3)}% of journal pages</span></div>
+           <div class="tt-row"><span class="tt-j">total topic pages</span>
+             <span class="tt-v">${d.topic.count.toLocaleString()}</span></div>
+           <div class="tt-terms">${d.topic.top_terms.slice(0,8).join(", ")}</div>`
+        ).classed("visible", true);
+        const rect = host.getBoundingClientRect();
+        tooltip.style("left", (event.clientX - rect.left + 14) + "px")
+               .style("top", (event.clientY - rect.top + 14) + "px");
+      })
+      .on("mouseout", () => tooltip.classed("visible", false));
+  });
+}
+
+// ---- Topic banner + state ----------------------------------------------------
+
+function renderTopicBanner() {
+  const t = CURRENT_TOPIC;
+  const host = document.getElementById("topic-banner-host");
+  if (!t) { host.innerHTML = ""; return; }
+  host.innerHTML = `
+    <div class="topic-banner">
+      <div>
+        <div class="label">${escapeHtml(t.label)}
+          <span class="cat-pill cat-${t.category}" style="margin-left:6px;">${t.category}</span>
+          ${t.is_noise ? '<span class="cat-pill" style="background:#c53030;margin-left:4px;">noise</span>' : ''}
+        </div>
+        <div class="terms">${t.top_terms.join(", ")}</div>
+      </div>
+      <div class="meta">
+        topic_id ${t.topic_id} · ${t.count.toLocaleString()} pages assigned
+      </div>
+    </div>
+  `;
+}
+
+function escapeHtml(s) {
+  return (s || "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function setCurrentTopic(tid) {
+  const t = findTopic(tid);
+  if (!t) { console.warn("setCurrentTopic: not found", tid); return; }
+  CURRENT_TOPIC = t;
+  document.getElementById("topic-select").value = String(tid);
+  renderTopicBanner();
+  redrawCurrent();
+  writeHash();
+}
+
+function setView(view) {
+  CURRENT_VIEW = view;
+  document.querySelectorAll(".tab").forEach((b) => {
+    b.classList.toggle("active", b.dataset.view === view);
+  });
+  for (const v of ["trends", "diffusion", "landscape", "affinity"]) {
+    document.getElementById(`view-${v}-section`).style.display = (v === view) ? "" : "none";
+  }
+  // Topic dropdown / smoothing only meaningful in trends + diffusion
+  document.getElementById("topic-select").parentElement.style.display =
+    (view === "landscape" || view === "affinity") ? "none" : "";
+  document.getElementById("smooth-fset").style.display =
+    (view === "landscape" || view === "affinity") ? "none" : "";
+  document.getElementById("denom-fset").style.display =
+    (view === "landscape" || view === "affinity") ? "none" : "";
+  document.getElementById("topic-banner-host").style.display =
+    (view === "landscape" || view === "affinity") ? "none" : "";
+  redrawCurrent();
+  writeHash();
+}
+
+function redrawCurrent() {
+  try {
+    if (CURRENT_VIEW === "trends") drawTrends();
+    else if (CURRENT_VIEW === "diffusion") drawDiffusion();
+    else if (CURRENT_VIEW === "landscape") drawLandscape();
+    else if (CURRENT_VIEW === "affinity") drawAffinity();
+  } catch (e) { showError("redrawCurrent[" + CURRENT_VIEW + "]", e); }
+}
+
+function populateTopicSelect() {
+  const sel = document.getElementById("topic-select");
+  sel.innerHTML = "";
+  // Sort: by diffusion-lag desc when in diffusion view, otherwise by count desc.
+  // To keep dropdown stable, always group by category and within group by count.
+  const byCat = {};
+  for (const t of DATA.topics) {
+    if (t.is_noise) continue;
+    (byCat[t.category] = byCat[t.category] || []).push(t);
+  }
+  const order = ["method", "topos", "period", "theme", "institutional", "multilingual", "other"];
+  for (const cat of order) {
+    if (!byCat[cat]) continue;
+    const og = document.createElement("optgroup");
+    og.label = `${cat} (${byCat[cat].length})`;
+    byCat[cat].sort((a, b) => b.count - a.count);
+    for (const t of byCat[cat]) {
+      const opt = document.createElement("option");
+      opt.value = String(t.topic_id);
+      opt.textContent = `${t.label} — ${t.count.toLocaleString()} pp [t${t.topic_id}]`;
+      og.appendChild(opt);
+    }
+    sel.appendChild(og);
+  }
+}
+
+// ---- Hash state --------------------------------------------------------------
+
+function readHash() {
+  const h = (location.hash || "").replace(/^#/, "");
+  const out = {};
+  if (!h) return out;
+  for (const part of h.split("&")) {
+    const [k, v] = part.split("=");
+    if (k && v !== undefined) out[decodeURIComponent(k)] = decodeURIComponent(v);
+  }
+  return out;
+}
+
+function writeHash() {
+  const params = { view: CURRENT_VIEW, denom: denomMode() };
+  if (CURRENT_TOPIC) params.topic = CURRENT_TOPIC.topic_id;
+  const enc = Object.entries(params)
+    .map(([k, v]) => `${encodeURIComponent(k)}=${encodeURIComponent(v)}`).join("&");
+  history.replaceState(null, "", `#${enc}`);
+}
+
+// ---- Init --------------------------------------------------------------------
+
+function pickInitialTopic() {
+  // Prefer the largest non-noise non-institutional non-multilingual topic
+  // (something interpretable for the default landing).
+  const candidates = DATA.topics.filter((t) =>
+    !t.is_noise && t.category !== "institutional" && t.category !== "multilingual" && t.category !== "other");
+  if (candidates.length > 0) {
+    candidates.sort((a, b) => b.count - a.count);
+    return candidates[0];
+  }
+  const all = DATA.topics.filter((t) => !t.is_noise);
+  all.sort((a, b) => b.count - a.count);
+  return all[0];
+}
+
+async function init() {
+  let resp;
+  try { resp = await fetch("topic_trends_dashboard_data.json"); }
+  catch (e) { throw new Error("fetch failed: " + e.message); }
+  if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+  DATA = await resp.json();
+  console.log("loaded data — n_topics:", DATA.n_topics, "year_range:", DATA.year_range,
+              "outlier_rate:", DATA.outlier_rate_pct.toFixed(1) + "%",
+              "curation_present:", DATA.curation_present);
+
+  // Header totals
+  const totals = document.getElementById("totals");
+  const journalSums = {};
+  for (const j of JOURNALS) {
+    journalSums[j] = Object.values(DATA.journal_year_totals[j] || {}).reduce((a, b) => a + b, 0);
+  }
+  totals.innerHTML =
+    `<span class="pill">${DATA.n_topics} topics</span>` +
+    `<span class="pill">${DATA.n_pages_assigned.toLocaleString()} assigned / ${DATA.n_pages_total.toLocaleString()} total</span>` +
+    `<span class="pill j-pmla">PMLA ${journalSums.pmla.toLocaleString()}</span>` +
+    `<span class="pill j-comp_lit">CL ${journalSums.comp_lit.toLocaleString()}</span>` +
+    `<span class="pill j-comp_lit_studies">CLS ${journalSums.comp_lit_studies.toLocaleString()}</span>` +
+    `<span class="pill ${DATA.curation_present ? 'curation-yes' : 'curation-no'}">curation: ${DATA.curation_present ? 'loaded' : 'rule-defaults'}</span>`;
+
+  // Compute the per-(journal,year) assigned-only totals once.
+  JOURNAL_YEAR_ASSIGNED = buildAssignedTotals();
+
+  populateTopicSelect();
+
+  // Read initial state from hash, else pick a sensible default
+  const hash = readHash();
+  let initView = (hash.view && ["trends","diffusion","landscape","affinity"].includes(hash.view)) ? hash.view : "trends";
+  if (hash.denom && ["all", "assigned"].includes(hash.denom)) {
+    const r = document.querySelector(`input[name=denom][value="${hash.denom}"]`);
+    if (r) r.checked = true;
+  }
+  let initTopic = null;
+  if (hash.topic) initTopic = findTopic(hash.topic);
+  if (!initTopic) initTopic = pickInitialTopic();
+  CURRENT_TOPIC = initTopic;
+  document.getElementById("topic-select").value = String(initTopic.topic_id);
+
+  document.getElementById("topic-select").addEventListener("change", (e) => {
+    setCurrentTopic(e.target.value);
+  });
+  document.querySelectorAll('input[name=smooth]').forEach((r) =>
+    r.addEventListener("change", redrawCurrent));
+  document.querySelectorAll('input[name=denom]').forEach((r) =>
+    r.addEventListener("change", () => { writeHash(); redrawCurrent(); }));
+  document.querySelectorAll(".tab").forEach((b) =>
+    b.addEventListener("click", () => setView(b.dataset.view)));
+  window.addEventListener("hashchange", () => {
+    const h = readHash();
+    if (h.denom && ["all", "assigned"].includes(h.denom)) {
+      const r = document.querySelector(`input[name=denom][value="${h.denom}"]`);
+      if (r) r.checked = true;
+    }
+    if (h.topic) setCurrentTopic(h.topic);
+    if (h.view) setView(h.view);
+  });
+
+  setView(initView);
+  renderTopicBanner();
+}
+
+init().catch((err) => showError("init", err));
+</script>
+<footer class="deploy-attribution" style="margin:2.5rem auto 1.5rem;max-width:64ch;padding:1rem 1.25rem 0;border-top:1px solid rgba(127,127,127,.28);font:13px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#888;">
+  <p style="margin:0 0 .4rem;"><strong style="font-weight:600;">Sources:</strong> Comparative Literature, Comparative Literature Studies, PMLA</p>
+  <p style="margin:0;">Corpus full text via JSTOR Text Analysis; job-market figures via the MLA Office of Research; dissertation records via ProQuest. Derived data &copy; Jonathan E. Abel, CC BY 4.0.</p>
+</footer>
+<!-- Statcounter (project 13262168) -->
+<script type="text/javascript">var sc_project=13262168;var sc_invisible=1;var sc_security="44b42268";</script>
+<script type="text/javascript" src="https://www.statcounter.com/counter/counter.js" async></script>
+<noscript><div class="statcounter"><a title="web counter" href="https://statcounter.com/" target="_blank"><img class="statcounter" src="https://c.statcounter.com/13262168/0/44b42268/1/" alt="web counter" referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
+<!-- End of Statcounter Code -->
+<!-- IPinfo -> Umami custom event (institutional-visitor enrichment) -->
+<script>
+  window.addEventListener('load', function() {
+    fetch('https://ipinfo.io/json?token=992f2d449061e3')
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        if (typeof umami !== 'undefined' && data.org) {
+          umami.track('organization', {
+            org: data.org,
+            city: data.city || '',
+            region: data.region || '',
+            country: data.country || ''
+          });
+        }
+      })
+      .catch(function() {});
+  });
+</script>
+</body>
+</html>

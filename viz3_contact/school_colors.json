@@ -1,0 +1,328 @@
+{
+  "phd_top20": [
+    {
+      "institution": "Harvard University",
+      "n": 17,
+      "color": {
+        "primary": "#A51C30",
+        "stroke": "#000000"
+      }
+    },
+    {
+      "institution": "Yale University",
+      "n": 15,
+      "color": {
+        "primary": "#00356B",
+        "stroke": "#FFFFFF"
+      }
+    },
+    {
+      "institution": "Columbia University",
+      "n": 9,
+      "color": {
+        "primary": "#B9D9EB",
+        "stroke": "#1F2D5A"
+      }
+    },
+    {
+      "institution": "University of California, Berkeley",
+      "n": 7,
+      "color": {
+        "primary": "#003262",
+        "stroke": "#FDB515"
+      }
+    },
+    {
+      "institution": "Cornell University",
+      "n": 7,
+      "color": {
+        "primary": "#B31B1B",
+        "stroke": "#FFFFFF"
+      }
+    },
+    {
+      "institution": "University of Chicago",
+      "n": 6,
+      "color": {
+        "primary": "#800000",
+        "stroke": "#FFA319"
+      }
+    },
+    {
+      "institution": "New York University",
+      "n": 5,
+      "color": {
+        "primary": "#57068C",
+        "stroke": "#000000"
+      }
+    },
+    {
+      "institution": "Princeton University",
+      "n": 4,
+      "color": {
+        "primary": "#E77500",
+        "stroke": "#000000"
+      }
+    },
+    {
+      "institution": "Duke University",
+      "n": 4,
+      "color": {
+        "primary": "#012169",
+        "stroke": "#FFFFFF"
+      }
+    },
+    {
+      "institution": "University of Pennsylvania",
+      "n": 3,
+      "color": {
+        "primary": "#990000",
+        "stroke": "#011F5B"
+      }
+    },
+    {
+      "institution": "Indiana University",
+      "n": 3,
+      "color": {
+        "primary": "#990000",
+        "stroke": "#FFFFFF"
+      }
+    },
+    {
+      "institution": "University of Wisconsin-Madison",
+      "n": 3,
+      "color": {
+        "primary": "#C5050C",
+        "stroke": "#FFFFFF"
+      }
+    },
+    {
+      "institution": "University of Toronto",
+      "n": 2,
+      "color": {
+        "primary": "#002A5C",
+        "stroke": "#FFFFFF"
+      }
+    },
+    {
+      "institution": "Rutgers University",
+      "n": 2,
+      "color": {
+        "primary": "#CC0033",
+        "stroke": "#5F6062"
+      }
+    },
+    {
+      "institution": "University of Oxford",
+      "n": 2,
+      "color": {
+        "primary": "#002147",
+        "stroke": "#FFFFFF"
+      }
+    },
+    {
+      "institution": "Boston College",
+      "n": 2,
+      "color": {
+        "primary": "#8A100B",
+        "stroke": "#B29D6C"
+      }
+    },
+    {
+      "institution": "Stanford University",
+      "n": 2,
+      "color": {
+        "primary": "#8C1515",
+        "stroke": "#FFFFFF"
+      }
+    },
+    {
+      "institution": "Vanderbilt University",
+      "n": 2,
+      "color": {
+        "primary": "#866D4B",
+        "stroke": "#000000"
+      }
+    },
+    {
+      "institution": "Johns Hopkins University",
+      "n": 2,
+      "color": {
+        "primary": "#002D72",
+        "stroke": "#FFFFFF"
+      }
+    },
+    {
+      "institution": "University of Texas at Austin",
+      "n": 2,
+      "color": {
+        "primary": "#BF5700",
+        "stroke": "#FFFFFF"
+      }
+    }
+  ],
+  "work_top20": [
+    {
+      "institution": "Pennsylvania State University",
+      "n": 33,
+      "color": {
+        "primary": "#1E407C",
+        "stroke": "#FFFFFF"
+      }
+    },
+    {
+      "institution": "Stanford University",
+      "n": 17,
+      "color": {
+        "primary": "#8C1515",
+        "stroke": "#FFFFFF"
+      }
+    },
+    {
+      "institution": "University of California, Berkeley",
+      "n": 16,
+      "color": {
+        "primary": "#003262",
+        "stroke": "#FDB515"
+      }
+    },
+    {
+      "institution": "Harvard University",
+      "n": 16,
+      "color": {
+        "primary": "#A51C30",
+        "stroke": "#000000"
+      }
+    },
+    {
+      "institution": "New York University",
+      "n": 15,
+      "color": {
+        "primary": "#57068C",
+        "stroke": "#000000"
+      }
+    },
+    {
+      "institution": "Princeton University",
+      "n": 14,
+      "color": {
+        "primary": "#E77500",
+        "stroke": "#000000"
+      }
+    },
+    {
+      "institution": "University of California, Los Angeles",
+      "n": 14,
+      "color": {
+        "primary": "#2774AE",
+        "stroke": "#FFD100"
+      }
+    },
+    {
+      "institution": "Northwestern University",
+      "n": 14,
+      "color": {
+        "primary": "#4E2A84",
+        "stroke": "#FFFFFF"
+      }
+    },
+    {
+      "institution": "University of Texas at Austin",
+      "n": 13,
+      "color": {
+        "primary": "#BF5700",
+        "stroke": "#FFFFFF"
+      }
+    },
+    {
+      "institution": "Cornell University",
+      "n": 13,
+      "color": {
+        "primary": "#B31B1B",
+        "stroke": "#FFFFFF"
+      }
+    },
+    {
+      "institution": "University of Michigan",
+      "n": 13,
+      "color": {
+        "primary": "#00274C",
+        "stroke": "#FFCB05"
+      }
+    },
+    {
+      "institution": "Columbia University",
+      "n": 12,
+      "color": {
+        "primary": "#B9D9EB",
+        "stroke": "#1F2D5A"
+      }
+    },
+    {
+      "institution": "Yale University",
+      "n": 11,
+      "color": {
+        "primary": "#00356B",
+        "stroke": "#FFFFFF"
+      }
+    },
+    {
+      "institution": "Rutgers University",
+      "n": 11,
+      "color": {
+        "primary": "#CC0033",
+        "stroke": "#5F6062"
+      }
+    },
+    {
+      "institution": "Brown University",
+      "n": 11,
+      "color": {
+        "primary": "#4E3629",
+        "stroke": "#ED1C24"
+      }
+    },
+    {
+      "institution": "University of California, Irvine",
+      "n": 10,
+      "color": {
+        "primary": "#0064A4",
+        "stroke": "#FFD200"
+      }
+    },
+    {
+      "institution": "University of Virginia",
+      "n": 10,
+      "color": {
+        "primary": "#232D4B",
+        "stroke": "#E57200"
+      }
+    },
+    {
+      "institution": "University of Wisconsin-Madison",
+      "n": 10,
+      "color": {
+        "primary": "#C5050C",
+        "stroke": "#FFFFFF"
+      }
+    },
+    {
+      "institution": "University of Oregon",
+      "n": 9,
+      "color": {
+        "primary": "#154733",
+        "stroke": "#FEE123"
+      }
+    },
+    {
+      "institution": "University of California, Santa Barbara",
+      "n": 8,
+      "color": {
+        "primary": "#003660",
+        "stroke": "#FEBC11"
+      }
+    }
+  ],
+  "fallback_color": "#777777",
+  "missing_color_institutions": []
+}

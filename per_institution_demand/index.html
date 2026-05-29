@@ -1,0 +1,671 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<!-- Umami (shared website ID with japanese-lit-studies; this project is filtered by URL path) -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="58776889-f9f7-40d4-95b9-517bb6d68e53"></script>
+<!-- GoatCounter -->
+<script data-goatcounter="https://complit.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<meta charset="utf-8">
+<title>Which Institutions Have Hired in Comparative Literature?</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --bg: #fafaf8;
+    --fg: #1a1a1a;
+    --muted: #555;
+    --muted-soft: #888;
+    --panel-bg: #ffffff;
+    --panel-border: #ddd;
+    --panel-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    --grid: #e2e2e0;
+    --axis: #8b8b8b;
+    /* Era / source palette (Okabe-Ito, distinct from viz-G) */
+    --src-window: #5b8eb4;       /* mentions era (1966-2012) */
+    --src-segmenter: #d97a4a;    /* segmenter era (2013-2016) — orange to highlight regime change */
+    --src-wiki: #b97aa6;         /* wiki era (2017+) */
+    /* Tier markers */
+    --tier-confirmed-fg: #1a1a1a;
+    --tier-mixed-fg: #5b6b78;
+    --tier-segonly-fg: #888;
+    /* Regime band */
+    --regime-shade: rgba(217, 122, 74, 0.07);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16181d;
+      --fg: #e7e7e3;
+      --muted: #9aa0a8;
+      --muted-soft: #6c727b;
+      --panel-bg: #1f232b;
+      --panel-border: #2e333d;
+      --panel-shadow: 0 1px 3px rgba(0,0,0,0.4);
+      --grid: #262a31;
+      --axis: #585e68;
+      --src-window: #7fb0d3;
+      --src-segmenter: #ea8a4d;
+      --src-wiki: #d28ec0;
+      --tier-confirmed-fg: #e7e7e3;
+      --tier-mixed-fg: #aab5c0;
+      --tier-segonly-fg: #80868e;
+      --regime-shade: rgba(234, 138, 77, 0.10);
+    }
+  }
+  html, body { margin:0; background:var(--bg); color:var(--fg);
+    font:13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  header { padding:14px 22px 10px; border-bottom:1px solid var(--panel-border); }
+  header h1 { margin:0 0 3px; font-size:17px; font-weight:600; }
+  header .sub { color:var(--muted); font-size:12px; line-height:1.5; }
+  header .toolbar { margin-top:9px; display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+  header .toolbar label { display:flex; align-items:center; gap:6px; font-size:11.5px; color:var(--muted); cursor:pointer; }
+  header .toolbar input { cursor:pointer; }
+  header .toolbar select { background:var(--panel-bg); color:var(--fg); border:1px solid var(--panel-border);
+    padding:3px 7px; border-radius:3px; font-size:11.5px; }
+  header .toolbar .stat { background:var(--panel-bg); border:1px solid var(--panel-border);
+    padding:3px 9px; border-radius:3px; font-size:11.5px; font-variant-numeric: tabular-nums; }
+  header .legend {
+    margin-top:8px; display:flex; gap:14px; align-items:center; flex-wrap:wrap;
+    font-size:10.5px; color:var(--muted);
+  }
+  header .legend .key { display:flex; align-items:center; gap:5px; }
+  header .legend .swatch { width:14px; height:10px; display:inline-block; vertical-align:middle; border:1px solid var(--panel-border); }
+  header .legend .swatch.window { background: var(--src-window); }
+  header .legend .swatch.segmenter { background: var(--src-segmenter); }
+  header .legend .swatch.wiki { background: var(--src-wiki); }
+  header .legend .swatch.confirmed { background: var(--src-window); border: 1px solid var(--src-window); }
+  header .legend .swatch.mixed { background: repeating-linear-gradient(45deg, var(--src-window), var(--src-window) 3px, var(--src-segmenter) 3px, var(--src-segmenter) 6px); }
+  header .legend .swatch.segonly { background: transparent; border: 1.5px dashed var(--src-segmenter); }
+  header .actions { float:right; }
+  header .actions button {
+    background:var(--panel-bg); color:var(--fg); border:1px solid var(--panel-border);
+    padding:4px 10px; border-radius:4px; cursor:pointer; font-size:11.5px;
+    margin-left:6px;
+  }
+  header .actions button:hover { border-color: var(--src-segmenter); }
+
+  main { display:flex; gap:0; padding:0; align-items: flex-start; min-height: calc(100vh - 200px); }
+  #chart-wrap {
+    flex: 1 1 auto; min-width:0; padding: 6px 6px 0 12px;
+  }
+  #chart-svg { display:block; width:100%; height: 720px; }
+  #tooltip {
+    position:fixed; pointer-events:none; opacity:0;
+    background:var(--panel-bg); color:var(--fg); border:1px solid var(--panel-border);
+    border-radius:4px; padding:6px 9px; font-size:11.5px; max-width:340px;
+    box-shadow: var(--panel-shadow); z-index:50; line-height:1.4;
+  }
+  #tooltip .row { display:flex; gap:6px; justify-content: space-between; }
+  #tooltip .yr { color:var(--muted); font-variant-numeric:tabular-nums; }
+  #tooltip .tier { font-size:10px; text-transform:uppercase; letter-spacing:0.04em; color: var(--muted-soft); }
+
+  #inspector {
+    width: 340px; flex: 0 0 340px;
+    border-left: 1px solid var(--panel-border);
+    background: var(--panel-bg);
+    padding: 14px 16px; overflow-y: auto;
+    max-height: calc(100vh - 200px);
+    font-size: 12.5px;
+  }
+  #inspector h3 { margin:0 0 4px; font-size:14px; }
+  #inspector .tier-tag {
+    display:inline-block; padding:2px 7px; border-radius:3px;
+    font-size:9.5px; text-transform:uppercase; letter-spacing:0.06em;
+    border:1px solid var(--panel-border);
+  }
+  #inspector .tier-tag.confirmed { background: var(--src-window); color:white; border-color: var(--src-window); }
+  #inspector .tier-tag.mixed { background: linear-gradient(90deg, var(--src-window) 50%, var(--src-segmenter) 50%); color:white; }
+  #inspector .tier-tag.segmenter_only { background: transparent; color: var(--src-segmenter); border-color: var(--src-segmenter); }
+  #inspector .field-label { color:var(--muted); font-size:10.5px; text-transform:uppercase; letter-spacing:0.04em; margin-top:11px; margin-bottom:3px; }
+  #inspector .field-val { font-variant-numeric: tabular-nums; }
+  #inspector .year-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 2px; margin-top:4px; }
+  #inspector .year-cell {
+    font-size:10px; text-align:center; padding: 2px 0; border-radius:2px;
+    color:white; font-variant-numeric:tabular-nums;
+  }
+  #inspector .year-cell.src-window { background: var(--src-window); }
+  #inspector .year-cell.src-segmenter { background: var(--src-segmenter); }
+  #inspector .year-cell.src-wiki { background: var(--src-wiki); }
+  #inspector .empty-state { color:var(--muted); font-style:italic; font-size:11.5px; margin-top:20px; }
+  #inspector .concentration { margin-top:10px; }
+  #inspector .concentration .row {
+    display:flex; justify-content: space-between; padding: 2px 0;
+    border-bottom: 1px dashed var(--panel-border); font-size:11.5px;
+  }
+  #inspector .concentration .row:last-child { border-bottom: 0; }
+  #inspector .concentration .label { color:var(--muted); }
+  #inspector .concentration .v { font-variant-numeric:tabular-nums; }
+
+  /* SVG */
+  .axis text { fill: var(--muted); font-size: 10px; font-variant-numeric:tabular-nums; }
+  .axis line, .axis path { stroke: var(--axis); shape-rendering: crispEdges; }
+  .grid line { stroke: var(--grid); shape-rendering: crispEdges; }
+
+  .row-label { fill: var(--fg); font-size: 11px; }
+  .row-label.tier-confirmed { fill: var(--tier-confirmed-fg); font-weight: 500; }
+  .row-label.tier-mixed { fill: var(--tier-mixed-fg); }
+  .row-label.tier-segmenter_only { fill: var(--tier-segonly-fg); font-style: italic; }
+
+  .bar { cursor: pointer; }
+  /* segment fills by source-era */
+  .seg-window { fill: var(--src-window); }
+  .seg-segmenter { fill: var(--src-segmenter); }
+  .seg-wiki { fill: var(--src-wiki); }
+  /* tier-aware stroke around bars */
+  .bar-frame.tier-confirmed { fill: none; stroke: none; }
+  .bar-frame.tier-mixed { fill: none; stroke: var(--src-segmenter); stroke-width: 1; stroke-dasharray: 3 2; }
+  .bar-frame.tier-segmenter_only { fill: none; stroke: var(--src-segmenter); stroke-width: 1.2; stroke-dasharray: 2 2; }
+
+  .strip-dot { cursor: pointer; }
+  .strip-dot.src-window { fill: var(--src-window); }
+  .strip-dot.src-segmenter { fill: var(--src-segmenter); }
+  .strip-dot.src-wiki { fill: var(--src-wiki); }
+
+  .regime-band { fill: var(--regime-shade); }
+  .regime-line { stroke: var(--src-segmenter); stroke-width: 1.2; stroke-dasharray: 4 3; shape-rendering: crispEdges; }
+  .regime-label {
+    font-size: 9.5px; fill: var(--src-segmenter); font-weight: 500;
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+
+  .demand-overlay {
+    fill: none; stroke: var(--fg); stroke-width: 1.3; stroke-opacity: 0.65;
+    pointer-events: none;
+  }
+  .demand-overlay-dot {
+    fill: var(--fg); fill-opacity: 0.7; pointer-events: none;
+  }
+
+  .bar.is-active { stroke: var(--fg); stroke-width: 1.5; }
+
+  /* Methods footer */
+  footer {
+    padding: 14px 22px 22px; border-top: 1px solid var(--panel-border);
+    color: var(--muted); font-size: 11.5px;
+  }
+  footer h4 { margin: 0 0 4px; color: var(--fg); font-size: 12.5px; }
+  footer .methods-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 8px; }
+  footer table { border-collapse: collapse; font-size: 10.5px; margin-top: 4px; width:100%; }
+  footer th, footer td { padding: 2px 6px; text-align: left; border-bottom: 1px solid var(--panel-border); }
+  footer th { color: var(--fg); font-weight: 600; }
+  footer td.right { text-align:right; font-variant-numeric: tabular-nums; }
+  footer td.flag { color: var(--src-segmenter); }
+  footer code { background: var(--panel-bg); padding: 0 3px; border-radius: 2px; font-size: 11px; }
+  footer details { margin-top: 6px; }
+  footer details summary { cursor: pointer; color: var(--fg); font-weight: 500; }
+</style>
+</head>
+<body>
+<a href="../index.html" class="cl-backlink" aria-label="Back to all visualizations" style="position:fixed;z-index:2147483646;bottom:14px;left:14px;display:inline-flex;align-items:center;font:600 12.5px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:inherit;text-decoration:none;padding:6px 12px;background:rgba(127,127,127,.16);border:1px solid rgba(127,127,127,.42);border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 1px 4px rgba(0,0,0,.12);opacity:.92;">← Back to all visualizations</a>
+
+<header>
+  <div class="actions">
+    <button id="dl-csv">Download CSV</button>
+  </div>
+  <h1>Which Institutions Have Hired in Comparative Literature?</h1>
+  <div class="sub">
+    Which colleges and universities have advertised comparative-literature jobs, and when. The figures come from MLA Job Information List ads (1966–2016), supplemented by the Academic Jobs Wiki community tracker from 2017 onward. Over a thousand institutions appear, sorted by how clearly their ads named the field.
+  </div>
+  <div class="toolbar">
+    <span class="stat" id="stat-total"></span>
+    <span class="stat" id="stat-confirmed"></span>
+    <span class="stat" id="stat-segonly"></span>
+    <label>Show top
+      <select id="top-n">
+        <option value="20">20</option>
+        <option value="30" selected>30</option>
+        <option value="40">40</option>
+        <option value="50">50</option>
+      </select>
+    </label>
+    <label>Tier
+      <select id="tier-filter">
+        <option value="all" selected>All</option>
+        <option value="confirmed">Confirmed only</option>
+        <option value="mixed">Mixed only</option>
+        <option value="segmenter_only">Segmenter-only</option>
+      </select>
+    </label>
+    <label><input type="checkbox" id="show-demand"> Overlay year_headline demand line</label>
+    <label><input type="checkbox" id="show-regime-band" checked> Shade 2013–2016 regime</label>
+  </div>
+  <div class="legend">
+    <span class="key"><span class="swatch window"></span> mla_window (mentions, 1966–2012)</span>
+    <span class="key"><span class="swatch segmenter"></span> mla_segmenter (2013–2016)</span>
+    <span class="key"><span class="swatch wiki"></span> wiki (2017–2025)</span>
+    <span class="key">·</span>
+    <span class="key"><span class="swatch confirmed"></span> Confirmed (in dictionary)</span>
+    <span class="key"><span class="swatch mixed"></span> Mixed (dictionary + segmenter additions)</span>
+    <span class="key"><span class="swatch segonly"></span> Segmenter-only (post-2013 long tail)</span>
+  </div>
+</header>
+
+<main>
+  <div id="chart-wrap">
+    <svg id="chart-svg" viewBox="0 0 1100 720" preserveAspectRatio="xMidYMid meet"></svg>
+  </div>
+  <aside id="inspector">
+    <div class="empty-state" id="inspector-empty">Click a bar or row to see year-by-year detail and provenance.</div>
+    <div id="inspector-detail" style="display:none"></div>
+    <div class="concentration" id="concentration">
+      <div class="field-label">Concentration (Herfindahl-style)</div>
+      <div id="concentration-rows"></div>
+    </div>
+  </aside>
+</main>
+
+<div id="tooltip"></div>
+
+<footer>
+  <h4>Methods &amp; reconciliation</h4>
+  <div>
+    Three sources stitched by year:
+    <strong>1966–2012</strong>: MLA JIL phrase mentions (<code>confirmed_*</code> classification only; <code>institution_normalized</code> canonical).
+    <strong>2013–2016</strong>: MLA JIL <em>segmenter</em> per-ad parse (one row per ad; <code>institution_guess</code> raw → canonicalized via abbreviation expansion and CUNY/SUNY system flatten).
+    <strong>2017–2025</strong>: AJ Wiki community-curated job tracker (<code>institution_normalized</code> canonical).
+    Filter: <code>country IN ('US','CA')</code> (North America, matching the supply/demand demand line).
+    Mapping: no fuzzy step — guesses canonicalize via abbreviation expansion only; CUNY/SUNY sub-campuses flatten to their system canonicals to match mentions-era bucketing. 643 <code>\x08</code> page-number artifact rows filtered (per <code>feedback_pymupdf_x08_page_number_strip.md</code>). 152 polluted mentions-side rows dropped (role-prefixed and <code>.edu (inferred)</code> synthetic entries).
+  </div>
+  <div class="methods-grid">
+    <div>
+      <h4 style="margin-top:14px">Two-tier universe</h4>
+      <p style="margin:4px 0">
+        <strong>Confirmed</strong> (187 institutions): canonical name in the MLA-era mentions dictionary or AJ Wiki list. These are the institutions the supply/demand demand line tracks.<br>
+        <strong>Mixed</strong> (159 institutions): confirmed AND with adv-years caught by the segmenter beyond what the dictionary recorded.<br>
+        <strong>Segmenter-only</strong> (729 institutions): only ever appear in <code>modern_listings</code> 2013–2016. The institutional long tail — regional colleges, community colleges, one-shot searchers outside the dictionary.<br><br>
+        The two-tier structure is the finding, not a bug: <strong>the institutional base of comp-lit hiring is roughly 3.5× broader than the confirmed-dictionary view captures</strong>, but the long tail is concentrated in 2013–2016 (the only era with per-ad segmenter parse) and dominated by single-year advertisers.
+      </p>
+    </div>
+    <div>
+      <h4 style="margin-top:14px">V-H ↔ year_headline reconciliation</h4>
+      <details open>
+        <summary>Year-by-year drift (click to collapse)</summary>
+        <table id="recon-table">
+          <thead><tr><th>Year</th><th class="right">V-H</th><th class="right">year_headline</th><th class="right">Δ</th><th>Source</th></tr></thead>
+          <tbody id="recon-tbody"></tbody>
+        </table>
+      </details>
+      <p style="margin:8px 0">
+        Pre-2013: V-H ≤ year_headline by 0–6/yr in most years; 1999–2005 drift of −10 to −23/yr attributable to 152 dropped polluted entries (<code>.edu (inferred)</code> + role-prefixed).
+        <strong>2013–2016 drift of +426 to +551/yr is methodological by construction</strong>: year_headline applies the mentions confirmed-exact filter (~56 institutions/yr), V-H counts every institution with ≥1 ad in <code>modern_listings</code> (~600/yr). The gap is the segmenter-only long-tail tier.
+        Post-2016 drift +3 to +10/yr from wiki rows not in <code>na_distinct_confirmed</code> bucket.
+      </p>
+    </div>
+  </div>
+</footer>
+
+<script src="d3.v7.min.js"></script>
+<script>
+(async function () {
+  const data = await fetch('vh_snapshot.json').then(r => r.json());
+  const { institutions, year_headline, vh_year_summary, reconciliation } = data;
+
+  // Top stats
+  const tierCounts = institutions.reduce((acc, i) => { acc[i.tier] = (acc[i.tier] || 0) + 1; return acc; }, {});
+  document.getElementById('stat-total').textContent = `${institutions.length} institutions`;
+  document.getElementById('stat-confirmed').textContent = `${tierCounts.confirmed + (tierCounts.mixed||0)} in dictionary`;
+  document.getElementById('stat-segonly').textContent = `${tierCounts.segmenter_only} segmenter-only`;
+
+  // --- Reconciliation table ---
+  const reconBody = d3.select('#recon-tbody');
+  reconciliation.forEach(r => {
+    const tr = reconBody.append('tr');
+    tr.append('td').text(r.year);
+    tr.append('td').attr('class', 'right').text(r.vh);
+    tr.append('td').attr('class', 'right').text(r.yh);
+    const td = tr.append('td').attr('class', 'right');
+    const isFlag = Math.abs(r.diff) > 5 && Math.abs(r.diff) / Math.max(r.yh, 1) > 0.25;
+    if (isFlag) td.classed('flag', true);
+    td.text((r.diff > 0 ? '+' : '') + r.diff);
+    tr.append('td').text(r.source);
+  });
+
+  // --- Concentration (Herfindahl-style) ---
+  const totalAdYears = institutions.reduce((s, i) => s + i.total_years, 0);
+  const sortedByYears = institutions.slice().sort((a,b) => b.total_years - a.total_years);
+  function shareOfTop(n) {
+    const s = sortedByYears.slice(0, n).reduce((acc, i) => acc + i.total_years, 0);
+    return s / totalAdYears;
+  }
+  const conRows = d3.select('#concentration-rows');
+  for (const n of [5, 10, 20, 50]) {
+    const r = conRows.append('div').attr('class', 'row');
+    r.append('span').attr('class', 'label').text(`top ${n} of ${institutions.length}`);
+    r.append('span').attr('class', 'v').text(`${(shareOfTop(n)*100).toFixed(1)}% of adv-years`);
+  }
+
+  // --- Chart setup ---
+  const svg = d3.select('#chart-svg');
+  const VB_W = 1100, VB_H = 720;
+  const margin = { top: 40, right: 28, bottom: 36, left: 200 };
+  const innerW = VB_W - margin.left - margin.right;
+  const innerH = VB_H - margin.top - margin.bottom;
+  const g = svg.append('g').attr('transform', `translate(${margin.left},${margin.top})`);
+
+  // Split into two zones: left = bar chart, right = strip chart
+  const BAR_W = 240;
+  const STRIP_X0 = BAR_W + 22;
+  const STRIP_W = innerW - STRIP_X0;
+
+  // Year scale for strip (1966-2025)
+  const yearMin = 1966, yearMax = 2025;
+  const xYear = d3.scaleLinear().domain([yearMin, yearMax]).range([STRIP_X0, STRIP_X0 + STRIP_W]);
+
+  // Static visuals: regime-band + regime-line at 2013
+  const regimeBand = g.append('rect')
+    .attr('class', 'regime-band')
+    .attr('x', xYear(2013))
+    .attr('y', 0)
+    .attr('width', xYear(2017) - xYear(2013))
+    .attr('height', innerH);
+
+  g.append('line').attr('class', 'regime-line')
+    .attr('x1', xYear(2013)).attr('x2', xYear(2013))
+    .attr('y1', 0).attr('y2', innerH);
+  g.append('line').attr('class', 'regime-line')
+    .attr('x1', xYear(2017)).attr('x2', xYear(2017))
+    .attr('y1', 0).attr('y2', innerH);
+  g.append('text').attr('class', 'regime-label')
+    .attr('x', xYear(2013) + 2)
+    .attr('y', -4)
+    .text('mentions → segmenter (2013)');
+  g.append('text').attr('class', 'regime-label')
+    .attr('x', xYear(2017) + 2)
+    .attr('y', -4)
+    .text('→ wiki (2017)');
+
+  // Bar-zone x-axis (adv-years)
+  const xBar = d3.scaleLinear().range([0, BAR_W]);
+  // Year-zone x-axis ticks
+  const xAxisYears = d3.axisBottom(xYear).tickValues([1970,1980,1990,2000,2010,2020]).tickFormat(d3.format('d'));
+  const xAxisBars = d3.axisBottom(xBar).ticks(4);
+
+  const xAxisYearsG = g.append('g').attr('class', 'axis').attr('transform', `translate(0,${innerH})`);
+  const xAxisBarsG = g.append('g').attr('class', 'axis').attr('transform', `translate(0,${innerH})`);
+  xAxisYearsG.call(xAxisYears);
+
+  // Axis label
+  g.append('text').attr('class', 'row-label')
+    .attr('x', 0).attr('y', -22).attr('font-size', '10px').attr('fill', 'var(--muted)')
+    .text('Total adv-years (bar) · year-by-year presence (strip)');
+
+  // Demand overlay group
+  const demandG = g.append('g').attr('class', 'demand-overlay-g').style('display', 'none');
+
+  const barsG = g.append('g').attr('class', 'bars');
+  const stripG = g.append('g').attr('class', 'strip');
+  const labelsG = g.append('g').attr('class', 'labels');
+
+  // --- Render ---
+  let topN = 30;
+  let tierFilter = 'all';
+  let activeName = null;
+
+  function render() {
+    const tierFilterPass = i => tierFilter === 'all' ? true : i.tier === tierFilter;
+    const visible = institutions.filter(tierFilterPass).slice(0, topN);
+    const maxYears = d3.max(visible, i => i.total_years) || 1;
+    xBar.domain([0, maxYears]);
+    xAxisBarsG.call(xAxisBars);
+
+    const rowH = innerH / Math.max(visible.length, 1);
+    const rowPad = Math.min(3, rowH * 0.15);
+    const yPos = i => i * rowH;
+
+    // --- Era buckets per institution for stacked bar ---
+    function eraSplit(inst) {
+      const era = { window: 0, segmenter: 0, wiki: 0 };
+      for (const [yStr, src] of Object.entries(inst.year_source)) {
+        if (src === 'mla_window') era.window++;
+        else if (src === 'mla_segmenter') era.segmenter++;
+        else if (src === 'wiki') era.wiki++;
+      }
+      return era;
+    }
+
+    // Bars
+    const barRows = barsG.selectAll('g.bar-row').data(visible, d => d.name);
+    barRows.exit().remove();
+    const barEnter = barRows.enter().append('g').attr('class', 'bar-row');
+    barEnter.append('rect').attr('class', 'bar-frame');
+    const merged = barEnter.merge(barRows)
+      .attr('transform', (d, i) => `translate(0,${yPos(i)})`);
+
+    // remove old segments first to redraw cleanly
+    merged.selectAll('.seg').remove();
+    merged.each(function(d) {
+      const era = eraSplit(d);
+      let cursor = 0;
+      const node = d3.select(this);
+      [['window','seg-window'], ['segmenter','seg-segmenter'], ['wiki','seg-wiki']].forEach(([key, cls]) => {
+        if (era[key] > 0) {
+          const w = xBar(era[key]);
+          node.append('rect')
+            .attr('class', 'seg bar ' + cls)
+            .attr('x', cursor).attr('y', rowPad)
+            .attr('width', w)
+            .attr('height', rowH - 2*rowPad)
+            .on('mousemove', (ev) => showTip(ev,
+              `<div><strong>${escapeHtml(d.name)}</strong> <span class="tier">${d.tier}</span></div>` +
+              `<div class="row"><span>${escapeHtml(key)} era</span> <span class="yr">${era[key]} yr</span></div>` +
+              `<div class="row"><span>Total adv-years</span> <span class="yr">${d.total_years}</span></div>` +
+              `<div class="row"><span>Span</span> <span class="yr">${d.year_min}–${d.year_max}</span></div>`))
+            .on('mouseleave', hideTip)
+            .on('click', () => selectInstitution(d.name));
+          cursor += w;
+        }
+      });
+      // tier frame (drawn last so it's on top)
+      node.select('.bar-frame')
+        .attr('class', 'bar-frame tier-' + d.tier)
+        .attr('x', 0).attr('y', rowPad)
+        .attr('width', xBar(d.total_years))
+        .attr('height', rowH - 2*rowPad);
+    });
+
+    // Strip dots
+    const stripRows = stripG.selectAll('g.strip-row').data(visible, d => d.name);
+    stripRows.exit().remove();
+    const stripEnter = stripRows.enter().append('g').attr('class', 'strip-row');
+    const stripMerged = stripEnter.merge(stripRows)
+      .attr('transform', (d, i) => `translate(0,${yPos(i)})`);
+    stripMerged.selectAll('.strip-dot').remove();
+    stripMerged.each(function(d) {
+      const node = d3.select(this);
+      const cy = rowH / 2;
+      Object.entries(d.year_source).forEach(([yStr, src]) => {
+        const y = +yStr;
+        const cx = xYear(y);
+        node.append('circle')
+          .attr('class', 'strip-dot src-' + src.replace('mla_', ''))
+          .attr('cx', cx).attr('cy', cy).attr('r', 2.6)
+          .on('mousemove', (ev) => showTip(ev,
+            `<div><strong>${escapeHtml(d.name)}</strong></div>` +
+            `<div class="row"><span class="yr">${y}</span> <span>${escapeHtml(src)}</span></div>`))
+          .on('mouseleave', hideTip)
+          .on('click', () => selectInstitution(d.name));
+      });
+    });
+
+    // Row labels
+    const rowLabels = labelsG.selectAll('text.row-label').data(visible, d => d.name);
+    rowLabels.exit().remove();
+    const lblEnter = rowLabels.enter().append('text').attr('class', 'row-label');
+    lblEnter.merge(rowLabels)
+      .attr('x', -8)
+      .attr('y', (d, i) => yPos(i) + rowH / 2)
+      .attr('text-anchor', 'end')
+      .attr('dy', '0.32em')
+      .attr('class', d => 'row-label tier-' + d.tier)
+      .text(d => d.name.length > 32 ? d.name.slice(0, 30) + '…' : d.name)
+      .style('cursor', 'pointer')
+      .on('click', (ev, d) => selectInstitution(d.name))
+      .on('mousemove', (ev, d) => showTip(ev,
+        `<div><strong>${escapeHtml(d.name)}</strong> <span class="tier">${d.tier}</span></div>` +
+        `<div class="row"><span>Total</span> <span class="yr">${d.total_years} adv-years</span></div>`))
+      .on('mouseleave', hideTip);
+
+    // Demand overlay rendering
+    renderDemandOverlay();
+
+    // Highlight active
+    barsG.selectAll('.bar-frame').classed('is-active', d => d && d.name === activeName);
+  }
+
+  function renderDemandOverlay() {
+    const show = document.getElementById('show-demand').checked;
+    demandG.style('display', show ? null : 'none');
+    if (!show) return;
+    // Scale year_headline counts to bar zone — find the per-bar-row scale
+    const visibleLen = Math.min(topN, institutions.length);
+    // We need a y-scale for "number of institutions/yr" overlaid across the strip's vertical extent
+    const maxYh = d3.max(year_headline, r => r.na_distinct_confirmed) || 1;
+    const yOverlay = d3.scaleLinear().domain([0, maxYh]).range([innerH, 0]);
+    // Line through year_headline confirmed series
+    const line = d3.line()
+      .x(d => xYear(d.year))
+      .y(d => yOverlay(d.na_distinct_confirmed))
+      .defined(d => d.year >= yearMin && d.year <= yearMax);
+
+    demandG.selectAll('*').remove();
+    demandG.append('path')
+      .attr('class', 'demand-overlay')
+      .attr('d', line(year_headline));
+    demandG.selectAll('circle.demand-overlay-dot')
+      .data(year_headline.filter(d => d.year >= yearMin && d.year <= yearMax))
+      .enter().append('circle')
+        .attr('class', 'demand-overlay-dot')
+        .attr('cx', d => xYear(d.year))
+        .attr('cy', d => yOverlay(d.na_distinct_confirmed))
+        .attr('r', 2);
+    // Small annotation
+    demandG.append('text')
+      .attr('class', 'regime-label')
+      .attr('x', xYear(yearMax) - 130).attr('y', yOverlay(maxYh) - 2)
+      .style('fill', 'var(--fg)')
+      .style('opacity', 0.7)
+      .text(`year_headline (max=${maxYh}/yr)`);
+  }
+
+  function selectInstitution(name) {
+    activeName = name;
+    barsG.selectAll('.bar-frame').classed('is-active', d => d && d.name === name);
+    const inst = institutions.find(i => i.name === name);
+    if (!inst) return;
+    document.getElementById('inspector-empty').style.display = 'none';
+    const detail = d3.select('#inspector-detail').style('display', null);
+    detail.html('');
+    detail.append('h3').text(inst.name);
+    detail.append('span').attr('class', 'tier-tag ' + inst.tier).text(
+      inst.tier === 'mixed' ? 'mixed' :
+      inst.tier === 'confirmed' ? 'confirmed (in dictionary)' :
+      'segmenter-only (long-tail)'
+    );
+    const fields = [
+      ['Total adv-years', inst.total_years],
+      ['Span', `${inst.year_min}–${inst.year_max}`],
+      ['Source regimes', inst.sources.join(' + ')],
+    ];
+    fields.forEach(([k, v]) => {
+      detail.append('div').attr('class', 'field-label').text(k);
+      detail.append('div').attr('class', 'field-val').text(v);
+    });
+    detail.append('div').attr('class', 'field-label').text('Years (colored by source)');
+    const grid = detail.append('div').attr('class', 'year-grid');
+    inst.years.forEach(y => {
+      const src = inst.year_source[String(y)];
+      grid.append('div')
+        .attr('class', 'year-cell src-' + src.replace('mla_', ''))
+        .text(y);
+    });
+  }
+
+  // --- Tooltip ---
+  const tooltip = document.getElementById('tooltip');
+  function showTip(ev, html) {
+    tooltip.innerHTML = html;
+    tooltip.style.opacity = '1';
+    moveTip(ev);
+  }
+  function moveTip(ev) {
+    const margin = 12;
+    const tw = tooltip.offsetWidth, th = tooltip.offsetHeight;
+    let lx = ev.clientX + margin, ly = ev.clientY + margin;
+    if (lx + tw > window.innerWidth - 6) lx = ev.clientX - tw - margin;
+    if (ly + th > window.innerHeight - 6) ly = ev.clientY - th - margin;
+    tooltip.style.left = lx + 'px';
+    tooltip.style.top = ly + 'px';
+  }
+  function hideTip() { tooltip.style.opacity = '0'; }
+  function escapeHtml(s) {
+    if (s == null) return '';
+    return String(s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
+  // --- Controls ---
+  document.getElementById('top-n').addEventListener('change', (e) => { topN = +e.target.value; render(); });
+  document.getElementById('tier-filter').addEventListener('change', (e) => { tierFilter = e.target.value; render(); });
+  document.getElementById('show-demand').addEventListener('change', renderDemandOverlay);
+  document.getElementById('show-regime-band').addEventListener('change', (e) => {
+    regimeBand.style('display', e.target.checked ? null : 'none');
+  });
+
+  // --- CSV download ---
+  document.getElementById('dl-csv').addEventListener('click', () => {
+    const rows = [
+      ['institution', 'tier', 'total_adv_years', 'year_min', 'year_max', 'sources', 'years_csv'],
+      ...institutions.map(i => [
+        i.name, i.tier, i.total_years, i.year_min, i.year_max,
+        i.sources.join('+'),
+        i.years.join('|'),
+      ])
+    ];
+    const csv = rows.map(r =>
+      r.map(v => {
+        const s = (v == null) ? '' : String(v);
+        return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+      }).join(',')
+    ).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'comp_lit_institution_demand.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 200);
+  });
+
+  render();
+})();
+</script>
+<footer class="deploy-attribution" style="margin:2.5rem auto 1.5rem;max-width:64ch;padding:1rem 1.25rem 0;border-top:1px solid rgba(127,127,127,.28);font:13px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#888;">
+  <p style="margin:0 0 .4rem;"><strong style="font-weight:600;">Sources:</strong> MLA Job Information List</p>
+  <p style="margin:0;">Corpus full text via JSTOR Text Analysis; job-market figures via the MLA Office of Research; dissertation records via ProQuest. Derived data &copy; Jonathan E. Abel, CC BY 4.0.</p>
+</footer>
+<!-- Statcounter (project 13262168) -->
+<script type="text/javascript">var sc_project=13262168;var sc_invisible=1;var sc_security="44b42268";</script>
+<script type="text/javascript" src="https://www.statcounter.com/counter/counter.js" async></script>
+<noscript><div class="statcounter"><a title="web counter" href="https://statcounter.com/" target="_blank"><img class="statcounter" src="https://c.statcounter.com/13262168/0/44b42268/1/" alt="web counter" referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
+<!-- End of Statcounter Code -->
+<!-- IPinfo -> Umami custom event (institutional-visitor enrichment) -->
+<script>
+  window.addEventListener('load', function() {
+    fetch('https://ipinfo.io/json?token=992f2d449061e3')
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        if (typeof umami !== 'undefined' && data.org) {
+          umami.track('organization', {
+            org: data.org,
+            city: data.city || '',
+            region: data.region || '',
+            country: data.country || ''
+          });
+        }
+      })
+      .catch(function() {});
+  });
+</script>
+</body>
+</html>

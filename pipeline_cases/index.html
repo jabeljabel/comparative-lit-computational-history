@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<!-- Umami (shared website ID with japanese-lit-studies; this project is filtered by URL path) -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="58776889-f9f7-40d4-95b9-517bb6d68e53"></script>
+<!-- GoatCounter -->
+<script data-goatcounter="https://complit.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<meta charset="utf-8">
+<title>From Conference Paper to Journal Article</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --bg: #fafaf8;
+    --fg: #1a1a1a;
+    --muted: #555;
+    --muted-soft: #888;
+    --panel-bg: #ffffff;
+    --panel-border: #ddd;
+    --panel-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    --bg-dot: #b8b8b8;
+    --bg-dot-hover: #444;
+    --grid: #e2e2e0;
+    --axis: #8b8b8b;
+    /* Okabe-Ito case colors (deliberately ≠ topic-time palette) */
+    --case-foster: #0072b2;     /* blue */
+    --case-giannopoulou: #d55e00; /* vermillion */
+    --case-lopez: #009e73;      /* bluish green */
+    --case-kohlmann: #cc79a7;   /* pink */
+    /* Journal accent (deeper hue per journal for case-card border) */
+    --j-cl: #009e73;
+    --j-cls: #0072b2;
+    --j-pmla: #cc79a7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16181d;
+      --fg: #e7e7e3;
+      --muted: #9aa0a8;
+      --muted-soft: #6c727b;
+      --panel-bg: #1f232b;
+      --panel-border: #2e333d;
+      --panel-shadow: 0 1px 3px rgba(0,0,0,0.4);
+      --bg-dot: #494d56;
+      --bg-dot-hover: #d0d4dc;
+      --grid: #262a31;
+      --axis: #585e68;
+      --case-foster: #74b3e0;
+      --case-giannopoulou: #ea8a4d;
+      --case-lopez: #4cc8a3;
+      --case-kohlmann: #e88fc4;
+      --j-cl: #4cc8a3;
+      --j-cls: #74b3e0;
+      --j-pmla: #e88fc4;
+    }
+  }
+  html, body {
+    margin:0; background:var(--bg); color:var(--fg);
+    font:14px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  header {
+    padding:16px 24px 12px; border-bottom:1px solid var(--panel-border);
+  }
+  header h1 { margin:0 0 4px; font-size:18px; font-weight:600; letter-spacing:-0.005em; }
+  header .sub { color:var(--muted); font-size:12px; line-height:1.5; }
+  header .headline-stat {
+    margin:10px 0 0; font-size:14px; font-weight:500; color:var(--fg);
+    background:var(--panel-bg); border:1px solid var(--panel-border);
+    padding:8px 12px; border-radius:5px; display:inline-block;
+    box-shadow: var(--panel-shadow);
+  }
+  header .headline-stat strong { font-variant-numeric:tabular-nums; }
+  header .legend {
+    margin-top:10px; display:flex; gap:18px; align-items:center; flex-wrap:wrap;
+    font-size:11px; color:var(--muted);
+  }
+  header .legend .key { display:flex; align-items:center; gap:6px; }
+  header .legend .swatch { width:10px; height:10px; border-radius:50%; display:inline-block; }
+  header .legend .swatch.line { width:18px; height:0; border-top:1.5px dashed currentColor; border-radius:0; }
+  header .actions { float:right; }
+  header .actions button {
+    background:var(--panel-bg); color:var(--fg); border:1px solid var(--panel-border);
+    padding:5px 11px; border-radius:4px; cursor:pointer; font-size:12px;
+  }
+  header .actions button:hover { border-color: var(--case-foster); }
+
+  main { display:flex; align-items:flex-start; gap:0; padding:0; }
+  #scatter-wrap {
+    flex: 1 1 auto; min-width:0; padding:6px 12px 18px 24px;
+    position: relative;
+  }
+  #scatter-svg { display:block; width:100%; height:480px; }
+  #tooltip {
+    position:fixed; pointer-events:none; opacity:0;
+    background:var(--panel-bg); color:var(--fg); border:1px solid var(--panel-border);
+    border-radius:4px; padding:6px 9px; font-size:11.5px; max-width:340px;
+    box-shadow: var(--panel-shadow); z-index:50; line-height:1.4;
+  }
+  #tooltip .yr { color:var(--muted); font-variant-numeric:tabular-nums; margin-right:5px; }
+  #tooltip .seminar { color:var(--muted); font-size:10.5px; margin-top:3px; }
+
+  #cards-wrap {
+    width: 440px; flex: 0 0 440px;
+    padding: 6px 24px 24px 0;
+    max-height: calc(100vh - 50px);
+    overflow-y: auto;
+  }
+  .card {
+    background:var(--panel-bg); border:1px solid var(--panel-border);
+    border-left-width:3px;
+    border-radius:6px; padding:11px 14px 12px;
+    margin-bottom:12px; box-shadow: var(--panel-shadow);
+    transition: box-shadow 120ms ease, transform 120ms ease;
+  }
+  .card.case-foster { border-left-color: var(--case-foster); }
+  .card.case-giannopoulou { border-left-color: var(--case-giannopoulou); }
+  .card.case-lopez { border-left-color: var(--case-lopez); }
+  .card.case-kohlmann { border-left-color: var(--case-kohlmann); }
+  .card.is-active { box-shadow: 0 0 0 2px var(--case-foster), var(--panel-shadow); }
+  .card.case-foster.is-active { box-shadow: 0 0 0 2px var(--case-foster), var(--panel-shadow); }
+  .card.case-giannopoulou.is-active { box-shadow: 0 0 0 2px var(--case-giannopoulou), var(--panel-shadow); }
+  .card.case-lopez.is-active { box-shadow: 0 0 0 2px var(--case-lopez), var(--panel-shadow); }
+  .card.case-kohlmann.is-active { box-shadow: 0 0 0 2px var(--case-kohlmann), var(--panel-shadow); }
+
+  .card .h {
+    display:flex; align-items:center; justify-content:space-between;
+    margin-bottom:6px;
+  }
+  .card .h .presenter { font-weight:600; font-size:13.5px; }
+  .card .h .lag {
+    font-size:11px; color:var(--muted); background:var(--bg);
+    padding:2px 7px; border-radius:10px; border:1px solid var(--panel-border);
+    font-variant-numeric:tabular-nums;
+  }
+  .card .stage {
+    margin-top:6px; padding-top:7px; border-top:1px dashed var(--panel-border);
+  }
+  .card .stage:first-of-type { border-top:0; padding-top:2px; margin-top:2px; }
+  .card .stage-label {
+    font-size:9.5px; text-transform:uppercase; letter-spacing:0.07em;
+    color:var(--muted-soft); margin-bottom:3px;
+  }
+  .card .title { font-size:12.5px; line-height:1.42; font-weight:500; margin:1px 0; }
+  .card .meta {
+    font-size:11px; color:var(--muted); margin-top:3px;
+  }
+  .card .meta .yr { font-variant-numeric:tabular-nums; font-weight:500; color:var(--fg); }
+  .card .meta .j-cl { color: var(--j-cl); font-weight:500; }
+  .card .meta .j-cls { color: var(--j-cls); font-weight:500; }
+  .card .meta .j-pmla { color: var(--j-pmla); font-weight:500; }
+  .card .seminar-line { font-size:11px; color:var(--muted); margin-top:4px; }
+  .card .seminar-line .label { color:var(--muted-soft); }
+  .card details { margin-top:7px; }
+  .card details summary {
+    cursor:pointer; font-size:10.5px; color:var(--muted-soft);
+    user-select:none; outline:none;
+  }
+  .card details summary:hover { color:var(--fg); }
+  .card details ul { margin:5px 0 0 0; padding-left:16px; font-size:11px; color:var(--muted); }
+  .card details li { margin:1px 0; }
+
+  /* SVG */
+  .axis text { fill: var(--muted); font-size: 10.5px; font-variant-numeric:tabular-nums; }
+  .axis line, .axis path { stroke: var(--axis); shape-rendering: crispEdges; }
+  .grid line { stroke: var(--grid); shape-rendering: crispEdges; }
+  .row-label {
+    fill: var(--muted); font-size: 10.5px; font-weight:500;
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+
+  .bg-dot { fill: var(--bg-dot); fill-opacity:0.45; cursor: pointer; }
+  .bg-dot:hover { fill: var(--bg-dot-hover); fill-opacity:1; }
+  .match-dot, .pub-dot { cursor: pointer; }
+  .match-dot.case-foster { fill: var(--case-foster); }
+  .match-dot.case-giannopoulou { fill: var(--case-giannopoulou); }
+  .match-dot.case-lopez { fill: var(--case-lopez); }
+  .match-dot.case-kohlmann { fill: var(--case-kohlmann); }
+  .pub-dot.case-foster { fill: var(--case-foster); }
+  .pub-dot.case-giannopoulou { fill: var(--case-giannopoulou); }
+  .pub-dot.case-lopez { fill: var(--case-lopez); }
+  .pub-dot.case-kohlmann { fill: var(--case-kohlmann); }
+
+  .arrow.case-foster { stroke: var(--case-foster); }
+  .arrow.case-giannopoulou { stroke: var(--case-giannopoulou); }
+  .arrow.case-lopez { stroke: var(--case-lopez); }
+  .arrow.case-kohlmann { stroke: var(--case-kohlmann); }
+  .arrow { fill:none; stroke-width:1.4; stroke-opacity:0.85; }
+  .arrow.is-dim { stroke-opacity:0.25; }
+  .arrow.is-active { stroke-width:2.4; }
+
+  .match-label {
+    font-size: 10.5px; font-weight:600; fill: var(--fg);
+    pointer-events: none;
+  }
+  .match-label.case-foster { fill: var(--case-foster); }
+  .match-label.case-giannopoulou { fill: var(--case-giannopoulou); }
+  .match-label.case-lopez { fill: var(--case-lopez); }
+  .match-label.case-kohlmann { fill: var(--case-kohlmann); }
+
+  .row-divider {
+    stroke: var(--panel-border); stroke-dasharray: 2 3; shape-rendering: crispEdges;
+  }
+
+  footer {
+    padding: 10px 24px 18px; color:var(--muted); font-size:11px;
+    border-top: 1px solid var(--panel-border);
+  }
+</style>
+</head>
+<body>
+<a href="../index.html" class="cl-backlink" aria-label="Back to all visualizations" style="position:fixed;z-index:2147483646;bottom:14px;left:14px;display:inline-flex;align-items:center;font:600 12.5px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:inherit;text-decoration:none;padding:6px 12px;background:rgba(127,127,127,.16);border:1px solid rgba(127,127,127,.42);border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 1px 4px rgba(0,0,0,.12);opacity:.92;">← Back to all visualizations</a>
+
+<header>
+  <div class="actions">
+    <button id="dl-csv">Download CSV (4,572 papers + match flags)</button>
+  </div>
+  <h1>From Conference Paper to Journal Article</h1>
+  <div class="sub">
+    Strict title-similarity matches between ACLA-presented papers (1986–2026) and the
+    same scholar's subsequent article in <em>Comparative Literature</em>, <em>Comparative Literature Studies</em>, or <em>PMLA</em>.
+  </div>
+  <div class="headline-stat" id="headline"></div>
+  <div class="legend">
+    <span class="key"><span class="swatch" style="background:var(--bg-dot)"></span> ACLA paper (full population)</span>
+    <span class="key"><span class="swatch" style="background:var(--case-foster)"></span> Foster 1986</span>
+    <span class="key"><span class="swatch" style="background:var(--case-giannopoulou)"></span> Giannopoulou 2005</span>
+    <span class="key"><span class="swatch" style="background:var(--case-lopez)"></span> López 2010</span>
+    <span class="key"><span class="swatch" style="background:var(--case-kohlmann)"></span> Kohlmann 2017</span>
+  </div>
+</header>
+
+<main>
+  <div id="scatter-wrap">
+    <svg id="scatter-svg" viewBox="0 0 1000 480" preserveAspectRatio="xMidYMid meet"></svg>
+    <div id="tooltip"></div>
+  </div>
+  <aside id="cards-wrap"></aside>
+</main>
+
+<footer>
+  Source: <code>acla.acla_presentations</code> (read-only) + Analysis B title-similarity output (Apr 2026).
+  Background: 4,572 papers with both a paper title and matched canonical_id. Strict = token-sort-ratio ≥ 90 with shared content-token requirement; same-canonical pairs only; lag = article.year − ACLA.year, restricted to 0 ≤ lag ≤ 5.
+  <strong>Robustness check (May 27):</strong> re-running with a 10-year window — identical threshold and content-token logic — yields the same 4 strict matches and the same single 78–89 thematic case (Terada 2005→PMLA 2008, lag 3). The 0.087% rate is not a window-truncation artifact.
+  See <code>external_data/dedup/reports/acla_to_journal_pipeline.md</code> for full methods.
+</footer>
+
+<script src="d3.v7.min.js"></script>
+<script>
+(async function () {
+  const data = await fetch('viz_data.json').then(r => r.json());
+  const { summary, cases, bg_papers } = data;
+
+  // --- Headline ---
+  const matchedCids = new Set(cases.map(c => c.acla.id));
+  document.getElementById('headline').innerHTML =
+    `<strong>${summary.n_strict_matches}</strong> of <strong>${summary.n_universe.toLocaleString()}</strong> ACLA papers ` +
+    `(<strong>${summary.match_rate_pct_str}</strong>) reappeared as journal articles in CL, CLS, or PMLA.`;
+
+  // --- Layout constants ---
+  const svg = d3.select('#scatter-svg');
+  const VB_W = 1000, VB_H = 480;
+  const margin = { top: 24, right: 30, bottom: 36, left: 90 };
+  const innerW = VB_W - margin.left - margin.right;
+  const innerH = VB_H - margin.top - margin.bottom;
+  const g = svg.append('g').attr('transform', `translate(${margin.left},${margin.top})`);
+
+  // X: year, padded
+  const xMin = Math.min(summary.min_year, ...cases.map(c => c.pub.year)) - 1;
+  const xMax = Math.max(summary.max_year, ...cases.map(c => c.pub.year)) + 1;
+  const x = d3.scaleLinear().domain([xMin, xMax]).range([0, innerW]);
+
+  // Y: two rows — "ACLA presented" (top) and "Published in CL/CLS/PMLA" (bottom)
+  // Within each row, papers get a deterministic jitter for visibility.
+  const rowY_acla = innerH * 0.30;
+  const rowY_pub  = innerH * 0.78;
+  const rowBand   = innerH * 0.36;   // total vertical band per row for jitter
+
+  // Deterministic jitter from id (so dots stay in the same spot across renders)
+  function jitter(id, band) {
+    const h = Math.sin(id * 12.9898) * 43758.5453;
+    const frac = h - Math.floor(h);
+    return (frac - 0.5) * band;
+  }
+
+  // --- Grid (x = years, every 5 yrs) ---
+  const tickYrs = d3.range(Math.ceil(xMin / 5) * 5, xMax + 1, 5);
+  g.append('g').attr('class', 'grid')
+    .selectAll('line').data(tickYrs).enter().append('line')
+      .attr('x1', d => x(d)).attr('x2', d => x(d))
+      .attr('y1', 0).attr('y2', innerH);
+
+  // --- X axis ---
+  g.append('g').attr('class', 'axis').attr('transform', `translate(0,${innerH})`)
+    .call(d3.axisBottom(x).tickValues(tickYrs).tickFormat(d3.format('d')));
+
+  // --- Row labels and dividers ---
+  g.append('line').attr('class', 'row-divider')
+    .attr('x1', 0).attr('x2', innerW)
+    .attr('y1', (rowY_acla + rowY_pub) / 2)
+    .attr('y2', (rowY_acla + rowY_pub) / 2);
+
+  g.append('text').attr('class', 'row-label')
+    .attr('x', -8).attr('y', rowY_acla).attr('text-anchor', 'end').attr('dy', '0.32em')
+    .text('ACLA presented');
+  g.append('text').attr('class', 'row-label')
+    .attr('x', -8).attr('y', rowY_pub).attr('text-anchor', 'end').attr('dy', '0.32em')
+    .text('Journal article');
+
+  // --- Background scatter ---
+  const bgLayer = g.append('g').attr('class', 'bg-layer');
+  bgLayer.selectAll('circle.bg-dot')
+    .data(bg_papers.filter(p => !matchedCids.has(p.id)))
+    .enter().append('circle')
+      .attr('class', 'bg-dot')
+      .attr('cx', d => x(d.year))
+      .attr('cy', d => rowY_acla + jitter(d.id, rowBand))
+      .attr('r', 1.8)
+      .on('mousemove', (event, d) => showTip(event, `<div><span class="yr">${d.year}</span> <em>${escapeHtml(d.presenter)}</em></div><div>${escapeHtml(truncate(d.title, 160))}</div>`))
+      .on('mouseleave', hideTip);
+
+  // --- Match dots, arrows, pub dots ---
+  const matchLayer = g.append('g').attr('class', 'match-layer');
+  const caseById = Object.fromEntries(cases.map(c => [c.case_id, c]));
+
+  // For each case, fixed positions (no jitter on the matched dots so labels don't drift)
+  // Use a small spread so adjacent cases don't overlap on the published row.
+  // Sort by acla.year and assign a small vertical offset.
+  const sortedCases = cases.slice().sort((a,b) => a.acla.year - b.acla.year);
+
+  sortedCases.forEach((c, i) => {
+    const aclaX = x(c.acla.year);
+    const aclaY = rowY_acla + jitter(c.acla.id, rowBand * 0.4);
+    const pubX  = x(c.pub.year);
+    const pubY  = rowY_pub  + jitter(c.acla.id, rowBand * 0.4);
+
+    const grp = matchLayer.append('g').attr('class', `case-grp case-${c.case_id}`).datum(c);
+
+    // Arrow path (curve from acla → pub)
+    const midY = (aclaY + pubY) / 2;
+    const path = d3.path();
+    path.moveTo(aclaX, aclaY);
+    path.bezierCurveTo(aclaX, midY, pubX, midY, pubX, pubY);
+    grp.append('path')
+      .attr('class', `arrow case-${c.case_id}`)
+      .attr('d', path.toString());
+
+    // ACLA match dot
+    grp.append('circle')
+      .attr('class', `match-dot case-${c.case_id}`)
+      .attr('cx', aclaX).attr('cy', aclaY).attr('r', 6)
+      .on('mousemove', (event) => showTip(event,
+        `<div><span class="yr">ACLA ${c.acla.year}</span> <em>${escapeHtml(c.acla.presenter)}</em></div>` +
+        `<div>${escapeHtml(c.acla.title)}</div>` +
+        `<div class="seminar">Seminar: ${escapeHtml(c.acla.seminar_title || '—')}</div>`))
+      .on('mouseleave', hideTip)
+      .on('click', () => focusCase(c.case_id));
+
+    // Pub dot
+    grp.append('circle')
+      .attr('class', `pub-dot case-${c.case_id}`)
+      .attr('cx', pubX).attr('cy', pubY).attr('r', 6)
+      .on('mousemove', (event) => showTip(event,
+        `<div><span class="yr">${c.pub.journal} ${c.pub.year}</span></div>` +
+        `<div>${escapeHtml(c.pub.title)}</div>` +
+        `<div class="seminar">lag = ${c.pub.lag}y · token-sort = ${c.pub.score}</div>`))
+      .on('mouseleave', hideTip)
+      .on('click', () => focusCase(c.case_id));
+
+    // Lag label, halfway along arrow
+    grp.append('text')
+      .attr('class', `match-label case-${c.case_id}`)
+      .attr('x', (aclaX + pubX) / 2)
+      .attr('y', midY - 4)
+      .attr('text-anchor', 'middle')
+      .text(`${c.pub.lag}y · ${c.label}`);
+  });
+
+  // --- Case cards (right rail) ---
+  const cardsWrap = d3.select('#cards-wrap');
+  // Card order: chronological by ACLA year
+  sortedCases.forEach((c) => {
+    const card = cardsWrap.append('div')
+      .attr('class', `card case-${c.case_id}`)
+      .attr('id', `card-${c.case_id}`)
+      .on('click', () => focusCase(c.case_id));
+
+    card.append('div').attr('class', 'h').html(
+      `<span class="presenter">${escapeHtml(c.acla.presenter)}</span>` +
+      `<span class="lag">${c.pub.lag}-year lag</span>`
+    );
+
+    const aclaStage = card.append('div').attr('class', 'stage');
+    aclaStage.append('div').attr('class', 'stage-label').text('ACLA paper');
+    aclaStage.append('div').attr('class', 'title').text(c.acla.title);
+    aclaStage.append('div').attr('class', 'meta').html(
+      `<span class="yr">${c.acla.year}</span>` +
+      (c.acla.presenter_affiliation ? ` · ${escapeHtml(c.acla.presenter_affiliation)}` : '')
+    );
+    aclaStage.append('div').attr('class', 'seminar-line').html(
+      `<span class="label">Seminar:</span> ${escapeHtml(c.acla.seminar_title || '—')}` +
+      (c.acla.seminar_organizer ? ` <span class="label">— organized by</span> ${escapeHtml(c.acla.seminar_organizer)}` : '')
+    );
+
+    if (c.acla.co_presenters && c.acla.co_presenters.length) {
+      const det = aclaStage.append('details');
+      det.append('summary').text(`Co-presenters in the same seminar (${c.acla.co_presenters.length})`);
+      const ul = det.append('ul');
+      c.acla.co_presenters.forEach(name => ul.append('li').text(name));
+    }
+
+    const pubStage = card.append('div').attr('class', 'stage');
+    pubStage.append('div').attr('class', 'stage-label').text('Journal article');
+    pubStage.append('div').attr('class', 'title').text(c.pub.title);
+    const jClass = c.pub.journal_key === 'comp_lit' ? 'j-cl' : c.pub.journal_key === 'comp_lit_studies' ? 'j-cls' : 'j-pmla';
+    pubStage.append('div').attr('class', 'meta').html(
+      `<span class="yr">${c.pub.year}</span> · <span class="${jClass}">${escapeHtml(c.pub.journal)}</span> · ` +
+      `token-sort ${c.pub.score}`
+    );
+  });
+
+  // --- Focus / scroll helpers ---
+  function focusCase(case_id) {
+    const card = document.getElementById('card-' + case_id);
+    if (card) {
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      document.querySelectorAll('.card').forEach(el => el.classList.remove('is-active'));
+      card.classList.add('is-active');
+      setTimeout(() => card.classList.remove('is-active'), 1800);
+    }
+    // Dim other arrows briefly to draw attention
+    d3.selectAll('.arrow').classed('is-dim', true).classed('is-active', false);
+    d3.select(`.arrow.case-${case_id}`).classed('is-dim', false).classed('is-active', true);
+    setTimeout(() => d3.selectAll('.arrow').classed('is-dim', false).classed('is-active', false), 1800);
+  }
+
+  // --- Tooltip helpers ---
+  const tooltip = document.getElementById('tooltip');
+  function showTip(event, html) {
+    tooltip.innerHTML = html;
+    tooltip.style.opacity = '1';
+    moveTip(event);
+  }
+  function moveTip(event) {
+    const margin = 12;
+    const tw = tooltip.offsetWidth, th = tooltip.offsetHeight;
+    let lx = event.clientX + margin, ly = event.clientY + margin;
+    if (lx + tw > window.innerWidth - 6) lx = event.clientX - tw - margin;
+    if (ly + th > window.innerHeight - 6) ly = event.clientY - th - margin;
+    tooltip.style.left = lx + 'px';
+    tooltip.style.top = ly + 'px';
+  }
+  function hideTip() { tooltip.style.opacity = '0'; }
+
+  function escapeHtml(s) {
+    if (s == null) return '';
+    return String(s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function truncate(s, n) {
+    if (!s) return '';
+    return s.length > n ? s.slice(0, n - 1) + '…' : s;
+  }
+
+  // --- CSV download ---
+  document.getElementById('dl-csv').addEventListener('click', () => {
+    const matchById = Object.fromEntries(cases.map(c => [c.acla.id, c]));
+    const rows = [
+      ['acla_presentation_id','year','presenter','canonical_id','paper_title','is_strict_match','match_label','pub_year','pub_journal','pub_title','lag_years','token_sort_ratio'],
+      ...bg_papers.map(p => {
+        const m = matchById[p.id];
+        return [
+          p.id, p.year, p.presenter, p.cid, p.title,
+          m ? 'TRUE' : 'FALSE',
+          m ? m.label : '',
+          m ? m.pub.year : '',
+          m ? m.pub.journal : '',
+          m ? m.pub.title : '',
+          m ? m.pub.lag : '',
+          m ? m.pub.score : '',
+        ];
+      })
+    ];
+    const csv = rows.map(r =>
+      r.map(v => {
+        const s = (v == null) ? '' : String(v);
+        return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+      }).join(',')
+    ).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'acla_pipeline_papers_with_match_flags.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 200);
+  });
+})();
+</script>
+<footer class="deploy-attribution" style="margin:2.5rem auto 1.5rem;max-width:64ch;padding:1rem 1.25rem 0;border-top:1px solid rgba(127,127,127,.28);font:13px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#888;">
+  <p style="margin:0 0 .4rem;"><strong style="font-weight:600;">Sources:</strong> Comparative Literature, Comparative Literature Studies, PMLA, ACLA conference programs</p>
+  <p style="margin:0;">Corpus full text via JSTOR Text Analysis; job-market figures via the MLA Office of Research; dissertation records via ProQuest. Derived data &copy; Jonathan E. Abel, CC BY 4.0.</p>
+</footer>
+<!-- Statcounter (project 13262168) -->
+<script type="text/javascript">var sc_project=13262168;var sc_invisible=1;var sc_security="44b42268";</script>
+<script type="text/javascript" src="https://www.statcounter.com/counter/counter.js" async></script>
+<noscript><div class="statcounter"><a title="web counter" href="https://statcounter.com/" target="_blank"><img class="statcounter" src="https://c.statcounter.com/13262168/0/44b42268/1/" alt="web counter" referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
+<!-- End of Statcounter Code -->
+<!-- IPinfo -> Umami custom event (institutional-visitor enrichment) -->
+<script>
+  window.addEventListener('load', function() {
+    fetch('https://ipinfo.io/json?token=992f2d449061e3')
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        if (typeof umami !== 'undefined' && data.org) {
+          umami.track('organization', {
+            org: data.org,
+            city: data.city || '',
+            region: data.region || '',
+            country: data.country || ''
+          });
+        }
+      })
+      .catch(function() {});
+  });
+</script>
+</body>
+</html>

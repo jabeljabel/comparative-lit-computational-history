@@ -1,0 +1,3099 @@
+[
+ {
+  "topic_id": -1,
+  "top_keywords": [
+   "que",
+   "poem",
+   "novel",
+   "human",
+   "el",
+   "qui",
+   "poems",
+   "poet",
+   "social",
+   "und"
+  ],
+  "topic_label_short": "que, poem, novel",
+  "topic_label_full": "-1_que_poem_novel_human",
+  "manual_override": null,
+  "is_outlier": true
+ },
+ {
+  "topic_id": 0,
+  "top_keywords": [
+   "students",
+   "teaching",
+   "mla",
+   "education",
+   "teachers",
+   "languages",
+   "members",
+   "graduate",
+   "schools",
+   "foreign language"
+  ],
+  "topic_label_short": "students, teaching, mla",
+  "topic_label_full": "0_students_teaching_mla_education",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 1,
+  "top_keywords": [
+   "mr",
+   "sir",
+   "lord",
+   "henry",
+   "essex",
+   "earl",
+   "printed",
+   "england",
+   "wrote",
+   "richard"
+  ],
+  "topic_label_short": "mr, sir, lord",
+  "topic_label_full": "1_mr_sir_lord_henry",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 2,
+  "top_keywords": [
+   "print",
+   "cambridge",
+   "oxford",
+   "university press",
+   "chicago",
+   "princeton",
+   "routledge",
+   "web",
+   "vols",
+   "2005"
+  ],
+  "topic_label_short": "print, cambridge, oxford",
+  "topic_label_full": "2_print_cambridge_oxford_university press",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 3,
+  "top_keywords": [
+   "mrs",
+   "novel",
+   "hawthorne",
+   "woman",
+   "ibsen",
+   "novels",
+   "house",
+   "dickens",
+   "characters",
+   "maggie"
+  ],
+  "topic_label_short": "mrs, novel, hawthorne",
+  "topic_label_full": "3_mrs_novel_hawthorne_woman",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 4,
+  "top_keywords": [
+   "univ press",
+   "cambridge",
+   "oxford",
+   "princeton",
+   "univ",
+   "1965",
+   "1967",
+   "1970",
+   "university press",
+   "vols"
+  ],
+  "topic_label_short": "univ press, cambridge, oxford",
+  "topic_label_full": "4_univ press_cambridge_oxford_princeton",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 5,
+  "top_keywords": [
+   "russian",
+   "tolstoy",
+   "pushkin",
+   "soviet",
+   "dostoevsky",
+   "nabokov",
+   "russia",
+   "nabokovs",
+   "pushkins",
+   "novel"
+  ],
+  "topic_label_short": "russian, tolstoy, pushkin",
+  "topic_label_full": "5_russian_tolstoy_pushkin_soviet",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 6,
+  "top_keywords": [
+   "france",
+   "dans",
+   "qui",
+   "que",
+   "balzac",
+   "goethe",
+   "zola",
+   "germany",
+   "plus",
+   "une"
+  ],
+  "topic_label_short": "france, dans, qui",
+  "topic_label_full": "6_france_dans_qui_que",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 7,
+  "top_keywords": [
+   "vowel",
+   "verb",
+   "participle",
+   "examples",
+   "vowels",
+   "pronunciation",
+   "cf",
+   "syllable",
+   "verbs",
+   "sound"
+  ],
+  "topic_label_short": "vowel, verb, participle",
+  "topic_label_full": "7_vowel_verb_participle_examples",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 8,
+  "top_keywords": [
+   "ff",
+   "knight",
+   "castle",
+   "arthur",
+   "welsh",
+   "hero",
+   "arthurian",
+   "celtic",
+   "legend",
+   "romance"
+  ],
+  "topic_label_short": "ff, knight, castle",
+  "topic_label_full": "8_ff_knight_castle_arthur",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 9,
+  "top_keywords": [
+   "hamlet",
+   "shakespeare",
+   "shakespeares",
+   "hamlets",
+   "plays",
+   "stage",
+   "coriolanus",
+   "garrick",
+   "ghost",
+   "caesar"
+  ],
+  "topic_label_short": "hamlet, shakespeare, shakespeares",
+  "topic_label_full": "9_hamlet_shakespeare_shakespeares_hamlets",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 10,
+  "top_keywords": [
+   "poem",
+   "poet",
+   "poems",
+   "wordsworth",
+   "keats",
+   "poets",
+   "image",
+   "wordsworths",
+   "stanza",
+   "stevens"
+  ],
+  "topic_label_short": "poem, poet, poems",
+  "topic_label_full": "10_poem_poet_poems_wordsworth",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 11,
+  "top_keywords": [
+   "und",
+   "das",
+   "zu",
+   "sich",
+   "den",
+   "ist",
+   "dem",
+   "er",
+   "von",
+   "nicht"
+  ],
+  "topic_label_short": "und, das, zu",
+  "topic_label_full": "11_und_das_zu_sich",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 12,
+  "top_keywords": [
+   "thy",
+   "que",
+   "el",
+   "thou",
+   "si",
+   "thee",
+   "eyes",
+   "ye",
+   "qui",
+   "sweet"
+  ],
+  "topic_label_short": "thy, que, el",
+  "topic_label_full": "12_thy_que_el_thou",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 13,
+  "top_keywords": [
+   "criticism",
+   "theory",
+   "critical",
+   "reader",
+   "critics",
+   "texts",
+   "interpretation",
+   "critique",
+   "readers",
+   "cultural"
+  ],
+  "topic_label_short": "criticism, theory, critical",
+  "topic_label_full": "13_criticism_theory_critical_reader",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 14,
+  "top_keywords": [
+   "arabic",
+   "arab",
+   "jewish",
+   "israeli",
+   "hebrew",
+   "palestinian",
+   "djebar",
+   "turkish",
+   "israel",
+   "algerian"
+  ],
+  "topic_label_short": "arabic, arab, jewish",
+  "topic_label_full": "14_arabic_arab_jewish_israeli",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 15,
+  "top_keywords": [
+   "japanese",
+   "japan",
+   "tokyo",
+   "hearn",
+   "meiji",
+   "western",
+   "hiroshima",
+   "japans",
+   "literature studies",
+   "tanizaki"
+  ],
+  "topic_label_short": "japanese, japan, tokyo",
+  "topic_label_full": "15_japanese_japan_tokyo_hearn",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 16,
+  "top_keywords": [
+   "milton",
+   "miltons",
+   "adam",
+   "eve",
+   "paradise",
+   "satan",
+   "paradise lost",
+   "god",
+   "eves",
+   "satans"
+  ],
+  "topic_label_short": "milton, miltons, adam",
+  "topic_label_full": "16_milton_miltons_adam_eve",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 17,
+  "top_keywords": [
+   "ms",
+   "mss",
+   "version",
+   "manuscript",
+   "manuscripts",
+   "fol",
+   "versions",
+   "el",
+   "ps",
+   "printed"
+  ],
+  "topic_label_short": "ms, mss, version",
+  "topic_label_full": "17_ms_mss_version_manuscript",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 18,
+  "top_keywords": [
+   "syllables",
+   "rhythm",
+   "syllable",
+   "stress",
+   "metrical",
+   "meter",
+   "foot",
+   "pattern",
+   "iambic",
+   "feet"
+  ],
+  "topic_label_short": "syllables, rhythm, syllable",
+  "topic_label_full": "18_syllables_rhythm_syllable_stress",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 19,
+  "top_keywords": [
+   "dept",
+   "univ",
+   "send",
+   "essays",
+   "submissions",
+   "dept english",
+   "journal",
+   "editor",
+   "articles",
+   "issue"
+  ],
+  "topic_label_short": "dept, univ, send",
+  "topic_label_full": "19_dept_univ_send_essays",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 20,
+  "top_keywords": [
+   "dryden",
+   "drydens",
+   "epic",
+   "heroic",
+   "ker",
+   "satire",
+   "classical",
+   "jonson",
+   "essay",
+   "rules"
+  ],
+  "topic_label_short": "dryden, drydens, epic",
+  "topic_label_full": "20_dryden_drydens_epic_heroic",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 21,
+  "top_keywords": [
+   "plays",
+   "shakespeare",
+   "shrew",
+   "quarto",
+   "henry",
+   "company",
+   "scene",
+   "shakespeares",
+   "henry vi",
+   "fleay"
+  ],
+  "topic_label_short": "plays, shakespeare, shrew",
+  "topic_label_full": "21_plays_shakespeare_shrew_quarto",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 22,
+  "top_keywords": [
+   "rights",
+   "human rights",
+   "human",
+   "racial",
+   "united",
+   "race",
+   "united states",
+   "racism",
+   "political",
+   "global"
+  ],
+  "topic_label_short": "rights, human rights, human",
+  "topic_label_full": "22_rights_human rights_human_racial",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 23,
+  "top_keywords": [
+   "executive",
+   "assembly",
+   "council",
+   "delegate",
+   "executive council",
+   "members",
+   "committee",
+   "delegate assembly",
+   "elected",
+   "committee shall"
+  ],
+  "topic_label_short": "executive, assembly, council",
+  "topic_label_full": "23_executive_assembly_council_delegate",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 24,
+  "top_keywords": [
+   "que",
+   "li",
+   "si",
+   "por",
+   "mi",
+   "tu",
+   "qui",
+   "el",
+   "vos",
+   "dist"
+  ],
+  "topic_label_short": "que, li, si",
+  "topic_label_full": "24_que_li_si_por",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 25,
+  "top_keywords": [
+   "beowulf",
+   "grendel",
+   "beowulfs",
+   "dragon",
+   "geats",
+   "hrothgar",
+   "grendels",
+   "danes",
+   "heorot",
+   "poet"
+  ],
+  "topic_label_short": "beowulf, grendel, beowulfs",
+  "topic_label_full": "25_beowulf_grendel_beowulfs_dragon",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 26,
+  "top_keywords": [
+   "professor",
+   "chairman",
+   "secretary",
+   "committee",
+   "meeting",
+   "modern language",
+   "professors",
+   "language association",
+   "session",
+   "report"
+  ],
+  "topic_label_short": "professor, chairman, secretary",
+  "topic_label_full": "26_professor_chairman_secretary_committee",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 27,
+  "top_keywords": [
+   "world literature",
+   "global",
+   "cultural",
+   "globalization",
+   "postcolonial",
+   "literatures",
+   "national",
+   "languages",
+   "culture",
+   "cultures"
+  ],
+  "topic_label_short": "world literature, global, cultural",
+  "topic_label_full": "27_world literature_global_cultural_globalization",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 28,
+  "top_keywords": [
+   "troilus",
+   "chaucer",
+   "criseyde",
+   "chaucers",
+   "pandarus",
+   "criseydes",
+   "troilus criseyde",
+   "tale",
+   "teseida",
+   "courtly"
+  ],
+  "topic_label_short": "troilus, chaucer, criseyde",
+  "topic_label_full": "28_troilus_chaucer_criseyde_chaucers",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 29,
+  "top_keywords": [
+   "digital",
+   "humanities",
+   "data",
+   "digital humanities",
+   "database",
+   "internet",
+   "dh",
+   "media",
+   "texts",
+   "technology"
+  ],
+  "topic_label_short": "digital, humanities, data",
+  "topic_label_full": "29_digital_humanities_data_digital humanities",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 30,
+  "top_keywords": [
+   "fellowships",
+   "research",
+   "fellowship",
+   "deadline",
+   "grants",
+   "awards",
+   "stipend",
+   "postdoctoral",
+   "applications",
+   "humanities"
+  ],
+  "topic_label_short": "fellowships, research, fellowship",
+  "topic_label_full": "30_fellowships_research_fellowship_deadline",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 31,
+  "top_keywords": [
+   "professor",
+   "minutes",
+   "discust",
+   "minutes paper",
+   "dr",
+   "paper discust",
+   "modern language",
+   "language association",
+   "professors",
+   "discust professor"
+  ],
+  "topic_label_short": "professor, minutes, discust",
+  "topic_label_full": "31_professor_minutes_discust_minutes paper",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 32,
+  "top_keywords": [
+   "spenser",
+   "earth",
+   "spensers",
+   "adonis",
+   "garden",
+   "lucretius",
+   "soul",
+   "garden adonis",
+   "ronsard",
+   "substance"
+  ],
+  "topic_label_short": "spenser, earth, spensers",
+  "topic_label_full": "32_spenser_earth_spensers_adonis",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 33,
+  "top_keywords": [
+   "dickens",
+   "clemens",
+   "twain",
+   "mark twain",
+   "twains",
+   "mark twains",
+   "household words",
+   "courrier",
+   "1856",
+   "paine"
+  ],
+  "topic_label_short": "dickens, clemens, twain",
+  "topic_label_full": "33_dickens_clemens_twain_mark twain",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 34,
+  "top_keywords": [
+   "4to",
+   "british museum",
+   "museum",
+   "8vo",
+   "british",
+   "italian",
+   "black letter",
+   "translations italian",
+   "elizabethan translations",
+   "translated"
+  ],
+  "topic_label_short": "4to, british museum, museum",
+  "topic_label_full": "34_4to_british museum_museum_8vo",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 35,
+  "top_keywords": [
+   "goethe",
+   "schlegel",
+   "und",
+   "goethes",
+   "friedrich",
+   "schlegels",
+   "ich",
+   "von",
+   "ist",
+   "friedrich schlegel"
+  ],
+  "topic_label_short": "goethe, schlegel, und",
+  "topic_label_full": "35_goethe_schlegel_und_goethes",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 36,
+  "top_keywords": [
+   "bonds",
+   "balance",
+   "fund",
+   "receipts",
+   "treasurer",
+   "september",
+   "payable",
+   "disbursements",
+   "total",
+   "income"
+  ],
+  "topic_label_short": "bonds, balance, fund",
+  "topic_label_full": "36_bonds_balance_fund_receipts",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 37,
+  "top_keywords": [
+   "cf",
+   "participle",
+   "wg",
+   "ws",
+   "appositive participle",
+   "appositive",
+   "nsm",
+   "misc",
+   "npm",
+   "mid"
+  ],
+  "topic_label_short": "cf, participle, wg",
+  "topic_label_full": "37_cf_participle_wg_ws",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 38,
+  "top_keywords": [
+   "chinese",
+   "tao",
+   "dao",
+   "western",
+   "wen",
+   "xing",
+   "tzu",
+   "liu",
+   "plaks",
+   "poetic"
+  ],
+  "topic_label_short": "chinese, tao, dao",
+  "topic_label_full": "38_chinese_tao_dao_western",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 39,
+  "top_keywords": [
+   "shelley",
+   "keats",
+   "shelleys",
+   "keatss",
+   "haydon",
+   "claire",
+   "southey",
+   "hazlitt",
+   "dowden",
+   "mary shelley"
+  ],
+  "topic_label_short": "shelley, keats, shelleys",
+  "topic_label_full": "39_shelley_keats_shelleys_keatss",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 40,
+  "top_keywords": [
+   "hym",
+   "grete",
+   "ponthus",
+   "kyng",
+   "theym",
+   "ye",
+   "bot",
+   "haue",
+   "ke",
+   "hi"
+  ],
+  "topic_label_short": "hym, grete, ponthus",
+  "topic_label_full": "40_hym_grete_ponthus_kyng",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 41,
+  "top_keywords": [
+   "don",
+   "quixote",
+   "don quixote",
+   "cervantes",
+   "quijote",
+   "sancho",
+   "lazarillo",
+   "lazaro",
+   "don quijote",
+   "el"
+  ],
+  "topic_label_short": "don, quixote, don quixote",
+  "topic_label_full": "41_don_quixote_don quixote_cervantes",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 42,
+  "top_keywords": [
+   "black",
+   "american",
+   "african",
+   "white",
+   "racial",
+   "african american",
+   "race",
+   "slave",
+   "americans",
+   "slavery"
+  ],
+  "topic_label_short": "black, american, african",
+  "topic_label_full": "42_black_american_african_white",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 43,
+  "top_keywords": [
+   "dans",
+   "que",
+   "une",
+   "qui",
+   "ce",
+   "baudelaire",
+   "pour",
+   "plus",
+   "ou",
+   "pas"
+  ],
+  "topic_label_short": "dans, que, une",
+  "topic_label_full": "43_dans_que_une_qui",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 44,
+  "top_keywords": [
+   "hg",
+   "tales",
+   "tale",
+   "mss",
+   "link",
+   "manly",
+   "canterbury",
+   "chaucer",
+   "canterbury tales",
+   "manlys"
+  ],
+  "topic_label_short": "hg, tales, tale",
+  "topic_label_full": "44_hg_tales_tale_mss",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 45,
+  "top_keywords": [
+   "univ",
+   "samla",
+   "convention",
+   "executive",
+   "members",
+   "state univ",
+   "president",
+   "scmla",
+   "prize",
+   "meeting"
+  ],
+  "topic_label_short": "univ, samla, convention",
+  "topic_label_full": "45_univ_samla_convention_executive",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 46,
+  "top_keywords": [
+   "council",
+   "committee",
+   "mla",
+   "members",
+   "staff",
+   "approved",
+   "councils",
+   "report",
+   "assembly",
+   "committees"
+  ],
+  "topic_label_short": "council, committee, mla",
+  "topic_label_full": "46_council_committee_mla_members",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 47,
+  "top_keywords": [
+   "coleridge",
+   "coleridges",
+   "organic",
+   "imagination",
+   "philosophy",
+   "biographia",
+   "unity",
+   "senses",
+   "kant",
+   "schelling"
+  ],
+  "topic_label_short": "coleridge, coleridges, organic",
+  "topic_label_full": "47_coleridge_coleridges_organic_imagination",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 48,
+  "top_keywords": [
+   "fund",
+   "assets",
+   "net",
+   "net assets",
+   "restricted",
+   "financial",
+   "financial statements",
+   "statements",
+   "cash",
+   "lease"
+  ],
+  "topic_label_short": "fund, assets, net",
+  "topic_label_full": "48_fund_assets_net_net assets",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 49,
+  "top_keywords": [
+   "lessing",
+   "religion",
+   "shaftesbury",
+   "lessings",
+   "faith",
+   "nathan",
+   "christian",
+   "christianity",
+   "church",
+   "god"
+  ],
+  "topic_label_short": "lessing, religion, shaftesbury",
+  "topic_label_full": "49_lessing_religion_shaftesbury_lessings",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 50,
+  "top_keywords": [
+   "theater",
+   "performance",
+   "drama",
+   "tragedy",
+   "stage",
+   "dramatic",
+   "theatre",
+   "brecht",
+   "theatrical",
+   "plays"
+  ],
+  "topic_label_short": "theater, performance, drama",
+  "topic_label_full": "50_theater_performance_drama_tragedy",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 51,
+  "top_keywords": [
+   "melville",
+   "melvilles",
+   "billy",
+   "ahab",
+   "budd",
+   "billy budd",
+   "vere",
+   "bartleby",
+   "clarel",
+   "ahabs"
+  ],
+  "topic_label_short": "melville, melvilles, billy",
+  "topic_label_full": "51_melville_melvilles_billy_ahab",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 52,
+  "top_keywords": [
+   "queer",
+   "sexual",
+   "sexuality",
+   "sex",
+   "gender",
+   "male",
+   "female",
+   "social",
+   "feminist",
+   "identity"
+  ],
+  "topic_label_short": "queer, sexual, sexuality",
+  "topic_label_full": "52_queer_sexual_sexuality_sex",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 53,
+  "top_keywords": [
+   "contents",
+   "pret",
+   "fl",
+   "pres",
+   "report",
+   "contents page",
+   "oo",
+   "jr",
+   "address",
+   "henry"
+  ],
+  "topic_label_short": "contents, pret, fl",
+  "topic_label_full": "53_contents_pret_fl_pres",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 54,
+  "top_keywords": [
+   "aeneas",
+   "achilles",
+   "epic",
+   "odysseus",
+   "aeneid",
+   "iliad",
+   "odyssey",
+   "othello",
+   "troy",
+   "homer"
+  ],
+  "topic_label_short": "aeneas, achilles, epic",
+  "topic_label_full": "54_aeneas_achilles_epic_odysseus",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 55,
+  "top_keywords": [
+   "ramsay",
+   "mrs ramsay",
+   "woolf",
+   "mrs",
+   "meursault",
+   "lily",
+   "lighthouse",
+   "mr ramsay",
+   "camus",
+   "fry"
+  ],
+  "topic_label_short": "ramsay, mrs ramsay, woolf",
+  "topic_label_full": "55_ramsay_mrs ramsay_woolf_mrs",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 56,
+  "top_keywords": [
+   "chinese",
+   "china",
+   "hong",
+   "kong",
+   "hong kong",
+   "dalit",
+   "cultural",
+   "india",
+   "bengali",
+   "hindi"
+  ],
+  "topic_label_short": "chinese, china, hong",
+  "topic_label_full": "56_chinese_china_hong_kong",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 57,
+  "top_keywords": [
+   "session",
+   "convention",
+   "mla",
+   "allied",
+   "program",
+   "sessions",
+   "organizations",
+   "executive",
+   "proposals",
+   "committee"
+  ],
+  "topic_label_short": "session, convention, mla",
+  "topic_label_full": "57_session_convention_mla_allied",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 58,
+  "top_keywords": [
+   "cd",
+   "cd cd",
+   "00",
+   "11 11",
+   "4j",
+   "wilson croker",
+   "rn",
+   "cn",
+   "111",
+   "croker"
+  ],
+  "topic_label_short": "cd, cd cd, 00",
+  "topic_label_full": "58_cd_cd cd_00_11 11",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 59,
+  "top_keywords": [
+   "el",
+   "que",
+   "los",
+   "del",
+   "fuente",
+   "ovejuna",
+   "fuente ovejuna",
+   "las",
+   "don",
+   "hugo"
+  ],
+  "topic_label_short": "el, que, los",
+  "topic_label_full": "59_el_que_los_del",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 60,
+  "top_keywords": [
+   "presiding",
+   "program arranged",
+   "arranged",
+   "pm",
+   "arranged forum",
+   "program",
+   "special session",
+   "forum",
+   "llc",
+   "forum llc"
+  ],
+  "topic_label_short": "presiding, program arranged, arranged",
+  "topic_label_full": "60_presiding_program arranged_arranged_pm",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 61,
+  "top_keywords": [
+   "american",
+   "mexican",
+   "united states",
+   "united",
+   "america",
+   "mexico",
+   "hemispheric",
+   "latin american",
+   "indigenous",
+   "americas"
+  ],
+  "topic_label_short": "american, mexican, united states",
+  "topic_label_full": "61_american_mexican_united states_united",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 62,
+  "top_keywords": [
+   "chaucer",
+   "chaucers",
+   "medea",
+   "legend",
+   "troilus",
+   "prologue",
+   "tale",
+   "knights tale",
+   "gower",
+   "man laws"
+  ],
+  "topic_label_short": "chaucer, chaucers, medea",
+  "topic_label_full": "62_chaucer_chaucers_medea_legend",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 63,
+  "top_keywords": [
+   "pe",
+   "pat",
+   "oure",
+   "hym",
+   "ffor",
+   "pou",
+   "thow",
+   "god",
+   "thee",
+   "pis"
+  ],
+  "topic_label_short": "pe, pat, oure",
+  "topic_label_full": "63_pe_pat_oure_hym",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 64,
+  "top_keywords": [
+   "christ",
+   "piers",
+   "god",
+   "abraham",
+   "moses",
+   "israel",
+   "exodus",
+   "hell",
+   "adam",
+   "church"
+  ],
+  "topic_label_short": "christ, piers, god",
+  "topic_label_full": "64_christ_piers_god_abraham",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 65,
+  "top_keywords": [
+   "faust",
+   "fausts",
+   "mephisto",
+   "goethe",
+   "goethes",
+   "vnnd",
+   "mephistopheles",
+   "gretchen",
+   "ich",
+   "und"
+  ],
+  "topic_label_short": "faust, fausts, mephisto",
+  "topic_label_full": "65_faust_fausts_mephisto_goethe",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 66,
+  "top_keywords": [
+   "prof",
+   "univ",
+   "dir",
+   "asst prof",
+   "asst",
+   "oct",
+   "assoc prof",
+   "assoc",
+   "jan",
+   "coll"
+  ],
+  "topic_label_short": "prof, univ, dir",
+  "topic_label_full": "66_prof_univ_dir_asst prof",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 67,
+  "top_keywords": [
+   "lang",
+   "sp",
+   "fr",
+   "ger",
+   "lang fr",
+   "mod lang",
+   "eng",
+   "mod",
+   "russ",
+   "fr ger"
+  ],
+  "topic_label_short": "lang, sp, fr",
+  "topic_label_full": "67_lang_sp_fr_ger",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 68,
+  "top_keywords": [
+   "beckett",
+   "becketts",
+   "azorin",
+   "novel",
+   "mauthner",
+   "reality",
+   "robbegrillet",
+   "revel",
+   "bleston",
+   "proust"
+  ],
+  "topic_label_short": "beckett, becketts, azorin",
+  "topic_label_full": "68_beckett_becketts_azorin_novel",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 69,
+  "top_keywords": [
+   "span",
+   "langs",
+   "fr",
+   "ger",
+   "fr ger",
+   "eng",
+   "ital",
+   "greek",
+   "japanese",
+   "8c"
+  ],
+  "topic_label_short": "span, langs, fr",
+  "topic_label_full": "69_span_langs_fr_ger",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 70,
+  "top_keywords": [
+   "entries",
+   "miltons",
+   "milton",
+   "editions",
+   "cancel",
+   "coopers hill",
+   "volume",
+   "copy",
+   "aratus",
+   "pages"
+  ],
+  "topic_label_short": "entries, miltons, milton",
+  "topic_label_full": "70_entries_miltons_milton_editions",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 71,
+  "top_keywords": [
+   "univ",
+   "coll",
+   "chairman",
+   "texas",
+   "secretary",
+   "state coll",
+   "state univ",
+   "univ texas",
+   "carolina",
+   "florida"
+  ],
+  "topic_label_short": "univ, coll, chairman",
+  "topic_label_full": "71_univ_coll_chairman_texas",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 72,
+  "top_keywords": [
+   "bellay",
+   "du bellay",
+   "bellays",
+   "du bellays",
+   "spenser",
+   "verga",
+   "italy",
+   "italian",
+   "dante",
+   "deffence"
+  ],
+  "topic_label_short": "bellay, du bellay, bellays",
+  "topic_label_full": "72_bellay_du bellay_bellays_du bellays",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 73,
+  "top_keywords": [
+   "god",
+   "universe",
+   "things",
+   "atoms",
+   "addison",
+   "divine",
+   "infinite",
+   "existence",
+   "effluvia",
+   "spect"
+  ],
+  "topic_label_short": "god, universe, things",
+  "topic_label_full": "73_god_universe_things_atoms",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 74,
+  "top_keywords": [
+   "baroque",
+   "mexico",
+   "palinuro",
+   "del",
+   "latin american",
+   "del paso",
+   "del pasos",
+   "mexican",
+   "pasos",
+   "paso"
+  ],
+  "topic_label_short": "baroque, mexico, palinuro",
+  "topic_label_full": "74_baroque_mexico_palinuro_del",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 75,
+  "top_keywords": [
+   "dans",
+   "une",
+   "qui",
+   "che",
+   "que",
+   "plus",
+   "pour",
+   "gautier",
+   "ce",
+   "pas"
+  ],
+  "topic_label_short": "dans, une, qui",
+  "topic_label_full": "75_dans_une_qui_che",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 76,
+  "top_keywords": [
+   "univ",
+   "min",
+   "20 min",
+   "chairman",
+   "attendance limited",
+   "35 persons",
+   "limited 35",
+   "write advance",
+   "persons members",
+   "advance professor"
+  ],
+  "topic_label_short": "univ, min, 20 min",
+  "topic_label_full": "76_univ_min_20 min_chairman",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 77,
+  "top_keywords": [
+   "sins",
+   "tupper",
+   "tale",
+   "wrath",
+   "gluttony",
+   "envy",
+   "avarice",
+   "parsons",
+   "deadly sins",
+   "chaucer"
+  ],
+  "topic_label_short": "sins, tupper, tale",
+  "topic_label_full": "77_sins_tupper_tale_wrath",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 78,
+  "top_keywords": [
+   "cloth",
+   "pages",
+   "edited",
+   "isbn",
+   "ebook",
+   "paperback",
+   "pb",
+   "2995",
+   "available",
+   "10800"
+  ],
+  "topic_label_short": "cloth, pages, edited",
+  "topic_label_full": "78_cloth_pages_edited_isbn",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 79,
+  "top_keywords": [
+   "assembly",
+   "chair",
+   "resolution",
+   "motion",
+   "vote",
+   "amendment",
+   "mla",
+   "chair asked",
+   "asked",
+   "delegate"
+  ],
+  "topic_label_short": "assembly, chair, resolution",
+  "topic_label_full": "79_assembly_chair_resolution_motion",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 80,
+  "top_keywords": [
+   "vp",
+   "terms function",
+   "committee",
+   "rf",
+   "ch",
+   "3year",
+   "staff liaison",
+   "200609",
+   "function",
+   "selects"
+  ],
+  "topic_label_short": "vp, terms function, committee",
+  "topic_label_full": "80_vp_terms function_committee_rf",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 81,
+  "top_keywords": [
+   "yes",
+   "state university",
+   "january",
+   "august",
+   "september",
+   "july",
+   "october",
+   "november",
+   "april",
+   "march"
+  ],
+  "topic_label_short": "yes, state university, january",
+  "topic_label_full": "81_yes_state university_january_august",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 82,
+  "top_keywords": [
+   "ballad",
+   "ballads",
+   "songs",
+   "dance",
+   "song",
+   "dance songs",
+   "popular",
+   "folk",
+   "primitive",
+   "communal"
+  ],
+  "topic_label_short": "ballad, ballads, songs",
+  "topic_label_full": "82_ballad_ballads_songs_dance",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 83,
+  "top_keywords": [
+   "ms",
+   "fols",
+   "sheets",
+   "bibl",
+   "frames",
+   "add",
+   "paris bibl",
+   "brit mus",
+   "ms fr",
+   "bibl nat"
+  ],
+  "topic_label_short": "ms, fols, sheets",
+  "topic_label_full": "83_ms_fols_sheets_bibl",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 84,
+  "top_keywords": [
+   "anglosaxon",
+   "undern",
+   "homilies",
+   "hours",
+   "schroeder",
+   "tupper jr",
+   "frederick tupper",
+   "dominica",
+   "hour",
+   "leechdoms"
+  ],
+  "topic_label_short": "anglosaxon, undern, homilies",
+  "topic_label_full": "84_anglosaxon_undern_homilies_hours",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 85,
+  "top_keywords": [
+   "manzoni",
+   "manzonis",
+   "italian",
+   "italy",
+   "romanticism",
+   "sposi",
+   "lampedusa",
+   "promessi",
+   "romantic",
+   "novel"
+  ],
+  "topic_label_short": "manzoni, manzonis, italian",
+  "topic_label_full": "85_manzoni_manzonis_italian_italy",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 86,
+  "top_keywords": [
+   "rev",
+   "drf",
+   "clef",
+   "cld",
+   "cle",
+   "cla",
+   "clf",
+   "literature rev",
+   "c1a",
+   "c1e"
+  ],
+  "topic_label_short": "rev, drf, clef",
+  "topic_label_full": "86_rev_drf_clef_cld",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 87,
+  "top_keywords": [
+   "alleluia",
+   "cum",
+   "surrexit",
+   "dixit",
+   "quia",
+   "quem",
+   "dominus",
+   "ut",
+   "eum",
+   "sicut"
+  ],
+  "topic_label_short": "alleluia, cum, surrexit",
+  "topic_label_full": "87_alleluia_cum_surrexit_dixit",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 88,
+  "top_keywords": [
+   "ich",
+   "sie",
+   "und",
+   "zu",
+   "mir",
+   "nicht",
+   "ihnen",
+   "von",
+   "den",
+   "das"
+  ],
+  "topic_label_short": "ich, sie, und",
+  "topic_label_full": "88_ich_sie_und_zu",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 89,
+  "top_keywords": [
+   "univ",
+   "pm",
+   "discussion leader",
+   "min",
+   "leader",
+   "hilton",
+   "state univ",
+   "coll",
+   "seminar",
+   "hilton discussion"
+  ],
+  "topic_label_short": "univ, pm, discussion leader",
+  "topic_label_full": "89_univ_pm_discussion leader_min",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 90,
+  "top_keywords": [
+   "plus",
+   "une",
+   "dans",
+   "qui",
+   "pas",
+   "ou",
+   "nous",
+   "ses",
+   "que",
+   "geographie"
+  ],
+  "topic_label_short": "plus, une, dans",
+  "topic_label_full": "90_plus_une_dans_qui",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 91,
+  "top_keywords": [
+   "machiavelli",
+   "machiavellis",
+   "government",
+   "prince",
+   "milton",
+   "mixed",
+   "cromwell",
+   "miltons",
+   "mixed state",
+   "mirabeau"
+  ],
+  "topic_label_short": "machiavelli, machiavellis, government",
+  "topic_label_full": "91_machiavelli_machiavellis_government_prince",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 92,
+  "top_keywords": [
+   "cum",
+   "autem",
+   "ut",
+   "sibi",
+   "quod",
+   "quam",
+   "sed",
+   "atque",
+   "nec",
+   "quo"
+  ],
+  "topic_label_short": "cum, autem, ut",
+  "topic_label_full": "92_cum_autem_ut_sibi",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 93,
+  "top_keywords": [
+   "roland",
+   "saracens",
+   "ganelon",
+   "saracen",
+   "geste",
+   "chansons geste",
+   "li",
+   "chansons",
+   "wistar comfort",
+   "wistar"
+  ],
+  "topic_label_short": "roland, saracens, ganelon",
+  "topic_label_full": "93_roland_saracens_ganelon_saracen",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 94,
+  "top_keywords": [
+   "ah",
+   "pset",
+   "subjunctive",
+   "indirect",
+   "cp",
+   "pe",
+   "ls",
+   "clause",
+   "indicative",
+   "boe"
+  ],
+  "topic_label_short": "ah, pset, subjunctive",
+  "topic_label_full": "94_ah_pset_subjunctive_indirect",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 95,
+  "top_keywords": [
+   "animal",
+   "animals",
+   "human",
+   "species",
+   "elephant",
+   "animal studies",
+   "nonhuman",
+   "bulwer",
+   "elephants",
+   "haraway"
+  ],
+  "topic_label_short": "animal, animals, human",
+  "topic_label_full": "95_animal_animals_human_species",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 96,
+  "top_keywords": [
+   "military",
+   "memory",
+   "flight",
+   "film",
+   "violence",
+   "passenger",
+   "holocaust",
+   "air",
+   "trial",
+   "images"
+  ],
+  "topic_label_short": "military, memory, flight",
+  "topic_label_full": "96_military_memory_flight_film",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 97,
+  "top_keywords": [
+   "council",
+   "committee",
+   "secretary",
+   "meeting",
+   "executive council",
+   "executive",
+   "professor",
+   "members",
+   "advisory",
+   "treasurer"
+  ],
+  "topic_label_short": "council, committee, secretary",
+  "topic_label_full": "97_council_committee_secretary_meeting",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 98,
+  "top_keywords": [
+   "und",
+   "ich",
+   "das",
+   "ein",
+   "ist",
+   "bin",
+   "den",
+   "enumeration",
+   "gott",
+   "german poetry"
+  ],
+  "topic_label_short": "und, ich, das",
+  "topic_label_full": "98_und_ich_das_ein",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 99,
+  "top_keywords": [
+   "judas",
+   "legend",
+   "legend judas",
+   "type",
+   "versions",
+   "version",
+   "pilate",
+   "cedipus",
+   "iscariot",
+   "judas iscariot"
+  ],
+  "topic_label_short": "judas, legend, legend judas",
+  "topic_label_full": "99_judas_legend_legend judas_type",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 100,
+  "top_keywords": [
+   "columbus",
+   "spanish",
+   "spain",
+   "el",
+   "prada",
+   "jimenez",
+   "brazil",
+   "martyr",
+   "columbuss",
+   "modernismo"
+  ],
+  "topic_label_short": "columbus, spanish, spain",
+  "topic_label_full": "100_columbus_spanish_spain_el",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 101,
+  "top_keywords": [
+   "petrarch",
+   "petrarchs",
+   "virgil",
+   "orpheus",
+   "poet",
+   "dante",
+   "pastoral",
+   "eclogue",
+   "ronsards",
+   "poets"
+  ],
+  "topic_label_short": "petrarch, petrarchs, virgil",
+  "topic_label_full": "101_petrarch_petrarchs_virgil_orpheus",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 102,
+  "top_keywords": [
+   "rilke",
+   "rilkes",
+   "valery",
+   "angel",
+   "poem",
+   "valerys",
+   "und",
+   "angels",
+   "rodin",
+   "sonnets"
+  ],
+  "topic_label_short": "rilke, rilkes, valery",
+  "topic_label_full": "102_rilke_rilkes_valery_angel",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 103,
+  "top_keywords": [
+   "juan",
+   "don juan",
+   "don",
+   "dom",
+   "dom juan",
+   "juans",
+   "don juans",
+   "sganarelle",
+   "dom juans",
+   "ines"
+  ],
+  "topic_label_short": "juan, don juan, don",
+  "topic_label_full": "103_juan_don juan_don_dom",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 104,
+  "top_keywords": [
+   "celan",
+   "celans",
+   "buber",
+   "poem",
+   "sulamith",
+   "paul celan",
+   "margarete",
+   "breath",
+   "kiefers",
+   "kiefer"
+  ],
+  "topic_label_short": "celan, celans, buber",
+  "topic_label_full": "104_celan_celans_buber_poem",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 105,
+  "top_keywords": [
+   "executive",
+   "committee",
+   "executive committee",
+   "mla",
+   "division",
+   "committees",
+   "members",
+   "divisions",
+   "groups",
+   "convention"
+  ],
+  "topic_label_short": "executive, committee, executive committee",
+  "topic_label_full": "105_executive_committee_executive committee_mla",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 106,
+  "top_keywords": [
+   "carlyle",
+   "carlyles",
+   "arnold",
+   "sartor",
+   "arnolds",
+   "jean",
+   "jean paul",
+   "anarchy",
+   "jean pauls",
+   "paul"
+  ],
+  "topic_label_short": "carlyle, carlyles, arnold",
+  "topic_label_full": "106_carlyle_carlyles_arnold_sartor",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 107,
+  "top_keywords": [
+   "socialism",
+   "socialist",
+   "postsocialist",
+   "cold war",
+   "romanian",
+   "film",
+   "gdr",
+   "countries",
+   "cold",
+   "chvez"
+  ],
+  "topic_label_short": "socialism, socialist, postsocialist",
+  "topic_label_full": "107_socialism_socialist_postsocialist_cold war",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 108,
+  "top_keywords": [
+   "nietzsche",
+   "nietzsches",
+   "tragedy",
+   "birth tragedy",
+   "hulme",
+   "hegel",
+   "myth",
+   "artaud",
+   "ribot",
+   "dionysian"
+  ],
+  "topic_label_short": "nietzsche, nietzsches, tragedy",
+  "topic_label_full": "108_nietzsche_nietzsches_tragedy_birth tragedy",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 109,
+  "top_keywords": [
+   "den",
+   "und",
+   "fg",
+   "von",
+   "zu",
+   "das",
+   "sich",
+   "auf",
+   "hat",
+   "geyer"
+  ],
+  "topic_label_short": "den, und, fg",
+  "topic_label_full": "109_den_und_fg_von",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 110,
+  "top_keywords": [
+   "baroque",
+   "rococo",
+   "pardo",
+   "sanctis",
+   "pound",
+   "pardo bazan",
+   "bazan",
+   "criticism",
+   "croce",
+   "classicism"
+  ],
+  "topic_label_short": "baroque, rococo, pardo",
+  "topic_label_full": "110_baroque_rococo_pardo_sanctis",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 111,
+  "top_keywords": [
+   "vnd",
+   "dicit",
+   "jn",
+   "ich",
+   "daz",
+   "nit",
+   "das",
+   "er",
+   "dw",
+   "vns"
+  ],
+  "topic_label_short": "vnd, dicit, jn",
+  "topic_label_full": "111_vnd_dicit_jn_ich",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 112,
+  "top_keywords": [
+   "sand",
+   "female",
+   "jamess",
+   "marital affection",
+   "male",
+   "marital",
+   "gender",
+   "griselda",
+   "christine",
+   "griseldas"
+  ],
+  "topic_label_short": "sand, female, jamess",
+  "topic_label_full": "112_sand_female_jamess_marital affection",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 113,
+  "top_keywords": [
+   "morel",
+   "camille",
+   "chapelain",
+   "academy",
+   "puy",
+   "camille morel",
+   "marolles",
+   "mercure",
+   "academie",
+   "cf"
+  ],
+  "topic_label_short": "morel, camille, chapelain",
+  "topic_label_full": "113_morel_camille_chapelain_academy",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 114,
+  "top_keywords": [
+   "2009",
+   "2008",
+   "2007",
+   "2006",
+   "2005",
+   "2004",
+   "2011",
+   "2010",
+   "unfilled",
+   "2003"
+  ],
+  "topic_label_short": "2009, 2008, 2007",
+  "topic_label_full": "114_2009_2008_2007_2006",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 115,
+  "top_keywords": [
+   "kierkegaard",
+   "ortega",
+   "heidegger",
+   "irony",
+   "heideggers",
+   "existence",
+   "reality",
+   "kierkegaards",
+   "dasein",
+   "ortegas"
+  ],
+  "topic_label_short": "kierkegaard, ortega, heidegger",
+  "topic_label_full": "115_kierkegaard_ortega_heidegger_irony",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 116,
+  "top_keywords": [
+   "dc",
+   "dl",
+   "entertainments",
+   "mr",
+   "acted",
+   "singing",
+   "mrs",
+   "monsieur",
+   "performd",
+   "1703"
+  ],
+  "topic_label_short": "dc, dl, entertainments",
+  "topic_label_full": "116_dc_dl_entertainments_mr",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 117,
+  "top_keywords": [
+   "mla",
+   "committees",
+   "members",
+   "committee",
+   "bulletin",
+   "executive",
+   "bibliography",
+   "carol zuses",
+   "zuses",
+   "governance"
+  ],
+  "topic_label_short": "mla, committees, members",
+  "topic_label_full": "117_mla_committees_members_committee",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 118,
+  "top_keywords": [
+   "poe",
+   "poes",
+   "griswold",
+   "cipher",
+   "grahams",
+   "griswolds",
+   "messenger",
+   "ciphers",
+   "magazine",
+   "1845"
+  ],
+  "topic_label_short": "poe, poes, griswold",
+  "topic_label_full": "118_poe_poes_griswold_cipher",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 119,
+  "top_keywords": [
+   "comm",
+   "span",
+   "eng",
+   "fr",
+   "eng fr",
+   "fr ger",
+   "ger",
+   "ext",
+   "rd",
+   "esl"
+  ],
+  "topic_label_short": "comm, span, eng",
+  "topic_label_full": "119_comm_span_eng_fr",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 120,
+  "top_keywords": [
+   "painting",
+   "peinture",
+   "fresnoy",
+   "du fresnoy",
+   "pictura",
+   "piles",
+   "poesis",
+   "ut pictura",
+   "pictura poesis",
+   "qui"
+  ],
+  "topic_label_short": "painting, peinture, fresnoy",
+  "topic_label_full": "120_painting_peinture_fresnoy_du fresnoy",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 121,
+  "top_keywords": [
+   "editorial board",
+   "forthcoming pmla",
+   "editorial",
+   "board",
+   "introduction",
+   "mla",
+   "littleknown",
+   "littleknown documents",
+   "forthcoming",
+   "pmla issues"
+  ],
+  "topic_label_short": "editorial board, forthcoming pmla, editorial",
+  "topic_label_full": "121_editorial board_forthcoming pmla_editorial_board",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 122,
+  "top_keywords": [
+   "towneley",
+   "plays",
+   "cycle",
+   "liturgical",
+   "cycles",
+   "cov",
+   "lyle",
+   "miss",
+   "burton",
+   "burtons"
+  ],
+  "topic_label_short": "towneley, plays, cycle",
+  "topic_label_full": "122_towneley_plays_cycle_liturgical",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 123,
+  "top_keywords": [
+   "anglian",
+   "midland",
+   "saxon",
+   "ms",
+   "west saxon",
+   "oe",
+   "west",
+   "dialect",
+   "gawain",
+   "cynewulf"
+  ],
+  "topic_label_short": "anglian, midland, saxon",
+  "topic_label_full": "123_anglian_midland_saxon_ms",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 124,
+  "top_keywords": [
+   "spenser",
+   "spensers",
+   "calender",
+   "douglas",
+   "spenserian",
+   "ek",
+   "queene",
+   "faerie queene",
+   "faerie",
+   "eclogue"
+  ],
+  "topic_label_short": "spenser, spensers, calender",
+  "topic_label_full": "124_spenser_spensers_calender_douglas",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 125,
+  "top_keywords": [
+   "rousseau",
+   "voltaire",
+   "dalembert",
+   "diderot",
+   "je",
+   "vous",
+   "rameau",
+   "lettre",
+   "que",
+   "arouet"
+  ],
+  "topic_label_short": "rousseau, voltaire, dalembert",
+  "topic_label_full": "125_rousseau_voltaire_dalembert_diderot",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 126,
+  "top_keywords": [
+   "pascal",
+   "qui",
+   "que",
+   "dans",
+   "une",
+   "descartes",
+   "pas",
+   "pour",
+   "ce",
+   "raison"
+  ],
+  "topic_label_short": "pascal, qui, que",
+  "topic_label_full": "126_pascal_qui_que_dans",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 127,
+  "top_keywords": [
+   "gr",
+   "pistojese",
+   "luc",
+   "flor",
+   "acc",
+   "zs",
+   "intervocalic",
+   "pistojese dialect",
+   "sen",
+   "crest"
+  ],
+  "topic_label_short": "gr, pistojese, luc",
+  "topic_label_full": "127_gr_pistojese_luc_flor",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 128,
+  "top_keywords": [
+   "comics",
+   "graphic",
+   "chute",
+   "carolyn",
+   "heilbrun",
+   "wertham",
+   "rereading",
+   "heilbruns",
+   "chutes",
+   "graphic narrative"
+  ],
+  "topic_label_short": "comics, graphic, chute",
+  "topic_label_full": "128_comics_graphic_chute_carolyn",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 129,
+  "top_keywords": [
+   "cf",
+   "que",
+   "estar",
+   "el",
+   "ser",
+   "los",
+   "por",
+   "purg",
+   "mi",
+   "si"
+  ],
+  "topic_label_short": "cf, que, estar",
+  "topic_label_full": "129_cf_que_estar_el",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 130,
+  "top_keywords": [
+   "strach",
+   "temp",
+   "trial",
+   "thou",
+   "thy",
+   "hoffmann",
+   "warning",
+   "comus",
+   "iii ii",
+   "thee"
+  ],
+  "topic_label_short": "strach, temp, trial",
+  "topic_label_full": "130_strach_temp_trial_thou",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 131,
+  "top_keywords": [
+   "ocean",
+   "oceanic",
+   "sea",
+   "pacific",
+   "oceans",
+   "fish",
+   "whale",
+   "atlantic",
+   "maritime",
+   "global"
+  ],
+  "topic_label_short": "ocean, oceanic, sea",
+  "topic_label_full": "131_ocean_oceanic_sea_pacific",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 132,
+  "top_keywords": [
+   "ruskin",
+   "ruskins",
+   "proust",
+   "architecture",
+   "prousts",
+   "consciousness",
+   "modern painters",
+   "painters",
+   "bergson",
+   "poetry architecture"
+  ],
+  "topic_label_short": "ruskin, ruskins, proust",
+  "topic_label_full": "132_ruskin_ruskins_proust_architecture",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 133,
+  "top_keywords": [
+   "browning",
+   "sordello",
+   "brownings",
+   "ring",
+   "wastoure",
+   "ring book",
+   "truth",
+   "waste",
+   "wynnere",
+   "poem"
+  ],
+  "topic_label_short": "browning, sordello, brownings",
+  "topic_label_full": "133_browning_sordello_brownings_ring",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 134,
+  "top_keywords": [
+   "fabliau",
+   "tale",
+   "priest",
+   "nuns",
+   "schwank",
+   "miller",
+   "vv",
+   "nuns priest",
+   "chaucer",
+   "clerks"
+  ],
+  "topic_label_short": "fabliau, tale, priest",
+  "topic_label_full": "134_fabliau_tale_priest_nuns",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 135,
+  "top_keywords": [
+   "oe",
+   "gaw",
+   "cl",
+   "g2",
+   "cf",
+   "p1",
+   "rime",
+   "scand",
+   "malherbe",
+   "oliver farrar"
+  ],
+  "topic_label_short": "oe, gaw, cl",
+  "topic_label_full": "135_oe_gaw_cl_g2",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 136,
+  "top_keywords": [
+   "0000",
+   "does grant",
+   "12s",
+   "2u",
+   "grant",
+   "bs",
+   "state teachers",
+   "ba",
+   "teachers",
+   "6s"
+  ],
+  "topic_label_short": "0000, does grant, 12s",
+  "topic_label_full": "136_0000_does grant_12s_2u",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 137,
+  "top_keywords": [
+   "theater",
+   "chinese",
+   "china",
+   "drama",
+   "brecht",
+   "ying",
+   "orphan",
+   "zhao",
+   "plays",
+   "audience"
+  ],
+  "topic_label_short": "theater, chinese, china",
+  "topic_label_full": "137_theater_chinese_china_drama",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 138,
+  "top_keywords": [
+   "joyce",
+   "stanislaus",
+   "joyces",
+   "james joyce",
+   "stephen",
+   "wells",
+   "artist",
+   "conrad",
+   "wellss",
+   "portrait"
+  ],
+  "topic_label_short": "joyce, stanislaus, joyces",
+  "topic_label_full": "138_joyce_stanislaus_joyces_james joyce",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 139,
+  "top_keywords": [
+   "und",
+   "von",
+   "er",
+   "den",
+   "paines",
+   "das",
+   "heine",
+   "paine",
+   "mit",
+   "dem"
+  ],
+  "topic_label_short": "und, von, er",
+  "topic_label_full": "139_und_von_er_den",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 140,
+  "top_keywords": [
+   "emerson",
+   "emersons",
+   "scholar",
+   "jmn",
+   "soul",
+   "journals",
+   "compensation",
+   "emer",
+   "synthesis",
+   "waldo"
+  ],
+  "topic_label_short": "emerson, emersons, scholar",
+  "topic_label_full": "140_emerson_emersons_scholar_jmn",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 141,
+  "top_keywords": [
+   "loue",
+   "hert",
+   "haue",
+   "ye",
+   "que",
+   "myn",
+   "lf",
+   "l2",
+   "a2",
+   "yow"
+  ],
+  "topic_label_short": "loue, hert, haue",
+  "topic_label_full": "141_loue_hert_haue_ye",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 142,
+  "top_keywords": [
+   "univ press",
+   "univ",
+   "honorable mention",
+   "honorable",
+   "mention",
+   "california",
+   "university california",
+   "1999",
+   "press 1999",
+   "2001"
+  ],
+  "topic_label_short": "univ press, univ, honorable mention",
+  "topic_label_full": "142_univ press_univ_honorable mention_honorable",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 143,
+  "top_keywords": [
+   "borges",
+   "borgess",
+   "joyce",
+   "poe",
+   "ulysses",
+   "poes",
+   "joyces",
+   "el",
+   "shakespeare",
+   "nights"
+  ],
+  "topic_label_short": "borges, borgess, joyce",
+  "topic_label_full": "143_borges_borgess_joyce_poe",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 144,
+  "top_keywords": [
+   "professor",
+   "california",
+   "univ",
+   "university california",
+   "minutes",
+   "univ california",
+   "stanford",
+   "southern california",
+   "chairman",
+   "southern"
+  ],
+  "topic_label_short": "professor, california, univ",
+  "topic_label_full": "144_professor_california_univ_university california",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 145,
+  "top_keywords": [
+   "italian",
+   "che",
+   "della",
+   "petrarch",
+   "tasso",
+   "petrarchism",
+   "bembo",
+   "cit",
+   "op cit",
+   "op"
+  ],
+  "topic_label_short": "italian, che, della",
+  "topic_label_full": "145_italian_che_della_petrarch",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 146,
+  "top_keywords": [
+   "blake",
+   "blakes",
+   "william blake",
+   "vision",
+   "jerusalem",
+   "shakti",
+   "proverbs",
+   "human",
+   "artistic",
+   "yeats"
+  ],
+  "topic_label_short": "blake, blakes, william blake",
+  "topic_label_full": "146_blake_blakes_william blake_vision",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 147,
+  "top_keywords": [
+   "edited",
+   "essays",
+   "professor",
+   "books receive",
+   "new books",
+   "comparative literature",
+   "cl",
+   "professor english",
+   "american",
+   "contributors"
+  ],
+  "topic_label_short": "edited, essays, professor",
+  "topic_label_full": "147_edited_essays_professor_books receive",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 148,
+  "top_keywords": [
+   "company",
+   "companies",
+   "theatres",
+   "theatre",
+   "actors",
+   "strollers",
+   "players",
+   "patent",
+   "stage",
+   "managers"
+  ],
+  "topic_label_short": "company, companies, theatres",
+  "topic_label_full": "148_company_companies_theatres_theatre",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 149,
+  "top_keywords": [
+   "sidney",
+   "sidneys",
+   "johnson",
+   "sublime",
+   "poet",
+   "poets",
+   "wit",
+   "plato",
+   "apology",
+   "addison"
+  ],
+  "topic_label_short": "sidney, sidneys, johnson",
+  "topic_label_full": "149_sidney_sidneys_johnson_sublime",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 150,
+  "top_keywords": [
+   "gk",
+   "oe",
+   "ohg",
+   "root",
+   "skt",
+   "ist",
+   "lat",
+   "goth",
+   "kock",
+   "fj"
+  ],
+  "topic_label_short": "gk, oe, ohg",
+  "topic_label_full": "150_gk_oe_ohg_root",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 151,
+  "top_keywords": [
+   "hughes",
+   "hughess",
+   "blues",
+   "black",
+   "negro",
+   "langston",
+   "langston hughes",
+   "harlem",
+   "guilln",
+   "weary blues"
+  ],
+  "topic_label_short": "hughes, hughess, blues",
+  "topic_label_full": "151_hughes_hughess_blues_black",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 152,
+  "top_keywords": [
+   "reynolds",
+   "hazlitt",
+   "burke",
+   "burkes",
+   "hazlitts",
+   "imagination",
+   "painting",
+   "objects",
+   "artist",
+   "painter"
+  ],
+  "topic_label_short": "reynolds, hazlitt, burke",
+  "topic_label_full": "152_reynolds_hazlitt_burke_burkes",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 153,
+  "top_keywords": [
+   "und",
+   "den",
+   "er",
+   "das",
+   "zu",
+   "sich",
+   "als",
+   "ist",
+   "dass",
+   "dem"
+  ],
+  "topic_label_short": "und, den, er",
+  "topic_label_full": "153_und_den_er_das",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 154,
+  "top_keywords": [
+   "dutch",
+   "proverb",
+   "interpolation",
+   "lo",
+   "normal order",
+   "low german",
+   "proverbs",
+   "yo",
+   "normal",
+   "dwb"
+  ],
+  "topic_label_short": "dutch, proverb, interpolation",
+  "topic_label_full": "154_dutch_proverb_interpolation_lo",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 155,
+  "top_keywords": [
+   "grammar",
+   "jefferson",
+   "grammars",
+   "dictionary",
+   "anglosaxon",
+   "jeffersons",
+   "jonson",
+   "grammatical",
+   "english grammar",
+   "jonsons"
+  ],
+  "topic_label_short": "grammar, jefferson, grammars",
+  "topic_label_full": "155_grammar_jefferson_grammars_dictionary",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 156,
+  "top_keywords": [
+   "pe",
+   "pat",
+   "xall",
+   "pei",
+   "pis",
+   "ant",
+   "seide",
+   "hem",
+   "add 38",
+   "pey"
+  ],
+  "topic_label_short": "pe, pat, xall",
+  "topic_label_full": "156_pe_pat_xall_pei",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 157,
+  "top_keywords": [
+   "music",
+   "musical",
+   "ode",
+   "timotheus",
+   "organ",
+   "odes",
+   "mores",
+   "drydens",
+   "instruments",
+   "chorus"
+  ],
+  "topic_label_short": "music, musical, ode",
+  "topic_label_full": "157_music_musical_ode_timotheus",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 158,
+  "top_keywords": [
+   "oskar",
+   "saleem",
+   "oskars",
+   "compson",
+   "bons",
+   "bons letter",
+   "saleems",
+   "white hotel",
+   "novel",
+   "bon"
+  ],
+  "topic_label_short": "oskar, saleem, oskars",
+  "topic_label_full": "158_oskar_saleem_oskars_compson",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 159,
+  "top_keywords": [
+   "vols",
+   "halle",
+   "leipzig",
+   "von",
+   "1889",
+   "del",
+   "1845",
+   "hrsg von",
+   "parke godwin",
+   "syntax"
+  ],
+  "topic_label_short": "vols, halle, leipzig",
+  "topic_label_full": "159_vols_halle_leipzig_von",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 160,
+  "top_keywords": [
+   "convention",
+   "mla",
+   "meetings",
+   "members",
+   "registration",
+   "meeting",
+   "sessions",
+   "allied",
+   "hilton",
+   "hotel"
+  ],
+  "topic_label_short": "convention, mla, meetings",
+  "topic_label_full": "160_convention_mla_meetings_members",
+  "manual_override": null,
+  "is_outlier": false
+ },
+ {
+  "topic_id": 161,
+  "top_keywords": [
+   "gautier",
+   "japanese",
+   "gautiers",
+   "chinese",
+   "fan",
+   "japonisme",
+   "li",
+   "japanese art",
+   "mallarm",
+   "jade"
+  ],
+  "topic_label_short": "gautier, japanese, gautiers",
+  "topic_label_full": "161_gautier_japanese_gautiers_chinese",
+  "manual_override": null,
+  "is_outlier": false
+ }
+]

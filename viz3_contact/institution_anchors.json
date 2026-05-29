@@ -1,0 +1,256 @@
+{
+  "canvas": {
+    "width": 2000,
+    "height": 1500
+  },
+  "center": {
+    "x": 1000,
+    "y": 750
+  },
+  "phd_radius": 600,
+  "work_radius": 350,
+  "phd_anchors": [
+    {
+      "institution": "Harvard University",
+      "x": 1000.0,
+      "y": 150.0,
+      "n_members": 17
+    },
+    {
+      "institution": "Yale University",
+      "x": 1185.41,
+      "y": 179.37,
+      "n_members": 15
+    },
+    {
+      "institution": "Columbia University",
+      "x": 1352.67,
+      "y": 264.59,
+      "n_members": 9
+    },
+    {
+      "institution": "University of California, Berkeley",
+      "x": 1485.41,
+      "y": 397.33,
+      "n_members": 7
+    },
+    {
+      "institution": "Cornell University",
+      "x": 1570.63,
+      "y": 564.59,
+      "n_members": 7
+    },
+    {
+      "institution": "University of Chicago",
+      "x": 1600.0,
+      "y": 750.0,
+      "n_members": 6
+    },
+    {
+      "institution": "New York University",
+      "x": 1570.63,
+      "y": 935.41,
+      "n_members": 5
+    },
+    {
+      "institution": "Princeton University",
+      "x": 1485.41,
+      "y": 1102.67,
+      "n_members": 4
+    },
+    {
+      "institution": "Duke University",
+      "x": 1352.67,
+      "y": 1235.41,
+      "n_members": 4
+    },
+    {
+      "institution": "University of Pennsylvania",
+      "x": 1185.41,
+      "y": 1320.63,
+      "n_members": 3
+    },
+    {
+      "institution": "Indiana University",
+      "x": 1000.0,
+      "y": 1350.0,
+      "n_members": 3
+    },
+    {
+      "institution": "University of Wisconsin-Madison",
+      "x": 814.59,
+      "y": 1320.63,
+      "n_members": 3
+    },
+    {
+      "institution": "University of Toronto",
+      "x": 647.33,
+      "y": 1235.41,
+      "n_members": 2
+    },
+    {
+      "institution": "Rutgers University",
+      "x": 514.59,
+      "y": 1102.67,
+      "n_members": 2
+    },
+    {
+      "institution": "University of Oxford",
+      "x": 429.37,
+      "y": 935.41,
+      "n_members": 2
+    },
+    {
+      "institution": "Boston College",
+      "x": 400.0,
+      "y": 750.0,
+      "n_members": 2
+    },
+    {
+      "institution": "Stanford University",
+      "x": 429.37,
+      "y": 564.59,
+      "n_members": 2
+    },
+    {
+      "institution": "Vanderbilt University",
+      "x": 514.59,
+      "y": 397.33,
+      "n_members": 2
+    },
+    {
+      "institution": "Johns Hopkins University",
+      "x": 647.33,
+      "y": 264.59,
+      "n_members": 2
+    },
+    {
+      "institution": "University of Texas at Austin",
+      "x": 814.59,
+      "y": 179.37,
+      "n_members": 2
+    }
+  ],
+  "work_anchors": [
+    {
+      "institution": "Pennsylvania State University",
+      "x": 1000.0,
+      "y": 400.0,
+      "n_members": 33
+    },
+    {
+      "institution": "Stanford University",
+      "x": 1108.16,
+      "y": 417.13,
+      "n_members": 17
+    },
+    {
+      "institution": "University of California, Berkeley",
+      "x": 1205.72,
+      "y": 466.84,
+      "n_members": 16
+    },
+    {
+      "institution": "Harvard University",
+      "x": 1283.16,
+      "y": 544.28,
+      "n_members": 16
+    },
+    {
+      "institution": "New York University",
+      "x": 1332.87,
+      "y": 641.84,
+      "n_members": 15
+    },
+    {
+      "institution": "Princeton University",
+      "x": 1350.0,
+      "y": 750.0,
+      "n_members": 14
+    },
+    {
+      "institution": "University of California, Los Angeles",
+      "x": 1332.87,
+      "y": 858.16,
+      "n_members": 14
+    },
+    {
+      "institution": "Northwestern University",
+      "x": 1283.16,
+      "y": 955.72,
+      "n_members": 14
+    },
+    {
+      "institution": "University of Texas at Austin",
+      "x": 1205.72,
+      "y": 1033.16,
+      "n_members": 13
+    },
+    {
+      "institution": "Cornell University",
+      "x": 1108.16,
+      "y": 1082.87,
+      "n_members": 13
+    },
+    {
+      "institution": "University of Michigan",
+      "x": 1000.0,
+      "y": 1100.0,
+      "n_members": 13
+    },
+    {
+      "institution": "Columbia University",
+      "x": 891.84,
+      "y": 1082.87,
+      "n_members": 12
+    },
+    {
+      "institution": "Yale University",
+      "x": 794.28,
+      "y": 1033.16,
+      "n_members": 11
+    },
+    {
+      "institution": "Rutgers University",
+      "x": 716.84,
+      "y": 955.72,
+      "n_members": 11
+    },
+    {
+      "institution": "Brown University",
+      "x": 667.13,
+      "y": 858.16,
+      "n_members": 11
+    },
+    {
+      "institution": "University of California, Irvine",
+      "x": 650.0,
+      "y": 750.0,
+      "n_members": 10
+    },
+    {
+      "institution": "University of Virginia",
+      "x": 667.13,
+      "y": 641.84,
+      "n_members": 10
+    },
+    {
+      "institution": "University of Wisconsin-Madison",
+      "x": 716.84,
+      "y": 544.28,
+      "n_members": 10
+    },
+    {
+      "institution": "University of Oregon",
+      "x": 794.28,
+      "y": 466.84,
+      "n_members": 9
+    },
+    {
+      "institution": "University of California, Santa Barbara",
+      "x": 891.84,
+      "y": 417.13,
+      "n_members": 8
+    }
+  ]
+}

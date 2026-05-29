@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<!-- Umami (shared website ID with japanese-lit-studies; this project is filtered by URL path) -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="58776889-f9f7-40d4-95b9-517bb6d68e53"></script>
+<!-- GoatCounter -->
+<script data-goatcounter="https://complit.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<meta charset="utf-8">
+<title>Supply &amp; Demand: PhDs versus Jobs</title>
+<script src="vendor/d3.v7.min.js"></script>
+<style>
+:root {
+  --bg: #fafafa;
+  --fg: #1a1a1a;
+  --muted: #666;
+  --line: #d0d0d0;
+  --supply: #E69F00;    /* Okabe-Ito orange */
+  --demand: #0072B2;    /* Okabe-Ito blue */
+  --variant: #56B4E9;   /* Okabe-Ito sky blue */
+  --mla-ads: #CC79A7;   /* Okabe-Ito reddish purple, MLA official ad count */
+  --wiki-dot: #b0a0a8;  /* muted plum, wiki reference dots */
+  --surplus: #D55E00;   /* Okabe-Ito vermillion */
+  --shortage: #009E73;  /* Okabe-Ito bluish green */
+  --annot: #999;
+  --shade: #ececec;
+  --mla-shade: #f5f0e8;  /* pale tan, MLA-estimated extension region */
+}
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+  background: var(--bg); color: var(--fg);
+  max-width: 1100px; margin: 0 auto; padding: 28px 24px 60px;
+}
+h1 { font-size: 22px; margin: 0 0 6px; }
+.subtitle { color: var(--muted); margin: 0 0 18px; font-size: 14px; }
+.tabs {
+  display: flex; gap: 0; border-bottom: 1px solid var(--line);
+  margin-bottom: 18px;
+}
+.tab {
+  padding: 9px 16px; background: none; border: 0;
+  font: inherit; color: var(--muted); cursor: pointer;
+  border-bottom: 2px solid transparent; margin-bottom: -1px;
+}
+.tab.active { color: var(--fg); border-bottom-color: var(--demand); font-weight: 600; }
+.tab:hover { color: var(--fg); }
+.panel { display: none; }
+.panel.active { display: block; }
+.chart-svg { display: block; max-width: 100%; }
+.axis text { fill: var(--muted); font-size: 11px; }
+.axis path, .axis line { stroke: var(--line); shape-rendering: crispEdges; }
+.axis-label { font-size: 12px; fill: var(--fg); font-weight: 500; }
+.line { fill: none; stroke-width: 2.2; }
+.line-supply { stroke: var(--supply); }
+.line-demand { stroke: var(--demand); }
+.line-demand-variant { stroke: var(--variant); stroke-dasharray: 4 3; stroke-width: 1.4; }
+.line-demand-estimated { stroke: var(--demand); stroke-dasharray: 6 4; stroke-width: 2.2; }
+.line-mla-ads { stroke: var(--mla-ads); stroke-width: 2.0; stroke-dasharray: 2 2; opacity: 0.85; }
+.dot-mla-ads { fill: var(--mla-ads); }
+.dot-wiki { fill: var(--wiki-dot); opacity: 0.7; }
+.mla-era-band { fill: var(--mla-shade); }
+.mla-era-label { fill: #8a6e3c; font-size: 10.5px; font-style: italic; }
+.dot-supply { fill: var(--supply); }
+.dot-demand { fill: var(--demand); }
+.legend {
+  display: flex; gap: 18px; flex-wrap: wrap; font-size: 12px; color: var(--muted);
+  margin: 10px 0 6px;
+}
+.legend-swatch {
+  display: inline-block; width: 14px; height: 3px; vertical-align: middle;
+  margin-right: 6px;
+}
+.annot-line { stroke: var(--annot); stroke-width: 1; stroke-dasharray: 3 3; }
+.annot-text { fill: var(--annot); font-size: 10.5px; font-style: italic; }
+.thin-band { fill: var(--shade); opacity: 0.7; }
+.thin-band-label { fill: var(--annot); font-size: 10.5px; font-style: italic; }
+.tooltip {
+  position: absolute; padding: 6px 9px; background: rgba(20,20,20,0.92);
+  color: #fff; font-size: 11.5px; border-radius: 3px; pointer-events: none;
+  opacity: 0; transition: opacity 0.12s; white-space: nowrap;
+}
+.tooltip.show { opacity: 1; }
+.methodology {
+  margin-top: 28px; padding: 14px 16px; border-left: 3px solid var(--line);
+  background: #f3f3f3; font-size: 12.5px; color: #333; line-height: 1.55;
+}
+.methodology h3 { margin: 0 0 6px; font-size: 13px; color: var(--fg); }
+.methodology code { background: #fff; padding: 1px 4px; border-radius: 2px; font-size: 11.5px; }
+.area-surplus { fill: var(--surplus); opacity: 0.55; }
+.area-shortage { fill: var(--shortage); opacity: 0.55; }
+.zero-line { stroke: var(--fg); stroke-width: 1; }
+</style>
+</head>
+<body>
+<a href="../index.html" class="cl-backlink" aria-label="Back to all visualizations" style="position:fixed;z-index:2147483646;top:14px;right:14px;display:inline-flex;align-items:center;font:600 12.5px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:inherit;text-decoration:none;padding:6px 12px;background:rgba(127,127,127,.16);border:1px solid rgba(127,127,127,.42);border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 1px 4px rgba(0,0,0,.12);opacity:.92;">← Back to all visualizations</a>
+
+
+<h1>Supply &amp; Demand: PhDs versus Jobs</h1>
+<p class="subtitle">Supply: comparative-literature PhDs and D.A.s awarded by U.S. and Canadian institutions, 1973–2022, drawn from ProQuest. Demand: institutions advertising comparative-literature positions, stitched from three sources — MLA Job Information List ads (1976–2016), MLA Office of Research reports calibrated against the JIL series (2017–2023), and the Academic Jobs Wiki community tracker as reference points.</p>
+
+<div class="tabs">
+  <button class="tab active" data-tab="tab1">Absolute counts</button>
+  <button class="tab" data-tab="tab2">Supply &divide; Demand</button>
+  <button class="tab" data-tab="tab3">Market balance</button>
+</div>
+
+<div id="tab1" class="panel active">
+  <div class="legend">
+    <span><span class="legend-swatch" style="background:var(--supply)"></span>Supply: PhDs &amp; D.A.s awarded (left axis)</span>
+    <span><span class="legend-swatch" style="background:var(--demand)"></span>Our series: institutions advertising &mdash; 1976&ndash;2016 parse</span>
+    <span><span class="legend-swatch" style="background:var(--demand);border-top:2px dashed var(--demand);height:1px;"></span>2017&ndash;2023 MLA-estimated (&times;0.31)</span>
+    <span><span class="legend-swatch" style="background:var(--mla-ads);border-top:1px dashed var(--mla-ads);height:1px;"></span>MLA official (ads, right axis)</span>
+    <span><span class="legend-swatch" style="background:var(--wiki-dot);border-radius:50%;height:8px;width:8px;"></span>Wiki reference dots</span>
+  </div>
+  <svg id="chart1" class="chart-svg" viewBox="0 0 980 460"></svg>
+</div>
+
+<div id="tab2" class="panel">
+  <div class="legend">
+    <span><span class="legend-swatch" style="background:var(--demand)"></span>PhDs per institution-posting per year (higher = more oversupply)</span>
+  </div>
+  <svg id="chart2" class="chart-svg" viewBox="0 0 980 460"></svg>
+</div>
+
+<div id="tab3" class="panel">
+  <div class="legend">
+    <span><span class="legend-swatch" style="background:var(--surplus);height:10px;"></span>Surplus (PhDs &gt; institutions advertising)</span>
+    <span><span class="legend-swatch" style="background:var(--shortage);height:10px;"></span>Shortage (institutions advertising &gt; PhDs)</span>
+  </div>
+  <svg id="chart3" class="chart-svg" viewBox="0 0 980 460"></svg>
+</div>
+
+<div class="methodology">
+<h3>Methodology &amp; caveats</h3>
+<p><b>Supply</b> is the count of dissertations indexed in ProQuest under the &ldquo;Comparative literature&rdquo; subject (or its compound variants), with degree type Ph.D. or D.A., awarded by an institution whose <code>university_location</code> begins <code>United States</code> or <code>Canada</code>. Year = <code>phd_year</code>. ProQuest indexing lag means 2023–2025 are partial; the headline series stops at 2022.</p>
+<p><b>Demand</b> is the count of distinct North-American institutions advertising comp-lit positions per academic year. The series stitches two sources:</p>
+<ul style="margin:6px 0 8px 18px;padding:0;">
+  <li><b>1976&ndash;2016 (solid blue line) &mdash; MLA JIL parse, institution-deduped.</b> We OCR-parse the full MLA JIL PDF backbone from JSTOR (266 issues) and count distinct NA institutions whose ad body contains the exact phrase &ldquo;comparative literature&rdquo; (case-insensitive). Phrase-in-body required &mdash; section-tag inclusion alone doesn&rsquo;t count. Overseas/non-NA institutions and Nonacademic sections excluded.</li>
+  <li><b>2017&ndash;2023 (dashed blue line, tan band) &mdash; MLA Office-of-Research reports &times;&nbsp;0.31.</b> The JSTOR corpus ends at AY 2016&ndash;17. From 2017 onward, we use MLA&rsquo;s own annually published English-field comp-lit ad count, multiplied by 0.31 to convert ad-counts into estimated institution-counts. The 0.31 factor is the empirically observed ratio (range 0.29&ndash;0.34, mean 0.31) of our institution count to MLA&rsquo;s ad count in the 2013&ndash;16 overlap region. This extension keeps the institution-deduped time series continuous through 2023&ndash;24 in the same units.</li>
+  <li><b>MLA official ad count (pink dashed line, Tab 1 only).</b> MLA&rsquo;s raw English-field comp-lit ad count is shown alongside as a secondary line on the right axis &mdash; that&rsquo;s the source of the &times;0.31 conversion. Lets the reader see the official MLA shape directly.</li>
+  <li><b>Academic Jobs Wiki dots (reference only).</b> The candidate-reported AJ Wiki series (sparse, ~10&times; smaller than MLA&rsquo;s) is plotted as small dots for reference only, never as a connected line. Not used in any computed series.</li>
+</ul>
+<p><b>Annotated regions on every chart:</b></p>
+<ul style="margin:6px 0 8px 18px;padding:0;">
+  <li><b>2009&ndash;2012 corpus dip</b>: real-plus-coverage effect. 2008 recession contracted academic hiring; JSTOR&rsquo;s coverage of late-print JIL supplements is also thin (avg issue size halves from 256&nbsp;KB in 2008 to 118&nbsp;KB in 2012). The trough is <em>real but exaggerated</em> by corpus thinness.</li>
+  <li><b>2013 format break</b>: JIL transitioned from paid-line print ads to long web-form ads. Pre-2013 vs 2013+ use different segmentation methods, validated to agree within ±10% on the overlap PDFs.</li>
+  <li><b>2017&ndash;2023 MLA-estimated band (tan shading, dashed line)</b>: the institution series for these years is derived from MLA&rsquo;s English-field comp-lit ad count via the &times;0.31 calibration factor (observed mean ratio of our institution count to MLA&rsquo;s ad count in the 2013&ndash;16 overlap, range 0.29&ndash;0.34). The shape is MLA&rsquo;s authoritative shape; the level is in our institution-deduped units.</li>
+</ul>
+<p><b>Missing years:</b> 1975&ndash;76 and 1994&ndash;95 have zero MLA JIL issues in the JSTOR corpus &mdash; interpolation across these gaps is suggestive, not data-driven.</p>
+<p><b>Phase 1d corrections applied (May 2026):</b></p>
+<ul style="margin:6px 0 8px 18px;padding:0;">
+  <li><b>Junk-strip fix</b>: the modern segmenter was capturing PDF page numbers as &ldquo;institutions&rdquo; in 2014&ndash;16 issues where PyMuPDF inserted a backspace control character (<code>\x08</code>) after the number, defeating the page-number-strip regex. After the unified <code>canonical_institution()</code> filter the corrected counts are 2014: 73&rarr;57, 2015: 66&rarr;52, 2016: 51&rarr;46. The corrected modern-segmenter era (46&ndash;57 institutions/year) sits exactly on top of the late-print peak era (44&ndash;53 in 1996&ndash;2008) &mdash; the apparent 2014 spike was an artifact.</li>
+  <li><b>Cross-method name unification</b>: segmenter outputs like <code>U of California, Davis</code> and window outputs like <code>University of California, Davis</code> now both canonicalize to the latter, so longitudinal queries (institution-trajectory across the 2012/2013 method boundary) compare apples to apples.</li>
+</ul>
+</div>
+
+<div class="tooltip" id="tt"></div>
+
+<script>
+const DATA = {"supply_series":[{"year":1973,"phd_count":9},{"year":1974,"phd_count":16},{"year":1975,"phd_count":85},{"year":1976,"phd_count":146},{"year":1977,"phd_count":136},{"year":1978,"phd_count":129},{"year":1979,"phd_count":160},{"year":1980,"phd_count":129},{"year":1981,"phd_count":138},{"year":1982,"phd_count":136},{"year":1983,"phd_count":135},{"year":1984,"phd_count":160},{"year":1985,"phd_count":133},{"year":1986,"phd_count":132},{"year":1987,"phd_count":156},{"year":1988,"phd_count":222},{"year":1989,"phd_count":208},{"year":1990,"phd_count":249},{"year":1991,"phd_count":282},{"year":1992,"phd_count":300},{"year":1993,"phd_count":315},{"year":1994,"phd_count":271},{"year":1995,"phd_count":305},{"year":1996,"phd_count":325},{"year":1997,"phd_count":348},{"year":1998,"phd_count":309},{"year":1999,"phd_count":300},{"year":2000,"phd_count":350},{"year":2001,"phd_count":365},{"year":2002,"phd_count":292},{"year":2003,"phd_count":297},{"year":2004,"phd_count":328},{"year":2005,"phd_count":322},{"year":2006,"phd_count":327},{"year":2007,"phd_count":328},{"year":2008,"phd_count":283},{"year":2009,"phd_count":314},{"year":2010,"phd_count":289},{"year":2011,"phd_count":285},{"year":2012,"phd_count":311},{"year":2013,"phd_count":277},{"year":2014,"phd_count":331},{"year":2015,"phd_count":263},{"year":2016,"phd_count":239},{"year":2017,"phd_count":243},{"year":2018,"phd_count":210},{"year":2019,"phd_count":229},{"year":2020,"phd_count":257},{"year":2021,"phd_count":251},{"year":2022,"phd_count":248}],"demand_series":[{"year":1976,"source":"mla_window","institutions":26,"institutions_with_variant":32,"raw":128,"n_mla_issues":7,"n_wiki":0},{"year":1977,"source":"mla_window","institutions":27,"institutions_with_variant":32,"raw":116,"n_mla_issues":5,"n_wiki":0},{"year":1978,"source":"mla_window","institutions":25,"institutions_with_variant":32,"raw":104,"n_mla_issues":6,"n_wiki":0},{"year":1979,"source":"mla_window","institutions":27,"institutions_with_variant":32,"raw":145,"n_mla_issues":8,"n_wiki":0},{"year":1980,"source":"mla_window","institutions":22,"institutions_with_variant":29,"raw":81,"n_mla_issues":6,"n_wiki":0},{"year":1981,"source":"mla_window","institutions":21,"institutions_with_variant":27,"raw":53,"n_mla_issues":6,"n_wiki":0},{"year":1982,"source":"mla_window","institutions":25,"institutions_with_variant":31,"raw":85,"n_mla_issues":7,"n_wiki":0},{"year":1983,"source":"mla_window","institutions":23,"institutions_with_variant":28,"raw":68,"n_mla_issues":7,"n_wiki":0},{"year":1984,"source":"mla_window","institutions":21,"institutions_with_variant":30,"raw":47,"n_mla_issues":6,"n_wiki":0},{"year":1985,"source":"mla_window","institutions":18,"institutions_with_variant":26,"raw":49,"n_mla_issues":6,"n_wiki":0},{"year":1986,"source":"mla_window","institutions":23,"institutions_with_variant":40,"raw":64,"n_mla_issues":6,"n_wiki":0},{"year":1987,"source":"mla_window","institutions":33,"institutions_with_variant":48,"raw":91,"n_mla_issues":8,"n_wiki":0},{"year":1988,"source":"mla_window","institutions":25,"institutions_with_variant":46,"raw":51,"n_mla_issues":6,"n_wiki":0},{"year":1989,"source":"mla_window","institutions":27,"institutions_with_variant":48,"raw":87,"n_mla_issues":8,"n_wiki":0},{"year":1990,"source":"mla_window","institutions":34,"institutions_with_variant":54,"raw":66,"n_mla_issues":6,"n_wiki":0},{"year":1991,"source":"mla_window","institutions":29,"institutions_with_variant":40,"raw":37,"n_mla_issues":7,"n_wiki":0},{"year":1992,"source":"mla_window","institutions":29,"institutions_with_variant":38,"raw":40,"n_mla_issues":8,"n_wiki":0},{"year":1993,"source":"mla_window","institutions":38,"institutions_with_variant":42,"raw":112,"n_mla_issues":6,"n_wiki":0},{"year":1995,"source":"mla_window","institutions":28,"institutions_with_variant":34,"raw":53,"n_mla_issues":4,"n_wiki":0},{"year":1996,"source":"mla_window","institutions":47,"institutions_with_variant":54,"raw":104,"n_mla_issues":8,"n_wiki":0},{"year":1997,"source":"mla_window","institutions":32,"institutions_with_variant":38,"raw":97,"n_mla_issues":6,"n_wiki":0},{"year":1998,"source":"mla_window","institutions":44,"institutions_with_variant":48,"raw":116,"n_mla_issues":8,"n_wiki":0},{"year":1999,"source":"mla_window","institutions":51,"institutions_with_variant":58,"raw":166,"n_mla_issues":5,"n_wiki":0},{"year":2000,"source":"mla_window","institutions":49,"institutions_with_variant":50,"raw":156,"n_mla_issues":10,"n_wiki":0},{"year":2001,"source":"mla_window","institutions":46,"institutions_with_variant":47,"raw":131,"n_mla_issues":7,"n_wiki":0},{"year":2002,"source":"mla_window","institutions":38,"institutions_with_variant":39,"raw":79,"n_mla_issues":4,"n_wiki":0},{"year":2003,"source":"mla_window","institutions":48,"institutions_with_variant":58,"raw":133,"n_mla_issues":8,"n_wiki":0},{"year":2004,"source":"mla_window","institutions":53,"institutions_with_variant":56,"raw":136,"n_mla_issues":9,"n_wiki":0},{"year":2005,"source":"mla_window","institutions":39,"institutions_with_variant":40,"raw":106,"n_mla_issues":5,"n_wiki":0},{"year":2006,"source":"mla_window","institutions":32,"institutions_with_variant":35,"raw":84,"n_mla_issues":6,"n_wiki":0},{"year":2007,"source":"mla_window","institutions":48,"institutions_with_variant":54,"raw":114,"n_mla_issues":5,"n_wiki":0},{"year":2008,"source":"mla_window","institutions":39,"institutions_with_variant":42,"raw":93,"n_mla_issues":8,"n_wiki":0},{"year":2009,"source":"mla_window","institutions":17,"institutions_with_variant":17,"raw":33,"n_mla_issues":4,"n_wiki":0},{"year":2010,"source":"mla_window","institutions":24,"institutions_with_variant":26,"raw":42,"n_mla_issues":4,"n_wiki":0},{"year":2011,"source":"mla_window","institutions":30,"institutions_with_variant":34,"raw":64,"n_mla_issues":4,"n_wiki":0},{"year":2012,"source":"mla_window","institutions":11,"institutions_with_variant":13,"raw":16,"n_mla_issues":8,"n_wiki":0},{"year":2013,"source":"mla_segmenter","institutions":56,"institutions_with_variant":59,"raw":84,"n_mla_issues":3,"n_wiki":0},{"year":2014,"source":"mla_segmenter","institutions":57,"institutions_with_variant":59,"raw":89,"n_mla_issues":2,"n_wiki":0},{"year":2015,"source":"mla_segmenter","institutions":52,"institutions_with_variant":53,"raw":78,"n_mla_issues":2,"n_wiki":0},{"year":2016,"source":"mla_segmenter+wiki","institutions":46,"institutions_with_variant":49,"raw":69,"n_mla_issues":2,"n_wiki":16},{"year":2017,"source":"wiki","institutions":17,"institutions_with_variant":17,"raw":19,"n_mla_issues":0,"n_wiki":26},{"year":2018,"source":"wiki","institutions":14,"institutions_with_variant":14,"raw":15,"n_mla_issues":0,"n_wiki":23},{"year":2019,"source":"wiki","institutions":9,"institutions_with_variant":9,"raw":9,"n_mla_issues":0,"n_wiki":14},{"year":2020,"source":"wiki","institutions":1,"institutions_with_variant":2,"raw":1,"n_mla_issues":0,"n_wiki":11},{"year":2021,"source":"wiki","institutions":2,"institutions_with_variant":2,"raw":2,"n_mla_issues":0,"n_wiki":10},{"year":2022,"source":"wiki","institutions":4,"institutions_with_variant":4,"raw":4,"n_mla_issues":0,"n_wiki":10},{"year":2023,"source":"wiki","institutions":4,"institutions_with_variant":4,"raw":5,"n_mla_issues":0,"n_wiki":8},{"year":2024,"source":"wiki","institutions":1,"institutions_with_variant":1,"raw":1,"n_mla_issues":0,"n_wiki":6},{"year":2025,"source":"wiki","institutions":2,"institutions_with_variant":3,"raw":2,"n_mla_issues":0,"n_wiki":4}],"joined":[{"year":1973,"phds":9,"institutions":null,"institutions_source":null,"backbone_institutions":null,"estimated_institutions":null,"wiki_institutions":null,"mla_ads":null,"n_mla_issues":null,"n_wiki":null},{"year":1974,"phds":16,"institutions":null,"institutions_source":null,"backbone_institutions":null,"estimated_institutions":null,"wiki_institutions":null,"mla_ads":null,"n_mla_issues":null,"n_wiki":null},{"year":1975,"phds":85,"institutions":null,"institutions_source":null,"backbone_institutions":null,"estimated_institutions":null,"wiki_institutions":null,"mla_ads":null,"n_mla_issues":null,"n_wiki":null},{"year":1976,"phds":146,"institutions":26,"institutions_source":"mla_window","backbone_institutions":26,"estimated_institutions":null,"wiki_institutions":null,"mla_ads":null,"n_mla_issues":7,"n_wiki":0},{"year":1977,"phds":136,"institutions":27,"institutions_source":"mla_window","backbone_institutions":27,"estimated_institutions":null,"wiki_institutions":null,"mla_ads":null,"n_mla_issues":5,"n_wiki":0},{"year":1978,"phds":129,"institutions":25,"institutions_source":"mla_window","backbone_institutions":25,"estimated_institutions":null,"wiki_institutions":null,"mla_ads":null,"n_mla_issues":6,"n_wiki":0},{"year":1979,"phds":160,"institutions":27,"institutions_source":"mla_window","backbone_institutions":27,"estimated_institutions":null,"wiki_institutions":null,"mla_ads":null,"n_mla_issues":8,"n_wiki":0},{"year":1980,"phds":129,"institutions":22,"institutions_source":"mla_window","backbone_institutions":22,"estimated_institutions":null,"wiki_institutions":null,"mla_ads":null,"n_mla_issues":6,"n_wiki":0},{"year":1981,"phds":138,"institutions":21,"institutions_source":"mla_window","backbone_institutions":21,"estimated_institutions":null,"wiki_institutions":null,"mla_ads":null,"n_mla_issues":6,"n_wiki":0},{"year":1982,"phds":136,"institutions":25,"institutions_source":"mla_window","backbone_institutions":25,"estimated_institutions":null,"wiki_institutions":null,"mla_ads":null,"n_mla_issues":7,"n_wiki":0},{"year":1983,"phds":135,"institutions":23,"institutions_source":"mla_window","backbone_institutions":23,"estimated_institutions":null,"wiki_institutions":null,"mla_ads":null,"n_mla_issues":7,"n_wiki":0},{"year":1984,"phds":160,"institutions":21,"institutions_source":"mla_window","backbone_institutions":21,"estimated_institutions":null,"wiki_institutions":null,"mla_ads":null,"n_mla_issues":6,"n_wiki":0},{"year":1985,"phds":133,"institutions":18,"institutions_source":"mla_window","backbone_institutions":18,"estimated_institutions":null,"wiki_institutions":null,"mla_ads":null,"n_mla_issues":6,"n_wiki":0},{"year":1986,"phds":132,"institutions":23,"institutions_source":"mla_window","backbone_institutions":23,"estimated_institutions":null,"wiki_institutions":null,"mla_ads":null,"n_mla_issues":6,"n_wiki":0},{"year":1987,"phds":156,"institutions":33,"institutions_source":"mla_window","backbone_institutions":33,"estimated_institutions":null,"wiki_institutions":null,"mla_ads":null,"n_mla_issues":8,"n_wiki":0},{"year":1988,"phds":222,"institutions":25,"institutions_source":"mla_window","backbone_institutions":25,"estimated_institutions":null,"wiki_institutions":null,"mla_ads":null,"n_mla_issues":6,"n_wiki":0},{"year":1989,"phds":208,"institutions":27,"institutions_source":"mla_window","backbone_institutions":27,"estimated_institutions":null,"wiki_institutions":null,"mla_ads":null,"n_mla_issues":8,"n_wiki":0},{"year":1990,"phds":249,"institutions":34,"institutions_source":"mla_window","backbone_institutions":34,"estimated_institutions":null,"wiki_institutions":null,"mla_ads":null,"n_mla_issues":6,"n_wiki":0},{"year":1991,"phds":282,"institutions":29,"institutions_source":"mla_window","backbone_institutions":29,"estimated_institutions":null,"wiki_institutions":null,"mla_ads":null,"n_mla_issues":7,"n_wiki":0},{"year":1992,"phds":300,"institutions":29,"institutions_source":"mla_window","backbone_institutions":29,"estimated_institutions":null,"wiki_institutions":null,"mla_ads":null,"n_mla_issues":8,"n_wiki":0},{"year":1993,"phds":315,"institutions":38,"institutions_source":"mla_window","backbone_institutions":38,"estimated_institutions":null,"wiki_institutions":null,"mla_ads":null,"n_mla_issues":6,"n_wiki":0},{"year":1994,"phds":271,"institutions":null,"institutions_source":null,"backbone_institutions":null,"estimated_institutions":null,"wiki_institutions":null,"mla_ads":null,"n_mla_issues":null,"n_wiki":null},{"year":1995,"phds":305,"institutions":28,"institutions_source":"mla_window","backbone_institutions":28,"estimated_institutions":null,"wiki_institutions":null,"mla_ads":null,"n_mla_issues":4,"n_wiki":0},{"year":1996,"phds":325,"institutions":47,"institutions_source":"mla_window","backbone_institutions":47,"estimated_institutions":null,"wiki_institutions":null,"mla_ads":null,"n_mla_issues":8,"n_wiki":0},{"year":1997,"phds":348,"institutions":32,"institutions_source":"mla_window","backbone_institutions":32,"estimated_institutions":null,"wiki_institutions":null,"mla_ads":null,"n_mla_issues":6,"n_wiki":0},{"year":1998,"phds":309,"institutions":44,"institutions_source":"mla_window","backbone_institutions":44,"estimated_institutions":null,"wiki_institutions":null,"mla_ads":null,"n_mla_issues":8,"n_wiki":0},{"year":1999,"phds":300,"institutions":51,"institutions_source":"mla_window","backbone_institutions":51,"estimated_institutions":null,"wiki_institutions":null,"mla_ads":null,"n_mla_issues":5,"n_wiki":0},{"year":2000,"phds":350,"institutions":49,"institutions_source":"mla_window","backbone_institutions":49,"estimated_institutions":null,"wiki_institutions":null,"mla_ads":null,"n_mla_issues":10,"n_wiki":0},{"year":2001,"phds":365,"institutions":46,"institutions_source":"mla_window","backbone_institutions":46,"estimated_institutions":null,"wiki_institutions":null,"mla_ads":null,"n_mla_issues":7,"n_wiki":0},{"year":2002,"phds":292,"institutions":38,"institutions_source":"mla_window","backbone_institutions":38,"estimated_institutions":null,"wiki_institutions":null,"mla_ads":null,"n_mla_issues":4,"n_wiki":0},{"year":2003,"phds":297,"institutions":48,"institutions_source":"mla_window","backbone_institutions":48,"estimated_institutions":null,"wiki_institutions":null,"mla_ads":null,"n_mla_issues":8,"n_wiki":0},{"year":2004,"phds":328,"institutions":53,"institutions_source":"mla_window","backbone_institutions":53,"estimated_institutions":null,"wiki_institutions":null,"mla_ads":null,"n_mla_issues":9,"n_wiki":0},{"year":2005,"phds":322,"institutions":39,"institutions_source":"mla_window","backbone_institutions":39,"estimated_institutions":null,"wiki_institutions":null,"mla_ads":null,"n_mla_issues":5,"n_wiki":0},{"year":2006,"phds":327,"institutions":32,"institutions_source":"mla_window","backbone_institutions":32,"estimated_institutions":null,"wiki_institutions":null,"mla_ads":null,"n_mla_issues":6,"n_wiki":0},{"year":2007,"phds":328,"institutions":48,"institutions_source":"mla_window","backbone_institutions":48,"estimated_institutions":null,"wiki_institutions":null,"mla_ads":null,"n_mla_issues":5,"n_wiki":0},{"year":2008,"phds":283,"institutions":39,"institutions_source":"mla_window","backbone_institutions":39,"estimated_institutions":null,"wiki_institutions":null,"mla_ads":null,"n_mla_issues":8,"n_wiki":0},{"year":2009,"phds":314,"institutions":17,"institutions_source":"mla_window","backbone_institutions":17,"estimated_institutions":null,"wiki_institutions":null,"mla_ads":null,"n_mla_issues":4,"n_wiki":0},{"year":2010,"phds":289,"institutions":24,"institutions_source":"mla_window","backbone_institutions":24,"estimated_institutions":null,"wiki_institutions":null,"mla_ads":null,"n_mla_issues":4,"n_wiki":0},{"year":2011,"phds":285,"institutions":30,"institutions_source":"mla_window","backbone_institutions":30,"estimated_institutions":null,"wiki_institutions":null,"mla_ads":null,"n_mla_issues":4,"n_wiki":0},{"year":2012,"phds":311,"institutions":11,"institutions_source":"mla_window","backbone_institutions":11,"estimated_institutions":null,"wiki_institutions":null,"mla_ads":null,"n_mla_issues":8,"n_wiki":0},{"year":2013,"phds":277,"institutions":56,"institutions_source":"mla_segmenter","backbone_institutions":56,"estimated_institutions":null,"wiki_institutions":null,"mla_ads":163,"n_mla_issues":3,"n_wiki":0},{"year":2014,"phds":331,"institutions":57,"institutions_source":"mla_segmenter","backbone_institutions":57,"estimated_institutions":null,"wiki_institutions":null,"mla_ads":188,"n_mla_issues":2,"n_wiki":0},{"year":2015,"phds":263,"institutions":52,"institutions_source":"mla_segmenter","backbone_institutions":52,"estimated_institutions":null,"wiki_institutions":null,"mla_ads":179,"n_mla_issues":2,"n_wiki":0},{"year":2016,"phds":239,"institutions":46,"institutions_source":"mla_segmenter+wiki","backbone_institutions":46,"estimated_institutions":null,"wiki_institutions":null,"mla_ads":152,"n_mla_issues":2,"n_wiki":16},{"year":2017,"phds":243,"institutions":45,"institutions_source":"mla_estimated","backbone_institutions":null,"estimated_institutions":45,"wiki_institutions":17,"mla_ads":144,"n_mla_issues":0,"n_wiki":26},{"year":2018,"phds":210,"institutions":37,"institutions_source":"mla_estimated","backbone_institutions":null,"estimated_institutions":37,"wiki_institutions":14,"mla_ads":120,"n_mla_issues":0,"n_wiki":23},{"year":2019,"phds":229,"institutions":18,"institutions_source":"mla_estimated","backbone_institutions":null,"estimated_institutions":18,"wiki_institutions":9,"mla_ads":58,"n_mla_issues":0,"n_wiki":14},{"year":2020,"phds":257,"institutions":9,"institutions_source":"mla_estimated","backbone_institutions":null,"estimated_institutions":9,"wiki_institutions":1,"mla_ads":28,"n_mla_issues":0,"n_wiki":11},{"year":2021,"phds":251,"institutions":20,"institutions_source":"mla_estimated","backbone_institutions":null,"estimated_institutions":20,"wiki_institutions":2,"mla_ads":63,"n_mla_issues":0,"n_wiki":10},{"year":2022,"phds":248,"institutions":21,"institutions_source":"mla_estimated","backbone_institutions":null,"estimated_institutions":21,"wiki_institutions":4,"mla_ads":67,"n_mla_issues":0,"n_wiki":10},{"year":2023,"phds":null,"institutions":16,"institutions_source":"mla_estimated","backbone_institutions":null,"estimated_institutions":16,"wiki_institutions":4,"mla_ads":51,"n_mla_issues":0,"n_wiki":8},{"year":2024,"phds":null,"institutions":null,"institutions_source":null,"backbone_institutions":null,"estimated_institutions":null,"wiki_institutions":1,"mla_ads":null,"n_mla_issues":0,"n_wiki":6},{"year":2025,"phds":null,"institutions":null,"institutions_source":null,"backbone_institutions":null,"estimated_institutions":null,"wiki_institutions":2,"mla_ads":null,"n_mla_issues":0,"n_wiki":4}],"meta":{"supply_cohort":"ProQuest comp-lit subject, NA (US+Canada), PhD/D.A., 1973-2022","demand_cohort":"Institution-deduped demand series: MLA JIL parse 1976-2016 + MLA Office-of-Research English-field ad counts \u00d7 0.31 for 2017-2023. Academic Jobs Wiki shown as reference dots only.","supply_total":11873,"mla_to_inst_factor":0.31,"format_break_year":2013,"mla_estimate_start_year":2017,"mla_estimate_end_year":2023,"corpus_thin_window":[2009,2012],"data_window_demand":[1976,2025],"data_window_supply":[1973,2022]}};
+const tt = d3.select("#tt");
+
+// ── Tab switching ────────────────────────────────────────────────────────
+d3.selectAll(".tab").on("click", function() {
+  const t = d3.select(this).attr("data-tab");
+  d3.selectAll(".tab").classed("active", false);
+  d3.select(this).classed("active", true);
+  d3.selectAll(".panel").classed("active", false);
+  d3.select("#" + t).classed("active", true);
+});
+
+// ── Shared viz config ────────────────────────────────────────────────────
+const W = 980, H = 460, M = {top: 30, right: 60, bottom: 50, left: 60};
+const iw = W - M.left - M.right, ih = H - M.top - M.bottom;
+
+const meta = DATA.meta;
+const yearsDomain = [Math.min(...DATA.joined.map(d => d.year)),
+                    Math.max(...DATA.joined.map(d => d.year))];
+
+// ── Annotations (shared) ─────────────────────────────────────────────────
+function drawAnnotations(svgG, x, xDomainMax) {
+  // MLA-estimated extension band (2017..2023) — soft tan, marking the segment
+  // where the institution line is derived from MLA × 0.31 (not our parse).
+  const es = x(meta.mla_estimate_start_year);
+  const ee = x(meta.mla_estimate_end_year + 1);
+  svgG.append("rect").attr("class", "mla-era-band")
+    .attr("x", es).attr("y", 0)
+    .attr("width", ee - es).attr("height", ih);
+  svgG.append("text").attr("class", "mla-era-label")
+    .attr("x", es + (ee - es) / 2).attr("y", 14).attr("text-anchor", "middle")
+    .text("Institution line: estimated from MLA reports (×0.31 calibration)");
+  // Shaded band for 2009-2012 corpus dip
+  const bx0 = x(meta.corpus_thin_window[0]);
+  const bx1 = x(meta.corpus_thin_window[1] + 1);
+  svgG.append("rect").attr("class", "thin-band")
+    .attr("x", bx0).attr("y", 0)
+    .attr("width", bx1 - bx0).attr("height", ih);
+  svgG.append("text").attr("class", "thin-band-label")
+    .attr("x", (bx0 + bx1) / 2).attr("y", 30).attr("text-anchor", "middle")
+    .text("Corpus thin · 2009–12");
+  // Vertical line at 2013 format break
+  const fb = x(meta.format_break_year);
+  svgG.append("line").attr("class", "annot-line")
+    .attr("x1", fb).attr("x2", fb).attr("y1", 0).attr("y2", ih);
+  svgG.append("text").attr("class", "annot-text")
+    .attr("x", fb + 4).attr("y", 46)
+    .text("Format break (2013)");
+  // Vertical line at 2017 (start of MLA-estimated extension)
+  svgG.append("line").attr("class", "annot-line")
+    .attr("x1", es).attr("x2", es).attr("y1", 0).attr("y2", ih);
+  svgG.append("text").attr("class", "annot-text")
+    .attr("x", es + 4).attr("y", 30)
+    .text("MLA-estimated start (2017)");
+}
+
+// ── Tab 1: Absolute counts, dual-axis line chart ─────────────────────────
+function chart1() {
+  const svg = d3.select("#chart1");
+  const g = svg.append("g").attr("transform", `translate(${M.left},${M.top})`);
+  const data = DATA.joined;
+
+  const x = d3.scaleLinear().domain(yearsDomain).range([0, iw]);
+  const yL = d3.scaleLinear()
+    .domain([0, d3.max(data, d => d.phds || 0) * 1.1])
+    .range([ih, 0]).nice();
+  // Shared right axis for institutions + MLA ad counts. Range must cover both.
+  const rightMax = Math.max(
+    d3.max(data, d => d.institutions || 0),
+    d3.max(data, d => d.mla_ads || 0)
+  ) * 1.08;
+  const yR = d3.scaleLinear().domain([0, rightMax]).range([ih, 0]).nice();
+
+  drawAnnotations(g, x, yearsDomain[1]);
+
+  // X axis
+  g.append("g").attr("class", "axis").attr("transform", `translate(0,${ih})`)
+    .call(d3.axisBottom(x).ticks(8).tickFormat(d3.format("d")));
+  g.append("text").attr("class", "axis-label")
+    .attr("x", iw / 2).attr("y", ih + 36).attr("text-anchor", "middle")
+    .text("Academic year");
+
+  // Left axis (supply / PhDs)
+  g.append("g").attr("class", "axis").call(d3.axisLeft(yL).ticks(6));
+  g.append("text").attr("class", "axis-label")
+    .attr("transform", `translate(-44,${ih/2}) rotate(-90)`)
+    .attr("text-anchor", "middle").attr("fill", "var(--supply)")
+    .text("PhDs & D.A.s awarded");
+
+  // Right axis (demand counts, shared by institutions and MLA ads)
+  g.append("g").attr("class", "axis").attr("transform", `translate(${iw},0)`)
+    .call(d3.axisRight(yR).ticks(6));
+  g.append("text").attr("class", "axis-label")
+    .attr("transform", `translate(${iw+44},${ih/2}) rotate(90)`)
+    .attr("text-anchor", "middle").attr("fill", "var(--demand)")
+    .text("Demand (institutions & MLA ad counts)");
+
+  // Supply line (left axis)
+  const lineSupply = d3.line()
+    .defined(d => d.phds != null)
+    .x(d => x(d.year)).y(d => yL(d.phds))
+    .curve(d3.curveMonotoneX);
+  g.append("path").datum(data).attr("class", "line line-supply").attr("d", lineSupply);
+
+  // Demand institution line: solid backbone (1976..2016) + dashed MLA-estimated
+  // (2017..2023). Continuous through 2016 (both segments include 2016 as the join point).
+  const isBackbone = d => d.year <= meta.mla_estimate_start_year - 1;  // ≤ 2016
+  const isEstimated = d => d.year >= meta.mla_estimate_start_year - 1; // ≥ 2016
+  const lineDemandBackbone = d3.line()
+    .defined(d => d.institutions != null && isBackbone(d) && d.institutions_source !== 'mla_estimated')
+    .x(d => x(d.year)).y(d => yR(d.institutions))
+    .curve(d3.curveMonotoneX);
+  const lineDemandEstimated = d3.line()
+    .defined(d => d.institutions != null && isEstimated(d))
+    .x(d => x(d.year)).y(d => yR(d.institutions))
+    .curve(d3.curveMonotoneX);
+  g.append("path").datum(data).attr("class", "line line-demand").attr("d", lineDemandBackbone);
+  g.append("path").datum(data).attr("class", "line line-demand-estimated").attr("d", lineDemandEstimated);
+
+  // MLA official raw ad count (2013..2023) — secondary line on shared right axis
+  const lineMlaAds = d3.line()
+    .defined(d => d.mla_ads != null)
+    .x(d => x(d.year)).y(d => yR(d.mla_ads))
+    .curve(d3.curveMonotoneX);
+  g.append("path").datum(data).attr("class", "line line-mla-ads").attr("d", lineMlaAds);
+
+  // Dots: supply (always), demand-institutions (backbone + estimated),
+  // MLA ads, wiki reference (post-2016 only, demoted)
+  g.selectAll(".dot-supply").data(data.filter(d => d.phds != null))
+    .enter().append("circle").attr("class", "dot-supply")
+    .attr("cx", d => x(d.year)).attr("cy", d => yL(d.phds)).attr("r", 2.5);
+  g.selectAll(".dot-demand").data(data.filter(d => d.institutions != null))
+    .enter().append("circle").attr("class", "dot-demand")
+    .attr("cx", d => x(d.year)).attr("cy", d => yR(d.institutions)).attr("r", 2.5);
+  g.selectAll(".dot-mla-ads").data(data.filter(d => d.mla_ads != null))
+    .enter().append("circle").attr("class", "dot-mla-ads")
+    .attr("cx", d => x(d.year)).attr("cy", d => yR(d.mla_ads)).attr("r", 2);
+  g.selectAll(".dot-wiki").data(data.filter(d => d.wiki_institutions != null && d.year >= meta.mla_estimate_start_year))
+    .enter().append("circle").attr("class", "dot-wiki")
+    .attr("cx", d => x(d.year)).attr("cy", d => yR(d.wiki_institutions)).attr("r", 3);
+
+  // Hover overlay
+  attachHover(g, data, x, function(d) {
+    const lines = [`<b>${d.year}–${(d.year+1).toString().slice(-2)}</b>`];
+    if (d.phds != null) lines.push(`PhDs/D.A.s awarded: <b>${d.phds}</b>`);
+    if (d.institutions != null) {
+      const tag = d.institutions_source === 'mla_estimated'
+        ? `<span style="color:#999"> · MLA est. (×0.31)</span>` : "";
+      lines.push(`Institutions: <b>${d.institutions}</b>${tag}`);
+    }
+    if (d.mla_ads != null) lines.push(`MLA official (ads): <b>${d.mla_ads}</b>`);
+    if (d.wiki_institutions != null && d.year >= meta.mla_estimate_start_year) {
+      lines.push(`Wiki reference: ${d.wiki_institutions}`);
+    }
+    return lines.join("<br>");
+  });
+}
+
+// ── Tab 2: PhDs / institutions ratio ─────────────────────────────────────
+function chart2() {
+  const svg = d3.select("#chart2");
+  const g = svg.append("g").attr("transform", `translate(${M.left},${M.top})`);
+  const data = DATA.joined
+    .map(d => Object.assign({}, d, {
+      ratio: (d.phds != null && d.institutions != null && d.institutions > 0)
+        ? d.phds / d.institutions : null,
+      wiki_ratio: (d.phds != null && d.wiki_institutions != null && d.wiki_institutions > 0)
+        ? d.phds / d.wiki_institutions : null,
+    }));
+
+  const x = d3.scaleLinear().domain(yearsDomain).range([0, iw]);
+  // Use the ratio derived from the main institution series for the axis domain;
+  // wiki ratios can be much higher (when wiki_institutions is 1-2) but show as dots only.
+  const y = d3.scaleLinear()
+    .domain([0, d3.max(data, d => d.ratio || 0) * 1.1]).range([ih, 0]).nice();
+
+  drawAnnotations(g, x, yearsDomain[1]);
+
+  g.append("g").attr("class", "axis").attr("transform", `translate(0,${ih})`)
+    .call(d3.axisBottom(x).ticks(8).tickFormat(d3.format("d")));
+  g.append("g").attr("class", "axis").call(d3.axisLeft(y).ticks(7));
+
+  g.append("text").attr("class", "axis-label")
+    .attr("x", iw / 2).attr("y", ih + 36).attr("text-anchor", "middle")
+    .text("Academic year");
+  g.append("text").attr("class", "axis-label")
+    .attr("transform", `translate(-44,${ih/2}) rotate(-90)`)
+    .attr("text-anchor", "middle")
+    .text("PhDs per advertising institution");
+
+  const isBackbone = d => d.year <= meta.mla_estimate_start_year - 1;
+  const isEstimated = d => d.year >= meta.mla_estimate_start_year - 1;
+  const lineBackbone = d3.line()
+    .defined(d => d.ratio != null && isBackbone(d) && d.institutions_source !== 'mla_estimated')
+    .x(d => x(d.year)).y(d => y(d.ratio))
+    .curve(d3.curveMonotoneX);
+  const lineEstimated = d3.line()
+    .defined(d => d.ratio != null && isEstimated(d))
+    .x(d => x(d.year)).y(d => y(d.ratio))
+    .curve(d3.curveMonotoneX);
+  g.append("path").datum(data).attr("class", "line line-demand").attr("d", lineBackbone);
+  g.append("path").datum(data).attr("class", "line line-demand-estimated").attr("d", lineEstimated);
+  g.selectAll(".dot-demand").data(data.filter(d => d.ratio != null))
+    .enter().append("circle").attr("class", "dot-demand")
+    .attr("cx", d => x(d.year)).attr("cy", d => y(d.ratio)).attr("r", 2.5);
+  // Wiki reference dots — clamp to top of chart if off-scale.
+  g.selectAll(".dot-wiki").data(data.filter(d => d.wiki_ratio != null && d.year >= meta.mla_estimate_start_year))
+    .enter().append("circle").attr("class", "dot-wiki")
+    .attr("cx", d => x(d.year))
+    .attr("cy", d => Math.max(2, y(Math.min(d.wiki_ratio, y.domain()[1]))))
+    .attr("r", 3);
+
+  attachHover(g, data, x, function(d) {
+    const lines = [`<b>${d.year}–${(d.year+1).toString().slice(-2)}</b>`];
+    if (d.ratio != null) {
+      const tag = d.institutions_source === 'mla_estimated' ? " (MLA-est.)" : "";
+      lines.push(`Ratio: <b>${d.ratio.toFixed(1)}</b> PhDs per institution${tag}`);
+      lines.push(`(${d.phds} PhDs / ${d.institutions} institutions)`);
+    } else if (d.phds != null) {
+      lines.push(`${d.phds} PhDs · no demand data`);
+    }
+    if (d.wiki_ratio != null && d.year >= meta.mla_estimate_start_year) {
+      lines.push(`Wiki ref: ${d.wiki_ratio.toFixed(0)} PhDs/wiki-inst (${d.wiki_institutions})`);
+    }
+    return lines.join("<br>");
+  });
+}
+
+// ── Tab 3: Market balance (PhDs - institutions, diverging area) ──────────
+function chart3() {
+  const svg = d3.select("#chart3");
+  const g = svg.append("g").attr("transform", `translate(${M.left},${M.top})`);
+  const data = DATA.joined
+    .filter(d => d.phds != null && d.institutions != null)
+    .map(d => Object.assign({}, d, { balance: d.phds - d.institutions }));
+
+  const x = d3.scaleLinear().domain(yearsDomain).range([0, iw]);
+  const y = d3.scaleLinear()
+    .domain([
+      Math.min(0, d3.min(data, d => d.balance) * 1.1),
+      d3.max(data, d => d.balance) * 1.05,
+    ]).range([ih, 0]).nice();
+
+  drawAnnotations(g, x, yearsDomain[1]);
+
+  g.append("g").attr("class", "axis").attr("transform", `translate(0,${ih})`)
+    .call(d3.axisBottom(x).ticks(8).tickFormat(d3.format("d")));
+  g.append("g").attr("class", "axis").call(d3.axisLeft(y).ticks(7));
+
+  g.append("text").attr("class", "axis-label")
+    .attr("x", iw / 2).attr("y", ih + 36).attr("text-anchor", "middle")
+    .text("Academic year");
+  g.append("text").attr("class", "axis-label")
+    .attr("transform", `translate(-44,${ih/2}) rotate(-90)`)
+    .attr("text-anchor", "middle")
+    .text("PhDs − institutions advertising (per year)");
+
+  // Zero line
+  g.append("line").attr("class", "zero-line")
+    .attr("x1", 0).attr("x2", iw).attr("y1", y(0)).attr("y2", y(0));
+
+  // Diverging area — continuous over the entire backbone+estimated series
+  const area = d3.area()
+    .defined(d => d.balance != null)
+    .x(d => x(d.year))
+    .y0(y(0))
+    .y1(d => y(d.balance))
+    .curve(d3.curveMonotoneX);
+
+  // Build clip-paths for positive/negative regions
+  const defs = svg.append("defs");
+  defs.append("clipPath").attr("id", "clip-pos").append("rect")
+    .attr("x", -2).attr("y", 0).attr("width", iw + 4).attr("height", y(0));
+  defs.append("clipPath").attr("id", "clip-neg").append("rect")
+    .attr("x", -2).attr("y", y(0)).attr("width", iw + 4).attr("height", ih - y(0));
+
+  g.append("path").datum(data).attr("class", "area-surplus")
+    .attr("d", area).attr("clip-path", "url(#clip-pos)");
+  g.append("path").datum(data).attr("class", "area-shortage")
+    .attr("d", area).attr("clip-path", "url(#clip-neg)");
+
+  // Wiki reference: small dots showing PhDs - wiki_institutions per year
+  const wikiData = DATA.joined
+    .filter(d => d.phds != null && d.wiki_institutions != null && d.year >= meta.mla_estimate_start_year)
+    .map(d => Object.assign({}, d, { wiki_balance: d.phds - d.wiki_institutions }));
+  g.selectAll(".dot-wiki").data(wikiData)
+    .enter().append("circle").attr("class", "dot-wiki")
+    .attr("cx", d => x(d.year))
+    .attr("cy", d => y(Math.min(d.wiki_balance, y.domain()[1])))
+    .attr("r", 3);
+
+  attachHover(g, data, x, function(d) {
+    const tag = d.institutions_source === 'mla_estimated' ? " (MLA-est.)" : "";
+    return `<b>${d.year}–${(d.year+1).toString().slice(-2)}</b><br>` +
+           `${d.phds} PhDs − ${d.institutions} institutions${tag} = <b>${d.balance > 0 ? '+' : ''}${d.balance}</b>`;
+  });
+}
+
+// ── Hover infrastructure ─────────────────────────────────────────────────
+function attachHover(g, data, x, makeHtml) {
+  const overlay = g.append("rect")
+    .attr("class", "hover-overlay")
+    .attr("x", 0).attr("y", 0).attr("width", iw).attr("height", ih)
+    .attr("fill", "transparent");
+  const guideLine = g.append("line")
+    .attr("y1", 0).attr("y2", ih).attr("stroke", "#888").attr("stroke-width", 0.5)
+    .attr("opacity", 0);
+  overlay.on("mousemove", function(event) {
+    const [mx] = d3.pointer(event, this);
+    const yr = Math.round(x.invert(mx));
+    const d = data.find(p => p.year === yr);
+    if (!d) { tt.classed("show", false); guideLine.attr("opacity", 0); return; }
+    guideLine.attr("opacity", 1).attr("x1", x(yr)).attr("x2", x(yr));
+    tt.classed("show", true)
+      .style("left", (event.pageX + 12) + "px")
+      .style("top", (event.pageY - 4) + "px")
+      .html(makeHtml(d));
+  }).on("mouseleave", function() {
+    tt.classed("show", false); guideLine.attr("opacity", 0);
+  });
+}
+
+chart1();
+chart2();
+chart3();
+</script>
+<footer class="deploy-attribution" style="margin:2.5rem auto 1.5rem;max-width:64ch;padding:1rem 1.25rem 0;border-top:1px solid rgba(127,127,127,.28);font:13px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#888;">
+  <p style="margin:0 0 .4rem;"><strong style="font-weight:600;">Sources:</strong> ProQuest dissertations, MLA Job Information List, MLA Office of Research reports, Academic Jobs Wiki</p>
+  <p style="margin:0;">Corpus full text via JSTOR Text Analysis; job-market figures via the MLA Office of Research; dissertation records via ProQuest. Derived data &copy; Jonathan E. Abel, CC BY 4.0.</p>
+</footer>
+<!-- Statcounter (project 13262168) -->
+<script type="text/javascript">var sc_project=13262168;var sc_invisible=1;var sc_security="44b42268";</script>
+<script type="text/javascript" src="https://www.statcounter.com/counter/counter.js" async></script>
+<noscript><div class="statcounter"><a title="web counter" href="https://statcounter.com/" target="_blank"><img class="statcounter" src="https://c.statcounter.com/13262168/0/44b42268/1/" alt="web counter" referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
+<!-- End of Statcounter Code -->
+<!-- IPinfo -> Umami custom event (institutional-visitor enrichment) -->
+<script>
+  window.addEventListener('load', function() {
+    fetch('https://ipinfo.io/json?token=992f2d449061e3')
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        if (typeof umami !== 'undefined' && data.org) {
+          umami.track('organization', {
+            org: data.org,
+            city: data.city || '',
+            region: data.region || '',
+            country: data.country || ''
+          });
+        }
+      })
+      .catch(function() {});
+  });
+</script>
+</body>
+</html>

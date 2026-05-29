@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<!-- Umami (shared website ID with japanese-lit-studies; this project is filtered by URL path) -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="58776889-f9f7-40d4-95b9-517bb6d68e53"></script>
+<!-- GoatCounter -->
+<script data-goatcounter="https://complit.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<meta charset="utf-8">
+<title>Which Comes First: Dissertation or Article?</title>
+<script src="d3.v7.min.js"></script>
+<style>
+  :root {
+    --bg: #fafafa;
+    --panel: #ffffff;
+    --panel-border: #e2e2e2;
+    --text: #1a1a1a;
+    --text-soft: #5a5a5a;
+    --text-dim: #999;
+    --accent: #1f1f1f;
+    --shadow: 0 1px 2px rgba(0,0,0,0.04), 0 2px 6px rgba(0,0,0,0.04);
+    --c-diss: #0072B2;
+    --c-acla: #E69F00;
+    --c-jart: #009E73;
+    --c-rbk:  #CC79A7;
+    --c-jrev: #56B4E9;
+    --warn:   #b54708;
+    --grid:   rgba(0,0,0,0.06);
+    --crossing-zero: #999;
+    --font-ui: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15171a;
+      --panel: #1c1f24;
+      --panel-border: #2c3038;
+      --text: #ececec;
+      --text-soft: #b2b2b2;
+      --text-dim: #6c6c6c;
+      --accent: #f0f0f0;
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 2px 6px rgba(0,0,0,0.3);
+      --grid: rgba(255,255,255,0.08);
+      --crossing-zero: #6c6c6c;
+    }
+  }
+  html, body { background: var(--bg); color: var(--text); margin: 0; padding: 0; font-family: var(--font-ui); }
+  body { font-size: 13px; line-height: 1.4; }
+  header.topbar {
+    background: var(--panel);
+    border-bottom: 1px solid var(--panel-border);
+    padding: 14px 20px 10px;
+  }
+  header.topbar h1 {
+    margin: 0; font-size: 17px; font-weight: 600;
+  }
+  header.topbar .subtitle {
+    color: var(--text-soft); font-size: 12px; margin-top: 2px;
+  }
+  header.topbar .meta-strip {
+    margin-top: 6px; font-family: var(--font-mono); font-size: 10.5px; color: var(--text-dim);
+  }
+  .toolbar {
+    background: var(--panel);
+    border-bottom: 1px solid var(--panel-border);
+    padding: 8px 20px;
+    display: flex; flex-wrap: wrap; gap: 16px; align-items: center;
+    font-size: 12px;
+  }
+  .toolbar .group { display: flex; gap: 6px; align-items: center; }
+  .toolbar label { color: var(--text-soft); }
+  .toolbar select, .toolbar button {
+    background: var(--bg); color: var(--text); border: 1px solid var(--panel-border);
+    border-radius: 4px; padding: 4px 8px; font-family: inherit; font-size: 12px;
+    cursor: pointer;
+  }
+  .toolbar button:hover, .toolbar select:hover { border-color: var(--text-dim); }
+  .toolbar .seg { display: inline-flex; border: 1px solid var(--panel-border); border-radius: 4px; overflow: hidden; }
+  .toolbar .seg button {
+    background: transparent; border: 0; border-right: 1px solid var(--panel-border);
+    border-radius: 0; padding: 4px 10px;
+  }
+  .toolbar .seg button:last-child { border-right: 0; }
+  .toolbar .seg button.active { background: var(--accent); color: var(--bg); }
+
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 14px;
+    padding: 14px 20px 30px;
+  }
+  @media (max-width: 1100px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { order: -1; }
+  }
+  .grid-wrap {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 10px;
+  }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    border-radius: 5px;
+    box-shadow: var(--shadow);
+    padding: 8px 10px 10px;
+    cursor: pointer;
+    transition: border-color 0.12s, transform 0.12s;
+  }
+  .panel:hover { border-color: var(--text-soft); transform: translateY(-1px); }
+  .panel-head {
+    display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+    margin-bottom: 6px;
+  }
+  .panel-title {
+    font-weight: 600; font-size: 13px;
+    letter-spacing: 0.01em;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .panel-cat {
+    font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--text-dim); border: 1px solid var(--panel-border); padding: 1px 5px;
+    border-radius: 3px; flex-shrink: 0;
+  }
+  .panel-cat.method { color: var(--c-jart); border-color: var(--c-jart); }
+  .panel-cat.topos { color: var(--c-rbk); border-color: var(--c-rbk); }
+  .panel-cat.period { color: var(--c-acla); border-color: var(--c-acla); }
+  .panel-svg-wrap { width: 100%; }
+  .panel-svg-wrap svg { width: 100%; display: block; }
+  .panel-foot {
+    margin-top: 5px; font-size: 10.5px; color: var(--text-soft);
+    display: flex; justify-content: space-between; gap: 6px;
+  }
+  .panel-foot .pf-n { font-family: var(--font-mono); }
+  .panel-foot .pf-order { color: var(--text-dim); }
+
+  .sidebar {
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .card {
+    background: var(--panel); border: 1px solid var(--panel-border);
+    border-radius: 5px; padding: 10px 12px;
+  }
+  .card h2 {
+    margin: 0 0 8px; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--text-soft);
+  }
+  .lag-row {
+    display: flex; align-items: center; gap: 6px;
+    padding: 4px 0; border-bottom: 1px dashed var(--panel-border);
+    font-size: 11.5px;
+  }
+  .lag-row:last-child { border-bottom: 0; }
+  .lag-row .lag-name { flex: 1; }
+  .lag-row .lag-n { font-family: var(--font-mono); color: var(--text-dim); width: 36px; text-align: right; }
+  .lag-bar-wrap {
+    position: relative; width: 100%; height: 14px; margin-top: 4px;
+    background: var(--grid); border-radius: 2px;
+  }
+  .lag-iqr-band {
+    position: absolute; top: 1px; height: 12px;
+    background: rgba(0,114,178,0.22); border-radius: 2px;
+  }
+  .lag-iqr-band.iqr-crosses-zero { background: rgba(150,150,150,0.18); }
+  .lag-median-mark {
+    position: absolute; top: 0; width: 2px; height: 14px; background: var(--c-diss);
+  }
+  .lag-zero-mark {
+    position: absolute; top: -2px; bottom: -2px; width: 1px; background: var(--text-soft);
+  }
+  .lag-no-precedence {
+    font-style: italic; color: var(--warn);
+  }
+
+  table.summary {
+    width: 100%; border-collapse: collapse; font-size: 11.5px; font-family: var(--font-mono);
+  }
+  table.summary th, table.summary td {
+    padding: 4px 6px; text-align: left; border-bottom: 1px solid var(--panel-border);
+  }
+  table.summary th { color: var(--text-soft); font-weight: 600; cursor: pointer; user-select: none; }
+  table.summary th:hover { color: var(--text); }
+  table.summary tr.row { cursor: pointer; }
+  table.summary tr.row:hover { background: var(--bg); }
+  table.summary td.num { text-align: right; }
+  table.summary td.no-data { color: var(--text-dim); }
+
+  /* Legend pills */
+  .legend {
+    display: flex; gap: 10px; flex-wrap: wrap; font-size: 11px; margin-bottom: 4px;
+  }
+  .legend .swatch {
+    display: inline-block; width: 10px; height: 10px; border-radius: 2px; vertical-align: middle;
+    margin-right: 3px;
+  }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+    display: none; align-items: center; justify-content: center; z-index: 50;
+    backdrop-filter: blur(2px);
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--panel); border: 1px solid var(--panel-border);
+    border-radius: 8px; padding: 16px 18px; max-width: 1100px; width: 92vw;
+    max-height: 90vh; overflow-y: auto;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+  }
+  .modal-head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; }
+  .modal-head h2 { margin: 0; font-size: 18px; }
+  .modal-close {
+    background: transparent; border: 1px solid var(--panel-border); color: var(--text);
+    border-radius: 4px; padding: 4px 10px; cursor: pointer; font-size: 12px;
+  }
+  .modal-grid {
+    display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; margin-top: 12px;
+  }
+  @media (max-width: 900px) { .modal-grid { grid-template-columns: 1fr; } }
+  .modal-section h3 {
+    margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--text-soft); font-weight: 600;
+  }
+  .triggering-list {
+    font-size: 11.5px; line-height: 1.5;
+  }
+  .triggering-list .tt-row {
+    padding: 5px 0; border-bottom: 1px solid var(--panel-border);
+  }
+  .triggering-list .tt-row:last-child { border-bottom: 0; }
+  .triggering-list .tt-meta {
+    display: inline-block; font-family: var(--font-mono); color: var(--text-dim);
+    margin-right: 6px; font-size: 10.5px;
+  }
+
+  /* Tooltip */
+  .tooltip {
+    position: fixed; pointer-events: none; z-index: 1000;
+    background: var(--accent); color: var(--bg); padding: 6px 10px;
+    border-radius: 4px; font-size: 11.5px; font-family: var(--font-mono);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2); max-width: 320px;
+    opacity: 0; transition: opacity 0.08s;
+  }
+  .tooltip.visible { opacity: 1; }
+
+  /* highlight from summary table */
+  .panel.flash { box-shadow: 0 0 0 2px var(--c-diss), var(--shadow); }
+</style>
+</head>
+<body>
+<a href="../index.html" class="cl-backlink" aria-label="Back to all visualizations" style="position:fixed;z-index:2147483646;top:14px;right:14px;display:inline-flex;align-items:center;font:600 12.5px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:inherit;text-decoration:none;padding:6px 12px;background:rgba(127,127,127,.16);border:1px solid rgba(127,127,127,.42);border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 1px 4px rgba(0,0,0,.12);opacity:.92;">← Back to all visualizations</a>
+
+
+<header class="topbar">
+  <h1>Which Comes First: Dissertation or Article?</h1>
+  <div class="subtitle">
+    52 concepts across 5 publication channels: when did each concept first appear in dissertations,
+    ACLA papers, CL/CLS articles, reviewed books, and reviews? Timeline rails show the arrival order, with lag estimates and sample-size context for each channel pair.
+  </div>
+  <div class="meta-strip" id="meta-strip">loading…</div>
+</header>
+
+<div class="toolbar">
+  <div class="group">
+    <label>View</label>
+    <div class="seg" id="seg-view">
+      <button data-v="arrival" class="active">First arrival</button>
+      <button data-v="prevalence">Prevalence over time</button>
+    </div>
+  </div>
+  <div class="group">
+    <label>Sort</label>
+    <select id="sel-sort">
+      <option value="lag_desc">Total lag (longest first)</option>
+      <option value="lag_asc">Total lag (shortest first)</option>
+      <option value="first_arrival">First arrival (earliest first)</option>
+      <option value="alpha">Alphabetical</option>
+    </select>
+  </div>
+  <div class="group">
+    <label>Era</label>
+    <select id="sel-era">
+      <option value="all">All</option>
+      <option value="pre1990">pre-1990</option>
+      <option value="1990s">1990s</option>
+      <option value="2000s">2000s</option>
+      <option value="2010s">2010s+</option>
+    </select>
+  </div>
+  <div class="group">
+    <label>Category</label>
+    <select id="sel-cat">
+      <option value="all">All</option>
+      <option value="method">Method</option>
+      <option value="topos">Topos</option>
+      <option value="period">Period</option>
+    </select>
+  </div>
+  <div class="group">
+    <label>Show</label>
+    <select id="sel-show">
+      <option value="all">All (52)</option>
+      <option value="marquee">Marquee 20</option>
+    </select>
+  </div>
+  <div class="group" style="margin-left:auto">
+    <span id="status-count" style="color: var(--text-soft); font-family: var(--font-mono); font-size: 11px;"></span>
+  </div>
+</div>
+
+<div class="layout">
+
+  <div>
+    <div class="legend" id="legend"></div>
+    <div class="grid-wrap" id="grid"></div>
+  </div>
+
+  <div class="sidebar">
+    <div class="card">
+      <h2>Aggregate lag estimates</h2>
+      <div id="lag-summary"></div>
+      <div style="font-size:10.5px;color:var(--text-dim);margin-top:8px;line-height:1.5">
+        Bars show interquartile range (25th–75th percentile) of per-concept lags;
+        vertical mark = median. Where IQR straddles zero, no directional precedence claim is made.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Concepts (sortable)</h2>
+      <div id="summary-table-wrap" style="max-height: 460px; overflow-y: auto;"></div>
+      <div style="font-size:10.5px;color:var(--text-dim);margin-top:6px">
+        Click a row to highlight its panel.
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Notes</h2>
+      <div style="font-size:11px;color:var(--text-soft);line-height:1.5">
+        <p style="margin:4px 0">
+          <strong>First-arrival rule:</strong> 3 mentions across 3 consecutive years in a channel,
+          using a hand-curated keyword set per concept. Channels with fewer than 5 total hits are
+          marked <em>sparse</em> (open ring); channels with 0 hits are <em>no_signal</em> (no marker).
+        </p>
+        <p style="margin:4px 0">
+          <strong>n-badge</strong> shows how many channels yielded a usable first-arrival year
+          (out of 5 buckets). Concepts with only one channel signal cannot be lagged.
+        </p>
+        <p style="margin:4px 0">
+          <strong>Caveat:</strong> per-concept lags vary widely; aggregate medians on n=4–13
+          pairs (sidebar) carry wide IQR. Treat directional claims as suggestive, not conclusive.
+        </p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Modal -->
+<div class="modal-backdrop" id="modal">
+  <div class="modal" role="dialog">
+    <div class="modal-head">
+      <h2 id="modal-title">—</h2>
+      <button class="modal-close" id="modal-close">Close ✕</button>
+    </div>
+    <div id="modal-body" style="margin-top:12px"></div>
+  </div>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script>
+"use strict";
+
+const MARQUEE_IDS = new Set([
+  // method
+  'deconstruction','postcolonial','feminism','marxism','psychoanalysis','queer_theory',
+  'world_literature','ecocriticism','digital_humanities','close_reading','translation_studies',
+  'critical_race_theory','formalism','structuralism','poststructuralism','new_historicism',
+  // topos
+  'gender','race','globalization','cosmopolitan',
+]);
+
+const fmtYear = y => (y == null ? '—' : String(y));
+const TOOLTIP = document.getElementById('tooltip');
+
+let DATA = null;
+let TRIGGERS = null;       // first_arrival validation rows, by concept
+let state = {
+  view: 'arrival',
+  sort: 'lag_desc',
+  era: 'all',
+  cat: 'all',
+  show: 'all',
+  sortColumn: 'lag',
+  sortDirection: 'desc',
+};
+
+// ---- load ----
+async function load() {
+  const r = await fetch('data.json');
+  DATA = await r.json();
+  // load triggering titles (best-effort; if absent we skip the modal section)
+  try {
+    const t = await fetch('triggers.json');
+    if (t.ok) TRIGGERS = await t.json();
+  } catch (e) { TRIGGERS = null; }
+  document.getElementById('meta-strip').textContent =
+    `${DATA.meta.n_concepts} concepts · ${DATA.meta.category_counts.method} method / ${DATA.meta.category_counts.topos} topos / ${DATA.meta.category_counts.period} period · ` +
+    `coverage threshold = ${DATA.meta.ok_threshold} hits/channel · source: comp_journals_leadership/`;
+  drawLegend();
+  drawLagSummary();
+  drawSummaryTable();
+  redraw();
+  wireControls();
+}
+
+function drawLegend() {
+  const order = DATA.meta.buckets_order;
+  const labels = DATA.meta.bucket_labels;
+  const colors = DATA.meta.bucket_colors;
+  const el = document.getElementById('legend');
+  el.innerHTML = order.map(b =>
+    `<span><span class="swatch" style="background:${colors[b]}"></span>${labels[b]}</span>`
+  ).join('');
+}
+
+// ---- aggregate-lag sidebar ----
+function drawLagSummary() {
+  const pairs = DATA.lag_summary;
+  // we want a consistent x-domain across rows: span min/max
+  const allMin = Math.min(...pairs.map(p => p.min));
+  const allMax = Math.max(...pairs.map(p => p.max));
+  const pad = 2;
+  const xMin = Math.floor(allMin) - pad;
+  const xMax = Math.ceil(allMax) + pad;
+  const W = 300; // px logical
+  const xScale = v => ((v - xMin) / (xMax - xMin)) * 100; // percent
+
+  const labels = {
+    lag_dissertation_to_article: 'Dissertation → Article',
+    lag_book_to_article_raw: 'Book → Article (raw)',
+    lag_book_to_article_corrected: 'Book → Article (corrected)',
+    lag_acla_to_article: 'ACLA → Article',
+    lag_dissertation_to_book: 'Dissertation → Book',
+    lag_article_to_review: 'Article → Review',
+  };
+  const order = [
+    'lag_dissertation_to_article','lag_dissertation_to_book','lag_article_to_review',
+    'lag_book_to_article_corrected','lag_book_to_article_raw','lag_acla_to_article'
+  ];
+
+  const html = order.map(key => {
+    const p = pairs.find(q => q.pair === key);
+    if (!p) return '';
+    const crosses = p.iqr_crosses_zero;
+    const iqrLeft = xScale(p.p25);
+    const iqrWidth = xScale(p.p75) - iqrLeft;
+    const medianX = xScale(p.median);
+    const zeroX = xScale(0);
+    const lo = p.p25, hi = p.p75, med = p.median;
+    const summary = crosses
+      ? `<span class="lag-no-precedence">IQR ${lo.toFixed(1)} – ${hi.toFixed(1)} yr · no consistent precedence</span>`
+      : `median ${med.toFixed(1)} yr (IQR ${lo.toFixed(1)} – ${hi.toFixed(1)})`;
+    return `
+      <div class="lag-row">
+        <div style="flex:1">
+          <div style="display:flex;align-items:baseline;gap:6px">
+            <div class="lag-name" style="font-weight:600">${labels[key]}</div>
+            <div class="lag-n">n=${p.valid_n}</div>
+          </div>
+          <div style="font-size:10.5px;color:var(--text-soft);margin-top:1px">${summary}</div>
+          <div class="lag-bar-wrap">
+            <div class="lag-iqr-band ${crosses ? 'iqr-crosses-zero' : ''}" style="left:${iqrLeft}%;width:${iqrWidth}%"></div>
+            <div class="lag-median-mark" style="left:calc(${medianX}% - 1px)"></div>
+            <div class="lag-zero-mark" style="left:${zeroX}%"></div>
+          </div>
+          <div style="font-size:9.5px;color:var(--text-dim);font-family:var(--font-mono);display:flex;justify-content:space-between;margin-top:1px">
+            <span>${xMin}y</span><span>0</span><span>${xMax}y</span>
+          </div>
+        </div>
+      </div>`;
+  }).join('');
+  document.getElementById('lag-summary').innerHTML = html;
+}
+
+// ---- helpers ----
+function arrivalOrderFor(concept) {
+  // arrival ordering for the concept across buckets that have first_arrival_year != null
+  const order = DATA.meta.buckets_order;
+  const arr = [];
+  for (const b of order) {
+    const ch = concept.channels[b];
+    if (ch && ch.first_arrival_year != null) arr.push({bucket: b, year: ch.first_arrival_year, status: ch.coverage_status});
+  }
+  arr.sort((a,b) => a.year - b.year);
+  return arr;
+}
+
+function totalLag(concept) {
+  const order = arrivalOrderFor(concept);
+  if (order.length < 2) return null;
+  return order[order.length-1].year - order[0].year;
+}
+
+function firstArrivalYear(concept) {
+  const order = arrivalOrderFor(concept);
+  return order.length ? order[0].year : null;
+}
+
+function nWithArrival(concept) {
+  return Object.values(concept.channels).filter(c => c.first_arrival_year != null).length;
+}
+
+function eraOf(concept) {
+  const y = firstArrivalYear(concept);
+  if (y == null) return 'none';
+  if (y < 1990) return 'pre1990';
+  if (y < 2000) return '1990s';
+  if (y < 2010) return '2000s';
+  return '2010s';
+}
+
+function filteredConcepts() {
+  let cs = DATA.concepts.filter(c => nWithArrival(c) >= 1);
+  if (state.cat !== 'all') cs = cs.filter(c => c.category === state.cat);
+  if (state.era !== 'all') cs = cs.filter(c => eraOf(c) === state.era);
+  if (state.show === 'marquee') cs = cs.filter(c => MARQUEE_IDS.has(c.concept_id));
+  // sort
+  const sortKey = {
+    lag_desc: c => -(totalLag(c) ?? -1e9),
+    lag_asc:  c =>  (totalLag(c) ??  1e9),
+    first_arrival: c => firstArrivalYear(c) ?? 9999,
+    alpha: c => c.concept_id,
+  }[state.sort] ?? (c => c.concept_id);
+  cs = cs.slice().sort((a,b) => {
+    const ka = sortKey(a), kb = sortKey(b);
+    if (ka < kb) return -1;
+    if (ka > kb) return 1;
+    return 0;
+  });
+  return cs;
+}
+
+// ---- grid ----
+function redraw() {
+  const cs = filteredConcepts();
+  document.getElementById('status-count').textContent = `${cs.length} of ${DATA.concepts.length} concepts shown`;
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  for (const c of cs) {
+    grid.appendChild(buildPanel(c));
+  }
+}
+
+const PANEL_VB_W = 280, PANEL_VB_H = 140;
+
+function buildPanel(concept) {
+  const div = document.createElement('div');
+  div.className = 'panel';
+  div.dataset.id = concept.concept_id;
+  div.addEventListener('click', () => openModal(concept));
+
+  const order = arrivalOrderFor(concept);
+  const tl = totalLag(concept);
+  const fay = firstArrivalYear(concept);
+  const n = nWithArrival(concept);
+
+  div.innerHTML = `
+    <div class="panel-head">
+      <div class="panel-title">${escapeHtml(concept.concept_id.replace(/_/g, ' '))}</div>
+      <span class="panel-cat ${concept.category}">${concept.category}</span>
+    </div>
+    <div class="panel-svg-wrap"></div>
+    <div class="panel-foot">
+      <span class="pf-n">n=${n}/5${tl != null ? ' · '+tl+' yr span' : ''}</span>
+      <span class="pf-order">${fay != null ? 'first '+fay : ''}</span>
+    </div>`;
+
+  const svgWrap = div.querySelector('.panel-svg-wrap');
+  if (state.view === 'arrival') drawArrivalPanel(svgWrap, concept);
+  else                            drawPrevalencePanel(svgWrap, concept);
+
+  return div;
+}
+
+// ---- arrival view ----
+function drawArrivalPanel(wrap, concept) {
+  const W = PANEL_VB_W, H = PANEL_VB_H;
+  const M = {top: 12, right: 8, bottom: 22, left: 6};
+  const innerW = W - M.left - M.right;
+  const innerH = H - M.top - M.bottom;
+  const order = DATA.meta.buckets_order;
+  const labels = DATA.meta.bucket_labels;
+  const colors = DATA.meta.bucket_colors;
+
+  // X domain — global to make panels comparable
+  const xMin = 1950, xMax = 2026;
+  const x = d3.scaleLinear().domain([xMin, xMax]).range([0, innerW]);
+
+  // Y positions per bucket
+  const yStep = innerH / (order.length + 0.5);
+  const yFor = b => yStep * 0.5 + yStep * order.indexOf(b);
+
+  const svg = d3.select(wrap).append('svg')
+    .attr('viewBox', `0 0 ${W} ${H}`)
+    .attr('preserveAspectRatio', 'xMinYMin meet');
+
+  const g = svg.append('g').attr('transform', `translate(${M.left},${M.top})`);
+
+  // grid lines: decades
+  for (let y = 1960; y <= 2020; y += 10) {
+    g.append('line')
+      .attr('x1', x(y)).attr('x2', x(y))
+      .attr('y1', 0).attr('y2', innerH)
+      .attr('stroke', 'var(--grid)')
+      .attr('stroke-width', 1);
+  }
+  // x axis (decade labels)
+  for (let y = 1960; y <= 2020; y += 10) {
+    g.append('text')
+      .attr('x', x(y)).attr('y', innerH + 12)
+      .attr('font-size', 8).attr('fill', 'var(--text-dim)')
+      .attr('text-anchor', 'middle')
+      .text("'" + (y % 100).toString().padStart(2, '0'));
+  }
+
+  // bucket rails
+  for (const b of order) {
+    const yy = yFor(b);
+    // rail
+    g.append('line')
+      .attr('x1', 0).attr('x2', innerW).attr('y1', yy).attr('y2', yy)
+      .attr('stroke', 'var(--grid)').attr('stroke-width', 1);
+    // bucket label (left, abbreviated)
+    g.append('text')
+      .attr('x', 1).attr('y', yy - 3)
+      .attr('font-size', 8.5).attr('fill', 'var(--text-soft)')
+      .text(bucketAbbrev(b));
+  }
+
+  // arrival markers
+  const order_concept = arrivalOrderFor(concept);
+  for (const b of order) {
+    const ch = concept.channels[b];
+    const yy = yFor(b);
+    if (!ch || ch.first_arrival_year == null) {
+      // no-signal: faint dash at right
+      if (!ch || ch.coverage_status === 'no_signal') {
+        g.append('text')
+          .attr('x', innerW - 2).attr('y', yy + 3)
+          .attr('font-size', 7).attr('fill', 'var(--text-dim)')
+          .attr('text-anchor', 'end')
+          .text('no signal');
+      }
+      continue;
+    }
+    const xx = x(ch.first_arrival_year);
+    const isSparse = ch.coverage_status === 'sparse';
+    // year label above
+    g.append('text')
+      .attr('x', xx).attr('y', yy - 5)
+      .attr('font-size', 8.5).attr('fill', colors[b]).attr('font-weight', 600)
+      .attr('text-anchor', 'middle')
+      .text(ch.first_arrival_year);
+    // marker
+    g.append('circle')
+      .attr('cx', xx).attr('cy', yy).attr('r', 4)
+      .attr('fill', isSparse ? 'none' : colors[b])
+      .attr('stroke', colors[b]).attr('stroke-width', 1.5);
+    // hover bubble
+    const hover = g.append('rect')
+      .attr('x', xx - 8).attr('y', yy - 8).attr('width', 16).attr('height', 16)
+      .attr('fill', 'transparent').style('cursor', 'help');
+    hover.on('mouseenter', (ev) => {
+      const txt = `${concept.concept_id} · ${bucketAbbrev(b)}\n${ch.first_arrival_year} · ${ch.total_hits} hits · ${ch.coverage_status}`;
+      showTooltip(ev, txt);
+    }).on('mouseleave', hideTooltip);
+  }
+
+  // arrival connectors (lines between consecutive arrivals)
+  // draw only when global pair IQR doesn't cross zero
+  for (let i = 0; i < order_concept.length - 1; i++) {
+    const a = order_concept[i], bnext = order_concept[i+1];
+    const pairKey = pairKeyFor(a.bucket, bnext.bucket);
+    const pairInfo = pairKey ? DATA.lag_summary.find(p => p.pair === pairKey) : null;
+    const crosses = pairInfo ? pairInfo.iqr_crosses_zero : true;
+    const x1 = x(a.year), x2 = x(bnext.year);
+    const y1 = yFor(a.bucket), y2 = yFor(bnext.bucket);
+    g.append('line')
+      .attr('x1', x1).attr('y1', y1).attr('x2', x2).attr('y2', y2)
+      .attr('stroke', crosses ? 'var(--crossing-zero)' : 'var(--text-soft)')
+      .attr('stroke-width', 1.2)
+      .attr('stroke-dasharray', crosses ? '3 3' : null)
+      .attr('opacity', 0.85);
+  }
+}
+
+function pairKeyFor(fromBucket, toBucket) {
+  const map = {
+    'pqdt-dissertation->journal-article':'lag_dissertation_to_article',
+    'pqdt-dissertation->reviewed-book':'lag_dissertation_to_book',
+    'reviewed-book->journal-article':'lag_book_to_article_corrected',
+    'acla->journal-article':'lag_acla_to_article',
+    'journal-article->journal-review':'lag_article_to_review',
+  };
+  return map[fromBucket+'->'+toBucket] || null;
+}
+
+function bucketAbbrev(b) {
+  const m = {
+    'pqdt-dissertation':'Diss',
+    'acla':'ACLA',
+    'journal-article':'Article',
+    'reviewed-book':'Book',
+    'journal-review':'Review',
+  };
+  return m[b] || b;
+}
+
+// ---- prevalence view ----
+function drawPrevalencePanel(wrap, concept) {
+  const W = PANEL_VB_W, H = PANEL_VB_H;
+  const M = {top: 8, right: 8, bottom: 18, left: 22};
+  const innerW = W - M.left - M.right;
+  const innerH = H - M.top - M.bottom;
+  const order = DATA.meta.buckets_order;
+  const colors = DATA.meta.bucket_colors;
+
+  const xMin = 1950, xMax = 2026;
+  const x = d3.scaleLinear().domain([xMin, xMax]).range([0, innerW]);
+
+  // y: rate per 1000 items, scaled per concept (cap at p98 to avoid spike-blowout)
+  const allRates = [];
+  for (const b of order) {
+    const py = concept.per_year[b];
+    if (!py) continue;
+    for (const yr in py) {
+      const r = py[yr].rate;
+      if (Number.isFinite(r) && r > 0) allRates.push(r);
+    }
+  }
+  if (allRates.length === 0) {
+    d3.select(wrap).append('svg')
+      .attr('viewBox', `0 0 ${W} ${H}`)
+      .append('text').attr('x', W/2).attr('y', H/2).attr('text-anchor','middle')
+      .attr('fill','var(--text-dim)').attr('font-size', 11).text('no data');
+    return;
+  }
+  allRates.sort((a,b)=>a-b);
+  const p98 = allRates[Math.floor(allRates.length*0.98)] || 1;
+  const yMax = Math.max(p98, 1);
+  const y = d3.scaleLinear().domain([0, yMax]).range([innerH, 0]);
+
+  const svg = d3.select(wrap).append('svg')
+    .attr('viewBox', `0 0 ${W} ${H}`)
+    .attr('preserveAspectRatio', 'xMinYMin meet');
+  const g = svg.append('g').attr('transform', `translate(${M.left},${M.top})`);
+
+  // axes
+  for (let yr = 1960; yr <= 2020; yr += 10) {
+    g.append('text').attr('x', x(yr)).attr('y', innerH + 10)
+      .attr('font-size', 8).attr('fill','var(--text-dim)').attr('text-anchor','middle')
+      .text("'"+(yr%100).toString().padStart(2,'0'));
+  }
+  g.append('text').attr('x', -3).attr('y', 4).attr('font-size', 7.5)
+    .attr('fill','var(--text-dim)').attr('text-anchor','end').text(yMax.toFixed(0));
+  g.append('text').attr('x', -3).attr('y', innerH).attr('font-size', 7.5)
+    .attr('fill','var(--text-dim)').attr('text-anchor','end').text('0');
+  g.append('text').attr('x', -16).attr('y', innerH/2).attr('font-size', 7.5)
+    .attr('fill','var(--text-dim)').attr('text-anchor','middle')
+    .attr('transform', `rotate(-90, -16 ${innerH/2})`).text('/1000');
+
+  // lines per bucket
+  const line = d3.line()
+    .defined(d => Number.isFinite(d.rate))
+    .x(d => x(d.year))
+    .y(d => y(d.rate))
+    .curve(d3.curveMonotoneX);
+
+  for (const b of order) {
+    const py = concept.per_year[b];
+    if (!py) continue;
+    const arr = Object.keys(py).map(yr => ({
+      year: +yr, rate: py[yr].rate, hits: py[yr].hits, items: py[yr].items
+    })).sort((a,b)=>a.year-b.year);
+    if (arr.length === 0) continue;
+    g.append('path').attr('d', line(arr))
+      .attr('fill','none').attr('stroke', colors[b]).attr('stroke-width', 1.4)
+      .attr('opacity', 0.85);
+    // first-arrival tick
+    const ch = concept.channels[b];
+    if (ch && ch.first_arrival_year != null) {
+      g.append('line').attr('x1', x(ch.first_arrival_year)).attr('x2', x(ch.first_arrival_year))
+        .attr('y1', innerH-3).attr('y2', innerH+3)
+        .attr('stroke', colors[b]).attr('stroke-width', 1.5);
+    }
+  }
+}
+
+// ---- summary table ----
+function drawSummaryTable() {
+  const cs = DATA.concepts.slice();
+  const wrap = document.getElementById('summary-table-wrap');
+  // Sort by current state.sortColumn / direction
+  const cmp = (a,b) => {
+    let av, bv;
+    switch (state.sortColumn) {
+      case 'concept': av = a.concept_id; bv = b.concept_id; break;
+      case 'category': av = a.category; bv = b.category; break;
+      case 'first': av = firstArrivalYear(a) ?? 9999; bv = firstArrivalYear(b) ?? 9999; break;
+      case 'lag': av = totalLag(a) ?? -1; bv = totalLag(b) ?? -1; break;
+      case 'n': av = nWithArrival(a); bv = nWithArrival(b); break;
+      default: av = a.concept_id; bv = b.concept_id;
+    }
+    if (av < bv) return state.sortDirection === 'asc' ? -1 : 1;
+    if (av > bv) return state.sortDirection === 'asc' ? 1 : -1;
+    return 0;
+  };
+  cs.sort(cmp);
+
+  let html = `<table class="summary"><thead><tr>
+    <th data-col="concept">Concept</th>
+    <th data-col="category">Cat</th>
+    <th data-col="first">First</th>
+    <th data-col="lag" class="num">Lag</th>
+    <th data-col="n" class="num">n/5</th>
+  </tr></thead><tbody>`;
+  for (const c of cs) {
+    const tl = totalLag(c);
+    const fy = firstArrivalYear(c);
+    const n = nWithArrival(c);
+    html += `<tr class="row" data-id="${c.concept_id}">
+      <td>${escapeHtml(c.concept_id.replace(/_/g,' '))}</td>
+      <td>${c.category[0].toUpperCase()}</td>
+      <td>${fy ?? '—'}</td>
+      <td class="num ${tl==null?'no-data':''}">${tl ?? '—'}</td>
+      <td class="num">${n}</td>
+    </tr>`;
+  }
+  html += `</tbody></table>`;
+  wrap.innerHTML = html;
+
+  // header click -> sort
+  wrap.querySelectorAll('th').forEach(th => {
+    th.addEventListener('click', () => {
+      const col = th.dataset.col;
+      if (state.sortColumn === col) state.sortDirection = state.sortDirection === 'asc' ? 'desc' : 'asc';
+      else { state.sortColumn = col; state.sortDirection = col === 'concept' || col === 'category' ? 'asc' : 'desc'; }
+      drawSummaryTable();
+    });
+  });
+  // row click -> flash panel
+  wrap.querySelectorAll('tr.row').forEach(tr => {
+    tr.addEventListener('click', () => flashPanel(tr.dataset.id));
+  });
+}
+
+function flashPanel(id) {
+  const p = document.querySelector(`.panel[data-id="${id}"]`);
+  if (!p) {
+    // try removing filters
+    state.cat = 'all'; state.era = 'all'; state.show = 'all';
+    document.getElementById('sel-cat').value = 'all';
+    document.getElementById('sel-era').value = 'all';
+    document.getElementById('sel-show').value = 'all';
+    redraw();
+    setTimeout(() => flashPanel(id), 50);
+    return;
+  }
+  p.scrollIntoView({behavior:'smooth', block:'center'});
+  p.classList.add('flash');
+  setTimeout(() => p.classList.remove('flash'), 1400);
+}
+
+// ---- modal ----
+function openModal(concept) {
+  document.getElementById('modal-title').textContent =
+    concept.concept_id.replace(/_/g,' ') + '  ·  ' + concept.category;
+  // build large prevalence chart + arrival summary + triggering titles
+  const body = document.getElementById('modal-body');
+  const order = DATA.meta.buckets_order;
+  const colors = DATA.meta.bucket_colors;
+  const labels = DATA.meta.bucket_labels;
+  const arrival = arrivalOrderFor(concept);
+
+  body.innerHTML = `
+    <div class="modal-grid">
+      <div class="modal-section">
+        <h3>Prevalence over time (per-channel rate per 1000 items)</h3>
+        <div id="modal-chart"></div>
+        <div style="margin-top:8px;font-size:11px;color:var(--text-soft)">
+          Lines: smoothed annual rates; ticks at bottom = first-arrival years.
+        </div>
+      </div>
+      <div>
+        <div class="modal-section" style="margin-bottom:14px">
+          <h3>Arrival order</h3>
+          <ol style="margin:6px 0 0;padding-left:20px;font-size:12px;line-height:1.8">
+            ${arrival.map((a,i) => `
+              <li>
+                <strong style="color:${colors[a.bucket]}">${labels[a.bucket]}</strong>
+                — <span style="font-family:var(--font-mono)">${a.year}</span>
+                <span style="color:var(--text-dim)"> (${a.status}; ${concept.channels[a.bucket].total_hits} hits)</span>
+              </li>`).join('')}
+          </ol>
+          <div style="margin-top:8px;font-size:11px;color:var(--text-soft)">
+            Total span: ${arrival.length >= 2 ? (arrival[arrival.length-1].year - arrival[0].year) + ' years' : 'single-channel — no lag'} ·
+            n=${arrival.length}/5 channels signal-bearing
+          </div>
+        </div>
+
+        <div class="modal-section">
+          <h3>Per-concept lag values</h3>
+          ${renderPerConceptLagBlock(concept)}
+        </div>
+
+        ${TRIGGERS && TRIGGERS[concept.concept_id] ? `
+          <div class="modal-section" style="margin-top:14px">
+            <h3>Triggering titles (first-arrival hits, rank-1 per channel)</h3>
+            <div class="triggering-list">
+              ${TRIGGERS[concept.concept_id].map(t => `
+                <div class="tt-row">
+                  <span class="tt-meta">${t.channel} · ${t.year}</span>
+                  ${escapeHtml(t.title)}
+                  ${t.matched_term ? `<span style="color:var(--text-dim);font-size:10.5px"> [${escapeHtml(t.matched_term)}]</span>` : ''}
+                </div>`).join('')}
+            </div>
+          </div>` : ''}
+      </div>
+    </div>`;
+
+  drawModalChart(concept);
+  document.getElementById('modal').classList.add('open');
+}
+
+function renderPerConceptLagBlock(concept) {
+  // pull per_concept_lag for this concept
+  const row = DATA.per_concept_lag.find(r => r.concept_id === concept.concept_id);
+  if (!row) return '<div style="color:var(--text-dim);font-size:11px">no per-concept lag data</div>';
+  const summary = DATA.lag_summary;
+  const labels = {
+    lag_dissertation_to_article: 'Dissertation → Article',
+    lag_book_to_article_raw: 'Book → Article (raw)',
+    lag_book_to_article_corrected: 'Book → Article (corrected)',
+    lag_acla_to_article: 'ACLA → Article',
+    lag_dissertation_to_book: 'Dissertation → Book',
+    lag_article_to_review: 'Article → Review',
+  };
+  let html = '<div style="font-size:11.5px;line-height:1.8">';
+  for (const key of Object.keys(labels)) {
+    const v = row[key];
+    const s = summary.find(p => p.pair === key);
+    const crosses = s ? s.iqr_crosses_zero : false;
+    if (v == null) {
+      html += `<div style="display:flex;justify-content:space-between"><span style="color:var(--text-dim)">${labels[key]}</span><span style="color:var(--text-dim)">—</span></div>`;
+    } else {
+      const label = crosses ? `<span class="lag-no-precedence">${v} yr (no consistent precedence at field level)</span>` : `<strong>${v} yr</strong>`;
+      html += `<div style="display:flex;justify-content:space-between"><span>${labels[key]}</span><span>${label}</span></div>`;
+    }
+  }
+  html += '</div>';
+  return html;
+}
+
+function drawModalChart(concept) {
+  const wrap = document.getElementById('modal-chart');
+  const W = 600, H = 280;
+  const M = {top: 12, right: 18, bottom: 32, left: 40};
+  const innerW = W - M.left - M.right, innerH = H - M.top - M.bottom;
+  const order = DATA.meta.buckets_order;
+  const labels = DATA.meta.bucket_labels;
+  const colors = DATA.meta.bucket_colors;
+
+  const xMin = 1949, xMax = 2026;
+  const x = d3.scaleLinear().domain([xMin, xMax]).range([0, innerW]);
+
+  // collect all rates
+  const allRates = [];
+  for (const b of order) {
+    const py = concept.per_year[b];
+    if (!py) continue;
+    for (const yr in py) if (Number.isFinite(py[yr].rate)) allRates.push(py[yr].rate);
+  }
+  allRates.sort((a,b)=>a-b);
+  const p98 = allRates.length ? allRates[Math.floor(allRates.length*0.98)] : 1;
+  const yMax = Math.max(p98, 1);
+  const y = d3.scaleLinear().domain([0, yMax]).range([innerH, 0]);
+
+  const svg = d3.select(wrap).html('').append('svg')
+    .attr('viewBox', `0 0 ${W} ${H}`).attr('width','100%').attr('height',H);
+  const g = svg.append('g').attr('transform', `translate(${M.left},${M.top})`);
+
+  // x axis grid
+  for (let yr = 1950; yr <= 2020; yr += 10) {
+    g.append('line').attr('x1',x(yr)).attr('x2',x(yr)).attr('y1',0).attr('y2',innerH)
+      .attr('stroke','var(--grid)').attr('stroke-width',1);
+    g.append('text').attr('x',x(yr)).attr('y',innerH+14)
+      .attr('font-size',10).attr('fill','var(--text-soft)').attr('text-anchor','middle')
+      .text(yr);
+  }
+  // y axis grid
+  const yTicks = y.ticks(5);
+  for (const t of yTicks) {
+    g.append('line').attr('x1',0).attr('x2',innerW).attr('y1',y(t)).attr('y2',y(t))
+      .attr('stroke','var(--grid)').attr('stroke-width',1);
+    g.append('text').attr('x',-6).attr('y',y(t)+3)
+      .attr('font-size',10).attr('fill','var(--text-soft)').attr('text-anchor','end').text(t.toFixed(0));
+  }
+  g.append('text').attr('x',-30).attr('y',innerH/2)
+    .attr('font-size',10).attr('fill','var(--text-soft)').attr('text-anchor','middle')
+    .attr('transform', `rotate(-90, -30 ${innerH/2})`).text('rate per 1000 items');
+
+  const line = d3.line()
+    .defined(d => Number.isFinite(d.rate))
+    .x(d => x(d.year))
+    .y(d => y(d.rate))
+    .curve(d3.curveMonotoneX);
+
+  // legend at top right
+  const lg = svg.append('g').attr('transform', `translate(${M.left+innerW-160},${M.top+2})`);
+  let lgY = 0;
+  for (const b of order) {
+    const py = concept.per_year[b];
+    if (!py || Object.keys(py).length === 0) continue;
+    const arr = Object.keys(py).map(yr => ({
+      year:+yr, rate:py[yr].rate, hits:py[yr].hits, items:py[yr].items
+    })).sort((a,b)=>a.year-b.year);
+    g.append('path').attr('d', line(arr))
+      .attr('fill','none').attr('stroke',colors[b]).attr('stroke-width',1.7).attr('opacity',0.9);
+
+    // markers for years with hits
+    g.selectAll(`circle.dot-${b}`).data(arr.filter(d=>d.hits>0))
+      .enter().append('circle')
+      .attr('cx', d => x(d.year)).attr('cy', d => y(d.rate))
+      .attr('r', 2.2).attr('fill', colors[b]).attr('opacity', 0.85)
+      .on('mouseenter', (ev,d) => showTooltip(ev, `${b} · ${d.year}\n${d.hits}/${d.items} = ${d.rate.toFixed(1)}/1000`))
+      .on('mouseleave', hideTooltip);
+
+    // first-arrival tick
+    const ch = concept.channels[b];
+    if (ch && ch.first_arrival_year != null) {
+      g.append('line')
+        .attr('x1', x(ch.first_arrival_year)).attr('x2', x(ch.first_arrival_year))
+        .attr('y1', innerH-4).attr('y2', innerH+4)
+        .attr('stroke', colors[b]).attr('stroke-width', 2);
+    }
+
+    lg.append('rect').attr('x',0).attr('y',lgY).attr('width',10).attr('height',10).attr('fill',colors[b]);
+    lg.append('text').attr('x',14).attr('y',lgY+9).attr('font-size',11).attr('fill','var(--text)').text(labels[b]);
+    lgY += 14;
+  }
+}
+
+document.getElementById('modal-close').addEventListener('click', () => {
+  document.getElementById('modal').classList.remove('open');
+});
+document.getElementById('modal').addEventListener('click', (e) => {
+  if (e.target.id === 'modal') e.currentTarget.classList.remove('open');
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') document.getElementById('modal').classList.remove('open');
+});
+
+// ---- controls ----
+function wireControls() {
+  const seg = document.getElementById('seg-view');
+  seg.querySelectorAll('button').forEach(b => {
+    b.addEventListener('click', () => {
+      seg.querySelectorAll('button').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      state.view = b.dataset.v;
+      redraw();
+    });
+  });
+  document.getElementById('sel-sort').addEventListener('change', e => { state.sort = e.target.value; redraw(); });
+  document.getElementById('sel-era').addEventListener('change', e => { state.era = e.target.value; redraw(); });
+  document.getElementById('sel-cat').addEventListener('change', e => { state.cat = e.target.value; redraw(); });
+  document.getElementById('sel-show').addEventListener('change', e => { state.show = e.target.value; redraw(); });
+}
+
+// ---- tooltip ----
+function showTooltip(ev, text) {
+  TOOLTIP.textContent = text;
+  TOOLTIP.style.left = (ev.clientX + 12) + 'px';
+  TOOLTIP.style.top  = (ev.clientY + 12) + 'px';
+  TOOLTIP.classList.add('visible');
+}
+function hideTooltip() { TOOLTIP.classList.remove('visible'); }
+
+function escapeHtml(s) {
+  return (s ?? '').toString()
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+load().catch(e => {
+  document.body.innerHTML = `<pre style="padding:20px;color:var(--warn)">Load failed: ${e.message}</pre>`;
+  console.error(e);
+});
+
+</script>
+<footer class="deploy-attribution" style="margin:2.5rem auto 1.5rem;max-width:64ch;padding:1rem 1.25rem 0;border-top:1px solid rgba(127,127,127,.28);font:13px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#888;">
+  <p style="margin:0 0 .4rem;"><strong style="font-weight:600;">Sources:</strong> Comparative Literature, Comparative Literature Studies, PMLA, ProQuest dissertations, ACLA conference programs</p>
+  <p style="margin:0;">Corpus full text via JSTOR Text Analysis; job-market figures via the MLA Office of Research; dissertation records via ProQuest. Derived data &copy; Jonathan E. Abel, CC BY 4.0.</p>
+</footer>
+<!-- Statcounter (project 13262168) -->
+<script type="text/javascript">var sc_project=13262168;var sc_invisible=1;var sc_security="44b42268";</script>
+<script type="text/javascript" src="https://www.statcounter.com/counter/counter.js" async></script>
+<noscript><div class="statcounter"><a title="web counter" href="https://statcounter.com/" target="_blank"><img class="statcounter" src="https://c.statcounter.com/13262168/0/44b42268/1/" alt="web counter" referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
+<!-- End of Statcounter Code -->
+<!-- IPinfo -> Umami custom event (institutional-visitor enrichment) -->
+<script>
+  window.addEventListener('load', function() {
+    fetch('https://ipinfo.io/json?token=992f2d449061e3')
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        if (typeof umami !== 'undefined' && data.org) {
+          umami.track('organization', {
+            org: data.org,
+            city: data.city || '',
+            region: data.region || '',
+            country: data.country || ''
+          });
+        }
+      })
+      .catch(function() {});
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,1452 @@
+[
+ {
+  "source_canonical_id": 83,
+  "target_canonical_id": 12563,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 103,
+  "target_canonical_id": 691,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 154,
+  "target_canonical_id": 12563,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 171,
+  "target_canonical_id": 4392,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 183,
+  "target_canonical_id": 13160,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 198,
+  "target_canonical_id": 5109,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 198,
+  "target_canonical_id": 8220,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": 2014,
+  "decade": 2010,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 203,
+  "target_canonical_id": 17829,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 222,
+  "target_canonical_id": 1044,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 222,
+  "target_canonical_id": 2484,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 222,
+  "target_canonical_id": 16959,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 336,
+  "target_canonical_id": 647,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 336,
+  "target_canonical_id": 5828,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 336,
+  "target_canonical_id": 6010,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 352,
+  "target_canonical_id": 16754,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 389,
+  "target_canonical_id": 853,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 611,
+  "target_canonical_id": 19459,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 641,
+  "target_canonical_id": 1897,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 641,
+  "target_canonical_id": 2900,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 647,
+  "target_canonical_id": 7954,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 679,
+  "target_canonical_id": 1442,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 679,
+  "target_canonical_id": 2968,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 690,
+  "target_canonical_id": 9108,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 690,
+  "target_canonical_id": 13147,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 691,
+  "target_canonical_id": 453,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 830,
+  "target_canonical_id": 7532,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 860,
+  "target_canonical_id": 7800,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 860,
+  "target_canonical_id": 17124,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 860,
+  "target_canonical_id": 20853,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 891,
+  "target_canonical_id": 5055,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 959,
+  "target_canonical_id": 6139,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 1047,
+  "target_canonical_id": 2350,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 1050,
+  "target_canonical_id": 3887,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 1073,
+  "target_canonical_id": 4059,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 1076,
+  "target_canonical_id": 3878,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 1076,
+  "target_canonical_id": 14195,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 1076,
+  "target_canonical_id": 18339,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 1124,
+  "target_canonical_id": 1554,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 1124,
+  "target_canonical_id": 6511,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 1124,
+  "target_canonical_id": 7945,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 1281,
+  "target_canonical_id": 4151,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 1379,
+  "target_canonical_id": 18253,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 1511,
+  "target_canonical_id": 14069,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 1524,
+  "target_canonical_id": 9782,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 1524,
+  "target_canonical_id": 9977,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 1569,
+  "target_canonical_id": 7954,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 1842,
+  "target_canonical_id": 600,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 1842,
+  "target_canonical_id": 6414,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 1842,
+  "target_canonical_id": 13850,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 1933,
+  "target_canonical_id": 691,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 1933,
+  "target_canonical_id": 1124,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": 1990,
+  "decade": 1990,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 1933,
+  "target_canonical_id": 8793,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 1933,
+  "target_canonical_id": 14364,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 2056,
+  "target_canonical_id": 5409,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 2056,
+  "target_canonical_id": 5493,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 2081,
+  "target_canonical_id": 732,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 2087,
+  "target_canonical_id": 2176,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 2093,
+  "target_canonical_id": 7124,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": 2012,
+  "decade": 2010,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 2136,
+  "target_canonical_id": 11365,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 2150,
+  "target_canonical_id": 7954,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 2161,
+  "target_canonical_id": 2513,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": 2006,
+  "decade": 2000,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 2184,
+  "target_canonical_id": 10754,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 2252,
+  "target_canonical_id": 8155,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 2260,
+  "target_canonical_id": 2176,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 2357,
+  "target_canonical_id": 8110,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 2689,
+  "target_canonical_id": 697,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 2817,
+  "target_canonical_id": 17074,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 2817,
+  "target_canonical_id": 17100,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 2929,
+  "target_canonical_id": 12512,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 3120,
+  "target_canonical_id": 802,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 3284,
+  "target_canonical_id": 868,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 3284,
+  "target_canonical_id": 4627,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": 2007,
+  "decade": 2000,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 3284,
+  "target_canonical_id": 4965,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 3284,
+  "target_canonical_id": 10618,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 3356,
+  "target_canonical_id": 4396,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": 2006,
+  "decade": 2000,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 3356,
+  "target_canonical_id": 9454,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 3356,
+  "target_canonical_id": 15368,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": 2012,
+  "decade": 2010,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 3545,
+  "target_canonical_id": 3762,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 3545,
+  "target_canonical_id": 3764,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 3703,
+  "target_canonical_id": 536,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 3764,
+  "target_canonical_id": 691,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 3887,
+  "target_canonical_id": 7532,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 3887,
+  "target_canonical_id": 13315,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 4026,
+  "target_canonical_id": 2871,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 4179,
+  "target_canonical_id": 12822,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 4411,
+  "target_canonical_id": 6464,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 4411,
+  "target_canonical_id": 11343,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 4502,
+  "target_canonical_id": 4026,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 4535,
+  "target_canonical_id": 9506,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 4650,
+  "target_canonical_id": 146,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 4758,
+  "target_canonical_id": 2658,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": 1995,
+  "decade": 1990,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 4761,
+  "target_canonical_id": 16544,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 5158,
+  "target_canonical_id": 2918,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 5216,
+  "target_canonical_id": 3007,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": 2017,
+  "decade": 2010,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 5303,
+  "target_canonical_id": 15369,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": 2007,
+  "decade": 2000,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 5377,
+  "target_canonical_id": 2464,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "viz1_external",
+  "provenance": "viz1_external"
+ },
+ {
+  "source_canonical_id": 5471,
+  "target_canonical_id": 10385,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 5725,
+  "target_canonical_id": 3499,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 5828,
+  "target_canonical_id": 171,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 5828,
+  "target_canonical_id": 690,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 5884,
+  "target_canonical_id": 103,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 6010,
+  "target_canonical_id": 13330,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 6196,
+  "target_canonical_id": 3887,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 6298,
+  "target_canonical_id": 475,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": 2008,
+  "decade": 2000,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 6298,
+  "target_canonical_id": 2664,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 6298,
+  "target_canonical_id": 2759,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 6298,
+  "target_canonical_id": 7664,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 6993,
+  "target_canonical_id": 4359,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 7256,
+  "target_canonical_id": 16572,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 7362,
+  "target_canonical_id": 782,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 7752,
+  "target_canonical_id": 9804,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 8238,
+  "target_canonical_id": 11807,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 8615,
+  "target_canonical_id": 1377,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 8615,
+  "target_canonical_id": 5675,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 8756,
+  "target_canonical_id": 3843,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 8769,
+  "target_canonical_id": 11230,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 9094,
+  "target_canonical_id": 8064,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 9204,
+  "target_canonical_id": 14571,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 9233,
+  "target_canonical_id": 5881,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 9377,
+  "target_canonical_id": 4934,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 9793,
+  "target_canonical_id": 2598,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 9793,
+  "target_canonical_id": 14412,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 10093,
+  "target_canonical_id": 14098,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 10302,
+  "target_canonical_id": 698,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 10302,
+  "target_canonical_id": 10754,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 11361,
+  "target_canonical_id": 4127,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 11361,
+  "target_canonical_id": 13833,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 11431,
+  "target_canonical_id": 4419,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 11431,
+  "target_canonical_id": 8157,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 11431,
+  "target_canonical_id": 9542,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 11636,
+  "target_canonical_id": 986,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 11806,
+  "target_canonical_id": 6073,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 12346,
+  "target_canonical_id": 3702,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 12840,
+  "target_canonical_id": 5424,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 12899,
+  "target_canonical_id": 4914,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": 2003,
+  "decade": 2000,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 13528,
+  "target_canonical_id": 15460,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 14137,
+  "target_canonical_id": 13235,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 14899,
+  "target_canonical_id": 9102,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 15510,
+  "target_canonical_id": 3544,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": 2008,
+  "decade": 2000,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 15510,
+  "target_canonical_id": 4951,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 15510,
+  "target_canonical_id": 15039,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 18511,
+  "target_canonical_id": 4454,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 18993,
+  "target_canonical_id": 5884,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 19221,
+  "target_canonical_id": 4576,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ },
+ {
+  "source_canonical_id": 19541,
+  "target_canonical_id": 4026,
+  "edge_type": "advisor",
+  "generation": 1,
+  "year": null,
+  "decade": null,
+  "source_dataset": "academictree",
+  "provenance": null
+ }
+]

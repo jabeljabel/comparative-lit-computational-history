@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<!-- Umami (shared website ID with japanese-lit-studies; this project is filtered by URL path) -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="58776889-f9f7-40d4-95b9-517bb6d68e53"></script>
+<!-- GoatCounter -->
+<script data-goatcounter="https://complit.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Computational History of North American Comparative Literature</title>
+<style>
+  :root {
+    --bg: #fafaf8;
+    --surface: #ffffff;
+    --surface-2: #f1f1ee;
+    --border: #d9d6cf;
+    --border-strong: #b6b2a8;
+    --text: #1e1d1a;
+    --text-soft: #5c594f;
+    --text-faint: #87837a;
+    --cl: #2c5282;
+    --cls: #27ae60;
+    --pmla: #c0392b;
+    --accent: var(--cl);
+    --accent-soft: rgba(44, 82, 130, 0.10);
+    --accent-ring: rgba(44, 82, 130, 0.32);
+    --chip-bg: #ebe9e2;
+    --chip-bg-active: var(--cl);
+    --chip-text: #4a473f;
+    --chip-text-active: #ffffff;
+    --radius: 10px;
+    --radius-sm: 6px;
+    --shadow: 0 1px 2px rgba(0,0,0,0.04), 0 0 0 1px rgba(0,0,0,0.02);
+    --shadow-hover: 0 6px 16px rgba(0,0,0,0.08), 0 0 0 1px rgba(44,82,130,0.18);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14140f;
+      --surface: #1d1d18;
+      --surface-2: #25241e;
+      --border: #34332b;
+      --border-strong: #4a4940;
+      --text: #ece9e0;
+      --text-soft: #b5b1a6;
+      --text-faint: #7f7c72;
+      --cl: #6ea8ff;
+      --cls: #4fd47e;
+      --pmla: #f08577;
+      --accent: var(--cl);
+      --accent-soft: rgba(110, 168, 255, 0.14);
+      --accent-ring: rgba(110, 168, 255, 0.45);
+      --chip-bg: #2c2b24;
+      --chip-bg-active: var(--cl);
+      --chip-text: #d2cec3;
+      --chip-text-active: #0d0d09;
+      --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.03);
+      --shadow-hover: 0 6px 18px rgba(0,0,0,0.55), 0 0 0 1px rgba(110,168,255,0.32);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  .wrap {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 4rem;
+  }
+  header.page {
+    margin-bottom: 2.5rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 2rem;
+  }
+  header.page h1 {
+    font-size: clamp(1.6rem, 2.8vw, 2.3rem);
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0 0 0.5rem 0;
+    letter-spacing: -0.01em;
+  }
+  .byline {
+    color: var(--text-soft);
+    font-size: 0.95rem;
+    margin: 0 0 1.25rem 0;
+  }
+  .byline a {
+    color: inherit;
+    text-decoration: none;
+    border-bottom: 1px solid var(--border-strong);
+    transition: color 0.12s ease, border-color 0.12s ease;
+  }
+  .byline a:hover {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+  .intro {
+    color: var(--text-soft);
+    font-size: 1rem;
+    max-width: 62ch;
+    margin: 0;
+    line-height: 1.6;
+  }
+  .hero-sub {
+    font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+    font-weight: 600;
+    color: var(--text);
+    margin: 1.75rem 0 0.75rem 0;
+    letter-spacing: -0.005em;
+  }
+  html { scroll-behavior: smooth; }
+  .find-out {
+    margin-bottom: 2.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .find-out-item {
+    flex: 1 1 220px;
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 0.9rem 1rem 0.85rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    text-decoration: none;
+    color: inherit;
+    transition: background 0.14s ease, border-color 0.14s ease, transform 0.08s ease;
+  }
+  .find-out-item:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent-ring);
+    transform: translateY(-1px);
+  }
+  .find-out-item .eyebrow {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .find-out-item .q {
+    color: var(--text);
+    font-size: 0.86rem;
+    line-height: 1.4;
+    font-weight: 500;
+  }
+  .find-out-item .target {
+    color: var(--text-faint);
+    font-size: 0.76rem;
+    font-style: italic;
+    margin-top: auto;
+  }
+  .find-out-item:hover .target { color: var(--accent); }
+  .card:target {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-ring), var(--shadow-hover);
+    animation: targetPulse 1.6s ease 1;
+  }
+  @keyframes targetPulse {
+    0%   { box-shadow: 0 0 0 0   var(--accent-ring), var(--shadow); }
+    35%  { box-shadow: 0 0 0 14px transparent, var(--shadow); }
+    100% { box-shadow: 0 0 0 3px var(--accent-ring), var(--shadow-hover); }
+  }
+  .filter-bar {
+    margin-bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .tag-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.5rem;
+  }
+  .group-label {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin-right: 0.5rem;
+    flex-shrink: 0;
+    min-width: 70px;
+  }
+  .tag-group.sources .group-label { color: var(--accent); }
+  .tag-btn {
+    appearance: none;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--chip-text);
+    padding: 0.32rem 0.7rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease, transform 0.06s ease;
+  }
+  .tag-group.sources .tag-btn {
+    border-color: var(--border-strong);
+    font-weight: 600;
+  }
+  .tag-btn:hover {
+    background: var(--surface-2);
+    border-color: var(--border-strong);
+  }
+  .tag-btn.active {
+    background: var(--chip-bg-active);
+    color: var(--chip-text-active);
+    border-color: var(--chip-bg-active);
+  }
+  .tag-btn:active { transform: translateY(1px); }
+  .filter-meta {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 0.4rem;
+    font-size: 0.85rem;
+    color: var(--text-soft);
+  }
+  #clear {
+    appearance: none;
+    background: transparent;
+    border: 1px solid var(--border-strong);
+    color: var(--text-soft);
+    font-family: inherit;
+    font-size: 0.8rem;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  #clear:hover { color: var(--text); border-color: var(--accent); }
+  #clear[hidden] { display: none; }
+  .card-grid {
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 768px) {
+    .card-grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+  }
+  @media (min-width: 1024px) {
+    .card-grid { grid-template-columns: repeat(4, 1fr); }
+  }
+  .card {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.25rem 1rem;
+    display: flex;
+    flex-direction: column;
+    box-shadow: var(--shadow);
+    transition: transform 0.12s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    cursor: pointer;
+  }
+  .card:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent-ring);
+    box-shadow: var(--shadow-hover);
+  }
+  .card[hidden] { display: none; }
+  .card-title {
+    font-size: 1rem;
+    line-height: 1.35;
+    margin: 0 0 0.6rem 0;
+    font-weight: 600;
+  }
+  .card-title a {
+    color: var(--text);
+    text-decoration: none;
+  }
+  .card:hover .card-title a { color: var(--accent); }
+  .card-title a:focus-visible {
+    outline: 2px solid var(--accent-ring);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  .desc {
+    color: var(--text-soft);
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin: 0 0 0.85rem 0;
+    flex: 1;
+  }
+  .sources {
+    color: var(--text-faint);
+    font-size: 0.78rem;
+    margin: 0 0 0.85rem 0;
+    line-height: 1.4;
+  }
+  .sources strong {
+    color: var(--text-soft);
+    font-weight: 600;
+  }
+  .chips {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    position: relative;
+    z-index: 2;
+  }
+  .chip {
+    font-size: 0.7rem;
+    background: var(--chip-bg);
+    color: var(--chip-text);
+    padding: 0.18rem 0.55rem;
+    border-radius: 999px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.1s, color 0.1s;
+  }
+  .chip:hover {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .chip.active {
+    background: var(--chip-bg-active);
+    color: var(--chip-text-active);
+  }
+  footer.page {
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-faint);
+    font-size: 0.78rem;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="page">
+  <h1>A Computational History of North American Comparative Literature</h1>
+  <p class="byline"><a href="mailto:jonathan.abel@psu.edu">Jonathan E. Abel</a></p>
+  <h2 class="hero-sub">Mapping a Field, 1949&ndash;Present</h2>
+  <p class="intro">What does a scholarly discipline look like when you trace its connections across seven decades? This project follows American comparative literature through its two flagship journals &mdash; <em>Comparative Literature</em> (since 1949) and <em>Comparative Literature Studies</em> (since 1961) &mdash; the annual meeting of the American Comparative Literature Association (ACLA), and thousands of doctoral dissertations recorded by ProQuest. A handful of the visualizations also reach into <em>PMLA</em>, the journal of the Modern Language Association, where comparative literature meets the broader humanities. The maps and charts below let you explore who trained whom, who shared conference panels, which theories rose and fell, and how the field has talked about its own methods. Pick a card to start exploring.</p>
+</header>
+
+<section class="find-out" aria-label="Research questions to explore">
+  <a class="find-out-item" href="#card-6">
+    <span class="eyebrow">Find out</span>
+    <span class="q">Which senior scholars knit the field together by serving on dissertation committees across the country?</span>
+    <span class="target">&rarr; The Hidden Wiring</span>
+  </a>
+  <a class="find-out-item" href="#card-10">
+    <span class="eyebrow">Find out</span>
+    <span class="q">How is &ldquo;close reading&rdquo; valued in book reviews &mdash; praised, criticized, or just used?</span>
+    <span class="target">&rarr; Is &ldquo;Close Reading&rdquo; Ever Criticized?</span>
+  </a>
+  <a class="find-out-item" href="#card-8">
+    <span class="eyebrow">Find out</span>
+    <span class="q">How many comparative-literature PhDs does the field produce for every job advertised?</span>
+    <span class="target">&rarr; Supply &amp; Demand</span>
+  </a>
+  <a class="find-out-item" href="#card-12">
+    <span class="eyebrow">Find out</span>
+    <span class="q">When did &ldquo;world literature&rdquo; first appear in dissertations versus journal articles?</span>
+    <span class="target">&rarr; Which Comes First</span>
+  </a>
+  <a class="find-out-item" href="#card-11">
+    <span class="eyebrow">Find out</span>
+    <span class="q">Are scholars who once shared an ACLA conference panel more likely to cite each other afterward?</span>
+    <span class="target">&rarr; Conference Panels and What Follows</span>
+  </a>
+</section>
+
+<section class="filter-bar" aria-label="Filter visualizations by tag">
+  <div class="tag-group sources">
+    <span class="group-label">Sources</span>
+    <button class="tag-btn" data-tag="ACLA">ACLA</button>
+    <button class="tag-btn" data-tag="CL">CL</button>
+    <button class="tag-btn" data-tag="CLS">CLS</button>
+    <button class="tag-btn" data-tag="PMLA">PMLA</button>
+    <button class="tag-btn" data-tag="MLA-JIL">MLA-JIL</button>
+    <button class="tag-btn" data-tag="PQDT">PQDT</button>
+  </div>
+  <div class="tag-group content">
+    <span class="group-label">Topics &amp; Form</span>
+    <button class="tag-btn" data-tag="networks">networks</button>
+    <button class="tag-btn" data-tag="advisors">advisors</button>
+    <button class="tag-btn" data-tag="careers">careers</button>
+    <button class="tag-btn" data-tag="institutions">institutions</button>
+    <button class="tag-btn" data-tag="reviews">reviews</button>
+    <button class="tag-btn" data-tag="vocabulary">vocabulary</button>
+    <button class="tag-btn" data-tag="close-reading">close-reading</button>
+    <button class="tag-btn" data-tag="topics">topics</button>
+    <button class="tag-btn" data-tag="chart">chart</button>
+    <button class="tag-btn" data-tag="timeline">timeline</button>
+    <button class="tag-btn" data-tag="small-multiples">small-multiples</button>
+  </div>
+  <div class="filter-meta">
+    <span id="count">Showing 20 of 20</span>
+    <button id="clear" hidden type="button">Clear filters</button>
+  </div>
+</section>
+
+<main class="card-grid" id="grid">
+
+  <article id="card-1" class="card" data-tags="CL CLS PMLA networks advisors" data-href="viz1_flagship/index.html">
+    <h2 class="card-title"><a href="viz1_flagship/index.html" target="_blank" rel="noopener">All Four Channels at Once</a></h2>
+    <p class="desc">This was the project's first attempt to draw the field as a network &mdash; every scholar connected to every other by citing them, reviewing their books, advising or being advised by them, or sharing a conference panel. Citation is by far the densest channel (about 91% of all links) and recedes into the background, so the rarer evaluative and advising connections stand out.</p>
+    <p class="sources"><strong>Sources:</strong> CL, CLS, PMLA, PQDT, ACLA</p>
+    <ul class="chips">
+      <li class="chip" data-tag="CL">CL</li>
+      <li class="chip" data-tag="CLS">CLS</li>
+      <li class="chip" data-tag="PMLA">PMLA</li>
+      <li class="chip" data-tag="networks">networks</li>
+      <li class="chip" data-tag="advisors">advisors</li>
+    </ul>
+  </article>
+
+  <article id="card-2" class="card" data-tags="CL CLS ACLA PQDT networks" data-href="viz2_institutional/index.html">
+    <h2 class="card-title"><a href="viz2_institutional/index.html" target="_blank" rel="noopener">A Closer Look at CL/CLS Authors</a></h2>
+    <p class="desc">A second network restricted to scholars who appear in <em>Comparative Literature</em> or <em>Comparative Literature Studies</em>. It traces five kinds of ties &mdash; citation, book review, advising, sharing a conference panel, and finishing a PhD in the same year and place &mdash; with sliders that let you isolate any single tie or any single decade.</p>
+    <p class="sources"><strong>Sources:</strong> CL, CLS, PQDT, ACLA</p>
+    <ul class="chips">
+      <li class="chip" data-tag="CL">CL</li>
+      <li class="chip" data-tag="CLS">CLS</li>
+      <li class="chip" data-tag="ACLA">ACLA</li>
+      <li class="chip" data-tag="PQDT">PQDT</li>
+      <li class="chip" data-tag="networks">networks</li>
+    </ul>
+  </article>
+
+  <article id="card-3" class="card" data-tags="CL CLS PMLA PQDT ACLA networks" data-href="viz3_contact/index.html">
+    <h2 class="card-title"><a href="viz3_contact/index.html" target="_blank" rel="noopener">Who Knows Whom: The Current Contact Network</a></h2>
+    <p class="desc">An interactive map of who knows whom in comparative literature &mdash; over 7,500 scholars connected by advisor&ndash;student relationships and shared conference panels. Highlight any name to spotlight that scholar's connections, or run the timeline to watch the field expand decade by decade. The current and most refined of the project's network views.</p>
+    <p class="sources"><strong>Sources:</strong> CL, CLS, PMLA, PQDT, ACLA</p>
+    <ul class="chips">
+      <li class="chip" data-tag="CL">CL</li>
+      <li class="chip" data-tag="CLS">CLS</li>
+      <li class="chip" data-tag="PMLA">PMLA</li>
+      <li class="chip" data-tag="PQDT">PQDT</li>
+      <li class="chip" data-tag="ACLA">ACLA</li>
+      <li class="chip" data-tag="networks">networks</li>
+    </ul>
+  </article>
+
+  <article id="card-4" class="card" data-tags="CL CLS PMLA PQDT ACLA careers" data-href="viz4_embeddedness/index.html">
+    <h2 class="card-title"><a href="viz4_embeddedness/index.html" target="_blank" rel="noopener">Four Marks of Belonging</a></h2>
+    <p class="desc">How connected is any given scholar to comparative literature? Four marks measure different kinds of involvement &mdash; earning a comp-lit PhD, presenting at the ACLA conference, publishing in the flagship journals, and having a book reviewed there. Most of the 5,155 scholars carry just one mark; only 15 carry all four.</p>
+    <p class="sources"><strong>Sources:</strong> CL, CLS, PMLA, PQDT, ACLA</p>
+    <ul class="chips">
+      <li class="chip" data-tag="CL">CL</li>
+      <li class="chip" data-tag="CLS">CLS</li>
+      <li class="chip" data-tag="PMLA">PMLA</li>
+      <li class="chip" data-tag="PQDT">PQDT</li>
+      <li class="chip" data-tag="ACLA">ACLA</li>
+      <li class="chip" data-tag="careers">careers</li>
+    </ul>
+  </article>
+
+  <article id="card-5" class="card" data-tags="PQDT ACLA advisors networks small-multiples" data-href="viz5_ego_networks/index.html">
+    <h2 class="card-title"><a href="viz5_ego_networks/index.html" target="_blank" rel="noopener">Nine Influential Scholars and Their Networks</a></h2>
+    <p class="desc">What does the immediate world of an influential scholar look like? Nine senior figures appear side by side, each with their students, their committee work, and the conference seminars they organized. Contrasts emerge fast &mdash; David Damrosch's dense web of 28 seminars versus Fredric Jameson's pure-advising structure or Rita Felski's quieter footprint.</p>
+    <p class="sources"><strong>Sources:</strong> PQDT, ACLA</p>
+    <ul class="chips">
+      <li class="chip" data-tag="PQDT">PQDT</li>
+      <li class="chip" data-tag="ACLA">ACLA</li>
+      <li class="chip" data-tag="advisors">advisors</li>
+      <li class="chip" data-tag="networks">networks</li>
+      <li class="chip" data-tag="small-multiples">small-multiples</li>
+    </ul>
+  </article>
+
+  <article id="card-6" class="card" data-tags="PQDT advisors networks" data-href="viz6_committee/index.html">
+    <h2 class="card-title"><a href="viz6_committee/index.html" target="_blank" rel="noopener">The Hidden Wiring: Dissertation Committees</a></h2>
+    <p class="desc">Dissertation committees are the hidden wiring of a scholarly field. This view shows who serves on whose committee, surfacing the senior scholars &mdash; Geoffrey Bennington, Karen Thornber, Luiza Franco Moreira, Lynne Tatlock, Charles Ross &mdash; who hold the field together by sitting on committees far beyond their own departments. Advising relationships and committee assignments appear side by side so the two channels can be compared.</p>
+    <p class="sources"><strong>Sources:</strong> PQDT</p>
+    <ul class="chips">
+      <li class="chip" data-tag="PQDT">PQDT</li>
+      <li class="chip" data-tag="advisors">advisors</li>
+      <li class="chip" data-tag="networks">networks</li>
+    </ul>
+  </article>
+
+  <article id="card-7" class="card" data-tags="CL CLS PQDT timeline small-multiples" data-href="topic_time/index.html">
+    <h2 class="card-title"><a href="topic_time/index.html" target="_blank" rel="noopener">What Comparative Literature Has Written About</a></h2>
+    <p class="desc">What did comparative literature write about, and when? An algorithm grouped over 50,000 articles and dissertations into 120 topic clusters; small charts trace each cluster's prevalence across three channels &mdash; dissertations, journal articles, and the years of books reviewed in the journals. A marquee row at the top carves out thirteen long-running objects of study plus three signature methods (translation, ecocriticism, feminist and queer studies).</p>
+    <p class="sources"><strong>Sources:</strong> CL, CLS, PQDT</p>
+    <ul class="chips">
+      <li class="chip" data-tag="CL">CL</li>
+      <li class="chip" data-tag="CLS">CLS</li>
+      <li class="chip" data-tag="PQDT">PQDT</li>
+      <li class="chip" data-tag="timeline">timeline</li>
+      <li class="chip" data-tag="small-multiples">small-multiples</li>
+    </ul>
+  </article>
+
+  <article id="card-8" class="card" data-tags="PQDT MLA-JIL careers institutions chart" data-href="supply_demand/index.html">
+    <h2 class="card-title"><a href="supply_demand/index.html" target="_blank" rel="noopener">Supply &amp; Demand: PhDs versus Jobs</a></h2>
+    <p class="desc">How many comparative-literature PhDs does the field produce for every job it advertises? Two lines from 1976 to 2023 &mdash; over 11,000 new PhDs against the institutions doing the hiring &mdash; show a persistent surplus of five to thirty times more graduates than positions. Demand peaked around fifty institutions a year in the late 1990s and 2000s and has fallen to a dozen or so in the 2020s.</p>
+    <p class="sources"><strong>Sources:</strong> PQDT, MLA JIL, MLA Office-of-Research reports, Academic Jobs Wiki</p>
+    <ul class="chips">
+      <li class="chip" data-tag="PQDT">PQDT</li>
+      <li class="chip" data-tag="MLA-JIL">MLA-JIL</li>
+      <li class="chip" data-tag="careers">careers</li>
+      <li class="chip" data-tag="institutions">institutions</li>
+      <li class="chip" data-tag="chart">chart</li>
+    </ul>
+  </article>
+
+  <article id="card-9" class="card" data-tags="CL CLS vocabulary timeline small-multiples" data-href="theory_vocabulary/index.html">
+    <h2 class="card-title"><a href="theory_vocabulary/index.html" target="_blank" rel="noopener">The Vocabulary of Theory: 52 Concepts Across Seven Decades</a></h2>
+    <p class="desc">When did formalism peak in the journals? When did world literature arrive? Small line charts track 52 theoretical concepts &mdash; methods, period names, and key topoi &mdash; across the full text of the two flagship journals from 1949 to 2022, sorted from earliest to latest peak. Each panel also reports how widely the concept's vocabulary scatters across the topic clusters &mdash; a measure of whether a word is concentrated or &ldquo;practiced everywhere, named nowhere.&rdquo;</p>
+    <p class="sources"><strong>Sources:</strong> CL, CLS</p>
+    <ul class="chips">
+      <li class="chip" data-tag="CL">CL</li>
+      <li class="chip" data-tag="CLS">CLS</li>
+      <li class="chip" data-tag="vocabulary">vocabulary</li>
+      <li class="chip" data-tag="timeline">timeline</li>
+      <li class="chip" data-tag="small-multiples">small-multiples</li>
+    </ul>
+  </article>
+
+  <article id="card-10" class="card" data-tags="CL CLS reviews vocabulary close-reading" data-href="valence/index.html">
+    <h2 class="card-title"><a href="valence/index.html" target="_blank" rel="noopener">Is &ldquo;Close Reading&rdquo; Ever Criticized?</a></h2>
+    <p class="desc">Book reviewers praise and bury books in particular vocabularies. This dashboard tracks how often the phrase &ldquo;close reading&rdquo; appears in praise, in criticism, or neutrally, alongside four comparator words &mdash; argument, interpretation, analysis, and study. The durable headline: across the entire corpus of reviews, close reading is the only one of the five terms that is never characterized negatively.</p>
+    <p class="sources"><strong>Sources:</strong> CL, CLS</p>
+    <ul class="chips">
+      <li class="chip" data-tag="CL">CL</li>
+      <li class="chip" data-tag="CLS">CLS</li>
+      <li class="chip" data-tag="reviews">reviews</li>
+      <li class="chip" data-tag="vocabulary">vocabulary</li>
+      <li class="chip" data-tag="close-reading">close-reading</li>
+    </ul>
+  </article>
+
+  <article id="card-11" class="card" data-tags="CL CLS ACLA reviews chart" data-href="seminar_concentration/index.html">
+    <h2 class="card-title"><a href="seminar_concentration/index.html" target="_blank" rel="noopener">Conference Panels and What Follows From Them</a></h2>
+    <p class="desc">If two scholars once shared an ACLA conference panel, are they more likely to cite each other or to review each other's books? Yes &mdash; markedly. Pairs of former co-panelists are about 24 times more likely to review one another and 18 times more likely to cite one another than randomly chosen pairs from the same population.</p>
+    <p class="sources"><strong>Sources:</strong> CL, CLS, ACLA</p>
+    <ul class="chips">
+      <li class="chip" data-tag="CL">CL</li>
+      <li class="chip" data-tag="CLS">CLS</li>
+      <li class="chip" data-tag="ACLA">ACLA</li>
+      <li class="chip" data-tag="reviews">reviews</li>
+      <li class="chip" data-tag="chart">chart</li>
+    </ul>
+  </article>
+
+  <article id="card-12" class="card" data-tags="CL CLS PMLA PQDT vocabulary timeline" data-href="lexical_leadership/index.html">
+    <h2 class="card-title"><a href="lexical_leadership/index.html" target="_blank" rel="noopener">Which Comes First: Dissertation or Article?</a></h2>
+    <p class="desc">For each of 52 concepts &mdash; feminism, deconstruction, world literature, ecocriticism, and so on &mdash; when does it first appear in dissertations versus journal articles? A grid of timeline rows shows the answer concept by concept across five channels: dissertations, the two flagship journals, <em>PMLA</em>, and the ACLA conference. On average, dissertations lead journal articles by about sixteen years.</p>
+    <p class="sources"><strong>Sources:</strong> CL, CLS, PMLA, PQDT, ACLA</p>
+    <ul class="chips">
+      <li class="chip" data-tag="CL">CL</li>
+      <li class="chip" data-tag="CLS">CLS</li>
+      <li class="chip" data-tag="PMLA">PMLA</li>
+      <li class="chip" data-tag="PQDT">PQDT</li>
+      <li class="chip" data-tag="vocabulary">vocabulary</li>
+      <li class="chip" data-tag="timeline">timeline</li>
+    </ul>
+  </article>
+
+  <article id="card-13" class="card" data-tags="CL CLS PMLA reviews" data-href="boundary_crossers/index.html">
+    <h2 class="card-title"><a href="boundary_crossers/index.html" target="_blank" rel="noopener">When Comparative Literature Reviews Its Neighbors</a></h2>
+    <p class="desc">Comparative literature shares a border with the broader field of English and modern languages, represented by <em>PMLA</em>. Which scholars who publish in <em>PMLA</em> most often get picked up and reviewed by the comp-lit journals? Wayne Booth and Barbara Herrnstein Smith lead a group of 36 such boundary-crossing figures, shown here as a grid plus a year-by-year timeline of their reception.</p>
+    <p class="sources"><strong>Sources:</strong> CL, CLS, PMLA</p>
+    <ul class="chips">
+      <li class="chip" data-tag="CL">CL</li>
+      <li class="chip" data-tag="CLS">CLS</li>
+      <li class="chip" data-tag="PMLA">PMLA</li>
+      <li class="chip" data-tag="reviews">reviews</li>
+    </ul>
+  </article>
+
+  <article id="card-14" class="card" data-tags="CL CLS PMLA ACLA chart" data-href="pipeline_cases/index.html">
+    <h2 class="card-title"><a href="pipeline_cases/index.html" target="_blank" rel="noopener">From Conference Paper to Journal Article</a></h2>
+    <p class="desc">How often does a paper given at the ACLA conference resurface as a journal article in one of the flagship journals or in <em>PMLA</em>? A scatter plot of 4,572 conference papers gives the broad picture, and four detailed case studies &mdash; including Benjamin Kohlmann's path from a 2017 panel to <em>PMLA</em> &mdash; show the pipeline up close.</p>
+    <p class="sources"><strong>Sources:</strong> CL, CLS, PMLA, ACLA</p>
+    <ul class="chips">
+      <li class="chip" data-tag="CL">CL</li>
+      <li class="chip" data-tag="CLS">CLS</li>
+      <li class="chip" data-tag="PMLA">PMLA</li>
+      <li class="chip" data-tag="ACLA">ACLA</li>
+      <li class="chip" data-tag="chart">chart</li>
+    </ul>
+  </article>
+
+  <article id="card-15" class="card" data-tags="MLA-JIL careers institutions chart" data-href="per_institution_demand/index.html">
+    <h2 class="card-title"><a href="per_institution_demand/index.html" target="_blank" rel="noopener">Which Institutions Have Hired in Comparative Literature?</a></h2>
+    <p class="desc">Which colleges and universities have advertised comparative-literature jobs over the past sixty years, and when? Over a thousand institutions appear, sorted into three confidence tiers by how clearly their job ads named the field. The surprise: comparative literature's institutional base has always been about three and a half times wider than its named-program footprint suggests.</p>
+    <p class="sources"><strong>Sources:</strong> MLA JIL</p>
+    <ul class="chips">
+      <li class="chip" data-tag="MLA-JIL">MLA-JIL</li>
+      <li class="chip" data-tag="careers">careers</li>
+      <li class="chip" data-tag="institutions">institutions</li>
+      <li class="chip" data-tag="chart">chart</li>
+    </ul>
+  </article>
+
+  <article id="card-16" class="card" data-tags="PQDT ACLA careers institutions" data-href="career_trajectory/index.html">
+    <h2 class="card-title"><a href="career_trajectory/index.html" target="_blank" rel="noopener">From PhD to Current Job</a></h2>
+    <p class="desc">For 256 scholars whose PhD institution and most recent academic appointment are both known, this Sankey diagram traces who went where. Most of the &ldquo;current&rdquo; affiliations come from scholars' own published self-reports and are often years out of date &mdash; read the diagram as a long-term pattern rather than a snapshot of the present moment.</p>
+    <p class="sources"><strong>Sources:</strong> PQDT, ACLA, ORCID</p>
+    <ul class="chips">
+      <li class="chip" data-tag="PQDT">PQDT</li>
+      <li class="chip" data-tag="ACLA">ACLA</li>
+      <li class="chip" data-tag="careers">careers</li>
+      <li class="chip" data-tag="institutions">institutions</li>
+    </ul>
+  </article>
+
+  <article id="card-17" class="card" data-tags="CL CLS PMLA reviews vocabulary close-reading timeline chart" data-href="close_reading_deep_dive/index.html">
+    <h2 class="card-title"><a href="close_reading_deep_dive/index.html" target="_blank" rel="noopener">Where and When Does &ldquo;Close Reading&rdquo; Appear?</a></h2>
+    <p class="desc">The phrase &ldquo;close reading&rdquo; shows up nearly six times as often in book reviews as in scholarly articles &mdash; not because reviews are about the method but because evaluation is the review register&rsquo;s purpose. Five panels: the 5.94&times; concentration, a year-by-year trajectory through the 2010s spike, <em>Comparative Literature</em> leading <em>Comparative Literature Studies</em> by a decade, the 248&times; gap between title hits (4) and body-page hits (993), and the plural &ldquo;close readings&rdquo; as a praise-marking evaluation tic.</p>
+    <p class="sources"><strong>Sources:</strong> CL, CLS, PMLA</p>
+    <ul class="chips">
+      <li class="chip" data-tag="CL">CL</li>
+      <li class="chip" data-tag="CLS">CLS</li>
+      <li class="chip" data-tag="PMLA">PMLA</li>
+      <li class="chip" data-tag="reviews">reviews</li>
+      <li class="chip" data-tag="vocabulary">vocabulary</li>
+      <li class="chip" data-tag="close-reading">close-reading</li>
+      <li class="chip" data-tag="timeline">timeline</li>
+    </ul>
+  </article>
+
+  <article id="card-18" class="card" data-tags="CL CLS reviews vocabulary close-reading topics" data-href="review_genre_structure/index.html">
+    <h2 class="card-title"><a href="review_genre_structure/index.html" target="_blank" rel="noopener">Reviews Refuse to Fragment</a></h2>
+    <p class="desc">Where articles fragment into 162 topic clusters, the 11,895 review pages collapse into one. Review vocabulary and article vocabulary are completely disjoint &mdash; none of the top 100 review-distinctive bigrams appears in any article topic&rsquo;s top-term list. And inside the articles, close reading concentrates in the metadiscursive topics (criticism / theory 10.3&times;, digital humanities 11.8&times;, world literature 9.5&times;) and is absent from canonical-object topics (Hamlet, Beowulf, Troilus / Chaucer at 0&times;).</p>
+    <p class="sources"><strong>Sources:</strong> CL, CLS</p>
+    <ul class="chips">
+      <li class="chip" data-tag="CL">CL</li>
+      <li class="chip" data-tag="CLS">CLS</li>
+      <li class="chip" data-tag="reviews">reviews</li>
+      <li class="chip" data-tag="vocabulary">vocabulary</li>
+      <li class="chip" data-tag="close-reading">close-reading</li>
+      <li class="chip" data-tag="topics">topics</li>
+    </ul>
+  </article>
+
+  <article id="card-19" class="card" data-tags="CL CLS PMLA topics timeline chart" data-href="bertopic_trends/index.html">
+    <h2 class="card-title"><a href="bertopic_trends/index.html" target="_blank" rel="noopener">A Topic Browser for the Three Journals</a></h2>
+    <p class="desc">An interactive browser of the 163 topic clusters extracted from all <em>PMLA</em>, <em>Comparative Literature</em>, and <em>Comparative Literature Studies</em> article pages. Pick any topic to see its top terms, its prevalence over time, and how the three journals share or split it. The exploratory companion to the more focused topic-time and topic-dispersion views elsewhere on the dashboard.</p>
+    <p class="sources"><strong>Sources:</strong> CL, CLS, PMLA</p>
+    <ul class="chips">
+      <li class="chip" data-tag="CL">CL</li>
+      <li class="chip" data-tag="CLS">CLS</li>
+      <li class="chip" data-tag="PMLA">PMLA</li>
+      <li class="chip" data-tag="topics">topics</li>
+      <li class="chip" data-tag="timeline">timeline</li>
+    </ul>
+  </article>
+
+  <article id="card-20" class="card" data-tags="CL CLS PMLA reviews vocabulary close-reading topics" data-href="bertopic_partition/index.html">
+    <h2 class="card-title"><a href="bertopic_partition/index.html" target="_blank" rel="noopener">The Original Close-Reading Findings Dashboard</a></h2>
+    <p class="desc">The 2026-04-24 partition-findings dashboard that first surfaced the close-reading patterns: yearly review-vs-article rates, the disjoint vocabularies, twenty plural &ldquo;close readings&rdquo; snippets, a UMAP scatter of the review-vs-article partitions, and an early valence pass. Preserved here as the upstream document the deep-dive and review-genre pages elaborate on.</p>
+    <p class="sources"><strong>Sources:</strong> CL, CLS, PMLA</p>
+    <ul class="chips">
+      <li class="chip" data-tag="CL">CL</li>
+      <li class="chip" data-tag="CLS">CLS</li>
+      <li class="chip" data-tag="PMLA">PMLA</li>
+      <li class="chip" data-tag="reviews">reviews</li>
+      <li class="chip" data-tag="vocabulary">vocabulary</li>
+      <li class="chip" data-tag="close-reading">close-reading</li>
+      <li class="chip" data-tag="topics">topics</li>
+    </ul>
+  </article>
+
+</main>
+
+<footer class="page">
+  <p>Single-file dashboard &middot; no external dependencies &middot; system dark mode honored.</p>
+  <p style="margin-top:.6rem;">Corpus full text via JSTOR Text Analysis; job-market figures via the MLA Office of Research; dissertation records via ProQuest. Derived data © Jonathan E. Abel, <a href="https://creativecommons.org/licenses/by/4.0/" style="color:inherit;text-decoration:underline;">CC BY 4.0</a>; code <a href="./LICENSE" style="color:inherit;text-decoration:underline;">MIT</a>.</p>
+</footer>
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var tagBtns = Array.prototype.slice.call(document.querySelectorAll('.tag-btn'));
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip'));
+  var countEl = document.getElementById('count');
+  var clearBtn = document.getElementById('clear');
+  var active = Object.create(null);
+
+  function activeKeys() { return Object.keys(active); }
+
+  function applyFilter() {
+    var keys = activeKeys();
+    var shown = 0;
+    for (var i = 0; i < cards.length; i++) {
+      var c = cards[i];
+      var tags = (c.getAttribute('data-tags') || '').split(/\s+/);
+      var ok = true;
+      for (var k = 0; k < keys.length; k++) {
+        if (tags.indexOf(keys[k]) === -1) { ok = false; break; }
+      }
+      c.hidden = !ok;
+      if (ok) shown++;
+    }
+    countEl.textContent = 'Showing ' + shown + ' of ' + cards.length;
+    clearBtn.hidden = keys.length === 0;
+    for (var j = 0; j < tagBtns.length; j++) {
+      tagBtns[j].classList.toggle('active', active[tagBtns[j].getAttribute('data-tag')] === true);
+      tagBtns[j].setAttribute('aria-pressed', active[tagBtns[j].getAttribute('data-tag')] === true ? 'true' : 'false');
+    }
+    for (var m = 0; m < chips.length; m++) {
+      chips[m].classList.toggle('active', active[chips[m].getAttribute('data-tag')] === true);
+    }
+  }
+
+  function toggle(tag) {
+    if (!tag) return;
+    if (active[tag]) delete active[tag]; else active[tag] = true;
+    applyFilter();
+  }
+
+  for (var i = 0; i < tagBtns.length; i++) {
+    (function (b) {
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', function () { toggle(b.getAttribute('data-tag')); });
+    })(tagBtns[i]);
+  }
+
+  for (var j = 0; j < chips.length; j++) {
+    (function (chip) {
+      chip.addEventListener('click', function (e) {
+        e.stopPropagation();
+        toggle(chip.getAttribute('data-tag'));
+      });
+    })(chips[j]);
+  }
+
+  clearBtn.addEventListener('click', function () {
+    for (var k in active) delete active[k];
+    applyFilter();
+  });
+
+  for (var n = 0; n < cards.length; n++) {
+    (function (card) {
+      var link = card.querySelector('.card-title a');
+      if (!link) return;
+      card.addEventListener('click', function (e) {
+        if (e.target.closest('.chip') || e.target.closest('a')) return;
+        window.open(link.href, '_blank', 'noopener');
+      });
+    })(cards[n]);
+  }
+})();
+</script>
+
+<!-- Statcounter (project 13262168) -->
+<script type="text/javascript">var sc_project=13262168;var sc_invisible=1;var sc_security="44b42268";</script>
+<script type="text/javascript" src="https://www.statcounter.com/counter/counter.js" async></script>
+<noscript><div class="statcounter"><a title="web counter" href="https://statcounter.com/" target="_blank"><img class="statcounter" src="https://c.statcounter.com/13262168/0/44b42268/1/" alt="web counter" referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
+<!-- End of Statcounter Code -->
+<!-- IPinfo -> Umami custom event (institutional-visitor enrichment) -->
+<script>
+  window.addEventListener('load', function() {
+    fetch('https://ipinfo.io/json?token=992f2d449061e3')
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        if (typeof umami !== 'undefined' && data.org) {
+          umami.track('organization', {
+            org: data.org,
+            city: data.city || '',
+            region: data.region || '',
+            country: data.country || ''
+          });
+        }
+      })
+      .catch(function() {});
+  });
+</script>
+</body>
+</html>

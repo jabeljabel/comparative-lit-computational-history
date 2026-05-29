@@ -1,0 +1,1072 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<!-- Umami (shared website ID with japanese-lit-studies; this project is filtered by URL path) -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="58776889-f9f7-40d4-95b9-517bb6d68e53"></script>
+<!-- GoatCounter -->
+<script data-goatcounter="https://complit.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Close Reading in PMLA · CL · CLS — Partition Findings</title>
+<style>
+:root {
+  --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, system-ui, sans-serif;
+  --font-prose: Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --accent: #2c5282;
+  --bg: #ffffff;
+  --fg: #1a202c;
+  --muted: #4a5568;
+  --grid: #e2e8f0;
+  --panel: rgba(255,255,255,0.92);
+  --border: rgba(0,0,0,0.10);
+  --review: #c0392b;          /* PMLA red, repurposed for review subset */
+  --article: #2c5282;          /* CL blue, repurposed for article subset */
+  --gold: #b7791f;             /* evaluative-modifier highlight */
+  --bad: #c53030;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #60a5fa;
+    --bg: #0f172a;
+    --fg: #e2e8f0;
+    --muted: #94a3b8;
+    --grid: #1e293b;
+    --panel: rgba(15,23,42,0.92);
+    --border: rgba(255,255,255,0.12);
+    --review: #fc8181;
+    --article: #60a5fa;
+    --gold: #f6ad55;
+    --bad: #fc8181;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: var(--font-ui); color: var(--fg); background: var(--bg); line-height: 1.5; }
+h1, h2, h3 { font-family: var(--font-prose); font-weight: 500; }
+header {
+  position: sticky; top: 0; z-index: 50;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  background: var(--panel); border-bottom: 1px solid var(--border);
+  padding: 12px 24px;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+}
+header h1 { margin: 0; font-size: 18px; }
+header .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.tabs { display: inline-flex; border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+.tab {
+  background: var(--bg); color: var(--fg); border: 0;
+  border-right: 1px solid var(--border);
+  padding: 7px 14px; cursor: pointer; font-family: var(--font-ui); font-size: 13px;
+}
+.tab:last-child { border-right: 0; }
+.tab.active { background: var(--accent); color: white; }
+
+main { max-width: 1200px; margin: 0 auto; padding: 24px; }
+
+.view-section { display: none; }
+.view-section.active { display: block; }
+.view-section h2 { font-size: 22px; margin: 0 0 6px; }
+.view-section .lead {
+  font-family: var(--font-prose); font-size: 15px;
+  color: var(--fg); max-width: 740px; margin: 0 0 18px;
+}
+
+.controls {
+  display: flex; gap: 14px; align-items: center;
+  margin-bottom: 12px; flex-wrap: wrap; font-size: 13px;
+}
+.controls fieldset {
+  border: 1px solid var(--border); border-radius: 4px;
+  padding: 4px 10px 6px; margin: 0;
+  display: inline-flex; gap: 10px; align-items: center;
+}
+.controls fieldset legend {
+  color: var(--muted); font-size: 10px;
+  text-transform: uppercase; letter-spacing: 0.05em; padding: 0 4px;
+}
+.controls fieldset label { font-size: 12px; }
+
+svg { display: block; font-family: var(--font-ui); }
+#chart-spike   { width: 100%; height: auto; aspect-ratio: 1100 / 480; }
+#chart-landscape-articles, #chart-landscape-reviews { width: 100%; height: auto; aspect-ratio: 1 / 1; }
+.axis text { fill: var(--muted); font-size: 11px; }
+.axis path, .axis line { stroke: var(--grid); }
+.grid line { stroke: var(--grid); stroke-dasharray: 2 2; }
+.series-line { fill: none; stroke-width: 2.5; }
+.series-review  { stroke: var(--review); }
+.series-article { stroke: var(--article); }
+
+.legend text { fill: var(--fg); font-size: 13px; font-family: var(--font-prose); }
+
+.tooltip {
+  position: absolute; pointer-events: none;
+  background: var(--panel); backdrop-filter: blur(8px);
+  border: 1px solid var(--border); border-radius: 4px;
+  padding: 8px 10px; font-size: 12px; line-height: 1.45; color: var(--fg);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.18);
+  white-space: nowrap; opacity: 0; transition: opacity 0.12s; z-index: 100;
+}
+.tooltip.visible { opacity: 1; }
+.tt-head { font-family: var(--font-prose); font-size: 13px; margin-bottom: 4px;
+  border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+.tt-row { display: flex; justify-content: space-between; gap: 16px; }
+.tt-row .tt-v { font-variant-numeric: tabular-nums; font-weight: 600; }
+
+.chart-host { position: relative; width: 100%; }
+
+.callout {
+  font-size: 12px; fill: var(--muted); font-family: var(--font-ui);
+}
+.callout-line { stroke: var(--muted); stroke-dasharray: 2 2; opacity: 0.6; }
+.callout-bg {
+  fill: var(--panel); stroke: var(--border); rx: 3;
+}
+
+/* View 2 — vocabulary disjuncture */
+.vocab-stat {
+  font-family: var(--font-prose); font-size: 22px;
+  text-align: center; margin: 18px 0 24px; color: var(--fg);
+  padding: 14px; border: 1px solid var(--border); border-radius: 6px;
+  background: var(--panel);
+}
+.vocab-stat .num { font-size: 32px; font-weight: 600; color: var(--bad); }
+.vocab-cols {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+}
+@media (max-width: 760px) { .vocab-cols { grid-template-columns: 1fr; } }
+.vocab-col h3 {
+  font-size: 14px; margin: 0 0 8px;
+  color: var(--fg); border-bottom: 1px solid var(--border); padding-bottom: 4px;
+}
+.vocab-col.review h3 { color: var(--review); }
+.vocab-col.article h3 { color: var(--article); }
+.vocab-row {
+  display: grid; grid-template-columns: 30px 1fr 60px;
+  gap: 6px; align-items: center; font-size: 12px;
+  margin-bottom: 3px;
+}
+.vocab-row .rank { color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
+.vocab-row .term { font-family: var(--font-mono); font-size: 12px; color: var(--fg); }
+.vocab-row .bar-cell { display: flex; align-items: center; gap: 4px; }
+.vocab-bar {
+  height: 10px; border-radius: 2px;
+}
+.vocab-col.review .vocab-bar { background: var(--review); }
+.vocab-col.article .vocab-bar { background: var(--article); }
+.vocab-num { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 11px; min-width: 36px; }
+
+/* View 3 — KWIC gallery */
+.kwic-stat {
+  font-size: 13px; color: var(--muted); margin: 18px 0;
+  padding: 14px; border: 1px solid var(--border); border-radius: 6px;
+  background: var(--panel); line-height: 1.6;
+}
+.kwic-stat strong { color: var(--fg); font-variant-numeric: tabular-nums; }
+.kwic-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
+}
+@media (max-width: 760px) { .kwic-grid { grid-template-columns: 1fr; } }
+.kwic-card {
+  border: 1px solid var(--border); border-radius: 6px;
+  padding: 12px 14px; background: var(--bg);
+}
+.kwic-meta {
+  font-family: var(--font-mono); font-size: 11px; color: var(--muted);
+  margin-bottom: 6px;
+}
+.kwic-text {
+  font-family: var(--font-prose); font-size: 13.5px; line-height: 1.55;
+  color: var(--fg);
+}
+.kwic-text .match {
+  color: var(--review); font-weight: 600;
+  background: rgba(192, 57, 43, 0.10); padding: 1px 3px; border-radius: 2px;
+}
+.kwic-text .mod {
+  color: var(--gold); font-weight: 600;
+  background: rgba(183, 121, 31, 0.12); padding: 0 2px; border-radius: 2px;
+}
+.kwic-modifiers {
+  font-size: 11px; color: var(--muted); margin-top: 4px; font-family: var(--font-mono);
+}
+
+/* View 4 — homogeneity */
+.homog-stat {
+  font-family: var(--font-prose); font-size: 18px;
+  text-align: center; margin: 16px 0 22px; color: var(--fg);
+  padding: 14px; border: 1px solid var(--border); border-radius: 6px;
+  background: var(--panel);
+}
+.homog-cols {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 24px;
+}
+@media (max-width: 760px) { .homog-cols { grid-template-columns: 1fr; } }
+.homog-col h3 {
+  font-size: 14px; margin: 0 0 8px;
+  color: var(--fg); border-bottom: 1px solid var(--border); padding-bottom: 4px;
+  text-align: center;
+}
+.homog-col h3 .small { color: var(--muted); font-size: 12px; font-weight: normal; }
+.homog-col.articles h3 { color: var(--article); }
+.homog-col.reviews h3 { color: var(--review); }
+
+/* View 5 — valence */
+.valence-stat {
+  font-family: var(--font-prose); font-size: 16px;
+  margin: 18px 0; color: var(--fg);
+  padding: 14px 18px; border: 1px solid var(--border); border-radius: 6px;
+  background: var(--panel);
+}
+.valence-stat .num { font-size: 22px; font-weight: 600; color: var(--review); }
+#chart-valence-bars { width: 100%; height: auto; }
+.val-row-label {
+  font-family: var(--font-prose); font-size: 13px; fill: var(--fg);
+  text-anchor: end;
+}
+.val-row-label.headline { font-weight: 700; fill: var(--review); }
+.val-bar-pos    { fill: var(--good, #2f855a); }
+.val-bar-neg    { fill: var(--bad); }
+.val-bar-neutral { fill: #a0aec0; }
+.val-bar-absent { fill: #cbd5e0; }
+.val-bar-label  { fill: white; font-size: 10px; font-family: var(--font-mono); }
+.val-row-total  { font-family: var(--font-mono); font-size: 11px; fill: var(--muted); }
+
+.val-legend { display: flex; gap: 14px; font-size: 12px; color: var(--muted);
+  margin: 8px 0 18px; flex-wrap: wrap; }
+.val-legend-swatch { display: inline-block; width: 12px; height: 12px;
+  vertical-align: middle; margin-right: 4px; border-radius: 2px; }
+
+.val-diff {
+  font-family: var(--font-prose); font-size: 14px;
+  padding: 10px 14px; border-left: 3px solid var(--review);
+  background: var(--panel); margin: 10px 0; border-radius: 0 4px 4px 0;
+}
+.val-diff strong { color: var(--review); }
+
+.val-kwic-section { margin-top: 22px; }
+.val-kwic-section h3 { font-size: 14px; margin: 14px 0 8px; color: var(--fg);
+  border-bottom: 1px solid var(--border); padding-bottom: 4px; }
+.val-kwic-card {
+  border: 1px solid var(--border); border-radius: 4px;
+  padding: 8px 12px; margin-bottom: 6px; background: var(--bg);
+  font-family: var(--font-prose); font-size: 13px; line-height: 1.5;
+}
+.val-kwic-meta {
+  font-family: var(--font-mono); font-size: 10px; color: var(--muted); margin-bottom: 3px;
+}
+
+/* Per-journal filter dropdown */
+.journal-filter {
+  display: flex; align-items: center; gap: 8px; font-size: 12px;
+  border: 1px solid var(--border); border-radius: 4px;
+  padding: 4px 10px; background: var(--bg);
+}
+.journal-filter label {
+  text-transform: uppercase; letter-spacing: 0.05em; font-size: 10px; color: var(--muted);
+}
+.journal-filter select {
+  font-family: var(--font-ui); font-size: 12px;
+  background: var(--bg); color: var(--fg);
+  border: 1px solid var(--border); border-radius: 3px; padding: 3px 6px;
+}
+
+#error-banner {
+  background: var(--bad); color: white; padding: 8px 16px;
+  font-family: var(--font-mono); font-size: 12px;
+  position: sticky; top: 60px; z-index: 60; display: none;
+}
+#error-banner.visible { display: block; }
+</style>
+</head>
+<body>
+<a href="../index.html" class="cl-backlink" aria-label="Back to all visualizations" style="position:fixed;z-index:2147483646;bottom:14px;left:14px;display:inline-flex;align-items:center;font:600 12.5px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:inherit;text-decoration:none;padding:6px 12px;background:rgba(127,127,127,.16);border:1px solid rgba(127,127,127,.42);border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 1px 4px rgba(0,0,0,.12);opacity:.92;">← Back to all visualizations</a>
+
+<header>
+  <div>
+    <h1>Close Reading in Comparative Journals — Partition Findings</h1>
+    <div class="sub">PMLA · Comparative Literature · CLS · 1889–2022 · BERTopic + LaBSE @ 512</div>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+    <div class="journal-filter">
+      <label>journal</label>
+      <select id="journal-filter">
+        <option value="both">Both (CL + CLS)</option>
+        <option value="cl">CL only</option>
+        <option value="cls">CLS only</option>
+      </select>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab active" data-view="spike" role="tab">1 · Spike</button>
+      <button class="tab" data-view="vocabulary" role="tab">2 · Vocabulary</button>
+      <button class="tab" data-view="kwic" role="tab">3 · KWIC</button>
+      <button class="tab" data-view="homogeneity" role="tab">4 · Homogeneity</button>
+      <button class="tab" data-view="valence" role="tab">5 · Valence</button>
+    </div>
+  </div>
+</header>
+<div id="error-banner"></div>
+<main>
+
+<!-- VIEW 1 — SPIKE ------------------------------------------------------- -->
+<section class="view-section active" id="view-spike">
+  <h2>1 · Year-by-year close-reading rate, 1950–2022</h2>
+  <p class="lead">
+    Two lines: the <span style="color:var(--review);font-weight:600;">review subset</span> (CL + CLS book-review pages, n=11,895)
+    and the <span style="color:var(--article);font-weight:600;">article subset</span> (PMLA + CL + CLS scholarly-article pages, n=156,427).
+    Y-axis: percentage of pages where the bigram <em>close reading</em> appears (regex <code>\bclose reading</code>).
+    Default smoothing is a 3-year centered rolling mean; raw annual fluctuations are noisy.
+  </p>
+  <div class="controls">
+    <fieldset><legend>smoothing</legend>
+      <label><input type="radio" name="smooth" value="smoothed" checked> 3-yr mean</label>
+      <label><input type="radio" name="smooth" value="raw"> raw annual</label>
+    </fieldset>
+  </div>
+  <div class="chart-host">
+    <svg id="chart-spike" viewBox="0 0 1100 480" preserveAspectRatio="xMidYMid meet"></svg>
+    <div id="tooltip-spike" class="tooltip"></div>
+  </div>
+  <div id="spike-decade-table" style="margin-top:18px;"></div>
+</section>
+
+<!-- VIEW 2 — VOCABULARY -------------------------------------------------- -->
+<section class="view-section" id="view-vocabulary">
+  <h2>2 · Vocabulary disjuncture: review register vs. article topics</h2>
+  <p class="lead">
+    The book-review register and the article-topic vocabulary are nearly disjoint sets.
+    Reviews use book-form vocabulary (<em>chapter examines</em>, <em>present volume</em>, <em>book offers</em>);
+    articles use subject-matter vocabulary (<em>Wordsworth</em>, <em>Russian</em>, <em>Modernist</em>).
+    Method has a register, not a topic.
+  </p>
+  <div class="vocab-stat" id="vocab-stat-host"></div>
+  <div class="vocab-cols">
+    <div class="vocab-col review">
+      <h3>Top-30 bigrams characteristic of review register</h3>
+      <div class="sub" style="font-size:11px;color:var(--muted);margin-bottom:8px;">
+        ranked by ratio of (review per-million-words) ÷ (article per-million-words),
+        ≥50 review occurrences, OCR / journal-metadata cruft filtered
+      </div>
+      <div id="vocab-review-list"></div>
+    </div>
+    <div class="vocab-col article">
+      <h3>Top terms from largest 30 article topics</h3>
+      <div class="sub" style="font-size:11px;color:var(--muted);margin-bottom:8px;">
+        deduplicated top-3 terms drawn from the 30 largest article-subset topics
+        (LaBSE BERTopic, mcs=100)
+      </div>
+      <div id="vocab-article-list"></div>
+    </div>
+  </div>
+</section>
+
+<!-- VIEW 3 — KWIC -------------------------------------------------------- -->
+<section class="view-section" id="view-kwic">
+  <h2>3 · "close readings" plural — KWIC gallery</h2>
+  <p class="lead">
+    The plural form is the cleanest evidence that close reading appears in reviews
+    specifically <em>because it is being judged as an object of evaluation.</em>
+    Reviewers describe a book's close readings and grade them.
+    <span style="color:var(--review)">Bigram match in red</span>;
+    <span style="color:var(--gold)">evaluative modifiers in gold</span>.
+  </p>
+  <div class="kwic-stat" id="kwic-stat-host"></div>
+  <div class="kwic-grid" id="kwic-grid"></div>
+</section>
+
+<!-- VIEW 4 — HOMOGENEITY ------------------------------------------------- -->
+<section class="view-section" id="view-homogeneity">
+  <h2>4 · Cluster homogeneity: 163 article topics vs. one review cluster</h2>
+  <p class="lead">
+    Same 2D UMAP space, different partitions. Articles fragment into 163 distinct
+    semantic neighborhoods; reviews — despite spanning 130+ years and the same
+    journals — collapse into a single neighborhood.
+    Subsamples of 5,000 pages from each partition projected via the same UMAP.
+  </p>
+  <div class="homog-stat" id="homog-stat-host"></div>
+  <div class="homog-cols">
+    <div class="homog-col articles">
+      <h3>Article subset <span class="small">— 5,000 pages, colored by topic_id</span></h3>
+      <div class="chart-host">
+        <svg id="chart-landscape-articles" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+    </div>
+    <div class="homog-col reviews">
+      <h3>Review subset <span class="small">— 5,000 pages, single cluster</span></h3>
+      <div class="chart-host">
+        <svg id="chart-landscape-reviews" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid meet"></svg>
+      </div>
+    </div>
+  </div>
+  <p class="lead" style="margin-top:14px;font-size:13px;color:var(--muted);">
+    Articles are spread across the embedding space — distinct topics at different
+    coordinates. Reviews occupy one tight region regardless of which book or method
+    they discuss; the review register is itself the strongest signal in the LaBSE
+    embedding for these pages.
+  </p>
+</section>
+
+<!-- VIEW 5 — VALENCE ----------------------------------------------------- -->
+<section class="view-section" id="view-valence">
+  <h2>5 · Valence — close readings vs. baseline methodological terms</h2>
+  <p class="lead">
+    For each instance of the bigram <em>close readings</em> (plural) in the review
+    subset, we extract the up-to-3-word window before the bigram and classify the
+    modifier against fixed lexicons (positive / negative / neutral / no-modifier).
+    Same method applied to three baseline terms — <em>argument</em>,
+    <em>interpretation</em>, <em>reading</em> (singular, excluding <em>close
+    reading</em>) — to test whether close readings are specifically privileged or
+    just reflect a generally-positive review register.
+  </p>
+  <div class="valence-stat" id="valence-stat-host"></div>
+  <div class="val-legend">
+    <span><span class="val-legend-swatch" style="background:var(--good,#2f855a)"></span>positive</span>
+    <span><span class="val-legend-swatch" style="background:#a0aec0"></span>neutral</span>
+    <span><span class="val-legend-swatch" style="background:var(--bad)"></span>negative</span>
+    <span><span class="val-legend-swatch" style="background:#cbd5e0"></span>no modifier</span>
+  </div>
+  <div class="chart-host">
+    <svg id="chart-valence-bars" viewBox="0 0 900 260" preserveAspectRatio="xMidYMin meet"></svg>
+  </div>
+  <div id="valence-diff-host"></div>
+
+  <div class="val-kwic-section">
+    <h3>Sample KWIC strips for "close readings" by valence class</h3>
+    <p style="font-size:12px;color:var(--muted);margin:0 0 10px;">
+      Up to 5 random examples per category. Bigram in red; lexicon-matched modifier (where present) bolded.
+    </p>
+    <div id="valence-kwic-host"></div>
+  </div>
+</section>
+
+</main>
+
+<script src="d3.v7.min.js"></script>
+<script>
+"use strict";
+
+let DATA = null;
+let CURRENT_VIEW = "spike";
+let CURRENT_JOURNAL = "both";   // "both" | "cl" | "cls"
+
+function journalKey() {
+  // For view1.yearly_<key> — JSON keys are "both"/"cl"/"cls"
+  return CURRENT_JOURNAL;
+}
+function journalKeyFull() {
+  // For view2.review_top_bigrams_by_journal — JSON keys are
+  // "both"/"comp_lit"/"comp_lit_studies"
+  return CURRENT_JOURNAL === "cl"  ? "comp_lit"
+       : CURRENT_JOURNAL === "cls" ? "comp_lit_studies"
+       : "both";
+}
+function journalNamePredicate(j) {
+  // For instance-level filtering (samples / KWIC / scatter points)
+  if (CURRENT_JOURNAL === "both")
+    return j === "comp_lit" || j === "comp_lit_studies";
+  if (CURRENT_JOURNAL === "cl")  return j === "comp_lit";
+  if (CURRENT_JOURNAL === "cls") return j === "comp_lit_studies";
+  return true;
+}
+function journalLabelLong() {
+  return CURRENT_JOURNAL === "cl"  ? "Comparative Literature"
+       : CURRENT_JOURNAL === "cls" ? "Comp Lit Studies"
+       : "Both journals (CL + CLS)";
+}
+
+function showError(where, err) {
+  console.error(`[${where}]`, err);
+  const banner = document.getElementById("error-banner");
+  banner.textContent = `[${where}] ${err && err.stack ? err.stack : err}`;
+  banner.classList.add("visible");
+}
+
+function rollingMean(values, k) {
+  const half = Math.floor(k / 2);
+  const out = new Array(values.length).fill(0);
+  for (let i = 0; i < values.length; i++) {
+    let sum = 0, n = 0;
+    const lo = Math.max(0, i - half);
+    const hi = Math.min(values.length - 1, i + half);
+    for (let j = lo; j <= hi; j++) { sum += values[j]; n++; }
+    out[i] = n > 0 ? sum / n : 0;
+  }
+  return out;
+}
+
+// ============================================================
+// VIEW 1 — SPIKE
+// ============================================================
+function drawSpike() {
+  const svg = d3.select("#chart-spike");
+  svg.selectAll("*").remove();
+  const W = 1100, H = 480;
+  const M = { top: 30, right: 40, bottom: 40, left: 60 };
+  const innerW = W - M.left - M.right, innerH = H - M.top - M.bottom;
+  const g = svg.append("g").attr("transform", `translate(${M.left},${M.top})`);
+
+  // Per-journal yearly: use yearly_both / yearly_cl / yearly_cls when available
+  const yearlyKey = "yearly_" + journalKey();
+  const yearlyAll = DATA.view1[yearlyKey] || DATA.view1.yearly;
+  const yearly = yearlyAll.filter((d) => d.year >= 1950);
+  const years = yearly.map((d) => d.year);
+  const sm = document.querySelector("input[name=smooth]:checked").value === "smoothed";
+  let revSeries = yearly.map((d) => d.review_pct);
+  let artSeries = yearly.map((d) => d.article_pct);
+  if (sm) {
+    revSeries = rollingMean(revSeries, 3);
+    artSeries = rollingMean(artSeries, 3);
+  }
+
+  const x = d3.scaleLinear().domain([years[0], years[years.length - 1]]).range([0, innerW]);
+  const yMax = Math.max(d3.max(revSeries), d3.max(artSeries), 1);
+  const y = d3.scaleLinear().domain([0, yMax]).nice().range([innerH, 0]);
+
+  g.append("g").attr("class", "grid").selectAll("line").data(y.ticks(6)).join("line")
+    .attr("x1", 0).attr("x2", innerW).attr("y1", (d) => y(d)).attr("y2", (d) => y(d));
+  g.append("g").attr("class", "axis").attr("transform", `translate(0,${innerH})`)
+    .call(d3.axisBottom(x).tickFormat(d3.format("d")).ticks(8));
+  g.append("g").attr("class", "axis")
+    .call(d3.axisLeft(y).ticks(6).tickFormat((d) => d.toFixed(1) + "%"));
+
+  const line = d3.line().x((_, i) => x(years[i])).y((d) => y(d));
+  g.append("path").attr("class", "series-line series-article").attr("d", line(artSeries));
+  g.append("path").attr("class", "series-line series-review").attr("d", line(revSeries));
+
+  // Legend
+  const legend = g.append("g").attr("transform", `translate(${innerW - 240},-14)`);
+  [
+    { label: "review pages",  cls: "series-review",  x: 0 },
+    { label: "article pages", cls: "series-article", x: 120 },
+  ].forEach((d) => {
+    const row = legend.append("g").attr("transform", `translate(${d.x},0)`);
+    row.append("line").attr("class", `series-line ${d.cls}`)
+      .attr("x1", 0).attr("x2", 24).attr("y1", 0).attr("y2", 0);
+    row.append("text").attr("class", "legend").attr("x", 30).attr("y", 5).text(d.label);
+  });
+
+  // Annotations
+  const annot = (year, text, dx, dy) => {
+    const idx = years.indexOf(year);
+    if (idx < 0) return;
+    const yReview  = revSeries[idx];
+    const yArticle = artSeries[idx];
+    const xPx = x(year);
+    g.append("line").attr("class", "callout-line")
+      .attr("x1", xPx).attr("x2", xPx + dx).attr("y1", y(yReview)).attr("y2", y(yReview) + dy);
+    g.append("text").attr("class", "callout")
+      .attr("x", xPx + dx + 4).attr("y", y(yReview) + dy + 4).text(text);
+  };
+  annot(1995, `1990s baseline: reviews ~2.3%, articles ~0.5%`, -40, -50);
+  annot(2016, `2010s peak: reviews 10.4%, articles 1.95%`,    -250, 6);
+
+  // Subtitle of journal scope
+  g.append("text").attr("class", "chart-title")
+    .attr("x", 0).attr("y", -16)
+    .attr("font-size", "12px").attr("fill", "var(--muted)")
+    .text(`scope: ${journalLabelLong()}`);
+
+  // Decade-by-decade comparison table (always shows CL alone vs CLS alone vs all-articles)
+  buildSpikeDecadeTable();
+
+  // Tooltip
+  const tooltip = d3.select("#tooltip-spike");
+  const host = svg.node().parentElement;
+  const focus = g.append("line").attr("y1", 0).attr("y2", innerH)
+    .attr("stroke", "var(--accent)").attr("stroke-dasharray", "2 2").style("display", "none");
+  svg.append("rect").attr("x", M.left).attr("y", M.top).attr("width", innerW).attr("height", innerH)
+    .attr("fill", "transparent")
+    .on("mouseout", () => { focus.style("display", "none"); tooltip.classed("visible", false); })
+    .on("mousemove", (event) => {
+      const [mx] = d3.pointer(event, svg.node());
+      const xYear = Math.round(x.invert(mx - M.left));
+      const idx = years.indexOf(xYear);
+      if (idx < 0) return;
+      const row = yearly[idx];
+      focus.style("display", null).attr("x1", x(xYear)).attr("x2", x(xYear));
+      const html = `
+        <div class="tt-head">${xYear}</div>
+        <div class="tt-row"><span style="color:var(--review)">reviews</span>
+          <span class="tt-v">${revSeries[idx].toFixed(2)}% (${row.review_hit}/${row.review_total})</span></div>
+        <div class="tt-row"><span style="color:var(--article)">articles</span>
+          <span class="tt-v">${artSeries[idx].toFixed(2)}% (${row.article_hit}/${row.article_total})</span></div>`;
+      tooltip.html(html).classed("visible", true);
+      const rect = host.getBoundingClientRect();
+      tooltip.style("left", (event.clientX - rect.left + 14) + "px")
+             .style("top",  (event.clientY - rect.top + 14) + "px");
+    });
+}
+
+// ============================================================
+// VIEW 2 — VOCABULARY
+// ============================================================
+function drawVocabulary() {
+  const v2 = DATA.view2;
+  const stat = document.getElementById("vocab-stat-host");
+  stat.innerHTML = `<span class="num">${v2.overlap_in_article}</span> of top ${v2.overlap_total} review terms appear in any article-topic top-10` +
+    `<div style="font-size:12px;color:var(--muted);margin-top:6px;">scope: ${journalLabelLong()}</div>`;
+
+  // Per-journal review bigram set (fall back to combined if filter set absent)
+  const reviewBigrams = (v2.review_top_bigrams_by_journal && v2.review_top_bigrams_by_journal[journalKeyFull()])
+                          || v2.review_top_bigrams;
+
+  const revHost = document.getElementById("vocab-review-list");
+  const maxRatio = Math.max(...reviewBigrams.map((d) => d.ratio));
+  revHost.innerHTML = "";
+  reviewBigrams.forEach((d, i) => {
+    const row = document.createElement("div");
+    row.className = "vocab-row";
+    const widthPct = (100 * d.ratio / maxRatio).toFixed(1);
+    row.innerHTML = `
+      <div class="rank">${i + 1}</div>
+      <div class="term">${escapeHtml(d.term)}</div>
+      <div class="bar-cell">
+        <div class="vocab-bar" style="width:${widthPct}%"></div>
+        <div class="vocab-num">${d.ratio.toFixed(1)}×</div>
+      </div>`;
+    revHost.appendChild(row);
+  });
+
+  // Article terms
+  const artHost = document.getElementById("vocab-article-list");
+  const maxArtSize = Math.max(...v2.article_top_terms.map((d) => d.topic_size));
+  artHost.innerHTML = "";
+  v2.article_top_terms.forEach((d, i) => {
+    const row = document.createElement("div");
+    row.className = "vocab-row";
+    const widthPct = (100 * d.topic_size / maxArtSize).toFixed(1);
+    row.innerHTML = `
+      <div class="rank">${i + 1}</div>
+      <div class="term">${escapeHtml(d.term)}</div>
+      <div class="bar-cell">
+        <div class="vocab-bar" style="width:${widthPct}%"></div>
+        <div class="vocab-num">t${d.topic_id}</div>
+      </div>`;
+    artHost.appendChild(row);
+  });
+}
+
+// ============================================================
+// VIEW 3 — KWIC
+// ============================================================
+const EVAL_MODS = /\b(provocative|rewarding|meticulous|illuminating|lucid|nuanced|delightful|subtle|exciting|detailed|systematic|sustained|brilliant|sharp|insightful|sensitive|careful|patient|elegant|virtuosic|painstaking|exemplary|deft|convincing|thoughtful|impressive|original|compelling|remarkable|exquisite|foundational|powerful|fine|excellent|superb|masterful|rich|generous|striking|wide-ranging|wide ranging|comprehensive|ambitious|incisive|acute|sophisticated|complex|innovative|important|major|significant|surprising|deeply rewarding)\b/gi;
+
+function highlightKwic(text) {
+  return escapeHtml(text).replace(EVAL_MODS, (m) => `<span class="mod">${m}</span>`);
+}
+
+function drawKwic() {
+  const v3 = DATA.view3;
+  // Filter samples by journal selection
+  const filtered = v3.samples.filter((s) => journalNamePredicate(s.journal));
+  document.getElementById("kwic-stat-host").innerHTML =
+    `<strong>${v3.n_total_plural_pages}</strong> review pages contain the plural form "<em>close readings</em>" (corpus-wide). ` +
+    `Showing ${filtered.length} samples for scope: ${journalLabelLong()}. ` +
+    `In every sampled case the bigram is preceded or followed by an evaluative modifier (gold) — the syntactic signature of <em>method-as-object-of-evaluation</em>.`;
+  const grid = document.getElementById("kwic-grid");
+  grid.innerHTML = "";
+  filtered.forEach((s, i) => {
+    const card = document.createElement("div");
+    card.className = "kwic-card";
+    const left  = highlightKwic(s.left);
+    const right = highlightKwic(s.right);
+    const match = `<span class="match">${escapeHtml(s.match)}</span>`;
+    const journal_label = s.journal === "comp_lit" ? "Comparative Literature"
+                       : s.journal === "comp_lit_studies" ? "Comp Lit Studies" : s.journal;
+    card.innerHTML = `
+      <div class="kwic-meta">${i + 1}. ${journal_label} · ${s.year}</div>
+      <div class="kwic-text">…${left}${match}${right}…</div>
+      ${s.modifiers && s.modifiers.length ?
+        `<div class="kwic-modifiers">modifiers detected: ${s.modifiers.join(", ")}</div>` : ""}
+    `;
+    grid.appendChild(card);
+  });
+}
+
+// ============================================================
+// VIEW 4 — HOMOGENEITY
+// ============================================================
+function drawHomogeneity() {
+  const v4 = DATA.view4;
+  document.getElementById("homog-stat-host").innerHTML =
+    `Articles fragment into <strong>163 topics</strong>; reviews refuse to fragment into more than one cluster.`;
+
+  // Compute shared XY domain so the two panels are directly comparable
+  const allPts = v4.review_points.concat(v4.article_points);
+  const xExt = d3.extent(allPts, (d) => d.x);
+  const yExt = d3.extent(allPts, (d) => d.y);
+
+  // Categorical color for article topics (163 colors via d3.interpolateRainbow)
+  const articleColor = (tid) => {
+    if (tid < 0) return "#888";
+    return d3.interpolateRainbow((tid * 47) % 163 / 163);  // shuffled to avoid sequential adjacency
+  };
+
+  const drawPanel = (svgId, points, colorFn) => {
+    const svg = d3.select("#" + svgId);
+    svg.selectAll("*").remove();
+    const W = 600, H = 600;
+    const M = 12;
+    const innerW = W - M * 2, innerH = H - M * 2;
+    const g = svg.append("g").attr("transform", `translate(${M},${M})`);
+    const x = d3.scaleLinear().domain(xExt).range([4, innerW - 4]);
+    const y = d3.scaleLinear().domain(yExt).range([innerH - 4, 4]);
+
+    g.selectAll("circle").data(points).join("circle")
+      .attr("cx", (d) => x(d.x)).attr("cy", (d) => y(d.y))
+      .attr("r", 1.5)
+      .attr("fill", (d) => colorFn(d.topic_id))
+      .attr("opacity", 0.55);
+
+    // Frame
+    g.append("rect").attr("x", 0).attr("y", 0)
+      .attr("width", innerW).attr("height", innerH)
+      .attr("fill", "none").attr("stroke", "var(--border)");
+  };
+
+  // Article side: same regardless of journal filter (article subset is whole-corpus reference)
+  drawPanel("chart-landscape-articles", v4.article_points, articleColor);
+  // Review side: filter by selected journal scope
+  const reviewPts = v4.review_points.filter((p) => journalNamePredicate(p.journal));
+  drawPanel("chart-landscape-reviews",  reviewPts, () => "var(--review)");
+}
+
+// ============================================================
+// View-1 supplement: per-journal decadal comparison table
+// ============================================================
+function buildSpikeDecadeTable() {
+  const host = document.getElementById("spike-decade-table");
+  if (!host) return;
+  const decades = [];
+  for (let d = 1950; d <= 2020; d += 10) decades.push(d);
+
+  function decadalSum(rows, dec) {
+    let h = 0, t = 0;
+    for (const r of rows) {
+      if (dec <= r.year && r.year < dec + 10) {
+        h += r.review_hit; t += r.review_total;
+      }
+    }
+    return { hit: h, total: t, pct: t > 0 ? (100 * h / t) : 0 };
+  }
+  function decadalArtSum(rows, dec) {
+    let h = 0, t = 0;
+    for (const r of rows) {
+      if (dec <= r.year && r.year < dec + 10) {
+        h += r.article_hit; t += r.article_total;
+      }
+    }
+    return { hit: h, total: t, pct: t > 0 ? (100 * h / t) : 0 };
+  }
+
+  const cl  = DATA.view1.yearly_cl  || [];
+  const cls = DATA.view1.yearly_cls || [];
+  const both = DATA.view1.yearly_both || DATA.view1.yearly || [];
+
+  let html = `<details open style="border:1px solid var(--border);border-radius:6px;padding:10px 14px;background:var(--panel);">`;
+  html += `<summary style="cursor:pointer;font-family:var(--font-prose);font-size:14px;color:var(--fg);">Per-decade close-reading rate: CL reviews vs. CLS reviews vs. all articles</summary>`;
+  html += `<table style="margin-top:10px;border-collapse:collapse;font-size:12px;width:100%;">`;
+  html += `<thead><tr>` +
+          `<th style="text-align:left;padding:4px 8px;border-bottom:1px solid var(--border);">decade</th>` +
+          `<th style="text-align:right;padding:4px 8px;border-bottom:1px solid var(--border);color:var(--review)">CL reviews %</th>` +
+          `<th style="text-align:right;padding:4px 8px;border-bottom:1px solid var(--border);color:var(--review)">CLS reviews %</th>` +
+          `<th style="text-align:right;padding:4px 8px;border-bottom:1px solid var(--border);color:var(--review)">Both reviews %</th>` +
+          `<th style="text-align:right;padding:4px 8px;border-bottom:1px solid var(--border);color:var(--article)">All articles %</th>` +
+          `</tr></thead><tbody>`;
+  for (const dec of decades) {
+    const c1 = decadalSum(cl, dec);
+    const c2 = decadalSum(cls, dec);
+    const c3 = decadalSum(both, dec);
+    const ca = decadalArtSum(both, dec);
+    if (c3.total === 0 && ca.total === 0) continue;
+    html += `<tr>` +
+            `<td style="padding:3px 8px;font-family:var(--font-mono);">${dec}s</td>` +
+            `<td style="padding:3px 8px;text-align:right;font-variant-numeric:tabular-nums;">${c1.total ? c1.pct.toFixed(2) + '%' : '—'} <span style="color:var(--muted);font-size:10px;">(${c1.hit}/${c1.total})</span></td>` +
+            `<td style="padding:3px 8px;text-align:right;font-variant-numeric:tabular-nums;">${c2.total ? c2.pct.toFixed(2) + '%' : '—'} <span style="color:var(--muted);font-size:10px;">(${c2.hit}/${c2.total})</span></td>` +
+            `<td style="padding:3px 8px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600;">${c3.total ? c3.pct.toFixed(2) + '%' : '—'}</td>` +
+            `<td style="padding:3px 8px;text-align:right;font-variant-numeric:tabular-nums;color:var(--article)">${ca.pct.toFixed(2)}% <span style="color:var(--muted);font-size:10px;">(${ca.hit}/${ca.total})</span></td>` +
+            `</tr>`;
+  }
+  html += `</tbody></table>`;
+  html += `<p style="font-size:13px;color:var(--fg);font-family:var(--font-prose);margin:14px 0 0;line-height:1.55;">` +
+    `<strong style="color:var(--review)">CL leads the methodological turn.</strong> ` +
+    `Comparative Literature's review-page rate climbs steadily across three decades — ` +
+    `<strong>2.78%</strong> (1990s) → <strong>4.40%</strong> (2000s) → <strong>9.63%</strong> (2010s), ` +
+    `roughly 1.6× per decade. ` +
+    `Comparative Literature Studies surges later: ` +
+    `<strong>1.75%</strong> → <strong>3.15%</strong> → <strong>10.91%</strong>, with the biggest jump (3.5×) only in the 2010s. ` +
+    `The two converge at peak around 10–11%, but CL got there a decade earlier. ` +
+    `The field's flagship comparative-literature journal absorbed close-reading-as-evaluation-rubric ` +
+    `roughly a decade before its younger sibling — consistent with methodological self-consciousness ` +
+    `diffusing from established institutions outward.` +
+    `</p>`;
+  html += `</details>`;
+  host.innerHTML = html;
+}
+
+// ============================================================
+// VIEW 5 — VALENCE
+// ============================================================
+function drawValence() {
+  const v5 = DATA.view5_valence;
+  if (!v5) { showError("drawValence", "view5_valence missing from data"); return; }
+
+  // Per-journal close-readings counts
+  const cr = v5.by_journal[journalKey()];
+  const crCounts = cr.counts;
+  const crTotal = cr.n_instances || 1;
+  const crPosPct = 100 * crCounts.positive / crTotal;
+
+  // Headline stat
+  const stat = document.getElementById("valence-stat-host");
+  stat.innerHTML =
+    `<div>Of <strong>${cr.n_instances}</strong> review-subset instances of "<em>close readings</em>" ` +
+    `(scope: ${journalLabelLong()}), ` +
+    `<span class="num">${crCounts.positive} (${crPosPct.toFixed(1)}%)</span> ` +
+    `carry an explicitly positive modifier; <strong>${crCounts.negative}</strong> are explicitly negative.</div>`;
+
+  // Build rows: close readings (current scope) + 3 baselines (corpus-wide,
+  // since the baseline scan was reviews-overall not journal-split)
+  const baselineLabels = ["argument", "interpretation", "reading"];
+  const rows = [];
+  rows.push({
+    label: "close readings (plural)",
+    headline: true,
+    counts: {
+      positive: crCounts.positive, negative: crCounts.negative,
+      neutral: crCounts.neutral,   no_modifier: crCounts.no_modifier,
+    },
+    total: cr.n_instances,
+  });
+  for (const term of baselineLabels) {
+    const c = (v5.baseline[term] || {}).counts;
+    if (!c) continue;
+    const total = (c.positive || 0) + (c.negative || 0) + (c.neutral || 0) + (c.no_modifier || 0);
+    rows.push({
+      label: term,
+      headline: false,
+      counts: c, total,
+    });
+  }
+
+  // Stacked horizontal bar
+  const svg = d3.select("#chart-valence-bars");
+  svg.selectAll("*").remove();
+  const W = 900, rowH = 44, barH = 28, M = { top: 14, right: 24, bottom: 14, left: 220 };
+  const innerW = W - M.left - M.right;
+  const H = M.top + rows.length * rowH + M.bottom;
+  svg.attr("viewBox", `0 0 ${W} ${H}`);
+  const g = svg.append("g").attr("transform", `translate(${M.left},${M.top})`);
+
+  const segOrder = ["positive", "neutral", "negative", "no_modifier"];
+  const segClass = {
+    positive: "val-bar-pos",
+    neutral:  "val-bar-neutral",
+    negative: "val-bar-neg",
+    no_modifier: "val-bar-absent",
+  };
+  rows.forEach((r, i) => {
+    const yOff = i * rowH;
+    let x = 0;
+    for (const seg of segOrder) {
+      const n = r.counts[seg] || 0;
+      const w = (innerW * n) / r.total;
+      g.append("rect")
+        .attr("class", segClass[seg])
+        .attr("x", x).attr("y", yOff + 6)
+        .attr("width", w).attr("height", barH);
+      // Label inside the segment if wide enough
+      if (w > 32) {
+        const pct = (100 * n / r.total).toFixed(1);
+        g.append("text")
+          .attr("class", "val-bar-label")
+          .attr("x", x + w / 2).attr("y", yOff + 6 + barH / 2 + 4)
+          .attr("text-anchor", "middle")
+          .text(`${pct}%`);
+      }
+      x += w;
+    }
+    // Row label
+    g.append("text")
+      .attr("class", "val-row-label" + (r.headline ? " headline" : ""))
+      .attr("x", -8).attr("y", yOff + 6 + barH / 2 + 4)
+      .text(r.label);
+    // Total count
+    g.append("text")
+      .attr("class", "val-row-total")
+      .attr("x", innerW + 8).attr("y", yOff + 6 + barH / 2 + 4)
+      .text(`n=${r.total.toLocaleString()}`);
+  });
+
+  // Differential effect text
+  const diffHost = document.getElementById("valence-diff-host");
+  const baselinePcts = {};
+  for (const r of rows.slice(1)) baselinePcts[r.label] = 100 * r.counts.positive / r.total;
+  const diffs = Object.entries(baselinePcts).map(([t, p]) =>
+    `<strong>${(crPosPct / p).toFixed(1)}× more likely</strong> to be praised than <em>${t}</em> (${p.toFixed(1)}% positive)`
+  );
+  diffHost.innerHTML = `<div class="val-diff">Close readings are ${diffs.join("; ")}. Negative rate: ${crCounts.negative}/${cr.n_instances} = ${(100*crCounts.negative/cr.n_instances).toFixed(2)}% (vs. baseline 0.1–0.3%).</div>`;
+
+  // Sample KWIC strips for close readings, by valence class
+  const kwicHost = document.getElementById("valence-kwic-host");
+  kwicHost.innerHTML = "";
+  // Filter instances by current journal scope, then bucket by valence
+  const scoped = v5.instances.filter((p) => journalNamePredicate(p.journal));
+  const byClass = { positive: [], neutral: [], negative: [], no_modifier: [] };
+  for (const inst of scoped) byClass[inst.valence].push(inst);
+  // Random sample 5 per class with stable seed-ish (just .slice for determinism)
+  for (const cls of ["positive", "negative", "neutral", "no_modifier"]) {
+    const members = byClass[cls];
+    if (!members.length) {
+      const empty = document.createElement("div");
+      empty.innerHTML = `<h3>${cls.toUpperCase()} (0 instances in scope)</h3>`;
+      kwicHost.appendChild(empty);
+      continue;
+    }
+    const head = document.createElement("h3");
+    head.textContent = `${cls.toUpperCase()} (${members.length} instances in scope) — showing 5`;
+    kwicHost.appendChild(head);
+    members.slice(0, 5).forEach((inst) => {
+      const card = document.createElement("div");
+      card.className = "val-kwic-card";
+      const mod = inst.modifier ? `<strong style="color:var(--gold)">[${escapeHtml(inst.modifier)}]</strong> ` : "";
+      const journalLabel = inst.journal === "comp_lit" ? "CL" : "CLS";
+      card.innerHTML =
+        `<div class="val-kwic-meta">${journalLabel} · ${inst.year} · modifier: ${inst.modifier ?? "—"}</div>` +
+        `…${escapeHtml(inst.left)}<span class="match" style="color:var(--review);font-weight:600;">${escapeHtml(inst.match)}</span>${escapeHtml(inst.right)}…`;
+      kwicHost.appendChild(card);
+    });
+  }
+}
+
+// ============================================================
+// Wiring
+// ============================================================
+function escapeHtml(s) {
+  return (s || "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+
+function setView(view) {
+  CURRENT_VIEW = view;
+  document.querySelectorAll(".tab").forEach((b) => {
+    b.classList.toggle("active", b.dataset.view === view);
+  });
+  document.querySelectorAll(".view-section").forEach((s) => {
+    s.classList.toggle("active", s.id === `view-${view}`);
+  });
+  redraw();
+  writeHash();
+}
+
+function writeHash() {
+  const enc = `view=${encodeURIComponent(CURRENT_VIEW)}&journal=${encodeURIComponent(CURRENT_JOURNAL)}`;
+  history.replaceState(null, "", `#${enc}`);
+}
+
+function readHash() {
+  const h = (location.hash || "").replace(/^#/, "");
+  const out = {};
+  for (const part of h.split("&")) {
+    const [k, v] = part.split("=");
+    if (k && v !== undefined) out[k] = decodeURIComponent(v);
+  }
+  return out;
+}
+
+function redraw() {
+  try {
+    if (CURRENT_VIEW === "spike")            drawSpike();
+    else if (CURRENT_VIEW === "vocabulary")  drawVocabulary();
+    else if (CURRENT_VIEW === "kwic")        drawKwic();
+    else if (CURRENT_VIEW === "homogeneity") drawHomogeneity();
+    else if (CURRENT_VIEW === "valence")     drawValence();
+  } catch (e) { showError("redraw[" + CURRENT_VIEW + "]", e); }
+}
+
+async function init() {
+  let resp;
+  try { resp = await fetch("findings_dashboard_data.json"); }
+  catch (e) { throw new Error("fetch failed: " + e.message); }
+  if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+  DATA = await resp.json();
+  console.log("loaded — keys:", Object.keys(DATA),
+              "view1 yearly_both:", (DATA.view1.yearly_both || DATA.view1.yearly).length, "rows",
+              "view1 yearly_cl:", (DATA.view1.yearly_cl || []).length, "rows",
+              "view1 yearly_cls:", (DATA.view1.yearly_cls || []).length, "rows",
+              "view2:", DATA.view2.review_top_bigrams.length, "review bigrams,",
+              DATA.view2.article_top_terms.length, "article terms,",
+              "overlap:", DATA.view2.overlap_in_article + "/" + DATA.view2.overlap_total,
+              "view2.review_top_bigrams_by_journal keys:",
+              Object.keys(DATA.view2.review_top_bigrams_by_journal || {}),
+              "view3:", DATA.view3.samples.length, "kwic samples (",
+              DATA.view3.n_total_plural_pages, "total plural pages)",
+              "view4:", DATA.view4.review_points.length, "rev pts,",
+              DATA.view4.article_points.length, "art pts",
+              "view5_valence:", DATA.view5_valence ?
+                  (DATA.view5_valence.n_total_instances + " instances, " +
+                   Object.keys(DATA.view5_valence.baseline || {}).length + " baselines") : "MISSING");
+
+  document.querySelectorAll(".tab").forEach((b) =>
+    b.addEventListener("click", () => setView(b.dataset.view)));
+  document.querySelectorAll('input[name=smooth]').forEach((r) =>
+    r.addEventListener("change", redraw));
+
+  // Per-journal filter
+  const filterEl = document.getElementById("journal-filter");
+  filterEl.addEventListener("change", () => {
+    CURRENT_JOURNAL = filterEl.value;
+    writeHash();
+    redraw();
+  });
+
+  window.addEventListener("hashchange", () => {
+    const h = readHash();
+    if (h.journal && ["both", "cl", "cls"].includes(h.journal)) {
+      CURRENT_JOURNAL = h.journal;
+      filterEl.value = h.journal;
+    }
+    if (h.view && ["spike","vocabulary","kwic","homogeneity","valence"].includes(h.view)) setView(h.view);
+  });
+
+  const h = readHash();
+  if (h.journal && ["both", "cl", "cls"].includes(h.journal)) {
+    CURRENT_JOURNAL = h.journal;
+    filterEl.value = h.journal;
+  }
+  const initialView = (h.view && ["spike","vocabulary","kwic","homogeneity","valence"].includes(h.view)) ? h.view : "spike";
+  setView(initialView);
+}
+
+init().catch((err) => showError("init", err));
+</script>
+<footer class="deploy-attribution" style="margin:2.5rem auto 1.5rem;max-width:64ch;padding:1rem 1.25rem 0;border-top:1px solid rgba(127,127,127,.28);font:13px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#888;">
+  <p style="margin:0 0 .4rem;"><strong style="font-weight:600;">Sources:</strong> Comparative Literature, Comparative Literature Studies, PMLA</p>
+  <p style="margin:0;">Corpus full text via JSTOR Text Analysis; job-market figures via the MLA Office of Research; dissertation records via ProQuest. Derived data &copy; Jonathan E. Abel, CC BY 4.0.</p>
+</footer>
+<!-- Statcounter (project 13262168) -->
+<script type="text/javascript">var sc_project=13262168;var sc_invisible=1;var sc_security="44b42268";</script>
+<script type="text/javascript" src="https://www.statcounter.com/counter/counter.js" async></script>
+<noscript><div class="statcounter"><a title="web counter" href="https://statcounter.com/" target="_blank"><img class="statcounter" src="https://c.statcounter.com/13262168/0/44b42268/1/" alt="web counter" referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
+<!-- End of Statcounter Code -->
+<!-- IPinfo -> Umami custom event (institutional-visitor enrichment) -->
+<script>
+  window.addEventListener('load', function() {
+    fetch('https://ipinfo.io/json?token=992f2d449061e3')
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        if (typeof umami !== 'undefined' && data.org) {
+          umami.track('organization', {
+            org: data.org,
+            city: data.city || '',
+            region: data.region || '',
+            country: data.country || ''
+          });
+        }
+      })
+      .catch(function() {});
+  });
+</script>
+</body>
+</html>

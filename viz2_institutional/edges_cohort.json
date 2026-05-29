@@ -1,0 +1,4202 @@
+[
+ {
+  "source_canonical_id": 44,
+  "target_canonical_id": 103,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 44,
+  "target_canonical_id": 158,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 44,
+  "target_canonical_id": 336,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 44,
+  "target_canonical_id": 419,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 44,
+  "target_canonical_id": 587,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 44,
+  "target_canonical_id": 1569,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 44,
+  "target_canonical_id": 1670,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 44,
+  "target_canonical_id": 1728,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 44,
+  "target_canonical_id": 2002,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 44,
+  "target_canonical_id": 3119,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 44,
+  "target_canonical_id": 4411,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 44,
+  "target_canonical_id": 5353,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 44,
+  "target_canonical_id": 5458,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 44,
+  "target_canonical_id": 5828,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 44,
+  "target_canonical_id": 6800,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 44,
+  "target_canonical_id": 7611,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 44,
+  "target_canonical_id": 13709,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 44,
+  "target_canonical_id": 14545,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 44,
+  "target_canonical_id": 14715,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 44,
+  "target_canonical_id": 18542,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 102,
+  "target_canonical_id": 4002,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 102,
+  "target_canonical_id": 5214,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 102,
+  "target_canonical_id": 5657,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 103,
+  "target_canonical_id": 158,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 103,
+  "target_canonical_id": 336,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 103,
+  "target_canonical_id": 419,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 103,
+  "target_canonical_id": 587,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 103,
+  "target_canonical_id": 1569,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 103,
+  "target_canonical_id": 1670,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 103,
+  "target_canonical_id": 1728,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 103,
+  "target_canonical_id": 2002,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 103,
+  "target_canonical_id": 3119,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 103,
+  "target_canonical_id": 4411,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 103,
+  "target_canonical_id": 5353,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 103,
+  "target_canonical_id": 5458,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 103,
+  "target_canonical_id": 5828,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 103,
+  "target_canonical_id": 6800,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 103,
+  "target_canonical_id": 7611,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 103,
+  "target_canonical_id": 13709,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 103,
+  "target_canonical_id": 14545,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 103,
+  "target_canonical_id": 14715,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 103,
+  "target_canonical_id": 18542,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 109,
+  "target_canonical_id": 9147,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 158,
+  "target_canonical_id": 336,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 158,
+  "target_canonical_id": 419,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 158,
+  "target_canonical_id": 587,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 158,
+  "target_canonical_id": 1569,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 158,
+  "target_canonical_id": 1670,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 158,
+  "target_canonical_id": 1728,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 158,
+  "target_canonical_id": 2002,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 158,
+  "target_canonical_id": 3119,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 158,
+  "target_canonical_id": 4411,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 158,
+  "target_canonical_id": 5353,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 158,
+  "target_canonical_id": 5458,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 158,
+  "target_canonical_id": 5828,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 158,
+  "target_canonical_id": 6800,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 158,
+  "target_canonical_id": 7611,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 158,
+  "target_canonical_id": 13709,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 158,
+  "target_canonical_id": 14545,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 158,
+  "target_canonical_id": 14715,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 158,
+  "target_canonical_id": 18542,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 336,
+  "target_canonical_id": 419,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 336,
+  "target_canonical_id": 587,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 336,
+  "target_canonical_id": 1569,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 336,
+  "target_canonical_id": 1670,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 336,
+  "target_canonical_id": 1728,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 336,
+  "target_canonical_id": 2002,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 336,
+  "target_canonical_id": 3119,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 336,
+  "target_canonical_id": 4411,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 336,
+  "target_canonical_id": 5353,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 336,
+  "target_canonical_id": 5458,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 336,
+  "target_canonical_id": 5828,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 336,
+  "target_canonical_id": 6800,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 336,
+  "target_canonical_id": 7611,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 336,
+  "target_canonical_id": 13709,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 336,
+  "target_canonical_id": 14545,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 336,
+  "target_canonical_id": 14715,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 336,
+  "target_canonical_id": 18542,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 378,
+  "target_canonical_id": 408,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 378,
+  "target_canonical_id": 568,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 378,
+  "target_canonical_id": 614,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 378,
+  "target_canonical_id": 1085,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 378,
+  "target_canonical_id": 1359,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 378,
+  "target_canonical_id": 1581,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 378,
+  "target_canonical_id": 2136,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 378,
+  "target_canonical_id": 2569,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 378,
+  "target_canonical_id": 2691,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 378,
+  "target_canonical_id": 3052,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 378,
+  "target_canonical_id": 3709,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 378,
+  "target_canonical_id": 3764,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 378,
+  "target_canonical_id": 3835,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 378,
+  "target_canonical_id": 4132,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 378,
+  "target_canonical_id": 4952,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 378,
+  "target_canonical_id": 10001,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 378,
+  "target_canonical_id": 10113,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 378,
+  "target_canonical_id": 13603,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 408,
+  "target_canonical_id": 568,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 408,
+  "target_canonical_id": 614,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 408,
+  "target_canonical_id": 1085,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 408,
+  "target_canonical_id": 1359,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 408,
+  "target_canonical_id": 1581,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 408,
+  "target_canonical_id": 2136,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 408,
+  "target_canonical_id": 2569,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 408,
+  "target_canonical_id": 2691,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 408,
+  "target_canonical_id": 3052,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 408,
+  "target_canonical_id": 3709,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 408,
+  "target_canonical_id": 3764,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 408,
+  "target_canonical_id": 3835,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 408,
+  "target_canonical_id": 4132,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 408,
+  "target_canonical_id": 4952,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 408,
+  "target_canonical_id": 10001,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 408,
+  "target_canonical_id": 10113,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 408,
+  "target_canonical_id": 13603,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 419,
+  "target_canonical_id": 587,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 419,
+  "target_canonical_id": 1569,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 419,
+  "target_canonical_id": 1670,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 419,
+  "target_canonical_id": 1728,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 419,
+  "target_canonical_id": 2002,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 419,
+  "target_canonical_id": 3119,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 419,
+  "target_canonical_id": 4411,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 419,
+  "target_canonical_id": 5353,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 419,
+  "target_canonical_id": 5458,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 419,
+  "target_canonical_id": 5828,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 419,
+  "target_canonical_id": 6800,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 419,
+  "target_canonical_id": 7611,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 419,
+  "target_canonical_id": 13709,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 419,
+  "target_canonical_id": 14545,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 419,
+  "target_canonical_id": 14715,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 419,
+  "target_canonical_id": 18542,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 568,
+  "target_canonical_id": 614,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 568,
+  "target_canonical_id": 1085,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 568,
+  "target_canonical_id": 1359,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 568,
+  "target_canonical_id": 1581,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 568,
+  "target_canonical_id": 2136,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 568,
+  "target_canonical_id": 2569,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 568,
+  "target_canonical_id": 2691,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 568,
+  "target_canonical_id": 3052,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 568,
+  "target_canonical_id": 3709,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 568,
+  "target_canonical_id": 3764,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 568,
+  "target_canonical_id": 3835,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 568,
+  "target_canonical_id": 4132,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 568,
+  "target_canonical_id": 4952,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 568,
+  "target_canonical_id": 10001,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 568,
+  "target_canonical_id": 10113,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 568,
+  "target_canonical_id": 13603,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 587,
+  "target_canonical_id": 1569,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 587,
+  "target_canonical_id": 1670,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 587,
+  "target_canonical_id": 1728,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 587,
+  "target_canonical_id": 2002,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 587,
+  "target_canonical_id": 3119,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 587,
+  "target_canonical_id": 4411,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 587,
+  "target_canonical_id": 5353,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 587,
+  "target_canonical_id": 5458,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 587,
+  "target_canonical_id": 5828,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 587,
+  "target_canonical_id": 6800,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 587,
+  "target_canonical_id": 7611,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 587,
+  "target_canonical_id": 13709,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 587,
+  "target_canonical_id": 14545,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 587,
+  "target_canonical_id": 14715,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 587,
+  "target_canonical_id": 18542,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 614,
+  "target_canonical_id": 1085,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 614,
+  "target_canonical_id": 1359,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 614,
+  "target_canonical_id": 1581,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 614,
+  "target_canonical_id": 2136,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 614,
+  "target_canonical_id": 2569,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 614,
+  "target_canonical_id": 2691,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 614,
+  "target_canonical_id": 3052,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 614,
+  "target_canonical_id": 3709,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 614,
+  "target_canonical_id": 3764,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 614,
+  "target_canonical_id": 3835,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 614,
+  "target_canonical_id": 4132,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 614,
+  "target_canonical_id": 4952,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 614,
+  "target_canonical_id": 10001,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 614,
+  "target_canonical_id": 10113,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 614,
+  "target_canonical_id": 13603,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 647,
+  "target_canonical_id": 4598,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 647,
+  "target_canonical_id": 5828,
+  "edge_type": "cohort",
+  "subtype": "shared_advisor",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 867,
+  "target_canonical_id": 11794,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 920,
+  "target_canonical_id": 1315,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1085,
+  "target_canonical_id": 1359,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1085,
+  "target_canonical_id": 1581,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1085,
+  "target_canonical_id": 2136,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1085,
+  "target_canonical_id": 2569,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1085,
+  "target_canonical_id": 2691,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1085,
+  "target_canonical_id": 3052,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1085,
+  "target_canonical_id": 3709,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1085,
+  "target_canonical_id": 3764,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1085,
+  "target_canonical_id": 3835,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1085,
+  "target_canonical_id": 4132,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1085,
+  "target_canonical_id": 4952,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1085,
+  "target_canonical_id": 10001,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1085,
+  "target_canonical_id": 10113,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1085,
+  "target_canonical_id": 13603,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1359,
+  "target_canonical_id": 1581,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1359,
+  "target_canonical_id": 2136,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1359,
+  "target_canonical_id": 2569,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1359,
+  "target_canonical_id": 2691,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1359,
+  "target_canonical_id": 3052,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1359,
+  "target_canonical_id": 3709,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1359,
+  "target_canonical_id": 3764,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1359,
+  "target_canonical_id": 3835,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1359,
+  "target_canonical_id": 4132,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1359,
+  "target_canonical_id": 4952,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1359,
+  "target_canonical_id": 10001,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1359,
+  "target_canonical_id": 10113,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1359,
+  "target_canonical_id": 13603,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1569,
+  "target_canonical_id": 1670,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1569,
+  "target_canonical_id": 1728,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1569,
+  "target_canonical_id": 2002,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1569,
+  "target_canonical_id": 3119,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1569,
+  "target_canonical_id": 4411,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1569,
+  "target_canonical_id": 5353,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1569,
+  "target_canonical_id": 5458,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1569,
+  "target_canonical_id": 5828,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1569,
+  "target_canonical_id": 6800,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1569,
+  "target_canonical_id": 7611,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1569,
+  "target_canonical_id": 13709,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1569,
+  "target_canonical_id": 14545,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1569,
+  "target_canonical_id": 14715,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1569,
+  "target_canonical_id": 18542,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1581,
+  "target_canonical_id": 2136,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1581,
+  "target_canonical_id": 2569,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1581,
+  "target_canonical_id": 2691,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1581,
+  "target_canonical_id": 3052,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1581,
+  "target_canonical_id": 3709,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1581,
+  "target_canonical_id": 3764,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1581,
+  "target_canonical_id": 3835,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1581,
+  "target_canonical_id": 4132,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1581,
+  "target_canonical_id": 4952,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1581,
+  "target_canonical_id": 10001,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1581,
+  "target_canonical_id": 10113,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1581,
+  "target_canonical_id": 13603,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1670,
+  "target_canonical_id": 1728,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1670,
+  "target_canonical_id": 2002,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1670,
+  "target_canonical_id": 3119,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1670,
+  "target_canonical_id": 4411,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1670,
+  "target_canonical_id": 5353,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1670,
+  "target_canonical_id": 5458,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1670,
+  "target_canonical_id": 5828,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1670,
+  "target_canonical_id": 6800,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1670,
+  "target_canonical_id": 7611,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1670,
+  "target_canonical_id": 13709,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1670,
+  "target_canonical_id": 14545,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1670,
+  "target_canonical_id": 14715,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1670,
+  "target_canonical_id": 18542,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1728,
+  "target_canonical_id": 2002,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1728,
+  "target_canonical_id": 3119,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1728,
+  "target_canonical_id": 4411,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1728,
+  "target_canonical_id": 5353,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1728,
+  "target_canonical_id": 5458,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1728,
+  "target_canonical_id": 5828,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1728,
+  "target_canonical_id": 6800,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1728,
+  "target_canonical_id": 7611,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1728,
+  "target_canonical_id": 13709,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1728,
+  "target_canonical_id": 14545,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1728,
+  "target_canonical_id": 14715,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1728,
+  "target_canonical_id": 18542,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 1776,
+  "target_canonical_id": 5099,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 2002,
+  "target_canonical_id": 3119,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 2002,
+  "target_canonical_id": 4411,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 2002,
+  "target_canonical_id": 5353,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 2002,
+  "target_canonical_id": 5458,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 2002,
+  "target_canonical_id": 5828,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 2002,
+  "target_canonical_id": 6800,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 2002,
+  "target_canonical_id": 7611,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 2002,
+  "target_canonical_id": 13709,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 2002,
+  "target_canonical_id": 14545,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 2002,
+  "target_canonical_id": 14715,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 2002,
+  "target_canonical_id": 18542,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 2136,
+  "target_canonical_id": 2569,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 2136,
+  "target_canonical_id": 2691,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 2136,
+  "target_canonical_id": 3052,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 2136,
+  "target_canonical_id": 3709,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 2136,
+  "target_canonical_id": 3764,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 2136,
+  "target_canonical_id": 3835,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 2136,
+  "target_canonical_id": 4132,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 2136,
+  "target_canonical_id": 4952,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 2136,
+  "target_canonical_id": 10001,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 2136,
+  "target_canonical_id": 10113,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 2136,
+  "target_canonical_id": 13603,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 2569,
+  "target_canonical_id": 2691,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 2569,
+  "target_canonical_id": 3052,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 2569,
+  "target_canonical_id": 3709,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 2569,
+  "target_canonical_id": 3764,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 2569,
+  "target_canonical_id": 3835,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 2569,
+  "target_canonical_id": 4132,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 2569,
+  "target_canonical_id": 4952,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 2569,
+  "target_canonical_id": 10001,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 2569,
+  "target_canonical_id": 10113,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 2569,
+  "target_canonical_id": 13603,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 2691,
+  "target_canonical_id": 3052,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 2691,
+  "target_canonical_id": 3709,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 2691,
+  "target_canonical_id": 3764,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 2691,
+  "target_canonical_id": 3835,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 2691,
+  "target_canonical_id": 4132,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 2691,
+  "target_canonical_id": 4952,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 2691,
+  "target_canonical_id": 10001,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 2691,
+  "target_canonical_id": 10113,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 2691,
+  "target_canonical_id": 13603,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 3052,
+  "target_canonical_id": 3709,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 3052,
+  "target_canonical_id": 3764,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 3052,
+  "target_canonical_id": 3835,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 3052,
+  "target_canonical_id": 4132,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 3052,
+  "target_canonical_id": 4952,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 3052,
+  "target_canonical_id": 10001,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 3052,
+  "target_canonical_id": 10113,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 3052,
+  "target_canonical_id": 13603,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 3119,
+  "target_canonical_id": 4411,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 3119,
+  "target_canonical_id": 5353,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 3119,
+  "target_canonical_id": 5458,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 3119,
+  "target_canonical_id": 5828,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 3119,
+  "target_canonical_id": 6800,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 3119,
+  "target_canonical_id": 7611,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 3119,
+  "target_canonical_id": 13709,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 3119,
+  "target_canonical_id": 14545,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 3119,
+  "target_canonical_id": 14715,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 3119,
+  "target_canonical_id": 18542,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 3709,
+  "target_canonical_id": 3764,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 3709,
+  "target_canonical_id": 3835,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 3709,
+  "target_canonical_id": 4132,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 3709,
+  "target_canonical_id": 4952,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 3709,
+  "target_canonical_id": 10001,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 3709,
+  "target_canonical_id": 10113,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 3709,
+  "target_canonical_id": 13603,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 3762,
+  "target_canonical_id": 3764,
+  "edge_type": "cohort",
+  "subtype": "shared_advisor",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 3764,
+  "target_canonical_id": 3835,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 3764,
+  "target_canonical_id": 4132,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 3764,
+  "target_canonical_id": 4952,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 3764,
+  "target_canonical_id": 10001,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 3764,
+  "target_canonical_id": 10113,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 3764,
+  "target_canonical_id": 13603,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 3835,
+  "target_canonical_id": 4132,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 3835,
+  "target_canonical_id": 4952,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 3835,
+  "target_canonical_id": 10001,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 3835,
+  "target_canonical_id": 10113,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 3835,
+  "target_canonical_id": 13603,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 4002,
+  "target_canonical_id": 5214,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 4002,
+  "target_canonical_id": 5657,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 4132,
+  "target_canonical_id": 4952,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 4132,
+  "target_canonical_id": 10001,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 4132,
+  "target_canonical_id": 10113,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 4132,
+  "target_canonical_id": 13603,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 4411,
+  "target_canonical_id": 5353,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 4411,
+  "target_canonical_id": 5458,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 4411,
+  "target_canonical_id": 5828,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 4411,
+  "target_canonical_id": 6800,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 4411,
+  "target_canonical_id": 7611,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 4411,
+  "target_canonical_id": 13709,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 4411,
+  "target_canonical_id": 14545,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 4411,
+  "target_canonical_id": 14715,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 4411,
+  "target_canonical_id": 18542,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 4527,
+  "target_canonical_id": 4799,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 4527,
+  "target_canonical_id": 5985,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 4799,
+  "target_canonical_id": 5985,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 4952,
+  "target_canonical_id": 10001,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 4952,
+  "target_canonical_id": 10113,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 4952,
+  "target_canonical_id": 13603,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 5214,
+  "target_canonical_id": 5657,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 5353,
+  "target_canonical_id": 5458,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 5353,
+  "target_canonical_id": 5828,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 5353,
+  "target_canonical_id": 6800,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 5353,
+  "target_canonical_id": 7611,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 5353,
+  "target_canonical_id": 13709,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 5353,
+  "target_canonical_id": 14545,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 5353,
+  "target_canonical_id": 14715,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 5353,
+  "target_canonical_id": 18542,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 5458,
+  "target_canonical_id": 5828,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 5458,
+  "target_canonical_id": 6800,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 5458,
+  "target_canonical_id": 7611,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 5458,
+  "target_canonical_id": 13709,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 5458,
+  "target_canonical_id": 14545,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 5458,
+  "target_canonical_id": 14715,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 5458,
+  "target_canonical_id": 18542,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 5828,
+  "target_canonical_id": 6800,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 5828,
+  "target_canonical_id": 7611,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 5828,
+  "target_canonical_id": 13709,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 5828,
+  "target_canonical_id": 14545,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 5828,
+  "target_canonical_id": 14715,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 5828,
+  "target_canonical_id": 18542,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 6800,
+  "target_canonical_id": 7611,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 6800,
+  "target_canonical_id": 13709,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 6800,
+  "target_canonical_id": 14545,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 6800,
+  "target_canonical_id": 14715,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 6800,
+  "target_canonical_id": 18542,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 7611,
+  "target_canonical_id": 13709,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 7611,
+  "target_canonical_id": 14545,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 7611,
+  "target_canonical_id": 14715,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 7611,
+  "target_canonical_id": 18542,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 9217,
+  "target_canonical_id": 14637,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 10001,
+  "target_canonical_id": 10113,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 10001,
+  "target_canonical_id": 13603,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 10113,
+  "target_canonical_id": 13603,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 13709,
+  "target_canonical_id": 14545,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 13709,
+  "target_canonical_id": 14715,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 13709,
+  "target_canonical_id": 18542,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 14545,
+  "target_canonical_id": 14715,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 14545,
+  "target_canonical_id": 18542,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 14715,
+  "target_canonical_id": 18542,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": null,
+  "last_year": null,
+  "decade": null
+ },
+ {
+  "source_canonical_id": 247,
+  "target_canonical_id": 784,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": 1953,
+  "last_year": 1953,
+  "decade": 1950
+ },
+ {
+  "source_canonical_id": 247,
+  "target_canonical_id": 1933,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": 1953,
+  "last_year": 1953,
+  "decade": 1950
+ },
+ {
+  "source_canonical_id": 469,
+  "target_canonical_id": 784,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": 1953,
+  "last_year": 1953,
+  "decade": 1950
+ },
+ {
+  "source_canonical_id": 469,
+  "target_canonical_id": 1933,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": 1953,
+  "last_year": 1953,
+  "decade": 1950
+ },
+ {
+  "source_canonical_id": 784,
+  "target_canonical_id": 1933,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": 1953,
+  "last_year": 1953,
+  "decade": 1950
+ },
+ {
+  "source_canonical_id": 784,
+  "target_canonical_id": 11952,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": 1953,
+  "last_year": 1953,
+  "decade": 1950
+ },
+ {
+  "source_canonical_id": 1933,
+  "target_canonical_id": 11952,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": 1953,
+  "last_year": 1953,
+  "decade": 1950
+ },
+ {
+  "source_canonical_id": 247,
+  "target_canonical_id": 11952,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": 1954,
+  "last_year": 1954,
+  "decade": 1950
+ },
+ {
+  "source_canonical_id": 469,
+  "target_canonical_id": 11952,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": 1954,
+  "last_year": 1954,
+  "decade": 1950
+ },
+ {
+  "source_canonical_id": 3284,
+  "target_canonical_id": 5613,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": 1956,
+  "last_year": 1956,
+  "decade": 1950
+ },
+ {
+  "source_canonical_id": 247,
+  "target_canonical_id": 469,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": 1957,
+  "last_year": 1957,
+  "decade": 1950
+ },
+ {
+  "source_canonical_id": 469,
+  "target_canonical_id": 1806,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": 1961,
+  "last_year": 1961,
+  "decade": 1960
+ },
+ {
+  "source_canonical_id": 469,
+  "target_canonical_id": 2645,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": 1961,
+  "last_year": 1961,
+  "decade": 1960
+ },
+ {
+  "source_canonical_id": 1761,
+  "target_canonical_id": 1806,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": 1968,
+  "last_year": 1968,
+  "decade": 1960
+ },
+ {
+  "source_canonical_id": 1806,
+  "target_canonical_id": 2645,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": 1968,
+  "last_year": 1968,
+  "decade": 1960
+ },
+ {
+  "source_canonical_id": 1761,
+  "target_canonical_id": 2645,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": 1970,
+  "last_year": 1970,
+  "decade": 1970
+ },
+ {
+  "source_canonical_id": 736,
+  "target_canonical_id": 12682,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": 1977,
+  "last_year": 1977,
+  "decade": 1970
+ },
+ {
+  "source_canonical_id": 4235,
+  "target_canonical_id": 5471,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": 1988,
+  "last_year": 1988,
+  "decade": 1980
+ },
+ {
+  "source_canonical_id": 1124,
+  "target_canonical_id": 2830,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": 1990,
+  "last_year": 1990,
+  "decade": 1990
+ },
+ {
+  "source_canonical_id": 1124,
+  "target_canonical_id": 4969,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": 1990,
+  "last_year": 1990,
+  "decade": 1990
+ },
+ {
+  "source_canonical_id": 2830,
+  "target_canonical_id": 4969,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": 1990,
+  "last_year": 1990,
+  "decade": 1990
+ },
+ {
+  "source_canonical_id": 475,
+  "target_canonical_id": 4627,
+  "edge_type": "cohort",
+  "subtype": "shared_institution",
+  "weight": 1,
+  "first_year": 2007,
+  "last_year": 2007,
+  "decade": 2000
+ }
+]

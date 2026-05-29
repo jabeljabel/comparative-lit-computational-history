@@ -1,0 +1,5849 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<!-- Umami (shared website ID with japanese-lit-studies; this project is filtered by URL path) -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="58776889-f9f7-40d4-95b9-517bb6d68e53"></script>
+<!-- GoatCounter -->
+<script data-goatcounter="https://complit.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<meta charset="utf-8">
+<title>Nine Influential Scholars and Their Networks</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --bg: #fafaf8;
+    --fg: #1a1a1a;
+    --muted: #555;
+    --panel-bg: #ffffff;
+    --panel-border: #ddd;
+    --edge: #6b7280;
+    --edge-strong: #1a1a1a;
+    --hull-stroke: #2d2d2d;
+    --ego: #d55e00;
+    --gen1: #0072b2;
+    --gen2: #56b4e9;
+    --copanel: #cc79a7;
+    --hull-0: #e69f00;
+    --hull-1: #009e73;
+    --hull-2: #56b4e9;
+    --hull-3: #cc79a7;
+    --hull-4: #f0e442;
+    --hull-5: #0072b2;
+    --hull-6: #d55e00;
+    --hull-7: #999999;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16181d;
+      --fg: #e7e7e3;
+      --muted: #9aa0a8;
+      --panel-bg: #1f232b;
+      --panel-border: #2e333d;
+      --edge: #6b7280;
+      --edge-strong: #f4f4f1;
+      --hull-stroke: #d0d0c8;
+      --ego: #f4a261;
+      --gen1: #74b3e0;
+      --gen2: #9ed8f0;
+      --copanel: #e88fc4;
+    }
+  }
+  html, body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font: 14px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  header {
+    padding: 18px 24px 8px;
+    border-bottom: 1px solid var(--panel-border);
+  }
+  header h1 {
+    margin: 0 0 4px;
+    font-size: 18px;
+    font-weight: 600;
+  }
+  header .sub {
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .toolbar {
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .toolbar button {
+    background: var(--panel-bg);
+    color: var(--fg);
+    border: 1px solid var(--panel-border);
+    padding: 5px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+  }
+  .toolbar button.active {
+    background: var(--gen1);
+    color: #fff;
+    border-color: var(--gen1);
+  }
+  .toolbar .help {
+    color: var(--muted);
+    font-size: 11px;
+    margin-left: 8px;
+  }
+  main {
+    display: flex;
+    min-height: calc(100vh - 110px);
+  }
+  #grid-wrap {
+    flex: 1;
+    padding: 16px;
+    overflow: auto;
+  }
+  #grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(280px, 1fr));
+    gap: 12px;
+  }
+  .panel {
+    background: var(--panel-bg);
+    border: 1px solid var(--panel-border);
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  .panel:hover {
+    border-color: var(--gen1);
+  }
+  .panel.compare-selected {
+    border-color: var(--ego);
+    box-shadow: 0 0 0 2px var(--ego);
+  }
+  .panel-header {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--panel-border);
+  }
+  .panel-title {
+    font-weight: 600;
+    font-size: 13px;
+  }
+  .panel-sub {
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 2px;
+  }
+  .panel-caption {
+    color: var(--muted);
+    font-size: 10px;
+    font-style: italic;
+    margin-top: 3px;
+    line-height: 1.3;
+  }
+  .panel-svg {
+    width: 100%;
+    height: 260px;
+    display: block;
+  }
+  .panel-counts {
+    padding: 4px 10px 8px;
+    color: var(--muted);
+    font-size: 10px;
+    display: flex;
+    gap: 10px;
+  }
+  .panel-counts .tag {
+    display: inline-block;
+  }
+  /* SVG styles */
+  .hull {
+    fill-opacity: 0.10;
+    stroke-opacity: 0.45;
+    stroke-width: 1px;
+    pointer-events: none;
+  }
+  .hull.hull-spotlight {
+    fill-opacity: 0.22;
+    stroke-opacity: 0.85;
+    stroke-width: 1.6px;
+  }
+  .edge {
+    stroke: var(--edge);
+    stroke-width: 1.2px;
+    fill: none;
+  }
+  .edge.edge-gen2 {
+    stroke-width: 0.7px;
+    stroke-opacity: 0.55;
+  }
+  .node circle {
+    stroke: var(--bg);
+    stroke-width: 1px;
+    cursor: pointer;
+  }
+  .node-ego circle {
+    fill: var(--ego);
+    r: 7;
+    stroke-width: 1.4px;
+  }
+  .node-gen1 circle { fill: var(--gen1); }
+  .node-gen2 circle { fill: var(--gen2); }
+  .node-copanel circle { fill: var(--copanel); }
+  .node text {
+    font-size: 9px;
+    fill: var(--fg);
+    pointer-events: none;
+    paint-order: stroke;
+    stroke: var(--bg);
+    stroke-width: 2.5px;
+    stroke-linejoin: round;
+  }
+  .node-ego text {
+    font-size: 10.5px;
+    font-weight: 600;
+  }
+  /* Inspector side-panel */
+  #inspector {
+    width: 320px;
+    border-left: 1px solid var(--panel-border);
+    background: var(--panel-bg);
+    padding: 14px 16px;
+    overflow-y: auto;
+    font-size: 13px;
+    display: none;
+  }
+  #inspector.open { display: block; }
+  #inspector h3 {
+    margin: 0 0 6px;
+    font-size: 14px;
+  }
+  #inspector .role-tag {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 3px;
+    font-size: 10px;
+    color: white;
+    background: var(--gen1);
+    margin-bottom: 8px;
+  }
+  #inspector .role-tag.ego { background: var(--ego); }
+  #inspector .role-tag.gen1 { background: var(--gen1); }
+  #inspector .role-tag.gen2 { background: var(--gen2); }
+  #inspector .role-tag.copanel { background: var(--copanel); }
+  #inspector .field {
+    margin: 6px 0;
+    color: var(--fg);
+  }
+  #inspector .field-label {
+    color: var(--muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  #inspector .seminar-list {
+    margin: 4px 0 0 12px;
+    padding: 0;
+  }
+  #inspector .seminar-list li {
+    font-size: 12px;
+    margin: 2px 0;
+    list-style: '— ';
+  }
+  #inspector .close {
+    float: right;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font-size: 16px;
+    cursor: pointer;
+  }
+  /* Two-up compare overlay */
+  #compare-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.55);
+    z-index: 100;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+  #compare-overlay.open {
+    display: flex;
+  }
+  #compare-modal {
+    background: var(--panel-bg);
+    border-radius: 8px;
+    max-width: 1400px;
+    width: 100%;
+    max-height: 95vh;
+    overflow: auto;
+    padding: 20px;
+    position: relative;
+  }
+  #compare-modal h2 {
+    margin: 0 0 10px;
+    font-size: 16px;
+  }
+  #compare-modal .close {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    border: 0;
+    background: none;
+    font-size: 22px;
+    cursor: pointer;
+    color: var(--muted);
+  }
+  #compare-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  #compare-pair .panel-svg {
+    height: 540px;
+  }
+  footer {
+    padding: 10px 24px;
+    border-top: 1px solid var(--panel-border);
+    color: var(--muted);
+    font-size: 11px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .legend {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .legend .swatch {
+    display: inline-block;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    vertical-align: middle;
+    margin-right: 4px;
+  }
+</style>
+</head>
+<body>
+<a href="../index.html" class="cl-backlink" aria-label="Back to all visualizations" style="position:fixed;z-index:2147483646;top:14px;right:14px;display:inline-flex;align-items:center;font:600 12.5px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:inherit;text-decoration:none;padding:6px 12px;background:rgba(127,127,127,.16);border:1px solid rgba(127,127,127,.42);border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 1px 4px rgba(0,0,0,.12);opacity:.92;">← Back to all visualizations</a>
+
+<header>
+  <h1>Nine Influential Scholars and Their Networks</h1>
+  <div class="sub">How nine major figures structured the field around them: advising descent + seminar co-participation. Click any node for details. Click a panel header to compare two side-by-side.</div>
+  <div class="toolbar">
+    <button id="compare-btn">Compare two</button>
+    <span class="help" id="compare-hint">click two panels to compare</span>
+    <span class="help">|</span>
+    <span class="legend">
+      <span><span class="swatch" style="background:var(--ego)"></span>ego</span>
+      <span><span class="swatch" style="background:var(--gen1)"></span>advisee (gen-1)</span>
+      <span><span class="swatch" style="background:var(--gen2)"></span>advisee-of-advisee</span>
+      <span><span class="swatch" style="background:var(--copanel)"></span>co-panelist</span>
+    </span>
+  </div>
+</header>
+<main>
+  <div id="grid-wrap">
+    <div id="grid"></div>
+  </div>
+  <aside id="inspector">
+    <button class="close" onclick="closeInspector()">×</button>
+    <div id="inspector-body"></div>
+  </aside>
+</main>
+<footer>
+  <div>Data drawn from ProQuest dissertation records and ACLA conference programs. Older figures' panels carry captions where ACLA records are unavailable (the conference is documented only from 1986 forward) or where attendance was tribute-only.</div>
+</footer>
+
+<div id="compare-overlay">
+  <div id="compare-modal">
+    <button class="close" onclick="closeCompare()">×</button>
+    <h2 id="compare-title">Compare</h2>
+    <div id="compare-pair"></div>
+  </div>
+</div>
+
+<script src="d3.v7.min.js"></script>
+<script id="viz-data" type="application/json">{
+  "schema_version": 1,
+  "db_sha": "e774c6c519385b0a6f19b301979588ed9cabfac33309116da51293e29ecd3d33",
+  "generated_at": "2026-05-25",
+  "notes": {
+    "tribute_suppression": "Panels where year >= ego's death year are marked suppressed=true; hulls are not drawn for them. de Man and Said each have 1 such panel (memorial/tribute, 2014).",
+    "spivak_gap": "Spivak (cid:690) appears in 0 ACLA panels in the current dataset; this is a known binding gap, not absence of seminar participation. Categorized 'gap_known' with caption.",
+    "older_cohort": "Wellek/Levin/de Man/Bloom predate or barely overlap ACLA (1986+); advising-only panels expected."
+  },
+  "figures": [
+    {
+      "surname": "Wellek",
+      "ego": {
+        "node_id": "cid:3545",
+        "cid": 3545,
+        "display_name": "Ren\u00e9 Wellek",
+        "active": [
+          1949,
+          1995
+        ],
+        "death_year_est": 1995
+      },
+      "hull_status": "absent",
+      "hull_status_note": "Never appeared in ACLA seminars 1986+",
+      "gen1_advisees": [
+        {
+          "node_id": "cid:3762",
+          "edge_year": null,
+          "edge_source": "at",
+          "edge_provenance": "at_labeled",
+          "display_name": "Peter Demetz",
+          "active": [
+            1954,
+            2000
+          ],
+          "kind": "cid"
+        },
+        {
+          "node_id": "cid:3764",
+          "edge_year": null,
+          "edge_source": "at",
+          "edge_provenance": "at_labeled",
+          "display_name": "Thomas M. Greene",
+          "active": [
+            1957,
+            1996
+          ],
+          "kind": "cid"
+        }
+      ],
+      "gen2_advisees": [
+        {
+          "node_id": "pq:304017299",
+          "parent_node_id": "cid:3762",
+          "edge_year": 1992,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Slater, Stephen Daniel",
+          "year": 1992,
+          "phd_institution": "Yale University",
+          "diss_title": "The Complicity of Culture with Barbarism: A Study of Thomas Mann's Doktor Faustus and Hans Juergen Syberberg's Hitler, ein Film aus Deutschland",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:304025601",
+          "parent_node_id": "cid:3762",
+          "edge_year": 1992,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Nolden, Thomas",
+          "year": 1992,
+          "phd_institution": "Yale University",
+          "diss_title": "\"An einen jungen dichter\": Studien zur epistolaren poetik",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:304115788",
+          "parent_node_id": "cid:3762",
+          "edge_year": 1994,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Pankow, Edgar Hans Daniel",
+          "year": 1994,
+          "phd_institution": "Yale University",
+          "diss_title": "The metaphorical letter: Concepts of epistolary writing in Hoelderlin, Jean Paul and Edgar Allan Poe",
+          "kind": "pq"
+        },
+        {
+          "node_id": "cid:3980",
+          "parent_node_id": "cid:3762",
+          "edge_year": null,
+          "edge_source": "at",
+          "edge_provenance": "at_labeled",
+          "display_name": "David E. Wellbery",
+          "active": [
+            1979,
+            1979
+          ],
+          "kind": "cid"
+        },
+        {
+          "node_id": "pq:303840361",
+          "parent_node_id": "cid:3764",
+          "edge_year": 1990,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Nicholson, Eric Arthur",
+          "year": 1990,
+          "phd_institution": "Yale University",
+          "diss_title": "Stages of travesty: The sexual politics of early modern comedy",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:303869475",
+          "parent_node_id": "cid:3764",
+          "edge_year": 1990,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Gasbarra, Shane Stuart",
+          "year": 1990,
+          "phd_institution": "Yale University",
+          "diss_title": "Conceptions of likeness in the epic similes of Homer, Vergil, Dante, and Milton",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:304065099",
+          "parent_node_id": "cid:3764",
+          "edge_year": 1993,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Shulman, James Lawrence",
+          "year": 1993,
+          "phd_institution": "Yale University",
+          "diss_title": "\"The pale cast of thought\": Hesitation and decision in the Renaissance epic",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:304383520",
+          "parent_node_id": "cid:3764",
+          "edge_year": 1997,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Morrison, Jennifer Klein",
+          "year": 1997,
+          "phd_institution": "Yale University",
+          "diss_title": "Readers turned writers: The dynamics of the sequels to Sir Philip Sidney's \"Arcadia\"",
+          "kind": "pq"
+        },
+        {
+          "node_id": "cid:691",
+          "parent_node_id": "cid:3764",
+          "edge_year": null,
+          "edge_source": "at",
+          "edge_provenance": "at_labeled",
+          "display_name": "Cathy Caruth",
+          "active": [
+            1994,
+            2010
+          ],
+          "kind": "cid"
+        }
+      ],
+      "seminars": [],
+      "copanel_edges": [],
+      "counts": {
+        "gen1": 2,
+        "gen1_cid": 2,
+        "gen2": 9,
+        "seminars_total": 0,
+        "seminars_valid": 0
+      }
+    },
+    {
+      "surname": "Levin",
+      "ego": {
+        "node_id": "cid:336",
+        "cid": 336,
+        "display_name": "Harry Levin",
+        "active": [
+          1950,
+          2014
+        ],
+        "death_year_est": 1994
+      },
+      "hull_status": "absent",
+      "hull_status_note": "Never appeared in ACLA seminars 1986+",
+      "gen1_advisees": [
+        {
+          "node_id": "cid:5828",
+          "edge_year": null,
+          "edge_source": "at",
+          "edge_provenance": "at_labeled",
+          "display_name": "Paul de Man",
+          "active": [
+            1956,
+            1996
+          ],
+          "kind": "cid"
+        },
+        {
+          "node_id": "cid:6010",
+          "edge_year": null,
+          "edge_source": "at",
+          "edge_provenance": "at_labeled",
+          "display_name": "Paul Alpers",
+          "active": [
+            1968,
+            1998
+          ],
+          "kind": "cid"
+        },
+        {
+          "node_id": "cid:647",
+          "edge_year": null,
+          "edge_source": "at",
+          "edge_provenance": "at_labeled",
+          "display_name": "Peter Brooks",
+          "active": [
+            1972,
+            2019
+          ],
+          "kind": "cid"
+        }
+      ],
+      "gen2_advisees": [
+        {
+          "node_id": "cid:171",
+          "parent_node_id": "cid:5828",
+          "edge_year": null,
+          "edge_source": "at",
+          "edge_provenance": "at_labeled",
+          "display_name": "Stanley Corngold",
+          "active": [
+            1975,
+            2004
+          ],
+          "kind": "cid"
+        },
+        {
+          "node_id": "cid:690",
+          "parent_node_id": "cid:5828",
+          "edge_year": null,
+          "edge_source": "at",
+          "edge_provenance": "at_labeled",
+          "display_name": "Gayatri Chakravorty Spivak",
+          "active": [
+            1979,
+            2020
+          ],
+          "kind": "cid"
+        },
+        {
+          "node_id": "pq:304037529",
+          "parent_node_id": "cid:6010",
+          "edge_year": 1993,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Elkin, Michelle Marie",
+          "year": 1993,
+          "phd_institution": "University of California, Berkeley",
+          "diss_title": "Mythologies of male desire in the sonnets of Petrarch and Sidney",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:303869419",
+          "parent_node_id": "cid:647",
+          "edge_year": 1990,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Gosser, Mary Ann",
+          "year": 1990,
+          "phd_institution": "Yale University",
+          "diss_title": "\"Conversacion en la Catedral\" and \"Cobra\": (Per)versions of French narratives",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:303934487",
+          "parent_node_id": "cid:647",
+          "edge_year": 1991,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Jewett, William Denison",
+          "year": 1991,
+          "phd_institution": "Yale University",
+          "diss_title": "Uncertain revolutions: English Romantic drama and the rhetoric of historical agency. (Volumes I and II)",
+          "kind": "pq"
+        },
+        {
+          "node_id": "cid:13677",
+          "parent_node_id": "cid:647",
+          "edge_year": 1992,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Barbara Vinken",
+          "active": [
+            1995,
+            1995
+          ],
+          "kind": "cid"
+        },
+        {
+          "node_id": "cid:7948",
+          "parent_node_id": "cid:647",
+          "edge_year": 1992,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Robert Eric Livingston",
+          "active": [
+            2001,
+            2001
+          ],
+          "kind": "cid"
+        },
+        {
+          "node_id": "pq:304050245",
+          "parent_node_id": "cid:647",
+          "edge_year": 1993,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Harris, Carole Kennedy",
+          "year": 1993,
+          "phd_institution": "Yale University",
+          "diss_title": "The family idiots: Private speakers, commonplaces. Idiom as critical contagion in Flaubert, Melville, Shakespeare",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:304135528",
+          "parent_node_id": "cid:647",
+          "edge_year": 1994,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Bruzelius, Margaret",
+          "year": 1994,
+          "phd_institution": "Yale University",
+          "diss_title": "Romance and the structures of identity in Scott, Dumas, Verne and Eliot",
+          "kind": "pq"
+        },
+        {
+          "node_id": "cid:1646",
+          "parent_node_id": "cid:647",
+          "edge_year": 1995,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Abigail S. Rischin",
+          "active": [
+            1996,
+            1996
+          ],
+          "kind": "cid"
+        },
+        {
+          "node_id": "pq:304219210",
+          "parent_node_id": "cid:647",
+          "edge_year": 1995,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Cohen, Lisa",
+          "year": 1995,
+          "phd_institution": "Yale University",
+          "diss_title": "The spectacle of knowledge: Factuality and the conditions of women's visibility",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:304262998",
+          "parent_node_id": "cid:647",
+          "edge_year": 1995,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Jewett, Hilary",
+          "year": 1995,
+          "phd_institution": "Yale University",
+          "diss_title": "The scene of the accident in the nineteenth century",
+          "kind": "pq"
+        },
+        {
+          "node_id": "cid:6999",
+          "parent_node_id": "cid:647",
+          "edge_year": 1996,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Wendy Martin",
+          "active": [
+            2000,
+            2000
+          ],
+          "kind": "cid"
+        },
+        {
+          "node_id": "pq:304306285",
+          "parent_node_id": "cid:647",
+          "edge_year": 1996,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Lee, Rima Canaan",
+          "year": 1996,
+          "phd_institution": "Yale University",
+          "diss_title": "The Revolution and its doubles: Stories and histories of 1789",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:304306542",
+          "parent_node_id": "cid:647",
+          "edge_year": 1996,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Greenberg, Judith Ann",
+          "year": 1996,
+          "phd_institution": "Yale University",
+          "diss_title": "The echo of the text: Voices of pleasure/voices of death",
+          "kind": "pq"
+        },
+        {
+          "node_id": "cid:9929",
+          "parent_node_id": "cid:647",
+          "edge_year": 1998,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Caroline Weber",
+          "active": [
+            2003,
+            2003
+          ],
+          "kind": "cid"
+        },
+        {
+          "node_id": "pq:304540555",
+          "parent_node_id": "cid:647",
+          "edge_year": 1999,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Lee, Susanna",
+          "year": 1999,
+          "phd_institution": "Yale University",
+          "diss_title": "The hand of God as a narratological instrument in nineteenth-century fiction",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:304639767",
+          "parent_node_id": "cid:647",
+          "edge_year": 2000,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Skorupa, Candace Kirsten",
+          "year": 2000,
+          "phd_institution": "Yale University",
+          "diss_title": "Music and letters: Correspondances of notes and narrative from Berlioz to Proust",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:251072035",
+          "parent_node_id": "cid:647",
+          "edge_year": 2001,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Alphandary, Idit",
+          "year": 2001,
+          "phd_institution": "Yale University",
+          "diss_title": "The subject of autonomy and fellowship in: Guy de Maupassant, D. W. Winnicott and Joseph Conrad",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:305482869",
+          "parent_node_id": "cid:647",
+          "edge_year": 2002,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Mirabile, Michael James",
+          "year": 2002,
+          "phd_institution": "Yale University",
+          "diss_title": "From inscription to performance: The rhetoric of self -enclosure in the modern novel",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:304711479",
+          "parent_node_id": "cid:647",
+          "edge_year": 2003,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Chesney, Duncan Donald McColl",
+          "year": 2003,
+          "phd_institution": "Yale University",
+          "diss_title": "Signs of aristocracy in \u201cA la recherche du temps perdu\u201d: Proust and the salon from Mme de Rambouillet to Mme de Guermantes",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:304729998",
+          "parent_node_id": "cid:647",
+          "edge_year": 2003,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Reichman, Ravit",
+          "year": 2003,
+          "phd_institution": "Yale University",
+          "diss_title": "Taking care: Injury and responsibility in literature and law",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:304784070",
+          "parent_node_id": "cid:647",
+          "edge_year": 2007,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Hafiz, Hiba",
+          "year": 2007,
+          "phd_institution": "Yale University",
+          "diss_title": "The novel and the anci\u00e9n regime: Britain, France, and the rise of the novel in the seventeenth century",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:305039452",
+          "parent_node_id": "cid:647",
+          "edge_year": 2009,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Rhoads, Bonita",
+          "year": 2009,
+          "phd_institution": "Yale University",
+          "diss_title": "Frontiers of privacy: The domestic enterprise of modern fiction",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:1038140460",
+          "parent_node_id": "cid:647",
+          "edge_year": 2012,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Bloch, Elina",
+          "year": 2012,
+          "phd_institution": "Yale University",
+          "diss_title": "\u201cUnconfessed Confessions\u201d: Strategies of (Not) Telling in Nineteenth-Century Narratives",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:1765702233",
+          "parent_node_id": "cid:647",
+          "edge_year": 2016,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Hutchings, Peter",
+          "year": 2016,
+          "phd_institution": "Princeton University",
+          "diss_title": "The poetic act: Lamartine's integration of art and politics",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:1925043290",
+          "parent_node_id": "cid:647",
+          "edge_year": 2017,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Spellberg, Matthew Moscicki",
+          "year": 2017,
+          "phd_institution": "Princeton University",
+          "diss_title": "Dreaming for Others in Culture and the Novel",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:2036860256",
+          "parent_node_id": "cid:647",
+          "edge_year": 2018,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Wu, Eaming",
+          "year": 2018,
+          "phd_institution": "Princeton University",
+          "diss_title": "The Sociality of Novelistic Consciousness: Gy\u00f6rgy Luk\u00e1cs, Henry James, and the Practice of Novel Theory",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:2537741581",
+          "parent_node_id": "cid:647",
+          "edge_year": 2021,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Benetollo, Chiara",
+          "year": 2021,
+          "phd_institution": "Princeton University",
+          "diss_title": "Languages of Reproduction: Childbirth, Pain and Women's Consciousness in the Soviet Union and Italy (1946-1958)",
+          "kind": "pq"
+        },
+        {
+          "node_id": "cid:12865",
+          "parent_node_id": "cid:647",
+          "edge_year": null,
+          "edge_source": "at",
+          "edge_provenance": "at_labeled",
+          "display_name": "Janet Beizer",
+          "active": [
+            2011,
+            2011
+          ],
+          "kind": "cid"
+        },
+        {
+          "node_id": "cid:7954",
+          "parent_node_id": "cid:647",
+          "edge_year": null,
+          "edge_source": "at",
+          "edge_provenance": "at_labeled",
+          "display_name": "Elizabeth S. Anker",
+          "active": [
+            2011,
+            2011
+          ],
+          "kind": "cid"
+        }
+      ],
+      "seminars": [],
+      "copanel_edges": [],
+      "counts": {
+        "gen1": 3,
+        "gen1_cid": 3,
+        "gen2": 31,
+        "seminars_total": 0,
+        "seminars_valid": 0
+      }
+    },
+    {
+      "surname": "de Man",
+      "ego": {
+        "node_id": "cid:5828",
+        "cid": 5828,
+        "display_name": "Paul de Man",
+        "active": [
+          1956,
+          1996
+        ],
+        "death_year_est": 1983
+      },
+      "hull_status": "tribute",
+      "hull_status_note": "Only posthumous/tribute panels \u2014 hull suppressed",
+      "gen1_advisees": [
+        {
+          "node_id": "cid:171",
+          "edge_year": null,
+          "edge_source": "at",
+          "edge_provenance": "at_labeled",
+          "display_name": "Stanley Corngold",
+          "active": [
+            1975,
+            2004
+          ],
+          "kind": "cid"
+        },
+        {
+          "node_id": "cid:690",
+          "edge_year": null,
+          "edge_source": "at",
+          "edge_provenance": "at_labeled",
+          "display_name": "Gayatri Chakravorty Spivak",
+          "active": [
+            1979,
+            2020
+          ],
+          "kind": "cid"
+        }
+      ],
+      "gen2_advisees": [
+        {
+          "node_id": "pq:304127449",
+          "parent_node_id": "cid:171",
+          "edge_year": 1994,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Wlodek, Steven Thaddeus",
+          "year": 1994,
+          "phd_institution": "Princeton University",
+          "diss_title": "Adventure in the works of Thomas Mann",
+          "kind": "pq"
+        },
+        {
+          "node_id": "cid:1268",
+          "parent_node_id": "cid:171",
+          "edge_year": 1998,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Susan Bernofsky",
+          "active": [
+            2007,
+            2007
+          ],
+          "kind": "cid"
+        },
+        {
+          "node_id": "cid:4392",
+          "parent_node_id": "cid:171",
+          "edge_year": null,
+          "edge_source": "at",
+          "edge_provenance": "at_labeled",
+          "display_name": "Avital Ronell",
+          "active": [
+            2003,
+            2005
+          ],
+          "kind": "cid"
+        },
+        {
+          "node_id": "pq:304687550",
+          "parent_node_id": "cid:690",
+          "edge_year": 2001,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Rosenthal, Lecia A.",
+          "year": 2001,
+          "phd_institution": "Columbia University",
+          "diss_title": "Literature after the end: Apocalyptic futurity in Mary Shelley, H. G. Wells, and Doris Lessing",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:305205078",
+          "parent_node_id": "cid:690",
+          "edge_year": 2004,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "de Gennaro, Mara Giselle",
+          "year": 2004,
+          "phd_institution": "Columbia University",
+          "diss_title": "Modernist primitivism and the humanist tradition",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:1030435990",
+          "parent_node_id": "cid:690",
+          "edge_year": 2012,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Ganguly, Avishek",
+          "year": 2012,
+          "phd_institution": "Columbia University",
+          "diss_title": "The Poetics and Politics of Translation in Contemporary Drama, 1960s\u20131990s",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:1925045840",
+          "parent_node_id": "cid:690",
+          "edge_year": 2017,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Ripert, Yohann C.",
+          "year": 2017,
+          "phd_institution": "Columbia University",
+          "diss_title": "Rethinking N\u00e9gritude: Aim\u00e9 C\u00e9saire & L\u00e9opold S\u00e9dar Senghor and the Imagination of a Global Postcoloniality",
+          "kind": "pq"
+        },
+        {
+          "node_id": "cid:13147",
+          "parent_node_id": "cid:690",
+          "edge_year": null,
+          "edge_source": "at",
+          "edge_provenance": "at_labeled",
+          "display_name": "SONALI PERERA",
+          "active": [
+            2012,
+            2012
+          ],
+          "kind": "cid"
+        },
+        {
+          "node_id": "cid:16062",
+          "parent_node_id": "cid:690",
+          "edge_year": null,
+          "edge_source": "at",
+          "edge_provenance": "at_labeled",
+          "display_name": "BENJAMIN CONISBEE BAER",
+          "active": [
+            2010,
+            2010
+          ],
+          "kind": "cid"
+        },
+        {
+          "node_id": "cid:2712",
+          "parent_node_id": "cid:690",
+          "edge_year": null,
+          "edge_source": "at",
+          "edge_provenance": "at_labeled",
+          "display_name": "Colleen Lye",
+          "active": [
+            2008,
+            2008
+          ],
+          "kind": "cid"
+        },
+        {
+          "node_id": "cid:9108",
+          "parent_node_id": "cid:690",
+          "edge_year": null,
+          "edge_source": "at",
+          "edge_provenance": "at_labeled",
+          "display_name": "Mara de Gennaro",
+          "active": [
+            2015,
+            2021
+          ],
+          "kind": "cid"
+        },
+        {
+          "node_id": "cid:9631",
+          "parent_node_id": "cid:690",
+          "edge_year": null,
+          "edge_source": "at",
+          "edge_provenance": "at_labeled",
+          "display_name": "JENNY SHARPE",
+          "active": [
+            2014,
+            2014
+          ],
+          "kind": "cid"
+        }
+      ],
+      "seminars": [
+        {
+          "panel_id": 4152,
+          "year": 2014,
+          "panel_title": "Reading Language-Capital",
+          "ego_role": "presenter",
+          "participants": [
+            {
+              "node_id": "cid:11429",
+              "display_name": "Kevin Newmark",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:11431",
+              "display_name": "Andrzej Warminski",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:20432",
+              "display_name": "Tom Eyers",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:3018",
+              "display_name": "Simon Morgan Wortham",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:6009",
+              "display_name": "Gabeba Baderoon",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Claire Colebrook",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Ellen Burt",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Johanna Wagner",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Justin Maher",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Ronald Mendoza-de Jes\u00fas",
+              "role": "organizer"
+            },
+            {
+              "node_id": null,
+              "display_name": "Shakti Jaising",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Sucheta Choudhuri",
+              "role": "presenter"
+            }
+          ],
+          "suppressed": true,
+          "suppress_reason": "posthumous (panel year 2014 \u2265 death year ~1983)"
+        }
+      ],
+      "copanel_edges": [
+        {
+          "partner_node_id": "cid:11429",
+          "partner_display_name": "Kevin Newmark",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 4152,
+              "year": 2014,
+              "panel_title": "Reading Language-Capital"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:11431",
+          "partner_display_name": "Andrzej Warminski",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 4152,
+              "year": 2014,
+              "panel_title": "Reading Language-Capital"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:20432",
+          "partner_display_name": "Tom Eyers",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 4152,
+              "year": 2014,
+              "panel_title": "Reading Language-Capital"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:3018",
+          "partner_display_name": "Simon Morgan Wortham",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 4152,
+              "year": 2014,
+              "panel_title": "Reading Language-Capital"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:6009",
+          "partner_display_name": "Gabeba Baderoon",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 4152,
+              "year": 2014,
+              "panel_title": "Reading Language-Capital"
+            }
+          ]
+        }
+      ],
+      "counts": {
+        "gen1": 2,
+        "gen1_cid": 2,
+        "gen2": 12,
+        "seminars_total": 1,
+        "seminars_valid": 0
+      }
+    },
+    {
+      "surname": "Said",
+      "ego": {
+        "node_id": "cid:587",
+        "cid": 587,
+        "display_name": "Edward W. Said",
+        "active": [
+          1978,
+          2004
+        ],
+        "death_year_est": 2003
+      },
+      "hull_status": "tribute",
+      "hull_status_note": "Only posthumous/tribute panels \u2014 hull suppressed",
+      "gen1_advisees": [
+        {
+          "node_id": "pq:304034273",
+          "edge_year": 1993,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Quach, Gianna Canh-Ty",
+          "year": 1993,
+          "phd_institution": "Columbia University",
+          "diss_title": "The myth of the Chinese in the literature of the late nineteenth and twentieth centuries",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:304244959",
+          "edge_year": 1996,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Wohlfarth, Marc E.",
+          "year": 1996,
+          "phd_institution": "Columbia University",
+          "diss_title": "Modernity, ennui, and violence: Modern literature and the quest for intensity",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:304429622",
+          "edge_year": 1998,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Mufti, Aamir Rashid",
+          "year": 1998,
+          "phd_institution": "Columbia University",
+          "diss_title": "Enlightenment in the colony: The Jewish question and dilemmas in postcolonial modernity",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:304592715",
+          "edge_year": 2000,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Dopico, Ana Maria",
+          "year": 2000,
+          "phd_institution": "Columbia University",
+          "diss_title": "\u201cA bitter devotion to home\u201d: Southern questions and family romances in the literature of the Americas",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:304576592",
+          "edge_year": 2004,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Mehta, Linn Cary",
+          "year": 2004,
+          "phd_institution": "Columbia University",
+          "diss_title": "Poetry and decolonization: Tagore, Yeats, Senghor, C\u00e9saire, and Neruda, 1914\u20131950",
+          "kind": "pq"
+        }
+      ],
+      "gen2_advisees": [],
+      "seminars": [
+        {
+          "panel_id": 4378,
+          "year": 2014,
+          "panel_title": "Reflections on Edward Said\u2019s Critical Legacy",
+          "ego_role": "presenter",
+          "participants": [
+            {
+              "node_id": "cid:14160",
+              "display_name": "Michael Swacha",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:14160",
+              "display_name": "Michael Swacha",
+              "role": "organizer"
+            },
+            {
+              "node_id": "cid:5757",
+              "display_name": "William V. Spanos",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:7920",
+              "display_name": "Andrew N. Rubin",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Orientalism",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Sound",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Zoltan Varga",
+              "role": "presenter"
+            }
+          ],
+          "suppressed": true,
+          "suppress_reason": "posthumous (panel year 2014 \u2265 death year ~2003)"
+        }
+      ],
+      "copanel_edges": [
+        {
+          "partner_node_id": "cid:14160",
+          "partner_display_name": "Michael Swacha",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 4378,
+              "year": 2014,
+              "panel_title": "Reflections on Edward Said\u2019s Critical Legacy"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:5757",
+          "partner_display_name": "William V. Spanos",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 4378,
+              "year": 2014,
+              "panel_title": "Reflections on Edward Said\u2019s Critical Legacy"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:7920",
+          "partner_display_name": "Andrew N. Rubin",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 4378,
+              "year": 2014,
+              "panel_title": "Reflections on Edward Said\u2019s Critical Legacy"
+            }
+          ]
+        }
+      ],
+      "counts": {
+        "gen1": 5,
+        "gen1_cid": 0,
+        "gen2": 0,
+        "seminars_total": 1,
+        "seminars_valid": 0
+      }
+    },
+    {
+      "surname": "Bloom",
+      "ego": {
+        "node_id": "cid:2136",
+        "cid": 2136,
+        "display_name": "Harold Bloom",
+        "active": [
+          1958,
+          1993
+        ],
+        "death_year_est": 2019
+      },
+      "hull_status": "absent",
+      "hull_status_note": "Never appeared in ACLA seminars 1986+",
+      "gen1_advisees": [
+        {
+          "node_id": "pq:304138913",
+          "edge_year": 1994,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Stewart, Elizabeth",
+          "year": 1994,
+          "phd_institution": "New York University",
+          "diss_title": "Destroying angels: Messianic rhetoric in Benjamin, Scholem, psychoanalysis and science fiction",
+          "kind": "pq"
+        },
+        {
+          "node_id": "cid:11365",
+          "edge_year": null,
+          "edge_source": "at",
+          "edge_provenance": "at_labeled",
+          "display_name": "Martina Kolb",
+          "active": [
+            2009,
+            2010
+          ],
+          "kind": "cid"
+        }
+      ],
+      "gen2_advisees": [],
+      "seminars": [],
+      "copanel_edges": [],
+      "counts": {
+        "gen1": 2,
+        "gen1_cid": 1,
+        "gen2": 0,
+        "seminars_total": 0,
+        "seminars_valid": 0
+      }
+    },
+    {
+      "surname": "Spivak",
+      "ego": {
+        "node_id": "cid:690",
+        "cid": 690,
+        "display_name": "Gayatri Chakravorty Spivak",
+        "active": [
+          1979,
+          2020
+        ],
+        "death_year_est": null
+      },
+      "hull_status": "gap_known",
+      "hull_status_note": "Spivak's ACLA participation not yet bound to cid:690 \u2014 hull omitted pending binding pass.",
+      "gen1_advisees": [
+        {
+          "node_id": "pq:304687550",
+          "edge_year": 2001,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Rosenthal, Lecia A.",
+          "year": 2001,
+          "phd_institution": "Columbia University",
+          "diss_title": "Literature after the end: Apocalyptic futurity in Mary Shelley, H. G. Wells, and Doris Lessing",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:305205078",
+          "edge_year": 2004,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "de Gennaro, Mara Giselle",
+          "year": 2004,
+          "phd_institution": "Columbia University",
+          "diss_title": "Modernist primitivism and the humanist tradition",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:1030435990",
+          "edge_year": 2012,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Ganguly, Avishek",
+          "year": 2012,
+          "phd_institution": "Columbia University",
+          "diss_title": "The Poetics and Politics of Translation in Contemporary Drama, 1960s\u20131990s",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:1925045840",
+          "edge_year": 2017,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Ripert, Yohann C.",
+          "year": 2017,
+          "phd_institution": "Columbia University",
+          "diss_title": "Rethinking N\u00e9gritude: Aim\u00e9 C\u00e9saire & L\u00e9opold S\u00e9dar Senghor and the Imagination of a Global Postcoloniality",
+          "kind": "pq"
+        },
+        {
+          "node_id": "cid:13147",
+          "edge_year": null,
+          "edge_source": "at",
+          "edge_provenance": "at_labeled",
+          "display_name": "SONALI PERERA",
+          "active": [
+            2012,
+            2012
+          ],
+          "kind": "cid"
+        },
+        {
+          "node_id": "cid:16062",
+          "edge_year": null,
+          "edge_source": "at",
+          "edge_provenance": "at_labeled",
+          "display_name": "BENJAMIN CONISBEE BAER",
+          "active": [
+            2010,
+            2010
+          ],
+          "kind": "cid"
+        },
+        {
+          "node_id": "cid:2712",
+          "edge_year": null,
+          "edge_source": "at",
+          "edge_provenance": "at_labeled",
+          "display_name": "Colleen Lye",
+          "active": [
+            2008,
+            2008
+          ],
+          "kind": "cid"
+        },
+        {
+          "node_id": "cid:9108",
+          "edge_year": null,
+          "edge_source": "at",
+          "edge_provenance": "at_labeled",
+          "display_name": "Mara de Gennaro",
+          "active": [
+            2015,
+            2021
+          ],
+          "kind": "cid"
+        },
+        {
+          "node_id": "cid:9631",
+          "edge_year": null,
+          "edge_source": "at",
+          "edge_provenance": "at_labeled",
+          "display_name": "JENNY SHARPE",
+          "active": [
+            2014,
+            2014
+          ],
+          "kind": "cid"
+        }
+      ],
+      "gen2_advisees": [
+        {
+          "node_id": "pq:2778685891",
+          "parent_node_id": "cid:13147",
+          "edge_year": 2023,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Tremaine, Stephen",
+          "year": 2023,
+          "phd_institution": "City University of New York",
+          "diss_title": "Literature, Development, and the Reaches of Literacy, 1979 to the Present",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:2922240671",
+          "parent_node_id": "cid:13147",
+          "edge_year": 2024,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Nol\u00e9, Leonardo",
+          "year": 2024,
+          "phd_institution": "City University of New York",
+          "diss_title": "Contemporary World-Novels and Their Collective Protagonists",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:3066575127",
+          "parent_node_id": "cid:16062",
+          "edge_year": 2024,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Filippova, Darja",
+          "year": 2024,
+          "phd_institution": "Princeton University",
+          "diss_title": "Indigestible Bodies \u2013 Towards a Theory of Post-socialist Performance",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:3217055692",
+          "parent_node_id": "cid:16062",
+          "edge_year": 2025,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Ram, Aliya",
+          "year": 2025,
+          "phd_institution": "Princeton University",
+          "diss_title": "Torn // and New: Literary Address and the Reinvention of Ambiguity",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:2928097582",
+          "parent_node_id": "cid:2712",
+          "edge_year": 2022,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Crisostomo, Johaina Katinka Basilio",
+          "year": 2022,
+          "phd_institution": "University of California, Berkeley",
+          "diss_title": "Imperfect Sacrifice: Brokering the Social Contract in Transimperial Philippines (1896-1941)",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:3232584951",
+          "parent_node_id": "cid:2712",
+          "edge_year": 2025,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Su, Amanda Jennifer",
+          "year": 2025,
+          "phd_institution": "University of California, Berkeley",
+          "diss_title": "Chinese Women and Feminist Liberation, 1951 \u2013 2017",
+          "kind": "pq"
+        },
+        {
+          "node_id": "cid:1192",
+          "parent_node_id": "cid:2712",
+          "edge_year": null,
+          "edge_source": "at",
+          "edge_provenance": "at_labeled",
+          "display_name": "Ragini Tharoor Srinivasan",
+          "active": [
+            2018,
+            2018
+          ],
+          "kind": "cid"
+        },
+        {
+          "node_id": "cid:3335",
+          "parent_node_id": "cid:2712",
+          "edge_year": null,
+          "edge_source": "at",
+          "edge_provenance": "at_labeled",
+          "display_name": "Andrew Way Leong",
+          "active": [
+            2018,
+            2018
+          ],
+          "kind": "cid"
+        },
+        {
+          "node_id": "cid:5084",
+          "parent_node_id": "cid:2712",
+          "edge_year": null,
+          "edge_source": "at",
+          "edge_provenance": "at_labeled",
+          "display_name": "SUNNY XIANG",
+          "active": [
+            2018,
+            2018
+          ],
+          "kind": "cid"
+        },
+        {
+          "node_id": "cid:3422",
+          "parent_node_id": "cid:9631",
+          "edge_year": 2007,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Samantha Pinto",
+          "active": [
+            2021,
+            2021
+          ],
+          "kind": "cid"
+        },
+        {
+          "node_id": "pq:1022304791",
+          "parent_node_id": "cid:9631",
+          "edge_year": 2012,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Pazargadi, Leila",
+          "year": 2012,
+          "phd_institution": "University of California, Los Angeles",
+          "diss_title": "Mosaics of Identity: Reading Muslim Women's Memoirs from Across the Diaspora",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:1197749690",
+          "parent_node_id": "cid:9631",
+          "edge_year": 2012,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Shay, Maureen Elizabeth",
+          "year": 2012,
+          "phd_institution": "University of California, Los Angeles",
+          "diss_title": "Perpetual Refugee and the Unmaking of the Global World: The Migrant Narrative Beyond Postcolonialism",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:1864693177",
+          "parent_node_id": "cid:9631",
+          "edge_year": 2017,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Linda, Dana Marie",
+          "year": 2017,
+          "phd_institution": "University of California, Los Angeles",
+          "diss_title": "Urban Intimacies: Reading Public Women in the Postcolonial Caribbean",
+          "kind": "pq"
+        },
+        {
+          "node_id": "cid:4580",
+          "parent_node_id": "cid:9631",
+          "edge_year": null,
+          "edge_source": "at",
+          "edge_provenance": "at_labeled",
+          "display_name": "NEETU KHANNA",
+          "active": [
+            2020,
+            2020
+          ],
+          "kind": "cid"
+        },
+        {
+          "node_id": "cid:5288",
+          "parent_node_id": "cid:9631",
+          "edge_year": null,
+          "edge_source": "at",
+          "edge_provenance": "at_labeled",
+          "display_name": "Vivian Halloran",
+          "active": [
+            2017,
+            2017
+          ],
+          "kind": "cid"
+        }
+      ],
+      "seminars": [],
+      "copanel_edges": [],
+      "counts": {
+        "gen1": 9,
+        "gen1_cid": 5,
+        "gen2": 15,
+        "seminars_total": 0,
+        "seminars_valid": 0
+      }
+    },
+    {
+      "surname": "Damrosch",
+      "ego": {
+        "node_id": "cid:1085",
+        "cid": 1085,
+        "display_name": "David Damrosch",
+        "active": [
+          1984,
+          2021
+        ],
+        "death_year_est": null
+      },
+      "hull_status": "real",
+      "hull_status_note": "28 valid panel(s) with 268 co-participants",
+      "gen1_advisees": [
+        {
+          "node_id": "pq:304050971",
+          "edge_year": 1993,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Guenette, Mark David",
+          "year": 1993,
+          "phd_institution": "Columbia University",
+          "diss_title": "Speak low: Towards a theory of the non-discourse of male homosexuality in Wilde, Proust and beyond",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:304109543",
+          "edge_year": 1994,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Wolf, Robert Harvey",
+          "year": 1994,
+          "phd_institution": "Columbia University",
+          "diss_title": "A Yiddish Manichaean: The dualistic fiction of Lamed Shapiro",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:304593788",
+          "edge_year": 2000,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "McGlynn, Mary Margaret",
+          "year": 2000,
+          "phd_institution": "Columbia University",
+          "diss_title": "The poor mouth: Versions of the vernacular in twentieth -century narrative",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:304600555",
+          "edge_year": 2000,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Deer, Patrick H.",
+          "year": 2000,
+          "phd_institution": "Columbia University",
+          "diss_title": "\u201cSavage warnings and notations\u201d: Wartime visions, cultural blackouts and the crisis of British literature, 1939\u20131949",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:304624989",
+          "edge_year": 2008,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Jones, Radhika",
+          "year": 2008,
+          "phd_institution": "Columbia University",
+          "diss_title": "Required rereading, or how contemporary novels respond to the canon",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:304625972",
+          "edge_year": 2008,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Frydman, Jason",
+          "year": 2008,
+          "phd_institution": "Columbia University",
+          "diss_title": "Reciting trans -Atlantic literature: Orality, creolization, and intertextuality",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:2449183425",
+          "edge_year": 2017,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Xiang, Alice",
+          "year": 2017,
+          "phd_institution": "Harvard University",
+          "diss_title": "Alternative Diplomacies: Writing in Early Twentieth-century Shanghai, Istanbul, and Beyond",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:2449294075",
+          "edge_year": 2017,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Chen, Guangchen",
+          "year": 2017,
+          "phd_institution": "Harvard University",
+          "diss_title": "Collecting as Cultural Technique: Materialistic Interventions into History in 20th Century China",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:2459634620",
+          "edge_year": 2019,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Behar, Daniel",
+          "year": 2019,
+          "phd_institution": "Harvard University",
+          "diss_title": "The New Austerity in Syrian Poetry",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:3063208207",
+          "edge_year": 2024,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Y\u0131ld\u0131z, Mehmet",
+          "year": 2024,
+          "phd_institution": "Harvard University",
+          "diss_title": "Correlative Object Ontology: Pragmatism and the Objects of Interpretation",
+          "kind": "pq"
+        }
+      ],
+      "gen2_advisees": [],
+      "seminars": [
+        {
+          "panel_id": 108,
+          "year": 1992,
+          "panel_title": "Disciplinary Histories",
+          "ego_role": "organizer",
+          "participants": [
+            {
+              "node_id": "cid:1075",
+              "display_name": "Sarah Lawall",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:959",
+              "display_name": "Tobin Siebers",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Claus Cliiver",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Jose de Vinck",
+              "role": "presenter"
+            }
+          ],
+          "suppressed": false,
+          "suppress_reason": null
+        },
+        {
+          "panel_id": 455,
+          "year": 2001,
+          "panel_title": "Visible Cities",
+          "ego_role": "presenter",
+          "participants": [
+            {
+              "node_id": "cid:2171",
+              "display_name": "Gail Finney",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:4410",
+              "display_name": "Emily Apter",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:5471",
+              "display_name": "Svetlana Boym",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Adriana Valencia",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Aminadav Dykman",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Benton Jay Komins and Ozlem Sandikci",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Jean-Jacques Poucel",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Marcy Wheeler",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Robin Kornman",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Taiwo A. Osinubi",
+              "role": "presenter"
+            }
+          ],
+          "suppressed": false,
+          "suppress_reason": null
+        },
+        {
+          "panel_id": 455,
+          "year": 2001,
+          "panel_title": "Visible Cities",
+          "ego_role": "organizer",
+          "participants": [
+            {
+              "node_id": "cid:2171",
+              "display_name": "Gail Finney",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:4410",
+              "display_name": "Emily Apter",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:5471",
+              "display_name": "Svetlana Boym",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Adriana Valencia",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Aminadav Dykman",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Benton Jay Komins and Ozlem Sandikci",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Jean-Jacques Poucel",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Marcy Wheeler",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Robin Kornman",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Taiwo A. Osinubi",
+              "role": "presenter"
+            }
+          ],
+          "suppressed": false,
+          "suppress_reason": null
+        },
+        {
+          "panel_id": 495,
+          "year": 2002,
+          "panel_title": "8",
+          "ego_role": "presenter",
+          "participants": [
+            {
+              "node_id": "cid:13195",
+              "display_name": "Carole Viers",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:2164",
+              "display_name": "Elaine Martin",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:2645",
+              "display_name": "Margaret R. Higonnet",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:4542",
+              "display_name": "Pauline Yu",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:484",
+              "display_name": "Kathleen L. Komar",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:9797",
+              "display_name": "Ross Shideler",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Antonio Garcia Padilla",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "George V Hillyer",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Jara Rios",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Jimmy Torres",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Kiki Karatheodoris",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Lydia Soto",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Susan Homar",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Tourism Company",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Valerie Keller",
+              "role": "presenter"
+            }
+          ],
+          "suppressed": false,
+          "suppress_reason": null
+        },
+        {
+          "panel_id": 516,
+          "year": 2004,
+          "panel_title": "Places, Memories, Citations",
+          "ego_role": "presenter",
+          "participants": [
+            {
+              "node_id": "cid:10023",
+              "display_name": "JANE O. NEWMAN",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:1125",
+              "display_name": "Stephen Owen",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:1189",
+              "display_name": "Christopher Braider",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:1189",
+              "display_name": "Christopher Braider",
+              "role": "organizer"
+            },
+            {
+              "node_id": "cid:13300",
+              "display_name": "Harry Berger",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:15233",
+              "display_name": "Lisa Freinkel",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:2627",
+              "display_name": "James Nohrnberg",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Andrea Frisch",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Ann Delehanty",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Daniel Selcer",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Herbert Marks",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Laura Quinney",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "William Flesch",
+              "role": "presenter"
+            }
+          ],
+          "suppressed": false,
+          "suppress_reason": null
+        },
+        {
+          "panel_id": 1109,
+          "year": 2005,
+          "panel_title": "Modernism, Nation, Empire",
+          "ego_role": "presenter",
+          "participants": [
+            {
+              "node_id": "cid:16696",
+              "display_name": "Victoria Rosner",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:4152",
+              "display_name": "Jessica Berman",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:6474",
+              "display_name": "Dominique Jullien",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:7362",
+              "display_name": "Pericles Lewis",
+              "role": "organizer"
+            },
+            {
+              "node_id": "cid:782",
+              "display_name": "Tobias Boes",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:854",
+              "display_name": "Rebecca Walkowitz",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Erin G. Carlston",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Laura Winkiel",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Lisi Schoenbach",
+              "role": "presenter"
+            }
+          ],
+          "suppressed": false,
+          "suppress_reason": null
+        },
+        {
+          "panel_id": 1337,
+          "year": 2006,
+          "panel_title": "Protean Humanity in Premodern Literary",
+          "ego_role": "presenter",
+          "participants": [
+            {
+              "node_id": "cid:1125",
+              "display_name": "Stephen Owen",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:1189",
+              "display_name": "Christopher Braider",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:15990",
+              "display_name": "Zina Giannopoulou",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:2627",
+              "display_name": "James Nohrnberg",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:4914",
+              "display_name": "Alexander Beecroft",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:848",
+              "display_name": "Brenda Machosky",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Daniel Selcer",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Jordana Aamalia",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Scot Douglass",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Susan Wiseman",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Wiebke Denecke",
+              "role": "presenter"
+            }
+          ],
+          "suppressed": false,
+          "suppress_reason": null
+        },
+        {
+          "panel_id": 1736,
+          "year": 2007,
+          "panel_title": "B34",
+          "ego_role": "presenter",
+          "participants": [
+            {
+              "node_id": "cid:3119",
+              "display_name": "Martin Puchner",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:7362",
+              "display_name": "Pericles Lewis",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:854",
+              "display_name": "Rebecca Walkowitz",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Amour",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Lisi Schoenbach",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Michael Mirabile",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Modernism",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Ravit Reichman",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Saturday",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Saturday",
+              "role": "presenter"
+            }
+          ],
+          "suppressed": false,
+          "suppress_reason": null
+        },
+        {
+          "panel_id": 1758,
+          "year": 2007,
+          "panel_title": "C02",
+          "ego_role": "presenter",
+          "participants": [
+            {
+              "node_id": "cid:3707",
+              "display_name": "Silvia Spitta",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:5173",
+              "display_name": "Luz Aurora Pimentel",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:524",
+              "display_name": "Lois Parkinson Zamora",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Castillo",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Chamberlain",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Federico Pat\u00e1n",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Kadir",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Michael Schuessler",
+              "role": "presenter"
+            }
+          ],
+          "suppressed": false,
+          "suppress_reason": null
+        },
+        {
+          "panel_id": 2059,
+          "year": 2008,
+          "panel_title": "Comparative Literature vs. World Literature",
+          "ego_role": "presenter",
+          "participants": [
+            {
+              "node_id": "cid:1842",
+              "display_name": "Djelal Kadir",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:3613",
+              "display_name": "Dorothy M. Figueira",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:4959",
+              "display_name": "John Burt Foster",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Eunha Choi",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Stephanie Ann Frampton",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Steven P. Sondrup",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Sylvia S\u00f6derlind",
+              "role": "presenter"
+            }
+          ],
+          "suppressed": false,
+          "suppress_reason": null
+        },
+        {
+          "panel_id": 2349,
+          "year": 2009,
+          "panel_title": "What Remains: Contemporary Latin American Cinema",
+          "ego_role": "presenter",
+          "participants": [
+            {
+              "node_id": "cid:1125",
+              "display_name": "Stephen Owen",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:1511",
+              "display_name": "Caroline D. Eckhardt",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:3103",
+              "display_name": "Sandra Bermann",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:393",
+              "display_name": "PAULO LEMOS HORTA",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:4544",
+              "display_name": "Sanja Bahun",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:492",
+              "display_name": "Rosemary G. Feal",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Fei Shi",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Friday",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Giovanna Montenegro",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Rutgers U",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Sara Armengot",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Saturday",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Zhao Baisheng",
+              "role": "presenter"
+            }
+          ],
+          "suppressed": false,
+          "suppress_reason": null
+        },
+        {
+          "panel_id": 2434,
+          "year": 2009,
+          "panel_title": "Comparative World Literatures",
+          "ego_role": "presenter",
+          "participants": [
+            {
+              "node_id": "cid:11763",
+              "display_name": "Gloria Fisk",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:12639",
+              "display_name": "Mads Rosendahl Thomsen",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:1377",
+              "display_name": "Mariano Siskind",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:1842",
+              "display_name": "Djelal Kadir",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:2767",
+              "display_name": "JING TSU",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:4544",
+              "display_name": "Sanja Bahun",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:6250",
+              "display_name": "VINAY DHARWADKER",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:6513",
+              "display_name": "Jacob Edmond",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Ann Steiner",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Jason Frydman",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Zhao Baisheng",
+              "role": "presenter"
+            }
+          ],
+          "suppressed": false,
+          "suppress_reason": null
+        },
+        {
+          "panel_id": 2773,
+          "year": 2010,
+          "panel_title": "Comparative\u2029World\u2029Literature",
+          "ego_role": "organizer",
+          "participants": [
+            {
+              "node_id": "cid:10596",
+              "display_name": "Firat Oruc",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:13990",
+              "display_name": "Bhavya Tiwari",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Alireza Anushiravani",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Helena C. Buescu",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Huiwen Zhang",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Louisa I Shea",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Melek Su Ortabasi",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Myles Chilton",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Simona Livescu",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Tilottama Tharoor",
+              "role": "presenter"
+            }
+          ],
+          "suppressed": false,
+          "suppress_reason": null
+        },
+        {
+          "panel_id": 3286,
+          "year": 2011,
+          "panel_title": "The Global Street",
+          "ego_role": "organizer",
+          "participants": [
+            {
+              "node_id": "cid:14270",
+              "display_name": "Sharon Lubkemann Allen",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:20493",
+              "display_name": "Svend Erik Larsen",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:2426",
+              "display_name": "Patricia Merivale",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:3733",
+              "display_name": "David L. Pike",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Alireza Anushiravani",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Marta Wilkinson",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Paul Haacke",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Philip Webb",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Sara Munoz",
+              "role": "presenter"
+            }
+          ],
+          "suppressed": false,
+          "suppress_reason": null
+        },
+        {
+          "panel_id": 3615,
+          "year": 2012,
+          "panel_title": "The Theoretical Possibilities of Large-Scale Literary Studies",
+          "ego_role": "presenter",
+          "participants": [
+            {
+              "node_id": "cid:1377",
+              "display_name": "Mariano Siskind",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:16614",
+              "display_name": "Christopher Hill",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:2767",
+              "display_name": "JING TSU",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:2767",
+              "display_name": "JING TSU",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:389",
+              "display_name": "Bruce Robbins",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:4914",
+              "display_name": "Alexander Beecroft",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:6513",
+              "display_name": "Jacob Edmond",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:678",
+              "display_name": "Eric Hayot",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:948",
+              "display_name": "Christopher Bush",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Adam Kola",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Avishek Ganguly",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Robert Frederick Voigt",
+              "role": "presenter"
+            }
+          ],
+          "suppressed": false,
+          "suppress_reason": null
+        },
+        {
+          "panel_id": 3626,
+          "year": 2012,
+          "panel_title": "ACL(x) Panel",
+          "ego_role": "presenter",
+          "participants": [
+            {
+              "node_id": "cid:13594",
+              "display_name": "Joseph Lavery",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:1377",
+              "display_name": "Mariano Siskind",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:14307",
+              "display_name": "MADHUMITA LAHIRI",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:3392",
+              "display_name": "Andrea Bachner",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:4580",
+              "display_name": "NEETU KHANNA",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:6513",
+              "display_name": "Jacob Edmond",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:678",
+              "display_name": "Eric Hayot",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:9108",
+              "display_name": "Mara de Gennaro",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Belinda Kong",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Chistopher Hill",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Michelle Decker",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Sarah Osment",
+              "role": "presenter"
+            }
+          ],
+          "suppressed": false,
+          "suppress_reason": null
+        },
+        {
+          "panel_id": 3996,
+          "year": 2013,
+          "panel_title": "Worlding Literary Theory",
+          "ego_role": "presenter",
+          "participants": [
+            {
+              "node_id": "cid:3392",
+              "display_name": "Andrea Bachner",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:4284",
+              "display_name": "Corinne Scheiner",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:4284",
+              "display_name": "Corinne Scheiner",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:4914",
+              "display_name": "Alexander Beecroft",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Alexander Key",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Kate Goodin",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Lalita Hogan",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Ozgen Felek",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Walid Hamarneh",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "William Runyan",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Zeynep Seviner",
+              "role": "presenter"
+            }
+          ],
+          "suppressed": false,
+          "suppress_reason": null
+        },
+        {
+          "panel_id": 4472,
+          "year": 2015,
+          "panel_title": "NOX: The Trauma of the Letter",
+          "ego_role": "presenter",
+          "participants": [
+            {
+              "node_id": "cid:2399",
+              "display_name": "Louise Nilsson",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Americanah and \u201cHa\ufb01 z\u201d: Communication",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Camille Norton",
+              "role": "organizer"
+            },
+            {
+              "node_id": null,
+              "display_name": "Daphne Lamothe",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Dennis Hogan",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Miles Link",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Theresa Tensuan",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Valorie Thomas",
+              "role": "presenter"
+            }
+          ],
+          "suppressed": false,
+          "suppress_reason": null
+        },
+        {
+          "panel_id": 4473,
+          "year": 2015,
+          "panel_title": "Crime Fiction as World Literature",
+          "ego_role": "organizer",
+          "participants": [
+            {
+              "node_id": "cid:17114",
+              "display_name": "Delia Ungureanu",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:1982",
+              "display_name": "Lynn R. Wilkinson",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Andreas Hedberg",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Karl Berglund",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "With a Global Market in Mind: Agents",
+              "role": "presenter"
+            }
+          ],
+          "suppressed": false,
+          "suppress_reason": null
+        },
+        {
+          "panel_id": 4628,
+          "year": 2015,
+          "panel_title": "From the First Well to the Last House: Jabra Ibrahim Jabra\u2019s Exilic Poetics of Nationalism",
+          "ego_role": "presenter",
+          "participants": [
+            {
+              "node_id": "cid:19121",
+              "display_name": "Hosam Aboul-Ela",
+              "role": "organizer"
+            },
+            {
+              "node_id": "cid:2399",
+              "display_name": "Louise Nilsson",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:8657",
+              "display_name": "David Lloyd",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:8673",
+              "display_name": "Salah D. Hassan",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Dina Al-kassim",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Maimuna Islam",
+              "role": "presenter"
+            }
+          ],
+          "suppressed": false,
+          "suppress_reason": null
+        },
+        {
+          "panel_id": 5076,
+          "year": 2016,
+          "panel_title": "ULTRAMINOR LITERATURES",
+          "ego_role": "presenter",
+          "participants": [
+            {
+              "node_id": "cid:13990",
+              "display_name": "Bhavya Tiwari",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:3392",
+              "display_name": "Andrea Bachner",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:799",
+              "display_name": "C\u00c9SAR DOM\u00cdNGUEZ",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Adam Kola",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Andrea Cabajsky",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Bergur Moberg",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Bergur R\u00f6nne Moberg",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Elisa Segnini",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Kleine",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Matthew Nelson",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Mohammad Jafar Shokrollah Zadeh",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Rashi  Rohatgi",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Veronika Tuckerova",
+              "role": "presenter"
+            }
+          ],
+          "suppressed": false,
+          "suppress_reason": null
+        },
+        {
+          "panel_id": 5076,
+          "year": 2016,
+          "panel_title": "ULTRAMINOR LITERATURES",
+          "ego_role": "organizer",
+          "participants": [
+            {
+              "node_id": "cid:13990",
+              "display_name": "Bhavya Tiwari",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:3392",
+              "display_name": "Andrea Bachner",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:799",
+              "display_name": "C\u00c9SAR DOM\u00cdNGUEZ",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Adam Kola",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Andrea Cabajsky",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Bergur Moberg",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Bergur R\u00f6nne Moberg",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Elisa Segnini",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Kleine",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Matthew Nelson",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Mohammad Jafar Shokrollah Zadeh",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Rashi  Rohatgi",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Veronika Tuckerova",
+              "role": "presenter"
+            }
+          ],
+          "suppressed": false,
+          "suppress_reason": null
+        },
+        {
+          "panel_id": 5599,
+          "year": 2018,
+          "panel_title": "WORLD LITERATURE: INTERLACED HISTORIES, TRANSLATIONAL THRESHOLDS AND GLOBAL GRAMMARS",
+          "ego_role": "presenter",
+          "participants": [
+            {
+              "node_id": "cid:13990",
+              "display_name": "Bhavya Tiwari",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:2767",
+              "display_name": "JING TSU",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:3103",
+              "display_name": "Sandra Bermann",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:3523",
+              "display_name": "ATO QUAYSON",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:4914",
+              "display_name": "Alexander Beecroft",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:5725",
+              "display_name": "Harsha Ram",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Baidik Bhattacharya",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Bala Venkat Mani",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Debjani Ganguly",
+              "role": "organizer"
+            },
+            {
+              "node_id": null,
+              "display_name": "Konstantina Zanou",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Melek Ortabasi",
+              "role": "presenter"
+            }
+          ],
+          "suppressed": false,
+          "suppress_reason": null
+        },
+        {
+          "panel_id": 5744,
+          "year": 2019,
+          "panel_title": "THE WORLDING OF LITERATURE IN THE HISTORY OF CRITICISM",
+          "ego_role": "presenter",
+          "participants": [
+            {
+              "node_id": "cid:1982",
+              "display_name": "Lynn R. Wilkinson",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:393",
+              "display_name": "PAULO LEMOS HORTA",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:4913",
+              "display_name": "Stefan Helgesson",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:4913",
+              "display_name": "Stefan Helgesson",
+              "role": "organizer"
+            },
+            {
+              "node_id": null,
+              "display_name": "Betul Cihan Artun",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Helena Wulff",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Mehtap Ozdemir",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Paul Tenngart",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Rosinka Chaudhuri",
+              "role": "presenter"
+            }
+          ],
+          "suppressed": false,
+          "suppress_reason": null
+        },
+        {
+          "panel_id": 5978,
+          "year": 2020,
+          "panel_title": "MARKETING WORLD LITERATURE",
+          "ego_role": "presenter",
+          "participants": [
+            {
+              "node_id": "cid:18071",
+              "display_name": "Mushtaq Bilal",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:9116",
+              "display_name": "Pelin Kivrak",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Am\u00e9lie Hurkens",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Ben Holgate",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Carlos Spoerhase",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "International Exhibitions",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Kaitlin Staudt",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Levente T. Szab\u00f3",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Pau Bosch Santos",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Zulfqar Awan",
+              "role": "presenter"
+            }
+          ],
+          "suppressed": false,
+          "suppress_reason": null
+        },
+        {
+          "panel_id": 5978,
+          "year": 2020,
+          "panel_title": "MARKETING WORLD LITERATURE",
+          "ego_role": "organizer",
+          "participants": [
+            {
+              "node_id": "cid:18071",
+              "display_name": "Mushtaq Bilal",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:9116",
+              "display_name": "Pelin Kivrak",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Am\u00e9lie Hurkens",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Ben Holgate",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Carlos Spoerhase",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "International Exhibitions",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Kaitlin Staudt",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Levente T. Szab\u00f3",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Pau Bosch Santos",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Zulfqar Awan",
+              "role": "presenter"
+            }
+          ],
+          "suppressed": false,
+          "suppress_reason": null
+        },
+        {
+          "panel_id": 7231,
+          "year": 2023,
+          "panel_title": "Robert Twiss, University of Toronto Comparing the Literatures: Literary Studies in a Global Age, Sec. 2",
+          "ego_role": "presenter",
+          "participants": [
+            {
+              "node_id": "cid:17114",
+              "display_name": "Delia Ungureanu",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "B. Venkat Mani",
+              "role": "organizer"
+            },
+            {
+              "node_id": null,
+              "display_name": "Bala Venkat Mani",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Sandra Richter",
+              "role": "presenter"
+            }
+          ],
+          "suppressed": false,
+          "suppress_reason": null
+        },
+        {
+          "panel_id": 7780,
+          "year": 2024,
+          "panel_title": "World-Systems Theory and Literary Studies",
+          "ego_role": "presenter",
+          "participants": [
+            {
+              "node_id": null,
+              "display_name": "Matthew Eatough",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Matthew Eatough",
+              "role": "organizer"
+            },
+            {
+              "node_id": null,
+              "display_name": "Sayyadat al-Qamar",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Victor Sierra Matute",
+              "role": "presenter"
+            }
+          ],
+          "suppressed": false,
+          "suppress_reason": null
+        }
+      ],
+      "copanel_edges": [
+        {
+          "partner_node_id": "cid:4914",
+          "partner_display_name": "Alexander Beecroft",
+          "weight": 4,
+          "shared_seminars": [
+            {
+              "seminar_id": 1337,
+              "year": 2006,
+              "panel_title": "Protean Humanity in Premodern Literary"
+            },
+            {
+              "seminar_id": 3615,
+              "year": 2012,
+              "panel_title": "The Theoretical Possibilities of Large-Scale Literary Studies"
+            },
+            {
+              "seminar_id": 3996,
+              "year": 2013,
+              "panel_title": "Worlding Literary Theory"
+            },
+            {
+              "seminar_id": 5599,
+              "year": 2018,
+              "panel_title": "WORLD LITERATURE: INTERLACED HISTORIES, TRANSLATIONAL THRESHOLDS AND GLOBAL GRAMMARS"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:1125",
+          "partner_display_name": "Stephen Owen",
+          "weight": 3,
+          "shared_seminars": [
+            {
+              "seminar_id": 516,
+              "year": 2004,
+              "panel_title": "Places, Memories, Citations"
+            },
+            {
+              "seminar_id": 1337,
+              "year": 2006,
+              "panel_title": "Protean Humanity in Premodern Literary"
+            },
+            {
+              "seminar_id": 2349,
+              "year": 2009,
+              "panel_title": "What Remains: Contemporary Latin American Cinema"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:1377",
+          "partner_display_name": "Mariano Siskind",
+          "weight": 3,
+          "shared_seminars": [
+            {
+              "seminar_id": 2434,
+              "year": 2009,
+              "panel_title": "Comparative World Literatures"
+            },
+            {
+              "seminar_id": 3615,
+              "year": 2012,
+              "panel_title": "The Theoretical Possibilities of Large-Scale Literary Studies"
+            },
+            {
+              "seminar_id": 3626,
+              "year": 2012,
+              "panel_title": "ACL(x) Panel"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:13990",
+          "partner_display_name": "Bhavya Tiwari",
+          "weight": 3,
+          "shared_seminars": [
+            {
+              "seminar_id": 2773,
+              "year": 2010,
+              "panel_title": "Comparative\u2029World\u2029Literature"
+            },
+            {
+              "seminar_id": 5076,
+              "year": 2016,
+              "panel_title": "ULTRAMINOR LITERATURES"
+            },
+            {
+              "seminar_id": 5599,
+              "year": 2018,
+              "panel_title": "WORLD LITERATURE: INTERLACED HISTORIES, TRANSLATIONAL THRESHOLDS AND GLOBAL GRAMMARS"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:2767",
+          "partner_display_name": "JING TSU",
+          "weight": 3,
+          "shared_seminars": [
+            {
+              "seminar_id": 2434,
+              "year": 2009,
+              "panel_title": "Comparative World Literatures"
+            },
+            {
+              "seminar_id": 3615,
+              "year": 2012,
+              "panel_title": "The Theoretical Possibilities of Large-Scale Literary Studies"
+            },
+            {
+              "seminar_id": 5599,
+              "year": 2018,
+              "panel_title": "WORLD LITERATURE: INTERLACED HISTORIES, TRANSLATIONAL THRESHOLDS AND GLOBAL GRAMMARS"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:3392",
+          "partner_display_name": "Andrea Bachner",
+          "weight": 3,
+          "shared_seminars": [
+            {
+              "seminar_id": 3626,
+              "year": 2012,
+              "panel_title": "ACL(x) Panel"
+            },
+            {
+              "seminar_id": 3996,
+              "year": 2013,
+              "panel_title": "Worlding Literary Theory"
+            },
+            {
+              "seminar_id": 5076,
+              "year": 2016,
+              "panel_title": "ULTRAMINOR LITERATURES"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:6513",
+          "partner_display_name": "Jacob Edmond",
+          "weight": 3,
+          "shared_seminars": [
+            {
+              "seminar_id": 2434,
+              "year": 2009,
+              "panel_title": "Comparative World Literatures"
+            },
+            {
+              "seminar_id": 3615,
+              "year": 2012,
+              "panel_title": "The Theoretical Possibilities of Large-Scale Literary Studies"
+            },
+            {
+              "seminar_id": 3626,
+              "year": 2012,
+              "panel_title": "ACL(x) Panel"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:1189",
+          "partner_display_name": "Christopher Braider",
+          "weight": 2,
+          "shared_seminars": [
+            {
+              "seminar_id": 516,
+              "year": 2004,
+              "panel_title": "Places, Memories, Citations"
+            },
+            {
+              "seminar_id": 1337,
+              "year": 2006,
+              "panel_title": "Protean Humanity in Premodern Literary"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:17114",
+          "partner_display_name": "Delia Ungureanu",
+          "weight": 2,
+          "shared_seminars": [
+            {
+              "seminar_id": 4473,
+              "year": 2015,
+              "panel_title": "Crime Fiction as World Literature"
+            },
+            {
+              "seminar_id": 7231,
+              "year": 2023,
+              "panel_title": "Robert Twiss, University of Toronto Comparing the Literatures: Literary Studies in a Global Age, Sec. 2"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:1842",
+          "partner_display_name": "Djelal Kadir",
+          "weight": 2,
+          "shared_seminars": [
+            {
+              "seminar_id": 2059,
+              "year": 2008,
+              "panel_title": "Comparative Literature vs. World Literature"
+            },
+            {
+              "seminar_id": 2434,
+              "year": 2009,
+              "panel_title": "Comparative World Literatures"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:1982",
+          "partner_display_name": "Lynn R. Wilkinson",
+          "weight": 2,
+          "shared_seminars": [
+            {
+              "seminar_id": 4473,
+              "year": 2015,
+              "panel_title": "Crime Fiction as World Literature"
+            },
+            {
+              "seminar_id": 5744,
+              "year": 2019,
+              "panel_title": "THE WORLDING OF LITERATURE IN THE HISTORY OF CRITICISM"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:2399",
+          "partner_display_name": "Louise Nilsson",
+          "weight": 2,
+          "shared_seminars": [
+            {
+              "seminar_id": 4472,
+              "year": 2015,
+              "panel_title": "NOX: The Trauma of the Letter"
+            },
+            {
+              "seminar_id": 4628,
+              "year": 2015,
+              "panel_title": "From the First Well to the Last House: Jabra Ibrahim Jabra\u2019s Exilic Poetics of Nationalism"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:2627",
+          "partner_display_name": "James Nohrnberg",
+          "weight": 2,
+          "shared_seminars": [
+            {
+              "seminar_id": 516,
+              "year": 2004,
+              "panel_title": "Places, Memories, Citations"
+            },
+            {
+              "seminar_id": 1337,
+              "year": 2006,
+              "panel_title": "Protean Humanity in Premodern Literary"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:3103",
+          "partner_display_name": "Sandra Bermann",
+          "weight": 2,
+          "shared_seminars": [
+            {
+              "seminar_id": 2349,
+              "year": 2009,
+              "panel_title": "What Remains: Contemporary Latin American Cinema"
+            },
+            {
+              "seminar_id": 5599,
+              "year": 2018,
+              "panel_title": "WORLD LITERATURE: INTERLACED HISTORIES, TRANSLATIONAL THRESHOLDS AND GLOBAL GRAMMARS"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:393",
+          "partner_display_name": "PAULO LEMOS HORTA",
+          "weight": 2,
+          "shared_seminars": [
+            {
+              "seminar_id": 2349,
+              "year": 2009,
+              "panel_title": "What Remains: Contemporary Latin American Cinema"
+            },
+            {
+              "seminar_id": 5744,
+              "year": 2019,
+              "panel_title": "THE WORLDING OF LITERATURE IN THE HISTORY OF CRITICISM"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:4544",
+          "partner_display_name": "Sanja Bahun",
+          "weight": 2,
+          "shared_seminars": [
+            {
+              "seminar_id": 2349,
+              "year": 2009,
+              "panel_title": "What Remains: Contemporary Latin American Cinema"
+            },
+            {
+              "seminar_id": 2434,
+              "year": 2009,
+              "panel_title": "Comparative World Literatures"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:678",
+          "partner_display_name": "Eric Hayot",
+          "weight": 2,
+          "shared_seminars": [
+            {
+              "seminar_id": 3615,
+              "year": 2012,
+              "panel_title": "The Theoretical Possibilities of Large-Scale Literary Studies"
+            },
+            {
+              "seminar_id": 3626,
+              "year": 2012,
+              "panel_title": "ACL(x) Panel"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:7362",
+          "partner_display_name": "Pericles Lewis",
+          "weight": 2,
+          "shared_seminars": [
+            {
+              "seminar_id": 1109,
+              "year": 2005,
+              "panel_title": "Modernism, Nation, Empire"
+            },
+            {
+              "seminar_id": 1736,
+              "year": 2007,
+              "panel_title": "B34"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:854",
+          "partner_display_name": "Rebecca Walkowitz",
+          "weight": 2,
+          "shared_seminars": [
+            {
+              "seminar_id": 1109,
+              "year": 2005,
+              "panel_title": "Modernism, Nation, Empire"
+            },
+            {
+              "seminar_id": 1736,
+              "year": 2007,
+              "panel_title": "B34"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:10023",
+          "partner_display_name": "JANE O. NEWMAN",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 516,
+              "year": 2004,
+              "panel_title": "Places, Memories, Citations"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:10596",
+          "partner_display_name": "Firat Oruc",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 2773,
+              "year": 2010,
+              "panel_title": "Comparative\u2029World\u2029Literature"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:1075",
+          "partner_display_name": "Sarah Lawall",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 108,
+              "year": 1992,
+              "panel_title": "Disciplinary Histories"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:11763",
+          "partner_display_name": "Gloria Fisk",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 2434,
+              "year": 2009,
+              "panel_title": "Comparative World Literatures"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:12639",
+          "partner_display_name": "Mads Rosendahl Thomsen",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 2434,
+              "year": 2009,
+              "panel_title": "Comparative World Literatures"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:13195",
+          "partner_display_name": "Carole Viers",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 495,
+              "year": 2002,
+              "panel_title": "8"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:13300",
+          "partner_display_name": "Harry Berger",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 516,
+              "year": 2004,
+              "panel_title": "Places, Memories, Citations"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:13594",
+          "partner_display_name": "Joseph Lavery",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 3626,
+              "year": 2012,
+              "panel_title": "ACL(x) Panel"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:14270",
+          "partner_display_name": "Sharon Lubkemann Allen",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 3286,
+              "year": 2011,
+              "panel_title": "The Global Street"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:14307",
+          "partner_display_name": "MADHUMITA LAHIRI",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 3626,
+              "year": 2012,
+              "panel_title": "ACL(x) Panel"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:1511",
+          "partner_display_name": "Caroline D. Eckhardt",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 2349,
+              "year": 2009,
+              "panel_title": "What Remains: Contemporary Latin American Cinema"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:15233",
+          "partner_display_name": "Lisa Freinkel",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 516,
+              "year": 2004,
+              "panel_title": "Places, Memories, Citations"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:15990",
+          "partner_display_name": "Zina Giannopoulou",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 1337,
+              "year": 2006,
+              "panel_title": "Protean Humanity in Premodern Literary"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:16614",
+          "partner_display_name": "Christopher Hill",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 3615,
+              "year": 2012,
+              "panel_title": "The Theoretical Possibilities of Large-Scale Literary Studies"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:16696",
+          "partner_display_name": "Victoria Rosner",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 1109,
+              "year": 2005,
+              "panel_title": "Modernism, Nation, Empire"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:18071",
+          "partner_display_name": "Mushtaq Bilal",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 5978,
+              "year": 2020,
+              "panel_title": "MARKETING WORLD LITERATURE"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:19121",
+          "partner_display_name": "Hosam Aboul-Ela",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 4628,
+              "year": 2015,
+              "panel_title": "From the First Well to the Last House: Jabra Ibrahim Jabra\u2019s Exilic Poetics of Nationalism"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:20493",
+          "partner_display_name": "Svend Erik Larsen",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 3286,
+              "year": 2011,
+              "panel_title": "The Global Street"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:2164",
+          "partner_display_name": "Elaine Martin",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 495,
+              "year": 2002,
+              "panel_title": "8"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:2171",
+          "partner_display_name": "Gail Finney",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 455,
+              "year": 2001,
+              "panel_title": "Visible Cities"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:2426",
+          "partner_display_name": "Patricia Merivale",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 3286,
+              "year": 2011,
+              "panel_title": "The Global Street"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:2645",
+          "partner_display_name": "Margaret R. Higonnet",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 495,
+              "year": 2002,
+              "panel_title": "8"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:3119",
+          "partner_display_name": "Martin Puchner",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 1736,
+              "year": 2007,
+              "panel_title": "B34"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:3523",
+          "partner_display_name": "ATO QUAYSON",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 5599,
+              "year": 2018,
+              "panel_title": "WORLD LITERATURE: INTERLACED HISTORIES, TRANSLATIONAL THRESHOLDS AND GLOBAL GRAMMARS"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:3613",
+          "partner_display_name": "Dorothy M. Figueira",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 2059,
+              "year": 2008,
+              "panel_title": "Comparative Literature vs. World Literature"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:3707",
+          "partner_display_name": "Silvia Spitta",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 1758,
+              "year": 2007,
+              "panel_title": "C02"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:3733",
+          "partner_display_name": "David L. Pike",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 3286,
+              "year": 2011,
+              "panel_title": "The Global Street"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:389",
+          "partner_display_name": "Bruce Robbins",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 3615,
+              "year": 2012,
+              "panel_title": "The Theoretical Possibilities of Large-Scale Literary Studies"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:4152",
+          "partner_display_name": "Jessica Berman",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 1109,
+              "year": 2005,
+              "panel_title": "Modernism, Nation, Empire"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:4284",
+          "partner_display_name": "Corinne Scheiner",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 3996,
+              "year": 2013,
+              "panel_title": "Worlding Literary Theory"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:4410",
+          "partner_display_name": "Emily Apter",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 455,
+              "year": 2001,
+              "panel_title": "Visible Cities"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:4542",
+          "partner_display_name": "Pauline Yu",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 495,
+              "year": 2002,
+              "panel_title": "8"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:4580",
+          "partner_display_name": "NEETU KHANNA",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 3626,
+              "year": 2012,
+              "panel_title": "ACL(x) Panel"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:484",
+          "partner_display_name": "Kathleen L. Komar",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 495,
+              "year": 2002,
+              "panel_title": "8"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:4913",
+          "partner_display_name": "Stefan Helgesson",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 5744,
+              "year": 2019,
+              "panel_title": "THE WORLDING OF LITERATURE IN THE HISTORY OF CRITICISM"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:492",
+          "partner_display_name": "Rosemary G. Feal",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 2349,
+              "year": 2009,
+              "panel_title": "What Remains: Contemporary Latin American Cinema"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:4959",
+          "partner_display_name": "John Burt Foster",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 2059,
+              "year": 2008,
+              "panel_title": "Comparative Literature vs. World Literature"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:5173",
+          "partner_display_name": "Luz Aurora Pimentel",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 1758,
+              "year": 2007,
+              "panel_title": "C02"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:524",
+          "partner_display_name": "Lois Parkinson Zamora",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 1758,
+              "year": 2007,
+              "panel_title": "C02"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:5471",
+          "partner_display_name": "Svetlana Boym",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 455,
+              "year": 2001,
+              "panel_title": "Visible Cities"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:5725",
+          "partner_display_name": "Harsha Ram",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 5599,
+              "year": 2018,
+              "panel_title": "WORLD LITERATURE: INTERLACED HISTORIES, TRANSLATIONAL THRESHOLDS AND GLOBAL GRAMMARS"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:6250",
+          "partner_display_name": "VINAY DHARWADKER",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 2434,
+              "year": 2009,
+              "panel_title": "Comparative World Literatures"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:6474",
+          "partner_display_name": "Dominique Jullien",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 1109,
+              "year": 2005,
+              "panel_title": "Modernism, Nation, Empire"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:782",
+          "partner_display_name": "Tobias Boes",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 1109,
+              "year": 2005,
+              "panel_title": "Modernism, Nation, Empire"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:799",
+          "partner_display_name": "C\u00c9SAR DOM\u00cdNGUEZ",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 5076,
+              "year": 2016,
+              "panel_title": "ULTRAMINOR LITERATURES"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:848",
+          "partner_display_name": "Brenda Machosky",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 1337,
+              "year": 2006,
+              "panel_title": "Protean Humanity in Premodern Literary"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:8657",
+          "partner_display_name": "David Lloyd",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 4628,
+              "year": 2015,
+              "panel_title": "From the First Well to the Last House: Jabra Ibrahim Jabra\u2019s Exilic Poetics of Nationalism"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:8673",
+          "partner_display_name": "Salah D. Hassan",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 4628,
+              "year": 2015,
+              "panel_title": "From the First Well to the Last House: Jabra Ibrahim Jabra\u2019s Exilic Poetics of Nationalism"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:9108",
+          "partner_display_name": "Mara de Gennaro",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 3626,
+              "year": 2012,
+              "panel_title": "ACL(x) Panel"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:9116",
+          "partner_display_name": "Pelin Kivrak",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 5978,
+              "year": 2020,
+              "panel_title": "MARKETING WORLD LITERATURE"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:948",
+          "partner_display_name": "Christopher Bush",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 3615,
+              "year": 2012,
+              "panel_title": "The Theoretical Possibilities of Large-Scale Literary Studies"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:959",
+          "partner_display_name": "Tobin Siebers",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 108,
+              "year": 1992,
+              "panel_title": "Disciplinary Histories"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:9797",
+          "partner_display_name": "Ross Shideler",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 495,
+              "year": 2002,
+              "panel_title": "8"
+            }
+          ]
+        }
+      ],
+      "counts": {
+        "gen1": 10,
+        "gen1_cid": 0,
+        "gen2": 0,
+        "seminars_total": 28,
+        "seminars_valid": 28
+      }
+    },
+    {
+      "surname": "Felski",
+      "ego": {
+        "node_id": "cid:2150",
+        "cid": 2150,
+        "display_name": "Rita Felski",
+        "active": [
+          1991,
+          2017
+        ],
+        "death_year_est": null
+      },
+      "hull_status": "real",
+      "hull_status_note": "5 valid panel(s) with 61 co-participants",
+      "gen1_advisees": [
+        {
+          "node_id": "cid:7954",
+          "edge_year": null,
+          "edge_source": "at",
+          "edge_provenance": "at_labeled",
+          "display_name": "Elizabeth S. Anker",
+          "active": [
+            2011,
+            2011
+          ],
+          "kind": "cid"
+        }
+      ],
+      "gen2_advisees": [],
+      "seminars": [
+        {
+          "panel_id": 1303,
+          "year": 2006,
+          "panel_title": "Ghosts, Gender, History I",
+          "ego_role": "presenter",
+          "participants": [
+            {
+              "node_id": "cid:3148",
+              "display_name": "Toni Morrison",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Ali Barish",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Alysia Kolentsis",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Broughton",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Bruce Plourde",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Christopher Brooks",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Criminal Justice",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Diane Treon",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Esther Peeren",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Judith Zeitlin",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Lynn Ta",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Monika Elbert",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Sasha Handley",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Seminar Leader",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Veronica Hendrick",
+              "role": "presenter"
+            }
+          ],
+          "suppressed": false,
+          "suppress_reason": null
+        },
+        {
+          "panel_id": 2020,
+          "year": 2008,
+          "panel_title": "Beyond Subversion: Reading as Wonder, Affirmation, or",
+          "ego_role": "presenter",
+          "participants": [
+            {
+              "node_id": "cid:16040",
+              "display_name": "Ben de Bruyn",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:4580",
+              "display_name": "NEETU KHANNA",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:4705",
+              "display_name": "Thom Dancer",
+              "role": "presenter"
+            },
+            {
+              "node_id": "cid:7954",
+              "display_name": "Elizabeth S. Anker",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Barkuzar Dubbati",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Kara E. Wittman",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Lisi M. Schoenbach",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Margueritte S. Murphy",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Patrick Robert Mullen",
+              "role": "presenter"
+            }
+          ],
+          "suppressed": false,
+          "suppress_reason": null
+        },
+        {
+          "panel_id": 2910,
+          "year": 2010,
+          "panel_title": "An\u2029Aesthetics\u2029of\u2029Openness:\u2029Rereading\u2029Twentieth\u00ad\u2029and\u2029Twenty\u00ad",
+          "ego_role": "presenter",
+          "participants": [
+            {
+              "node_id": "cid:10719",
+              "display_name": "Kelly S. Walsh",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Anna Aizman",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Glen Stosic",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Michael Hoyer",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Michael Leigh Hoyer",
+              "role": "organizer"
+            },
+            {
+              "node_id": null,
+              "display_name": "Nicole Bishop",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Takushi Odagiri",
+              "role": "presenter"
+            }
+          ],
+          "suppressed": false,
+          "suppress_reason": null
+        },
+        {
+          "panel_id": 5970,
+          "year": 2020,
+          "panel_title": "THINKING LIKE A SOCIOLOGIST: THEORIES, METHODS, AND RISKS",
+          "ego_role": "presenter",
+          "participants": [
+            {
+              "node_id": "cid:12304",
+              "display_name": "Marian Eide",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Amateurs",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Amy C. Chambers",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Anna Staab",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Bryan Yazell",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Bryan Yazell",
+              "role": "organizer"
+            },
+            {
+              "node_id": null,
+              "display_name": "Eli Mandel",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Ingrid Becker",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Klaus Petersen",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Lisa Garforth",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Maria Cecire",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Miranda Iossifidis",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Mollie Eisenberg",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Rosetta  Young",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Simon Whitaker",
+              "role": "presenter"
+            }
+          ],
+          "suppressed": false,
+          "suppress_reason": null
+        },
+        {
+          "panel_id": 5970,
+          "year": 2020,
+          "panel_title": "THINKING LIKE A SOCIOLOGIST: THEORIES, METHODS, AND RISKS",
+          "ego_role": "presenter",
+          "participants": [
+            {
+              "node_id": "cid:12304",
+              "display_name": "Marian Eide",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Amateurs",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Amy C. Chambers",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Anna Staab",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Bryan Yazell",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Bryan Yazell",
+              "role": "organizer"
+            },
+            {
+              "node_id": null,
+              "display_name": "Eli Mandel",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Ingrid Becker",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Klaus Petersen",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Lisa Garforth",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Maria Cecire",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Miranda Iossifidis",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Mollie Eisenberg",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Rosetta  Young",
+              "role": "presenter"
+            },
+            {
+              "node_id": null,
+              "display_name": "Simon Whitaker",
+              "role": "presenter"
+            }
+          ],
+          "suppressed": false,
+          "suppress_reason": null
+        }
+      ],
+      "copanel_edges": [
+        {
+          "partner_node_id": "cid:10719",
+          "partner_display_name": "Kelly S. Walsh",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 2910,
+              "year": 2010,
+              "panel_title": "An\u2029Aesthetics\u2029of\u2029Openness:\u2029Rereading\u2029Twentieth\u00ad\u2029and\u2029Twenty\u00ad"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:12304",
+          "partner_display_name": "Marian Eide",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 5970,
+              "year": 2020,
+              "panel_title": "THINKING LIKE A SOCIOLOGIST: THEORIES, METHODS, AND RISKS"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:16040",
+          "partner_display_name": "Ben de Bruyn",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 2020,
+              "year": 2008,
+              "panel_title": "Beyond Subversion: Reading as Wonder, Affirmation, or"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:3148",
+          "partner_display_name": "Toni Morrison",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 1303,
+              "year": 2006,
+              "panel_title": "Ghosts, Gender, History I"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:4580",
+          "partner_display_name": "NEETU KHANNA",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 2020,
+              "year": 2008,
+              "panel_title": "Beyond Subversion: Reading as Wonder, Affirmation, or"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:4705",
+          "partner_display_name": "Thom Dancer",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 2020,
+              "year": 2008,
+              "panel_title": "Beyond Subversion: Reading as Wonder, Affirmation, or"
+            }
+          ]
+        },
+        {
+          "partner_node_id": "cid:7954",
+          "partner_display_name": "Elizabeth S. Anker",
+          "weight": 1,
+          "shared_seminars": [
+            {
+              "seminar_id": 2020,
+              "year": 2008,
+              "panel_title": "Beyond Subversion: Reading as Wonder, Affirmation, or"
+            }
+          ]
+        }
+      ],
+      "counts": {
+        "gen1": 1,
+        "gen1_cid": 1,
+        "gen2": 0,
+        "seminars_total": 5,
+        "seminars_valid": 5
+      }
+    },
+    {
+      "surname": "Jameson",
+      "ego": {
+        "node_id": "cid:3356",
+        "cid": 3356,
+        "display_name": "Fredric Jameson",
+        "active": [
+          1971,
+          2016
+        ],
+        "death_year_est": null
+      },
+      "hull_status": "absent",
+      "hull_status_note": "Never appeared in ACLA seminars 1986+",
+      "gen1_advisees": [
+        {
+          "node_id": "cid:1657",
+          "edge_year": 1995,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Xudong Zhang",
+          "active": [
+            2010,
+            2010
+          ],
+          "kind": "cid"
+        },
+        {
+          "node_id": "pq:304309595",
+          "edge_year": 1996,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Flatley, Jonathan",
+          "year": 1996,
+          "phd_institution": "Duke University",
+          "diss_title": "Modernism and melancholia: Affect and aesthetics in the imagining of alternative modernities",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:304368209",
+          "edge_year": 1997,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Andre, Christopher Brooks",
+          "year": 1997,
+          "phd_institution": "Duke University",
+          "diss_title": "Dollars: International monetary order, the nation-state and the development of literary modernism",
+          "kind": "pq"
+        },
+        {
+          "node_id": "cid:17603",
+          "edge_year": 1998,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Imre Szeman",
+          "active": [
+            2011,
+            2011
+          ],
+          "kind": "cid"
+        },
+        {
+          "node_id": "cid:14555",
+          "edge_year": 1999,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Lily Phillips",
+          "active": [
+            1997,
+            1997
+          ],
+          "kind": "cid"
+        },
+        {
+          "node_id": "pq:304506064",
+          "edge_year": 1999,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Brown, Nicholas Mainey",
+          "year": 1999,
+          "phd_institution": "Duke University",
+          "diss_title": "Narratives of utopia inchoate: African fiction and British modernism",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:304588553",
+          "edge_year": 2000,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Penney, James Douglas",
+          "year": 2000,
+          "phd_institution": "Duke University",
+          "diss_title": "The world of perversion: Psychoanalysis and the impossible absolute of desire",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:276193733",
+          "edge_year": 2001,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Thorne-Miano, Christian",
+          "year": 2001,
+          "phd_institution": "Duke University",
+          "diss_title": "The closet of epistemology: Towards a history of scepticism",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:304694600",
+          "edge_year": 2001,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Galloway, Alexander Richard",
+          "year": 2001,
+          "phd_institution": "Duke University",
+          "diss_title": "Protocol, or, how control exists after decentralization",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:304801565",
+          "edge_year": 2002,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Pillay, Danapalan Kisten",
+          "year": 2002,
+          "phd_institution": "Duke University",
+          "diss_title": "Re-reading apartheid: Governmentality, identity, ethics",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:305351578",
+          "edge_year": 2003,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Mishra, Pramod K.",
+          "year": 2003,
+          "phd_institution": "Duke University",
+          "diss_title": "Black, white, and brown: Coloniality, national forms, and the emergence of the global South",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:305179546",
+          "edge_year": 2004,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Carroll, Amy Sara",
+          "year": 2004,
+          "phd_institution": "Duke University",
+          "diss_title": "The allegorical performative: Mexican and United States transnational tactics for representing and reinventing the \"New World Border\"",
+          "kind": "pq"
+        },
+        {
+          "node_id": "cid:4396",
+          "edge_year": 2006,
+          "edge_source": "at",
+          "edge_provenance": "at_labeled",
+          "display_name": "MATTHEW WILKENS",
+          "active": [
+            2015,
+            2015
+          ],
+          "kind": "cid"
+        },
+        {
+          "node_id": "pq:304876556",
+          "edge_year": 2009,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Ruch, Alexander",
+          "year": 2009,
+          "phd_institution": "Duke University",
+          "diss_title": "Fictions of the afterlife: Temporality and belief in late modernism",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:251213364",
+          "edge_year": 2010,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Kim, Koonyong",
+          "year": 2010,
+          "phd_institution": "Duke University",
+          "diss_title": "The spatial unconscious of global America: A cartography of contemporary social space and cultural forms",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:2715811509",
+          "edge_year": 2022,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Ren, Joseph",
+          "year": 2022,
+          "phd_institution": "Duke University",
+          "diss_title": "The Ends of the World-System: Resource Scarcity and Population Panics from Chesney to London",
+          "kind": "pq"
+        },
+        {
+          "node_id": "cid:9454",
+          "edge_year": null,
+          "edge_source": "at",
+          "edge_provenance": "at_labeled",
+          "display_name": "Vivasvan Soni",
+          "active": [
+            2007,
+            2007
+          ],
+          "kind": "cid"
+        }
+      ],
+      "gen2_advisees": [
+        {
+          "node_id": "pq:304841521",
+          "parent_node_id": "cid:1657",
+          "edge_year": 2007,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Jiang, Hui",
+          "year": 2007,
+          "phd_institution": "New York University",
+          "diss_title": "From Lu Xun to Zhao Shuli. The politics of recognition in Chinese literary modernity: A genealogy of storytelling",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:1038835008",
+          "parent_node_id": "cid:1657",
+          "edge_year": 2012,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Wang, Pu",
+          "year": 2012,
+          "phd_institution": "New York University",
+          "diss_title": "The Phenomenology of \"Zeitgeist\" Guo Moruo and the Chinese Revolution",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:1433828530",
+          "parent_node_id": "cid:1657",
+          "edge_year": 2013,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "He, Xiang",
+          "year": 2013,
+          "phd_institution": "New York University",
+          "diss_title": "An Incomplete Socialist Modernity: Representation of the Socialist New Man in Chinese Literature, Film and Aesthetic Debate, 1953\u20131964",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:1468687398",
+          "parent_node_id": "cid:1657",
+          "edge_year": 2013,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Wong, Chi Man",
+          "year": 2013,
+          "phd_institution": "New York University",
+          "diss_title": "The Chinese Latinization Movement, 1917\u20131958: Language, History and Politics",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:1468946563",
+          "parent_node_id": "cid:1657",
+          "edge_year": 2013,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Cui, Wenjin",
+          "year": 2013,
+          "phd_institution": "New York University",
+          "diss_title": "The trans-formation of life: Lu Xun and Chinese modernity",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:1711733489",
+          "parent_node_id": "cid:1657",
+          "edge_year": 2015,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Foley, Todd",
+          "year": 2015,
+          "phd_institution": "New York University",
+          "diss_title": "Zoological Modernity: Human and Animal in Chinese Literature",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:1941063684",
+          "parent_node_id": "cid:1657",
+          "edge_year": 2017,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Wang, Qin",
+          "year": 2017,
+          "phd_institution": "New York University",
+          "diss_title": "The Politics of Individuality in Modern Chinese Literature (1918-1942)",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:1941454818",
+          "parent_node_id": "cid:1657",
+          "edge_year": 2017,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Hodges, Eric",
+          "year": 2017,
+          "phd_institution": "New York University",
+          "diss_title": "The Development of the Anti-Fable in Modern Chinese Literature: Grotesque Animal Imagery and the Quest for the Human",
+          "kind": "pq"
+        },
+        {
+          "node_id": "pq:2781663593",
+          "parent_node_id": "cid:1657",
+          "edge_year": 2023,
+          "edge_source": "pqdt",
+          "edge_provenance": "clean",
+          "display_name": "Watson, Honey",
+          "year": 2023,
+          "phd_institution": "New York University",
+          "diss_title": "Imagining Subjectivity in Post-Mao Chinese Literature",
+          "kind": "pq"
+        }
+      ],
+      "seminars": [],
+      "copanel_edges": [],
+      "counts": {
+        "gen1": 17,
+        "gen1_cid": 5,
+        "gen2": 9,
+        "seminars_total": 0,
+        "seminars_valid": 0
+      }
+    }
+  ]
+}</script>
+<script>
+const DATA = JSON.parse(document.getElementById('viz-data').textContent);
+
+const HULL_PALETTE = [
+  'var(--hull-0)', 'var(--hull-1)', 'var(--hull-2)', 'var(--hull-3)',
+  'var(--hull-4)', 'var(--hull-5)', 'var(--hull-6)', 'var(--hull-7)',
+];
+
+// ---------- caption strings per hull_status ----------
+function captionFor(figure) {
+  const a = figure.ego.active;
+  const range = `${a[0]}–${a[1]}`;
+  switch (figure.hull_status) {
+    case 'absent':
+      if (a[1] < 1986) return `${range} · predates ACLA data (1986+) — advising-only panel`;
+      return `${range} · no ACLA seminar appearances in current data`;
+    case 'tribute':
+      return `${range} · only posthumous/tribute panels — hull suppressed`;
+    case 'gap_known':
+      return `${range} · ACLA participation not yet bound (known data gap) — advising-only panel`;
+    case 'real':
+      return `${range} · ${figure.counts.seminars_valid} valid panels, ${figure.counts.gen1} direct advisees`;
+  }
+  return range;
+}
+
+// ---------- per-panel renderer ----------
+function buildPanelGraph(figure) {
+  // Build node + link arrays for force layout
+  const ego = {
+    id: figure.ego.node_id,
+    role: 'ego',
+    display_name: figure.ego.display_name,
+    figure_data: figure.ego,
+  };
+  const nodes = [ego];
+  const links = [];
+  const seen = new Map();
+  seen.set(ego.id, ego);
+
+  figure.gen1_advisees.forEach(g1 => {
+    if (seen.has(g1.node_id)) return;
+    const n = { id: g1.node_id, role: 'gen1', display_name: g1.display_name, payload: g1 };
+    nodes.push(n);
+    seen.set(g1.node_id, n);
+    links.push({ source: ego.id, target: g1.node_id, kind: 'advising', generation: 1 });
+  });
+  figure.gen2_advisees.forEach(g2 => {
+    if (seen.has(g2.node_id)) {
+      // already a node (could be a co-panelist or gen-1) — still add the link
+      links.push({ source: g2.parent_node_id, target: g2.node_id, kind: 'advising', generation: 2 });
+      return;
+    }
+    const n = { id: g2.node_id, role: 'gen2', display_name: g2.display_name, payload: g2 };
+    nodes.push(n);
+    seen.set(g2.node_id, n);
+    links.push({ source: g2.parent_node_id, target: g2.node_id, kind: 'advising', generation: 2 });
+  });
+
+  // Seminar co-participants (only from non-suppressed seminars)
+  const validSeminars = figure.seminars.filter(s => !s.suppressed);
+  validSeminars.forEach(s => {
+    s.participants.forEach(p => {
+      if (!p.node_id) return;       // unresolved (NULL participant_node_id)
+      if (seen.has(p.node_id)) return;
+      const n = { id: p.node_id, role: 'copanel', display_name: p.display_name, payload: p };
+      nodes.push(n);
+      seen.set(p.node_id, n);
+    });
+  });
+
+  // Resolve link refs (we'll set source/target object refs after; for now keep id strings)
+  return { ego, nodes, links, validSeminars };
+}
+
+function runForceLayout(graph, width, height) {
+  const sim = d3.forceSimulation(graph.nodes)
+    .force('link', d3.forceLink(graph.links).id(d => d.id).distance(d => d.generation === 2 ? 28 : 42).strength(0.7))
+    .force('charge', d3.forceManyBody().strength(-110))
+    .force('center', d3.forceCenter(width / 2, height / 2))
+    .force('collide', d3.forceCollide().radius(d => d.role === 'ego' ? 14 : 8))
+    .stop();
+  graph.ego.fx = width / 2;
+  graph.ego.fy = height / 2;
+  for (let i = 0; i < 280; i++) sim.tick();
+  // Clamp to viewport
+  const pad = 12;
+  graph.nodes.forEach(n => {
+    n.x = Math.max(pad, Math.min(width - pad, n.x));
+    n.y = Math.max(pad, Math.min(height - pad, n.y));
+  });
+}
+
+function renderPanelSVG(svg, figure, width, height, mode = 'grid') {
+  svg.selectAll('*').remove();
+  const graph = buildPanelGraph(figure);
+  runForceLayout(graph, width, height);
+
+  // Arrow marker
+  const defs = svg.append('defs');
+  defs.append('marker')
+    .attr('id', `arrow-${figure.surname.replace(/\s/g,'')}-${mode}`)
+    .attr('viewBox', '0 -5 10 10')
+    .attr('refX', 12).attr('refY', 0)
+    .attr('markerWidth', 5).attr('markerHeight', 5)
+    .attr('orient', 'auto')
+    .append('path')
+    .attr('d', 'M0,-4 L8,0 L0,4')
+    .attr('fill', 'var(--edge)');
+
+  // ---- hulls layer (behind edges) ----
+  const hullG = svg.append('g').attr('class', 'hulls-layer');
+  graph.validSeminars.forEach((s, i) => {
+    const pts = s.participants
+      .filter(p => p.node_id)
+      .map(p => graph.nodes.find(n => n.id === p.node_id))
+      .filter(n => n)
+      .map(n => [n.x, n.y]);
+    pts.push([graph.ego.x, graph.ego.y]);
+    if (pts.length < 3) return;
+    const hull = d3.polygonHull(pts);
+    if (!hull) return;
+    // Expand hull slightly
+    const cx = d3.mean(hull, p => p[0]);
+    const cy = d3.mean(hull, p => p[1]);
+    const pad = 6;
+    const expanded = hull.map(([x, y]) => {
+      const dx = x - cx, dy = y - cy;
+      const d = Math.hypot(dx, dy) || 1;
+      return [x + (dx / d) * pad, y + (dy / d) * pad];
+    });
+    const colorVar = HULL_PALETTE[i % HULL_PALETTE.length];
+    hullG.append('path')
+      .datum(s)
+      .attr('class', 'hull')
+      .attr('d', `M${expanded.map(p => p.join(',')).join('L')}Z`)
+      .attr('fill', colorVar)
+      .attr('stroke', colorVar)
+      .on('mouseenter', function () { d3.select(this).classed('hull-spotlight', true); })
+      .on('mouseleave', function () { d3.select(this).classed('hull-spotlight', false); })
+      .append('title')
+      .text(`Seminar ${s.year}: ${s.panel_title}\n${s.participants.length} co-participant(s)`);
+  });
+
+  // ---- edges layer ----
+  const edgeG = svg.append('g').attr('class', 'edges-layer');
+  edgeG.selectAll('line').data(graph.links).enter().append('line')
+    .attr('class', d => `edge edge-gen${d.generation}`)
+    .attr('x1', d => d.source.x).attr('y1', d => d.source.y)
+    .attr('x2', d => d.target.x).attr('y2', d => d.target.y)
+    .attr('marker-end', `url(#arrow-${figure.surname.replace(/\s/g,'')}-${mode})`);
+
+  // ---- nodes layer ----
+  const nodeG = svg.append('g').attr('class', 'nodes-layer');
+  const nodeSel = nodeG.selectAll('g.node').data(graph.nodes).enter().append('g')
+    .attr('class', d => `node node-${d.role}`)
+    .attr('transform', d => `translate(${d.x},${d.y})`)
+    .on('click', (e, d) => { e.stopPropagation(); showInspector(d, figure); });
+
+  nodeSel.append('circle')
+    .attr('r', d => d.role === 'ego' ? (mode === 'grid' ? 6 : 9) : (mode === 'grid' ? 3.2 : 4.5));
+
+  // Labels only for ego (always) and large-mode for others
+  if (mode === 'compare') {
+    nodeSel.append('text')
+      .attr('dx', 7).attr('dy', 4)
+      .text(d => d.display_name);
+  } else {
+    nodeSel.filter(d => d.role === 'ego')
+      .append('text').attr('dx', 9).attr('dy', 4)
+      .text(d => d.display_name);
+  }
+}
+
+// ---------- inspector ----------
+function showInspector(node, figure) {
+  const inspector = document.getElementById('inspector');
+  const body = document.getElementById('inspector-body');
+  inspector.classList.add('open');
+
+  const relToEgo = relationshipToEgo(node, figure);
+  body.innerHTML = '';
+  const h = document.createElement('h3');
+  h.textContent = node.display_name;
+  body.appendChild(h);
+
+  const tag = document.createElement('span');
+  tag.className = `role-tag ${node.role}`;
+  tag.textContent = ({ ego: 'EGO', gen1: 'GEN-1 ADVISEE', gen2: 'GEN-2 ADVISEE', copanel: 'CO-PANELIST' })[node.role];
+  body.appendChild(tag);
+
+  body.appendChild(field('Relationship to ego', relToEgo));
+
+  if (node.role === 'ego') {
+    body.appendChild(field('Active years', `${figure.ego.active[0]}–${figure.ego.active[1]}`));
+    body.appendChild(field('Hull status', `${figure.hull_status} — ${figure.hull_status_note}`));
+    body.appendChild(field('Counts', `gen-1 advisees: ${figure.counts.gen1} (cid-bound: ${figure.counts.gen1_cid}) · gen-2: ${figure.counts.gen2} · valid seminars: ${figure.counts.seminars_valid}`));
+  } else if (node.role === 'gen1' || node.role === 'gen2') {
+    const p = node.payload || {};
+    if (p.year) body.appendChild(field('PhD year', p.year));
+    if (p.phd_institution) body.appendChild(field('Institution', p.phd_institution));
+    if (p.diss_title) body.appendChild(field('Dissertation', p.diss_title));
+    if (p.kind === 'pq') body.appendChild(field('Status', 'Unbound (pq:DOCID) — not yet resolved to a canonical_id'));
+    if (p.kind === 'cid') body.appendChild(field('Status', `Canonical (${node.id})` + (p.active ? ` · active ${p.active[0]}–${p.active[1]}` : '')));
+  } else if (node.role === 'copanel') {
+    // Look up shared seminars in figure.copanel_edges
+    const edge = figure.copanel_edges.find(e => e.partner_node_id === node.id);
+    if (edge) {
+      body.appendChild(field('Co-panel weight', `${edge.weight} shared seminar(s)`));
+      const seminarsDiv = document.createElement('div');
+      seminarsDiv.className = 'field';
+      const lbl = document.createElement('div');
+      lbl.className = 'field-label';
+      lbl.textContent = 'Shared seminars';
+      seminarsDiv.appendChild(lbl);
+      const ul = document.createElement('ul');
+      ul.className = 'seminar-list';
+      edge.shared_seminars.forEach(s => {
+        const li = document.createElement('li');
+        li.textContent = `${s.year}: ${s.panel_title}`;
+        ul.appendChild(li);
+      });
+      seminarsDiv.appendChild(ul);
+      body.appendChild(seminarsDiv);
+    }
+  }
+}
+
+function field(label, value) {
+  const w = document.createElement('div');
+  w.className = 'field';
+  const l = document.createElement('div');
+  l.className = 'field-label';
+  l.textContent = label;
+  const v = document.createElement('div');
+  v.textContent = value;
+  w.appendChild(l); w.appendChild(v);
+  return w;
+}
+
+function relationshipToEgo(node, figure) {
+  if (node.role === 'ego') return 'this is the ego';
+  if (node.role === 'gen1') return `direct advisee of ${figure.ego.display_name}`;
+  if (node.role === 'gen2') {
+    const g2 = figure.gen2_advisees.find(g => g.node_id === node.id);
+    let parentName = '(parent)';
+    if (g2) {
+      const parent = figure.gen1_advisees.find(g => g.node_id === g2.parent_node_id);
+      if (parent) parentName = parent.display_name;
+    }
+    return `advisee-of-advisee — chain runs ${figure.ego.display_name} → ${parentName} → this scholar`;
+  }
+  if (node.role === 'copanel') {
+    const edge = figure.copanel_edges.find(e => e.partner_node_id === node.id);
+    return edge ? `co-participated in ${edge.weight} ACLA seminar(s) with ${figure.ego.display_name}` : `co-panelist`;
+  }
+  return '';
+}
+
+function closeInspector() {
+  document.getElementById('inspector').classList.remove('open');
+}
+
+// ---------- compare mode ----------
+let compareMode = false;
+let compareSelected = [];
+
+document.getElementById('compare-btn').addEventListener('click', () => {
+  compareMode = !compareMode;
+  compareSelected = [];
+  document.getElementById('compare-btn').classList.toggle('active', compareMode);
+  document.getElementById('compare-hint').textContent = compareMode
+    ? 'click any two panels to compare side-by-side'
+    : 'click two panels to compare';
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('compare-selected'));
+});
+
+function onPanelClick(panelEl, figure) {
+  if (!compareMode) return;
+  // Toggle selection
+  if (compareSelected.includes(figure.surname)) {
+    compareSelected = compareSelected.filter(s => s !== figure.surname);
+    panelEl.classList.remove('compare-selected');
+    return;
+  }
+  if (compareSelected.length >= 2) {
+    // Replace oldest
+    const oldest = compareSelected.shift();
+    document.querySelectorAll('.panel').forEach(p => {
+      if (p.dataset.surname === oldest) p.classList.remove('compare-selected');
+    });
+  }
+  compareSelected.push(figure.surname);
+  panelEl.classList.add('compare-selected');
+  if (compareSelected.length === 2) {
+    openCompare(compareSelected[0], compareSelected[1]);
+  }
+}
+
+function openCompare(s1, s2) {
+  const f1 = DATA.figures.find(f => f.surname === s1);
+  const f2 = DATA.figures.find(f => f.surname === s2);
+  const overlay = document.getElementById('compare-overlay');
+  document.getElementById('compare-title').textContent = `${f1.ego.display_name}  ↔  ${f2.ego.display_name}`;
+  const pair = document.getElementById('compare-pair');
+  pair.innerHTML = '';
+  [f1, f2].forEach(f => {
+    const wrap = document.createElement('div');
+    wrap.className = 'panel';
+    wrap.innerHTML = `
+      <div class="panel-header">
+        <div class="panel-title">${f.ego.display_name}</div>
+        <div class="panel-sub">${captionFor(f)}</div>
+      </div>`;
+    const svg = d3.select(wrap).append('svg').attr('class', 'panel-svg').attr('viewBox', '0 0 600 540');
+    pair.appendChild(wrap);
+    renderPanelSVG(svg, f, 600, 540, 'compare');
+  });
+  overlay.classList.add('open');
+}
+
+function closeCompare() {
+  document.getElementById('compare-overlay').classList.remove('open');
+  // Reset compare selection so a new pair can be chosen
+  compareSelected = [];
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('compare-selected'));
+}
+
+document.getElementById('compare-overlay').addEventListener('click', (e) => {
+  if (e.target.id === 'compare-overlay') closeCompare();
+});
+
+// ---------- grid render ----------
+function renderGrid() {
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  // Render in the row-order Wellek/Levin/de Man → Said/Bloom/Spivak → Damrosch/Felski/Jameson
+  DATA.figures.forEach(f => {
+    const panel = document.createElement('div');
+    panel.className = 'panel';
+    panel.dataset.surname = f.surname;
+    panel.innerHTML = `
+      <div class="panel-header">
+        <div class="panel-title">${f.ego.display_name}</div>
+        <div class="panel-sub">${f.ego.active[0]}–${f.ego.active[1]} · ${f.counts.gen1} advisees${f.counts.gen2 ? ' · ' + f.counts.gen2 + ' gen-2' : ''}${f.counts.seminars_valid ? ' · ' + f.counts.seminars_valid + ' seminars' : ''}</div>
+        <div class="panel-caption">${captionFor(f)}</div>
+      </div>`;
+    const svg = d3.select(panel).append('svg').attr('class', 'panel-svg').attr('viewBox', '0 0 320 260');
+    panel.addEventListener('click', () => onPanelClick(panel, f));
+    grid.appendChild(panel);
+    renderPanelSVG(svg, f, 320, 260, 'grid');
+  });
+}
+
+renderGrid();
+
+// URL-driven deep links for sharing + walk testing
+// ?inspect=<surname>:<node_id>     — open inspector for a node in a figure's panel
+// ?compare=<surname1>,<surname2>   — open compare modal for two figures
+(function () {
+  const qs = new URLSearchParams(location.search);
+  const cmp = qs.get('compare');
+  if (cmp) {
+    const [a, b] = cmp.split(',').map(s => s.trim());
+    if (DATA.figures.some(f => f.surname === a) && DATA.figures.some(f => f.surname === b)) {
+      openCompare(a, b);
+    }
+  }
+  const insp = qs.get('inspect');
+  if (insp) {
+    const [surname, ...rest] = insp.split(':');
+    const nodeId = rest.join(':');
+    const f = DATA.figures.find(x => x.surname === surname);
+    if (f) {
+      let node;
+      if (nodeId === f.ego.node_id) {
+        node = { id: f.ego.node_id, role: 'ego', display_name: f.ego.display_name, figure_data: f.ego };
+      } else {
+        const g1 = f.gen1_advisees.find(g => g.node_id === nodeId);
+        if (g1) node = { id: g1.node_id, role: 'gen1', display_name: g1.display_name, payload: g1 };
+        if (!node) {
+          const g2 = f.gen2_advisees.find(g => g.node_id === nodeId);
+          if (g2) node = { id: g2.node_id, role: 'gen2', display_name: g2.display_name, payload: g2 };
+        }
+        if (!node) {
+          const cop = f.copanel_edges.find(e => e.partner_node_id === nodeId);
+          if (cop) node = { id: cop.partner_node_id, role: 'copanel', display_name: cop.partner_display_name };
+        }
+      }
+      if (node) showInspector(node, f);
+    }
+  }
+})();
+</script>
+<footer class="deploy-attribution" style="margin:2.5rem auto 1.5rem;max-width:64ch;padding:1rem 1.25rem 0;border-top:1px solid rgba(127,127,127,.28);font:13px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#888;">
+  <p style="margin:0 0 .4rem;"><strong style="font-weight:600;">Sources:</strong> ProQuest dissertations, ACLA conference programs</p>
+  <p style="margin:0;">Corpus full text via JSTOR Text Analysis; job-market figures via the MLA Office of Research; dissertation records via ProQuest. Derived data &copy; Jonathan E. Abel, CC BY 4.0.</p>
+</footer>
+<!-- Statcounter (project 13262168) -->
+<script type="text/javascript">var sc_project=13262168;var sc_invisible=1;var sc_security="44b42268";</script>
+<script type="text/javascript" src="https://www.statcounter.com/counter/counter.js" async></script>
+<noscript><div class="statcounter"><a title="web counter" href="https://statcounter.com/" target="_blank"><img class="statcounter" src="https://c.statcounter.com/13262168/0/44b42268/1/" alt="web counter" referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
+<!-- End of Statcounter Code -->
+<!-- IPinfo -> Umami custom event (institutional-visitor enrichment) -->
+<script>
+  window.addEventListener('load', function() {
+    fetch('https://ipinfo.io/json?token=992f2d449061e3')
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        if (typeof umami !== 'undefined' && data.org) {
+          umami.track('organization', {
+            org: data.org,
+            city: data.city || '',
+            region: data.region || '',
+            country: data.country || ''
+          });
+        }
+      })
+      .catch(function() {});
+  });
+</script>
+</body>
+</html>

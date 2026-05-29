@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<!-- Umami (shared website ID with japanese-lit-studies; this project is filtered by URL path) -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="58776889-f9f7-40d4-95b9-517bb6d68e53"></script>
+<!-- GoatCounter -->
+<script data-goatcounter="https://complit.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<meta charset="utf-8">
+<title>Review Genre Structure — CL / CLS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root {
+  --bg: #fafaf7;
+  --fg: #1a1a1a;
+  --muted: #666;
+  --faint: #8c8a82;
+  --panel-bg: #ffffff;
+  --panel-bd: #d6d6d6;
+  --grid: #e6e6e6;
+  --cl: #2c5282;
+  --cls: #27ae60;
+  --accent: #2c5282;
+  --accent-soft: rgba(44,82,130,0.10);
+  --review: #c0392b;
+  --review-soft: rgba(192,57,43,0.10);
+  --article: #2c5282;
+  --hot: #c0392b;
+  --warm: #e67e22;
+  --neutral: #b6b4ac;
+  --cold: #3a3a3a;
+  --chip-bg: #efeee9;
+  --chip-bg-on: #1a1a1a;
+  --chip-fg-on: #fafaf7;
+  --num: 'SF Mono', Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14140f;
+    --fg: #ece9e0;
+    --muted: #a8a59a;
+    --faint: #6a6760;
+    --panel-bg: #1d1d18;
+    --panel-bd: #34332b;
+    --grid: #2a2a23;
+    --cl: #6ea8ff;
+    --cls: #4fd47e;
+    --accent: #6ea8ff;
+    --accent-soft: rgba(110,168,255,0.16);
+    --review: #f08577;
+    --review-soft: rgba(240,133,119,0.18);
+    --article: #6ea8ff;
+    --hot: #f08577;
+    --warm: #f1b16a;
+    --neutral: #5a5851;
+    --cold: #8e8b80;
+    --chip-bg: #2c2b24;
+    --chip-bg-on: #ece9e0;
+    --chip-fg-on: #14140f;
+  }
+}
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg);
+  font: 14px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+* { box-sizing: border-box; }
+
+header.page {
+  padding: 22px 24px 16px; border-bottom: 1px solid var(--panel-bd);
+  max-width: 1320px; margin: 0 auto;
+}
+header.page h1 { margin: 0 0 4px; font-size: 22px; font-weight: 600; letter-spacing: -0.005em; }
+header.page p.sub { margin: 0; color: var(--muted); font-size: 13px; max-width: 75ch; }
+header.page p.back { margin: 8px 0 0; font-size: 12px; }
+header.page p.back a { color: var(--accent); text-decoration: none; }
+header.page p.back a:hover { text-decoration: underline; }
+
+main { max-width: 1320px; margin: 0 auto; padding: 22px 24px 60px; }
+
+section.panel {
+  background: var(--panel-bg); border: 1px solid var(--panel-bd);
+  border-radius: 8px; padding: 20px 22px; margin-bottom: 22px;
+}
+section.panel h2 {
+  margin: 0 0 4px; font-size: 16px; font-weight: 600;
+  display: flex; align-items: baseline; gap: 10px;
+}
+section.panel h2 .num {
+  font-family: var(--num); font-size: 12px; color: var(--faint);
+  font-weight: 500; letter-spacing: 0.04em;
+}
+section.panel p.lede { margin: 0 0 16px; color: var(--muted); font-size: 13px; max-width: 78ch; }
+
+.legend { display: flex; gap: 18px; align-items: center; margin: 4px 0 12px; font-size: 12px; color: var(--muted); flex-wrap: wrap; }
+.legend .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 2px; margin-right: 5px; vertical-align: middle; }
+
+/* PANEL 1: fragment-vs-monolith */
+.p1-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: stretch; }
+@media (max-width: 880px) { .p1-grid { grid-template-columns: 1fr; } }
+.p1-side {
+  border: 1px solid var(--panel-bd); border-radius: 6px; padding: 16px 18px;
+  display: flex; flex-direction: column;
+}
+.p1-side h3 {
+  margin: 0 0 6px; font-size: 13px; font-weight: 600; color: var(--fg);
+  display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+}
+.p1-side h3 .meta { font-family: var(--num); font-size: 11px; color: var(--faint); font-weight: 500; }
+.p1-side .cap { font-size: 12px; color: var(--muted); margin: 0 0 12px; }
+.p1-cluster-wrap { flex: 1; position: relative; min-height: 280px; }
+.p1-cluster-wrap svg { display: block; width: 100%; height: 100%; max-height: 320px; }
+.p1-stat-row { display: flex; gap: 18px; margin-top: 12px; font-family: var(--num); font-size: 12px; }
+.p1-stat-row .stat { color: var(--muted); }
+.p1-stat-row .stat b { color: var(--fg); font-size: 18px; display: block; }
+.p1-side.review { border-color: var(--review); background: var(--review-soft); }
+
+/* PANEL 2: vocab disjuncture */
+.p2-grid { display: grid; grid-template-columns: 1fr 80px 1fr; gap: 16px; align-items: stretch; }
+@media (max-width: 800px) { .p2-grid { grid-template-columns: 1fr; } .p2-vs { display: none; } }
+.p2-col {
+  border: 1px solid var(--panel-bd); border-radius: 6px; padding: 14px 16px;
+}
+.p2-col h3 {
+  margin: 0 0 10px; font-size: 11px; font-weight: 600; font-family: var(--num);
+  color: var(--faint); text-transform: uppercase; letter-spacing: 0.06em;
+}
+.p2-col.review h3 { color: var(--review); }
+.p2-col.article h3 { color: var(--article); }
+.p2-col ul { list-style: none; margin: 0; padding: 0; font-size: 12.5px; line-height: 1.6; }
+.p2-col li {
+  padding: 3px 0; color: var(--muted); border-bottom: 1px dashed var(--panel-bd);
+  display: flex; justify-content: space-between; gap: 8px;
+  cursor: default;
+}
+.p2-col li:last-child { border-bottom: 0; }
+.p2-col li .term { color: var(--fg); }
+.p2-col li .info {
+  font-family: var(--num); font-size: 10px; color: var(--faint);
+}
+.p2-col.review li:hover .info { color: var(--review); }
+.p2-vs {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font-size: 12px; color: var(--muted); padding: 12px 0; gap: 4px;
+}
+.p2-vs .ratio {
+  font-family: var(--num); font-size: 38px; font-weight: 600; color: var(--accent);
+  line-height: 1;
+}
+.p2-vs .lbl { text-align: center; font-size: 11px; color: var(--faint); max-width: 90px; }
+
+/* PANEL 3: dispersion heatmap */
+.controls { display: flex; gap: 10px; align-items: center; margin: 8px 0 14px;
+  flex-wrap: wrap; font-size: 12px; color: var(--muted); }
+.toggle-group {
+  display: inline-flex; border: 1px solid var(--panel-bd); border-radius: 999px; overflow: hidden;
+}
+.toggle-group button {
+  appearance: none; border: 0; background: transparent;
+  padding: 4px 12px; font: inherit; font-size: 12px; cursor: pointer;
+  color: var(--muted); border-right: 1px solid var(--panel-bd);
+}
+.toggle-group button:last-child { border-right: 0; }
+.toggle-group button.on { background: var(--chip-bg-on); color: var(--chip-fg-on); }
+
+.p3-shell { position: relative; }
+.p3-shell svg { display: block; max-width: 100%; }
+.p3-legend-bar { display: flex; align-items: center; gap: 10px; font-size: 11px; color: var(--muted); margin: 8px 0 0; }
+.p3-legend-bar .grad {
+  width: 200px; height: 14px; border-radius: 2px;
+  background: linear-gradient(to right, var(--cold), var(--neutral), var(--warm), var(--hot));
+  border: 1px solid var(--panel-bd);
+}
+.p3-detail {
+  margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--panel-bd);
+  min-height: 100px;
+}
+.p3-detail h3 { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: var(--fg); }
+.p3-detail h3 .meta { font-family: var(--num); color: var(--faint); font-weight: 500; font-size: 11px; margin-left: 6px; }
+.p3-detail .terms { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+.p3-detail .terms .t {
+  display: inline-block; padding: 1px 8px; border-radius: 999px;
+  background: var(--accent-soft); color: var(--accent); margin: 2px 4px 2px 0;
+  font-size: 11px;
+}
+.p3-snip-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 10px; }
+.p3-snip {
+  padding: 10px 12px; background: var(--bg); border: 1px solid var(--panel-bd);
+  border-radius: 6px; font-size: 12.5px; line-height: 1.5;
+}
+.p3-snip .hdr {
+  font-family: var(--num); font-size: 10px; text-transform: uppercase;
+  letter-spacing: 0.05em; color: var(--faint); margin-bottom: 6px;
+}
+.p3-snip .ctx { color: var(--muted); }
+.p3-snip .ctx .m {
+  color: var(--accent); font-weight: 600; background: var(--accent-soft);
+  padding: 1px 3px; border-radius: 2px;
+}
+
+.tip {
+  position: absolute; pointer-events: none; z-index: 99;
+  background: var(--panel-bg); border: 1px solid var(--panel-bd);
+  padding: 6px 10px; border-radius: 4px; font-size: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+  opacity: 0; transition: opacity 0.1s;
+  max-width: 280px;
+}
+
+footer.page {
+  max-width: 1320px; margin: 0 auto; padding: 12px 24px 28px;
+  border-top: 1px solid var(--panel-bd); color: var(--faint); font-size: 11px;
+}
+footer.page .sha { font-family: var(--num); }
+</style>
+</head>
+<body>
+<a href="../index.html" class="cl-backlink" aria-label="Back to all visualizations" style="position:fixed;z-index:2147483646;top:14px;right:14px;display:inline-flex;align-items:center;font:600 12.5px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:inherit;text-decoration:none;padding:6px 12px;background:rgba(127,127,127,.16);border:1px solid rgba(127,127,127,.42);border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 1px 4px rgba(0,0,0,.12);opacity:.92;">← Back to all visualizations</a>
+
+
+<header class="page">
+  <h1>Review Genre Structure</h1>
+  <p class="sub">Three findings about how reviews and articles behave as genres in the CL/CLS corpus: reviews refuse to fragment into topics, their vocabulary is completely disjoint from articles&rsquo;, and &ldquo;close reading&rdquo; concentrates in metadiscursive topics while it is absent from canonical-object topics.</p>
+  <p class="back">Companion to the <a href="../close_reading_deep_dive/index.html">close reading deep dive</a></p>
+</header>
+
+<main>
+
+  <!-- PANEL 1 -->
+  <section class="panel" id="p1">
+    <h2><span class="num">1</span> Reviews refuse to fragment</h2>
+    <p class="lede">When HDBSCAN density-clusters LaBSE embeddings of the analytical-article pages, 162 substantive topics emerge. When the same procedure runs on the review-page subset at the same scale, <b>99.5% of review pages collapse into one cluster</b>. Reviews share enough register that LaBSE maps them to one neighborhood.</p>
+    <div class="p1-grid">
+      <div class="p1-side article">
+        <h3>Articles &middot; 162 substantive topics <span class="meta">156,427 pages</span></h3>
+        <p class="cap">PMLA + CL + CLS analytical articles. Each circle is a topic; size = page count.</p>
+        <div class="p1-cluster-wrap">
+          <svg id="p1-articles" viewBox="0 0 460 320" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+        <div class="p1-stat-row">
+          <div class="stat"><b>162</b>topics</div>
+          <div class="stat"><b>156,427</b>pages</div>
+          <div class="stat"><b>3,124</b>largest topic</div>
+        </div>
+      </div>
+      <div class="p1-side review">
+        <h3>Reviews &middot; 1 cluster <span class="meta">11,895 pages</span></h3>
+        <p class="cap">CL + CLS reviews. The same algorithm, same embedding, same parameter range &mdash; one block.</p>
+        <div class="p1-cluster-wrap">
+          <svg id="p1-reviews" viewBox="0 0 460 320" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+        <div class="p1-stat-row">
+          <div class="stat"><b>1</b>cluster</div>
+          <div class="stat"><b>11,895</b>pages</div>
+          <div class="stat"><b>99.5%</b>in giant cluster</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL 2 -->
+  <section class="panel" id="p2">
+    <h2><span class="num">2</span> Vocabulary disjuncture &middot; 0 / 100 shared</h2>
+    <p class="lede">Top-30 review-distinctive bigrams (ranked by review/article PMI ratio) and top-30 representative terms across the 162 article topics. <b>None of the top-100 review bigrams appears in any article topic&rsquo;s top-10 c-TF-IDF term list.</b> Reviews talk about book <em>form</em> (chapter, volume, claim, argument); articles talk about subject <em>matter</em> (Russian, Hamlet, Beowulf, Goethe).</p>
+    <div class="p2-grid">
+      <div class="p2-col review">
+        <h3>Top 30 review-distinctive bigrams</h3>
+        <ul id="rev-list"></ul>
+      </div>
+      <div class="p2-vs">
+        <div class="ratio">0<span style="font-size:18px;color:var(--muted);">/100</span></div>
+        <div class="lbl">shared terms in top-100 vs top-10 article-topic lists</div>
+      </div>
+      <div class="p2-col article">
+        <h3>Top article-topic terms (largest topics)</h3>
+        <ul id="art-list"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANEL 3 -->
+  <section class="panel" id="p3">
+    <h2><span class="num">3</span> Topic dispersion &middot; metadiscursive hot, canonical-object cold</h2>
+    <p class="lede">Each bar is one of the 162 substantive article topics, colored by close-reading enrichment ratio against the corpus baseline (0.44% of analytical pages). The hottest are <b>method-and-theory topics</b> (criticism/theory 10.27&times;, digital humanities 11.75&times;, world literature 9.54&times;); the coldest are <b>canonical objects</b> (Hamlet 0&times;, Shakespeare plays 0&times;, Beowulf 0.49&times;, Troilus/Chaucer 0&times;). The eight-topic canonical-object core, taken together, sits at 0.33&times; baseline.</p>
+    <div class="controls">
+      <span>Sort:</span>
+      <span class="toggle-group" id="p3-sort">
+        <button data-s="enrichment" class="on">Enrichment</button>
+        <button data-s="size">Topic size</button>
+        <button data-s="topic_id">Topic ID</button>
+      </span>
+      <span style="margin-left:16px;color:var(--faint);">click a bar to drill into the topic</span>
+    </div>
+    <div class="legend">
+      <span style="font-family:var(--num);font-size:11px;color:var(--faint);">enrichment vs baseline:</span>
+      <span style="color:var(--cold);">absent (0&times;)</span>
+      <div class="grad" style="display:inline-block;width:160px;height:10px;border-radius:2px;background:linear-gradient(to right, var(--cold), var(--neutral) 22%, var(--warm) 70%, var(--hot));border:1px solid var(--panel-bd);"></div>
+      <span style="color:var(--hot);">hot (10&times;+)</span>
+    </div>
+    <div class="p3-shell">
+      <svg id="p3-chart" viewBox="0 0 1280 920" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+    <div class="p3-detail" id="p3-detail">
+      <h3>Click a bar to see the topic&rsquo;s top terms and sample close-reading excerpts</h3>
+      <p style="color:var(--faint);font-size:12px;margin:6px 0 0;">9 of 162 topics carry &ge;10 close-reading mentions; 118 carry zero.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="page">
+  <span>Single-file dashboard &middot; vendored d3.v7 &middot; system dark mode honored. </span>
+  <span>DB <span class="sha">e774c6c5&hellip;ecd3d33</span> read-only. </span>
+  <span>Source data: <code>topic_dispersion_close_reading.csv</code>, <code>topic_info_articles_mcs100.csv</code>, <code>findings_dashboard_data.json</code> + live <code>articles.db</code> for snippet extraction.</span>
+</footer>
+
+<div class="tip" id="tip"></div>
+
+<script src="d3.v7.min.js"></script>
+<script>
+(async function () {
+  'use strict';
+  const data = await fetch('review_genre_data.json').then(r => r.json());
+
+  const tip = d3.select('#tip');
+  function showTip(html, x, y) {
+    tip.html(html).style('left', (x + 12) + 'px').style('top', (y + 12) + 'px').style('opacity', 1);
+  }
+  function hideTip() { tip.style('opacity', 0); }
+  function v(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+
+  // ============================================================
+  // PANEL 1: bubble chart for articles, single block for reviews
+  // ============================================================
+  (function buildP1() {
+    // Article topics — circle pack by topic count
+    const topics = data.topics.slice();
+    const svgA = d3.select('#p1-articles');
+    const W = 460, H = 320;
+    // Use d3.pack
+    const root = d3.hierarchy({ children: topics.map(t => ({ ...t, value: t.n_pages })) })
+      .sum(d => d.value)
+      .sort((a, b) => b.value - a.value);
+    d3.pack().size([W - 4, H - 4]).padding(1)(root);
+    const okabe = ['#0072B2','#E69F00','#009E73','#F0E442','#56B4E9','#D55E00','#CC79A7','#999999'];
+    svgA.selectAll('circle').data(root.leaves()).enter().append('circle')
+      .attr('cx', d => d.x + 2).attr('cy', d => d.y + 2)
+      .attr('r', d => d.r)
+      .attr('fill', (d, i) => okabe[i % okabe.length])
+      .attr('fill-opacity', 0.55)
+      .attr('stroke', v('--panel-bg')).attr('stroke-width', 0.5)
+      .on('mousemove', (e, d) => showTip(
+        `<b>T${d.data.topic_id}</b> ${d.data.n_pages.toLocaleString()} pages<br>${(d.data.top_terms || []).slice(0, 4).join(', ')}`,
+        e.pageX, e.pageY
+      ))
+      .on('mouseleave', hideTip);
+
+    // Review side: one big circle
+    const svgR = d3.select('#p1-reviews');
+    const rxC = W / 2, ryC = H / 2;
+    svgR.append('circle')
+      .attr('cx', rxC).attr('cy', ryC).attr('r', 130)
+      .attr('fill', v('--review')).attr('fill-opacity', 0.45)
+      .attr('stroke', v('--review')).attr('stroke-width', 1.5);
+    svgR.append('text')
+      .attr('x', rxC).attr('y', ryC - 8)
+      .attr('text-anchor', 'middle').attr('fill', v('--fg'))
+      .attr('font-family', 'SF Mono, Menlo, monospace').attr('font-size', 24).attr('font-weight', 600)
+      .text('1 cluster');
+    svgR.append('text')
+      .attr('x', rxC).attr('y', ryC + 16)
+      .attr('text-anchor', 'middle').attr('fill', v('--muted'))
+      .attr('font-size', 12)
+      .text('11,895 pages of CL + CLS reviews');
+    svgR.append('text')
+      .attr('x', rxC).attr('y', ryC + 36)
+      .attr('text-anchor', 'middle').attr('fill', v('--muted'))
+      .attr('font-size', 11)
+      .text('99.5% in giant cluster, mcs = 30');
+  })();
+
+  // ============================================================
+  // PANEL 2: vocabulary disjuncture
+  // ============================================================
+  (function buildP2() {
+    const rev = data.review_top_bigrams.slice(0, 30);
+    const art = data.article_top_terms.slice(0, 30);
+
+    const revUL = d3.select('#rev-list');
+    rev.forEach((b, i) => {
+      const li = revUL.append('li');
+      li.append('span').attr('class', 'term').text((i + 1) + '. ' + b.term);
+      li.append('span').attr('class', 'info').text(b.ratio.toFixed(1) + '×');
+    });
+    const artUL = d3.select('#art-list');
+    art.forEach((t, i) => {
+      const li = artUL.append('li');
+      li.append('span').attr('class', 'term').text((i + 1) + '. ' + t.term);
+      li.append('span').attr('class', 'info').text('T' + t.topic_id + ' · n=' + (t.topic_size || 0).toLocaleString());
+    });
+  })();
+
+  // ============================================================
+  // PANEL 3: enrichment bars
+  // ============================================================
+  const p3State = { sort: 'enrichment' };
+
+  function renderP3() {
+    const svg = d3.select('#p3-chart');
+    svg.selectAll('*').remove();
+    const W = 1280, H = 920, M = { t: 20, r: 240, b: 26, l: 80 };
+    const innerW = W - M.l - M.r;
+    const innerH = H - M.t - M.b;
+
+    let topics = data.topics.slice();
+    if (p3State.sort === 'enrichment') {
+      topics.sort((a, b) => b.enrichment - a.enrichment || b.n_pages - a.n_pages);
+    } else if (p3State.sort === 'size') {
+      topics.sort((a, b) => b.n_pages - a.n_pages);
+    } else {
+      topics.sort((a, b) => a.topic_id - b.topic_id);
+    }
+
+    const yScale = d3.scaleBand().domain(topics.map(t => t.topic_id)).range([M.t, M.t + innerH]).padding(0.10);
+    const xScale = d3.scaleLog().domain([0.05, 30]).range([M.l, M.l + innerW]).clamp(true);
+
+    // color
+    const color = d3.scaleSequential()
+      .domain([0, 12])
+      .interpolator(d3.interpolateRgbBasis([v('--cold'), v('--neutral'), v('--warm'), v('--hot')]));
+
+    // baseline x=1
+    svg.append('line')
+      .attr('x1', xScale(1)).attr('x2', xScale(1))
+      .attr('y1', M.t).attr('y2', M.t + innerH)
+      .attr('stroke', v('--muted')).attr('stroke-dasharray', '4 4').attr('opacity', 0.6);
+    svg.append('text')
+      .attr('x', xScale(1)).attr('y', M.t - 6)
+      .attr('text-anchor', 'middle').attr('fill', v('--muted'))
+      .attr('font-size', 11).attr('font-family', 'SF Mono, Menlo, monospace')
+      .text('baseline (1×)');
+
+    // x ticks
+    const xAxis = svg.append('g')
+      .attr('transform', `translate(0,${M.t + innerH})`)
+      .call(d3.axisBottom(xScale).tickValues([0.1, 0.5, 1, 2, 5, 10, 20]).tickFormat(d => d + '×'));
+    xAxis.select('.domain').remove();
+    xAxis.selectAll('line').attr('stroke', v('--grid'));
+    xAxis.selectAll('text').attr('fill', v('--muted'));
+
+    // bars — show enrichment as bar length; bars with zero rendered as a small marker at the cold end
+    svg.selectAll('.row').data(topics).enter().append('g')
+      .attr('class', 'row')
+      .each(function (d) {
+        const g = d3.select(this);
+        const y = yScale(d.topic_id);
+        const h = yScale.bandwidth();
+        const e = Math.max(d.enrichment, 0.06);  // floor for log scale rendering
+        const xEnd = xScale(e);
+        g.append('rect')
+          .attr('x', xScale(0.06))
+          .attr('y', y)
+          .attr('width', xEnd - xScale(0.06))
+          .attr('height', h)
+          .attr('fill', d.enrichment === 0 ? v('--cold') : color(Math.min(d.enrichment, 12)))
+          .attr('fill-opacity', d.enrichment === 0 ? 0.35 : 0.9)
+          .attr('stroke', 'none')
+          .style('cursor', 'pointer')
+          .on('mousemove', (ev) => showTip(
+            `<b>T${d.topic_id}</b> &middot; n=${d.n_pages.toLocaleString()} pages<br>` +
+            `${d.n_cr} CR mentions @ ${(d.rate_cr * 100).toFixed(2)}% = <b>${d.enrichment.toFixed(2)}×</b><br>` +
+            `<span style="color:var(--muted);font-size:11px;">${(d.top_terms || []).slice(0,5).join(', ')}</span>`,
+            ev.pageX, ev.pageY
+          ))
+          .on('mouseleave', hideTip)
+          .on('click', () => showTopic(d));
+      });
+
+    // label only the top hot bars — cold zeros get a separate callout list below
+    const labelTopics = new Set([13, 27, 29, 121, 19, 0, 14, 2, 5]);
+    topics.forEach(d => {
+      if (!labelTopics.has(d.topic_id) && d.enrichment < 2) return;
+      const y = yScale(d.topic_id) + yScale.bandwidth() / 2 + 3;
+      const name = d.name.replace(/^\d+_/, '').replace(/_/g, ' ').slice(0, 36);
+      const lblX = xScale(Math.max(d.enrichment, 0.06)) + 6;
+      svg.append('text')
+        .attr('x', lblX).attr('y', y)
+        .attr('fill', v('--fg')).attr('font-size', 10).attr('font-family', 'SF Mono, Menlo, monospace')
+        .text(`T${d.topic_id} ${name}  (n=${d.n_cr}/${d.n_pages.toLocaleString()})`);
+    });
+
+    // Canonical-object cold callouts on the far-right (only when sorted by enrichment)
+    if (p3State.sort === 'enrichment') {
+      const cold = [
+        { id: 9, lbl: 'Hamlet / Shakespeare', n: 1559 },
+        { id: 21, lbl: 'Shakespeare plays', n: 589 },
+        { id: 28, lbl: 'Troilus / Chaucer', n: 410 },
+        { id: 1, lbl: 'Mr / Sir / Lord (19c novel)', n: 3280 },
+        { id: 25, lbl: 'Beowulf / Grendel', n: 466 },
+        { id: 10, lbl: 'poem / Wordsworth', n: 1530 },
+        { id: 16, lbl: 'Milton / Adam / Eve', n: 931 },
+      ];
+      const calloutX = xScale(20) + 60;
+      svg.append('text')
+        .attr('x', calloutX).attr('y', M.t + innerH - 130)
+        .attr('fill', v('--cold')).attr('font-size', 11).attr('font-weight', 600)
+        .attr('font-family', 'SF Mono, Menlo, monospace')
+        .text('canonical-object lows:');
+      cold.forEach((c, i) => {
+        const yy = M.t + innerH - 110 + i * 14;
+        svg.append('text')
+          .attr('x', calloutX).attr('y', yy)
+          .attr('fill', v('--cold')).attr('font-size', 10).attr('font-family', 'SF Mono, Menlo, monospace')
+          .text(`T${c.id}  ${c.lbl}  (0× of ${c.n.toLocaleString()} pp)`);
+      });
+      svg.append('text')
+        .attr('x', calloutX).attr('y', M.t + innerH - 110 + cold.length * 14 + 14)
+        .attr('fill', v('--cold')).attr('font-size', 10).attr('font-style', 'italic')
+        .text('8-topic core sits at 0.33× baseline.');
+    }
+
+    // count summary label
+    svg.append('text')
+      .attr('x', xScale(0.06)).attr('y', M.t + innerH + 18)
+      .attr('fill', v('--faint')).attr('font-size', 10).attr('font-family', 'SF Mono, Menlo, monospace')
+      .text(`${topics.length} topics shown · 9 ≥10 CR · 118 with zero · sort: ${p3State.sort}`);
+  }
+
+  function showTopic(d) {
+    const wrap = d3.select('#p3-detail');
+    wrap.selectAll('*').remove();
+    const head = wrap.append('h3');
+    head.html(
+      `T${d.topic_id} · ${d.name.replace(/^\d+_/, '').replace(/_/g, ' ')} ` +
+      `<span class="meta">n=${d.n_pages.toLocaleString()} pages, ${d.n_cr} CR mentions, ${(d.rate_cr * 100).toFixed(2)}% (${d.enrichment.toFixed(2)}× baseline)</span>`
+    );
+    const tdiv = wrap.append('div').attr('class', 'terms');
+    (d.top_terms || []).forEach(t => tdiv.append('span').attr('class', 't').text(t));
+    if (!d.snippets || !d.snippets.length) {
+      wrap.append('p').attr('style', 'color:var(--muted);font-size:12px;')
+        .text(d.n_cr === 0
+          ? `This topic carries zero close-reading mentions — the canonical-object pattern.`
+          : `No drill-down snippets stored for this topic (live extraction reserved for the top-enrichment band).`);
+      return;
+    }
+    const grid = wrap.append('div').attr('class', 'p3-snip-grid');
+    d.snippets.forEach(s => {
+      const card = grid.append('div').attr('class', 'p3-snip');
+      const jLbl = s.journal === 'comp_lit' ? 'CL' : s.journal === 'comp_lit_studies' ? 'CLS' : 'PMLA';
+      card.append('div').attr('class', 'hdr').html(`${jLbl} &middot; ${s.year} &middot; ${(s.title || '').replace(/[<>]/g, '')}`);
+      card.append('div').attr('class', 'ctx')
+        .html(`&hellip;${(s.left || '').trim()} <span class="m">${s.match}</span> ${(s.right || '').trim()}&hellip;`);
+    });
+  }
+
+  d3.selectAll('#p3-sort button').on('click', function () {
+    const btn = d3.select(this);
+    d3.selectAll('#p3-sort button').classed('on', false);
+    btn.classed('on', true);
+    p3State.sort = btn.attr('data-s');
+    renderP3();
+  });
+  renderP3();
+
+})();
+</script>
+
+<footer class="deploy-attribution" style="margin:2.5rem auto 1.5rem;max-width:64ch;padding:1rem 1.25rem 0;border-top:1px solid rgba(127,127,127,.28);font:13px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#888;">
+  <p style="margin:0 0 .4rem;"><strong style="font-weight:600;">Sources:</strong> Comparative Literature, Comparative Literature Studies</p>
+  <p style="margin:0;">Corpus full text via JSTOR Text Analysis; job-market figures via the MLA Office of Research; dissertation records via ProQuest. Derived data &copy; Jonathan E. Abel, CC BY 4.0.</p>
+</footer>
+<!-- Statcounter (project 13262168) -->
+<script type="text/javascript">var sc_project=13262168;var sc_invisible=1;var sc_security="44b42268";</script>
+<script type="text/javascript" src="https://www.statcounter.com/counter/counter.js" async></script>
+<noscript><div class="statcounter"><a title="web counter" href="https://statcounter.com/" target="_blank"><img class="statcounter" src="https://c.statcounter.com/13262168/0/44b42268/1/" alt="web counter" referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
+<!-- End of Statcounter Code -->
+<!-- IPinfo -> Umami custom event (institutional-visitor enrichment) -->
+<script>
+  window.addEventListener('load', function() {
+    fetch('https://ipinfo.io/json?token=992f2d449061e3')
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        if (typeof umami !== 'undefined' && data.org) {
+          umami.track('organization', {
+            org: data.org,
+            city: data.city || '',
+            region: data.region || '',
+            country: data.country || ''
+          });
+        }
+      })
+      .catch(function() {});
+  });
+</script>
+</body>
+</html>

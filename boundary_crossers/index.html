@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<!-- Umami (shared website ID with japanese-lit-studies; this project is filtered by URL path) -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="58776889-f9f7-40d4-95b9-517bb6d68e53"></script>
+<!-- GoatCounter -->
+<script data-goatcounter="https://complit.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<meta charset="utf-8">
+<title>When Comparative Literature Reviews Its Neighbors</title>
+<script src="d3.v7.min.js"></script>
+<style>
+  :root {
+    --bg: #fafafa;
+    --panel: #ffffff;
+    --panel-border: #e2e2e2;
+    --text: #1a1a1a;
+    --text-soft: #5a5a5a;
+    --text-dim: #999;
+    --accent: #1f1f1f;
+    --shadow: 0 1px 2px rgba(0,0,0,0.04), 0 2px 6px rgba(0,0,0,0.04);
+    --pmla: #c0392b;
+    --cl:   #1d8c4f;
+    --cls:  #2980b9;
+    --rev:  #c0398a;  /* fuchsia per project's "Both CL+CLS" palette */
+    --grid: rgba(0,0,0,0.06);
+    --warn: #b54708;
+    --font-ui: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #15171a;
+      --panel: #1c1f24;
+      --panel-border: #2c3038;
+      --text: #ececec;
+      --text-soft: #b2b2b2;
+      --text-dim: #6c6c6c;
+      --accent: #f0f0f0;
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 2px 6px rgba(0,0,0,0.3);
+      --grid: rgba(255,255,255,0.08);
+    }
+  }
+  html, body { background: var(--bg); color: var(--text); margin: 0; padding: 0; font-family: var(--font-ui); }
+  body { font-size: 13px; line-height: 1.4; }
+  header.topbar {
+    background: var(--panel);
+    border-bottom: 1px solid var(--panel-border);
+    padding: 14px 20px 10px;
+  }
+  header.topbar h1 { margin: 0; font-size: 17px; font-weight: 600; }
+  header.topbar .subtitle { color: var(--text-soft); font-size: 12px; margin-top: 2px; }
+  header.topbar .meta-strip { margin-top: 6px; font-family: var(--font-mono); font-size: 10.5px; color: var(--text-dim); }
+
+  .toolbar {
+    background: var(--panel);
+    border-bottom: 1px solid var(--panel-border);
+    padding: 8px 20px;
+    display: flex; flex-wrap: wrap; gap: 16px; align-items: center;
+    font-size: 12px;
+  }
+  .toolbar .group { display: flex; gap: 6px; align-items: center; }
+  .toolbar label { color: var(--text-soft); }
+  .toolbar select, .toolbar button {
+    background: var(--bg); color: var(--text); border: 1px solid var(--panel-border);
+    border-radius: 4px; padding: 4px 10px; font-family: inherit; font-size: 12px;
+    cursor: pointer;
+  }
+  .toolbar button:hover, .toolbar select:hover { border-color: var(--text-dim); }
+  .legend { display: flex; gap: 12px; flex-wrap: wrap; font-size: 11.5px; padding: 6px 20px 0; }
+  .legend .swatch { display: inline-block; width: 11px; height: 11px; border-radius: 2px; vertical-align: middle; margin-right: 4px; }
+
+  .grid-wrap {
+    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 8px; padding: 12px 20px 32px;
+  }
+  @media (max-width: 1500px) { .grid-wrap { grid-template-columns: repeat(5, 1fr); } }
+  @media (max-width: 1200px) { .grid-wrap { grid-template-columns: repeat(4, 1fr); } }
+  @media (max-width: 900px)  { .grid-wrap { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 700px)  { .grid-wrap { grid-template-columns: repeat(2, 1fr); } }
+  .panel {
+    background: var(--panel); border: 1px solid var(--panel-border);
+    border-radius: 5px; box-shadow: var(--shadow);
+    padding: 7px 9px 8px;
+    cursor: pointer; transition: border-color 0.12s, transform 0.12s;
+    position: relative;
+  }
+  .panel:hover { border-color: var(--text-soft); transform: translateY(-1px); }
+  .panel.qid-flag { border-color: var(--warn); border-style: dashed; }
+  .panel.qid-flag::after {
+    content: "QID pending";
+    position: absolute; top: 4px; right: 6px;
+    font-size: 8.5px; color: var(--warn);
+    background: var(--panel); padding: 0 4px;
+    text-transform: uppercase; letter-spacing: 0.05em;
+    border: 1px solid var(--warn); border-radius: 2px;
+  }
+  .panel-head {
+    display: flex; align-items: baseline; gap: 6px;
+    margin-bottom: 4px;
+  }
+  .panel-title {
+    font-weight: 600; font-size: 12px;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    flex: 1;
+  }
+  .panel-svg-wrap svg { width: 100%; display: block; }
+  .panel-foot {
+    margin-top: 4px; font-family: var(--font-mono);
+    font-size: 9.5px; color: var(--text-soft);
+    display: flex; gap: 6px; flex-wrap: wrap;
+  }
+  .panel-foot .count-tag { color: var(--text-dim); }
+  .panel-foot .count-tag.pmla { color: var(--pmla); }
+  .panel-foot .count-tag.rev { color: var(--rev); }
+
+  .panel.flash { box-shadow: 0 0 0 2px var(--pmla), var(--shadow); }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+    display: none; align-items: center; justify-content: center; z-index: 50;
+    backdrop-filter: blur(2px);
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal {
+    background: var(--panel); border: 1px solid var(--panel-border);
+    border-radius: 8px; padding: 16px 20px; max-width: 1100px; width: 92vw;
+    max-height: 90vh; overflow-y: auto;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+  }
+  .modal-head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; }
+  .modal-head h2 { margin: 0; font-size: 18px; }
+  .modal-close {
+    background: transparent; border: 1px solid var(--panel-border); color: var(--text);
+    border-radius: 4px; padding: 4px 10px; cursor: pointer; font-size: 12px;
+  }
+  .modal-section { margin-top: 16px; }
+  .modal-section h3 {
+    margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em;
+    color: var(--text-soft); font-weight: 600;
+  }
+  .event-list { font-size: 12px; line-height: 1.55; }
+  .event-list .event-row {
+    display: grid; grid-template-columns: 56px 90px 1fr; gap: 10px;
+    padding: 4px 0; border-bottom: 1px solid var(--panel-border);
+  }
+  .event-list .event-row:last-child { border-bottom: 0; }
+  .event-list .ev-year { font-family: var(--font-mono); color: var(--text-soft); }
+  .event-list .ev-channel {
+    font-size: 10.5px; padding: 1px 6px; border-radius: 3px;
+    display: inline-block; align-self: center;
+    text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600;
+  }
+  .ev-channel.pmla   { background: rgba(192,57,43,0.15); color: var(--pmla); }
+  .ev-channel.cl     { background: rgba(29,140,79,0.15); color: var(--cl); }
+  .ev-channel.cls    { background: rgba(41,128,185,0.15); color: var(--cls); }
+  .ev-channel.rev_cl { background: rgba(192,57,138,0.15); color: var(--rev); }
+  .ev-channel.rev_cls { background: rgba(192,57,138,0.15); color: var(--rev); }
+
+  .modal-meta { color: var(--text-soft); font-size: 11.5px; line-height: 1.6; }
+  .modal-meta strong { color: var(--text); }
+
+  .tooltip {
+    position: fixed; pointer-events: none; z-index: 1000;
+    background: var(--accent); color: var(--bg); padding: 6px 10px;
+    border-radius: 4px; font-size: 11.5px; font-family: var(--font-mono);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2); max-width: 380px;
+    opacity: 0; transition: opacity 0.08s;
+    white-space: pre-wrap;
+  }
+  .tooltip.visible { opacity: 1; }
+</style>
+</head>
+<body>
+<a href="../index.html" class="cl-backlink" aria-label="Back to all visualizations" style="position:fixed;z-index:2147483646;bottom:14px;left:14px;display:inline-flex;align-items:center;font:600 12.5px/1 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:inherit;text-decoration:none;padding:6px 12px;background:rgba(127,127,127,.16);border:1px solid rgba(127,127,127,.42);border-radius:999px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 1px 4px rgba(0,0,0,.12);opacity:.92;">← Back to all visualizations</a>
+
+
+<header class="topbar">
+  <h1>When Comparative Literature Reviews Its Neighbors</h1>
+  <div class="subtitle">
+    Scholars with a PMLA-only article footprint whose books were reviewed in <em>Comparative Literature</em> or
+    <em>Comparative Literature Studies</em>. Three marker rows per panel: PMLA articles · CL/CLS articles · CL/CLS reviewed books.
+  </div>
+  <div class="meta-strip" id="meta-strip">loading…</div>
+</header>
+
+<div class="toolbar">
+  <div class="group">
+    <label>Sort</label>
+    <select id="sel-sort">
+      <option value="signal_desc">Signal count (most first)</option>
+      <option value="alpha">Alphabetical</option>
+      <option value="first_clcls">First CL/CLS appearance year</option>
+      <option value="cohort">Cohort first (boundary_crosser then QID-pending)</option>
+    </select>
+  </div>
+  <div class="group">
+    <label>Cohort filter</label>
+    <select id="sel-cohort">
+      <option value="all">All 36 (33 confirmed + 3 QID-pending)</option>
+      <option value="confirmed">33 confirmed boundary_crossers</option>
+      <option value="qid">3 wrong_qid_pending_fix</option>
+    </select>
+  </div>
+  <div class="group" style="margin-left:auto">
+    <button id="btn-download">Download CSV</button>
+  </div>
+</div>
+
+<div class="legend" id="legend">
+  <span><span class="swatch" style="background: var(--pmla)"></span>PMLA article</span>
+  <span><span class="swatch" style="background: var(--cl)"></span>Comparative Literature article</span>
+  <span><span class="swatch" style="background: var(--cls)"></span>Comparative Literature Studies article</span>
+  <span><span class="swatch" style="background: var(--rev)"></span>Reviewed book (CL or CLS)</span>
+  <span style="color: var(--text-dim)">∘ open marker = review-essay</span>
+</div>
+
+<div class="grid-wrap" id="grid"></div>
+
+<div class="modal-backdrop" id="modal">
+  <div class="modal" role="dialog">
+    <div class="modal-head">
+      <h2 id="modal-title">—</h2>
+      <button class="modal-close" id="modal-close">Close ✕</button>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<div class="tooltip" id="tooltip"></div>
+
+<script>
+"use strict";
+let DATA = null;
+const TOOLTIP = document.getElementById('tooltip');
+const STATE = { sort: 'signal_desc', cohort: 'all' };
+
+async function load() {
+  const r = await fetch('data.json');
+  DATA = await r.json();
+  document.getElementById('meta-strip').textContent =
+    `${DATA.meta.n_scholars} scholars (${DATA.meta.n_boundary_crosser} boundary_crosser · ${DATA.meta.n_wrong_qid} QID pending) · ` +
+    `year domain ${DATA.meta.year_min}–${DATA.meta.year_max} · DB ${DATA.meta.db_sha256.slice(0,12)}…`;
+  render();
+  wire();
+}
+
+function wire() {
+  document.getElementById('sel-sort').addEventListener('change', e => { STATE.sort = e.target.value; render(); });
+  document.getElementById('sel-cohort').addEventListener('change', e => { STATE.cohort = e.target.value; render(); });
+  document.getElementById('modal-close').addEventListener('click', () => document.getElementById('modal').classList.remove('open'));
+  document.getElementById('modal').addEventListener('click', (e) => {
+    if (e.target.id === 'modal') e.currentTarget.classList.remove('open');
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') document.getElementById('modal').classList.remove('open');
+  });
+  document.getElementById('btn-download').addEventListener('click', downloadCSV);
+}
+
+function filteredScholars() {
+  let cs = DATA.scholars.slice();
+  if (STATE.cohort === 'confirmed') cs = cs.filter(s => s.porosity_status === 'boundary_crosser');
+  else if (STATE.cohort === 'qid')  cs = cs.filter(s => s.porosity_status === 'wrong_qid_pending_fix');
+  const sortKey = {
+    signal_desc: s => -s.counts.signal_total,
+    alpha:       s => s.display_name,
+    first_clcls: s => s.first_clcls_year ?? 9999,
+    cohort:      s => (s.porosity_status === 'boundary_crosser' ? 0 : 1) + '_' + s.display_name,
+  }[STATE.sort] ?? (s => s.display_name);
+  cs.sort((a,b) => {
+    const ka = sortKey(a), kb = sortKey(b);
+    if (ka < kb) return -1; if (ka > kb) return 1;
+    return a.display_name.localeCompare(b.display_name);
+  });
+  return cs;
+}
+
+function render() {
+  const grid = document.getElementById('grid');
+  grid.innerHTML = '';
+  for (const s of filteredScholars()) grid.appendChild(buildPanel(s));
+}
+
+const PANEL_W = 240, PANEL_H = 84;
+
+function buildPanel(scholar) {
+  const div = document.createElement('div');
+  div.className = 'panel' + (scholar.porosity_status === 'wrong_qid_pending_fix' ? ' qid-flag' : '');
+  div.dataset.id = scholar.canonical_id;
+  div.addEventListener('click', () => openModal(scholar));
+
+  const c = scholar.counts;
+  const countTagsHtml = [
+    c.pmla_articles    ? `<span class="count-tag pmla">PMLA ${c.pmla_articles}</span>` : '',
+    c.cl_articles      ? `<span class="count-tag">CL ${c.cl_articles}</span>` : '',
+    c.cls_articles     ? `<span class="count-tag">CLS ${c.cls_articles}</span>` : '',
+    c.cl_reviewed      ? `<span class="count-tag rev">CL-revd ${c.cl_reviewed}</span>` : '',
+    c.cls_reviewed     ? `<span class="count-tag rev">CLS-revd ${c.cls_reviewed}</span>` : '',
+  ].filter(Boolean).join(' · ');
+
+  div.innerHTML = `
+    <div class="panel-head">
+      <div class="panel-title">${escapeHtml(scholar.display_name)}</div>
+    </div>
+    <div class="panel-svg-wrap"></div>
+    <div class="panel-foot">${countTagsHtml}</div>`;
+  drawTimeline(div.querySelector('.panel-svg-wrap'), scholar);
+  return div;
+}
+
+function drawTimeline(wrap, scholar) {
+  const W = PANEL_W, H = PANEL_H;
+  const M = {top: 6, right: 8, bottom: 12, left: 8};
+  const innerW = W - M.left - M.right;
+  const innerH = H - M.top - M.bottom;
+
+  // Use global year domain — keeps all panels comparable
+  const xMin = DATA.meta.year_min, xMax = DATA.meta.year_max;
+  const x = d3.scaleLinear().domain([xMin, xMax]).range([0, innerW]);
+
+  // 3 rows: PMLA (top), CL/CLS articles (mid), CL/CLS reviewed books (bot)
+  const rowH = innerH / 3.0;
+  const yRow = {
+    pmla: rowH * 0.5,
+    article: rowH * 1.5,
+    review: rowH * 2.5,
+  };
+
+  const svg = d3.select(wrap).append('svg')
+    .attr('viewBox', `0 0 ${W} ${H}`)
+    .attr('preserveAspectRatio', 'xMinYMin meet');
+  const g = svg.append('g').attr('transform', `translate(${M.left},${M.top})`);
+
+  // decade grid
+  for (let yr = 1930; yr <= 2020; yr += 10) {
+    g.append('line').attr('x1', x(yr)).attr('x2', x(yr))
+      .attr('y1', 0).attr('y2', innerH)
+      .attr('stroke', 'var(--grid)').attr('stroke-width', 1);
+  }
+  // x axis decade labels
+  for (let yr = 1940; yr <= 2020; yr += 20) {
+    g.append('text').attr('x', x(yr)).attr('y', innerH + 9)
+      .attr('font-size', 7.5).attr('fill', 'var(--text-dim)')
+      .attr('text-anchor', 'middle').text("'" + (yr % 100).toString().padStart(2,'0'));
+  }
+  // row rails (faint)
+  for (const r of [yRow.pmla, yRow.article, yRow.review]) {
+    g.append('line').attr('x1', 0).attr('x2', innerW).attr('y1', r).attr('y2', r)
+      .attr('stroke', 'var(--grid)').attr('stroke-width', 1);
+  }
+  // row labels (tiny, left edge)
+  g.append('text').attr('x', 1).attr('y', yRow.pmla - 4).attr('font-size', 7).attr('fill', 'var(--pmla)').text('P');
+  g.append('text').attr('x', 1).attr('y', yRow.article - 4).attr('font-size', 7).attr('fill', 'var(--text-dim)').text('A');
+  g.append('text').attr('x', 1).attr('y', yRow.review - 4).attr('font-size', 7).attr('fill', 'var(--rev)').text('R');
+
+  // markers — articles row uses PMLA color for PMLA, journal colors for CL/CLS articles
+  for (const ev of scholar.articles) {
+    if (ev.year == null) continue;
+    const xx = x(ev.year);
+    let color, row;
+    if (ev.journal === 'pmla') { color = 'var(--pmla)'; row = yRow.pmla; }
+    else if (ev.journal === 'comp_lit') { color = 'var(--cl)'; row = yRow.article; }
+    else if (ev.journal === 'comp_lit_studies') { color = 'var(--cls)'; row = yRow.article; }
+    else continue;
+    const isReviewEssay = ev.kind === 'review_essay';
+    g.append('circle')
+      .attr('cx', xx).attr('cy', row).attr('r', 3)
+      .attr('fill', isReviewEssay ? 'none' : color)
+      .attr('stroke', color).attr('stroke-width', 1.5)
+      .style('cursor', 'help')
+      .on('mouseenter', (e) => showTooltip(e,
+        `${journalLabel(ev.journal)} · ${ev.year}\n${ev.title}${isReviewEssay ? '  [review essay]' : ''}`))
+      .on('mouseleave', hideTooltip);
+  }
+  for (const ev of scholar.reviewed_books) {
+    if (ev.year == null) continue;
+    const xx = x(ev.year);
+    const row = yRow.review;
+    g.append('circle')
+      .attr('cx', xx).attr('cy', row).attr('r', 3)
+      .attr('fill', 'var(--rev)')
+      .attr('stroke', 'var(--rev)').attr('stroke-width', 1.5)
+      .style('cursor', 'help')
+      .on('mouseenter', (e) => showTooltip(e,
+        `Reviewed in ${journalLabel(ev.journal)} · ${ev.year}\n${ev.book_title}`))
+      .on('mouseleave', hideTooltip);
+  }
+
+  // year range bracket (light grey marker for scholar's career bounds)
+  if (scholar.year_min != null && scholar.year_max != null && scholar.year_min !== scholar.year_max) {
+    g.append('line').attr('x1', x(scholar.year_min)).attr('x2', x(scholar.year_max))
+      .attr('y1', innerH + 3).attr('y2', innerH + 3)
+      .attr('stroke', 'var(--text-dim)').attr('stroke-width', 0.8).attr('opacity', 0.4);
+  }
+}
+
+function journalLabel(j) {
+  return j === 'pmla' ? 'PMLA' : j === 'comp_lit' ? 'CL' : j === 'comp_lit_studies' ? 'CLS' : j;
+}
+
+function openModal(scholar) {
+  document.getElementById('modal-title').textContent = scholar.display_name +
+    (scholar.porosity_status === 'wrong_qid_pending_fix' ? '  (QID pending fix)' : '');
+  const c = scholar.counts;
+  // collect events sorted by year
+  const events = [];
+  for (const a of scholar.articles) events.push({
+    year: a.year, channel: a.journal, type: a.kind === 'review_essay' ? 'review_essay' : 'article',
+    title: a.title,
+  });
+  for (const r of scholar.reviewed_books) events.push({
+    year: r.year, channel: 'reviewed_' + r.journal, type: 'reviewed_book', title: r.book_title,
+  });
+  events.sort((a,b) => (a.year ?? 9999) - (b.year ?? 9999));
+
+  const eventsHtml = events.map(e => `
+    <div class="event-row">
+      <span class="ev-year">${e.year ?? '—'}</span>
+      <span class="ev-channel ${chKlass(e.channel)}">${chLabel(e.channel)}${e.type === 'review_essay' ? ' (rev-essay)' : ''}</span>
+      <span>${escapeHtml(e.title)}</span>
+    </div>`).join('');
+
+  const meta = [
+    scholar.phd_institution ? `<strong>PhD:</strong> ${escapeHtml(scholar.phd_institution)}${scholar.phd_year ? ' ('+scholar.phd_year+')' : ''}` : '',
+    scholar.current_affiliation ? `<strong>Current/last affiliation:</strong> ${escapeHtml(scholar.current_affiliation)}` : '',
+    scholar.first_pub_year ? `<strong>First pub:</strong> ${scholar.first_pub_year}` : '',
+    scholar.acla_first_year ? `<strong>ACLA:</strong> ${scholar.acla_first_year}–${scholar.acla_last_year} (${scholar.acla_n_presentations} presentations)` : '',
+    `<strong>cid:</strong> ${scholar.canonical_id}`,
+    `<strong>article_status:</strong> ${scholar.article_status ?? '—'}`,
+    `<strong>porosity_status:</strong> ${scholar.porosity_status}`,
+  ].filter(Boolean).join('  ·  ');
+
+  document.getElementById('modal-body').innerHTML = `
+    <div class="modal-meta" style="margin-top:8px">${meta}</div>
+    <div class="modal-section">
+      <h3>Footprint summary</h3>
+      <div style="font-family:var(--font-mono);font-size:11.5px">
+        PMLA articles: <strong>${c.pmla_articles}</strong> ·
+        CL articles: <strong>${c.cl_articles}</strong> ·
+        CLS articles: <strong>${c.cls_articles}</strong> ·
+        Reviewed in CL: <strong>${c.cl_reviewed}</strong> ·
+        Reviewed in CLS: <strong>${c.cls_reviewed}</strong> ·
+        Signal total: <strong>${c.signal_total}</strong> ·
+        First CL/CLS year: <strong>${scholar.first_clcls_year ?? '—'}</strong>
+      </div>
+    </div>
+    <div class="modal-section">
+      <h3>All ${events.length} events</h3>
+      <div class="event-list">${eventsHtml}</div>
+    </div>`;
+  document.getElementById('modal').classList.add('open');
+}
+
+function chKlass(ch) {
+  return {
+    'pmla':'pmla',
+    'comp_lit':'cl',
+    'comp_lit_studies':'cls',
+    'reviewed_comp_lit':'rev_cl',
+    'reviewed_comp_lit_studies':'rev_cls',
+  }[ch] || '';
+}
+function chLabel(ch) {
+  return {
+    'pmla':'PMLA',
+    'comp_lit':'CL',
+    'comp_lit_studies':'CLS',
+    'reviewed_comp_lit':'CL (revd)',
+    'reviewed_comp_lit_studies':'CLS (revd)',
+  }[ch] || ch;
+}
+
+// CSV download
+function downloadCSV() {
+  const rows = [['canonical_id','display_name','porosity_status','channel','type','year','title']];
+  for (const s of DATA.scholars) {
+    for (const a of s.articles) {
+      rows.push([s.canonical_id, s.display_name, s.porosity_status, a.journal, a.kind, a.year ?? '', csvSan(a.title)]);
+    }
+    for (const r of s.reviewed_books) {
+      rows.push([s.canonical_id, s.display_name, s.porosity_status, 'reviewed_'+r.journal, 'reviewed_book', r.year ?? '', csvSan(r.book_title)]);
+    }
+  }
+  const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], {type: 'text/csv'});
+  const url  = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'boundary_crossers_events.csv';
+  document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+}
+function csvSan(s) { return (s ?? '').replace(/\r?\n/g, ' '); }
+
+function showTooltip(ev, text) {
+  TOOLTIP.textContent = text;
+  TOOLTIP.style.left = (ev.clientX + 12) + 'px';
+  TOOLTIP.style.top  = (ev.clientY + 12) + 'px';
+  TOOLTIP.classList.add('visible');
+}
+function hideTooltip() { TOOLTIP.classList.remove('visible'); }
+
+function escapeHtml(s) {
+  return (s ?? '').toString()
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+}
+
+load().catch(e => {
+  document.body.innerHTML = `<pre style="padding:20px;color:var(--warn)">Load failed: ${e.message}</pre>`;
+  console.error(e);
+});
+</script>
+<footer class="deploy-attribution" style="margin:2.5rem auto 1.5rem;max-width:64ch;padding:1rem 1.25rem 0;border-top:1px solid rgba(127,127,127,.28);font:13px/1.55 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#888;">
+  <p style="margin:0 0 .4rem;"><strong style="font-weight:600;">Sources:</strong> Comparative Literature, Comparative Literature Studies, PMLA</p>
+  <p style="margin:0;">Corpus full text via JSTOR Text Analysis; job-market figures via the MLA Office of Research; dissertation records via ProQuest. Derived data &copy; Jonathan E. Abel, CC BY 4.0.</p>
+</footer>
+<!-- Statcounter (project 13262168) -->
+<script type="text/javascript">var sc_project=13262168;var sc_invisible=1;var sc_security="44b42268";</script>
+<script type="text/javascript" src="https://www.statcounter.com/counter/counter.js" async></script>
+<noscript><div class="statcounter"><a title="web counter" href="https://statcounter.com/" target="_blank"><img class="statcounter" src="https://c.statcounter.com/13262168/0/44b42268/1/" alt="web counter" referrerPolicy="no-referrer-when-downgrade"></a></div></noscript>
+<!-- End of Statcounter Code -->
+<!-- IPinfo -> Umami custom event (institutional-visitor enrichment) -->
+<script>
+  window.addEventListener('load', function() {
+    fetch('https://ipinfo.io/json?token=992f2d449061e3')
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        if (typeof umami !== 'undefined' && data.org) {
+          umami.track('organization', {
+            org: data.org,
+            city: data.city || '',
+            region: data.region || '',
+            country: data.country || ''
+          });
+        }
+      })
+      .catch(function() {});
+  });
+</script>
+</body>
+</html>

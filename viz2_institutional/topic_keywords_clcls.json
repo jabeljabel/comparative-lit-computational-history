@@ -1,0 +1,2065 @@
+[
+  {
+    "topic_id": -1,
+    "topic_label_short": "outlier",
+    "top_keywords": [],
+    "manual_override": null
+  },
+  {
+    "topic_id": 0,
+    "topic_label_short": "print/press/university press",
+    "top_keywords": [
+      "print",
+      "press",
+      "university press",
+      "cambridge",
+      "pp",
+      "oxford",
+      "princeton",
+      "vols",
+      "vol",
+      "chicago"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 1,
+    "topic_label_short": "japanese/japan/tokyo",
+    "top_keywords": [
+      "japanese",
+      "japan",
+      "tokyo",
+      "american",
+      "meiji",
+      "hearn",
+      "western",
+      "chinese",
+      "hiroshima",
+      "tanizaki"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 2,
+    "topic_label_short": "cloning/science/critic",
+    "top_keywords": [
+      "cloning",
+      "science",
+      "critic",
+      "nuclear",
+      "theoretical",
+      "scientific",
+      "work art",
+      "competence",
+      "clone",
+      "participants"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 3,
+    "topic_label_short": "theater/tragedy/theatre",
+    "top_keywords": [
+      "theater",
+      "tragedy",
+      "theatre",
+      "shakespeare",
+      "comedy",
+      "king",
+      "aristophanes",
+      "racine",
+      "shakespeares",
+      "meyerhold"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 4,
+    "topic_label_short": "aeneas/milton/epic",
+    "top_keywords": [
+      "aeneas",
+      "milton",
+      "epic",
+      "achilles",
+      "miltons",
+      "odysseus",
+      "aeneid",
+      "iliad",
+      "paradise",
+      "paradise lost"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 5,
+    "topic_label_short": "chinese/western/china",
+    "top_keywords": [
+      "chinese",
+      "western",
+      "china",
+      "tao",
+      "dao",
+      "ethical",
+      "lu",
+      "mo",
+      "xing",
+      "west"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 6,
+    "topic_label_short": "spanish/italian/di",
+    "top_keywords": [
+      "spanish",
+      "italian",
+      "di",
+      "france",
+      "england",
+      "italy",
+      "lottery",
+      "del",
+      "translations",
+      "el"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 7,
+    "topic_label_short": "emma/maggie/james",
+    "top_keywords": [
+      "emma",
+      "maggie",
+      "james",
+      "madame",
+      "romance",
+      "tom",
+      "bovary",
+      "balzac",
+      "novels",
+      "heroines"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 8,
+    "topic_label_short": "russian/soviet/polish",
+    "top_keywords": [
+      "russian",
+      "soviet",
+      "polish",
+      "pushkin",
+      "russia",
+      "ukrainian",
+      "dos passos",
+      "passos",
+      "realism",
+      "sachermasoch"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 9,
+    "topic_label_short": "borges/borgess/poe",
+    "top_keywords": [
+      "borges",
+      "borgess",
+      "poe",
+      "joyce",
+      "poes",
+      "el",
+      "ulysses",
+      "joyces",
+      "broch",
+      "brochs"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 10,
+    "topic_label_short": "wife/marriage/griselda",
+    "top_keywords": [
+      "wife",
+      "marriage",
+      "griselda",
+      "boccaccio",
+      "marital",
+      "griseldas",
+      "boccaccios",
+      "female",
+      "marital affection",
+      "husband"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 11,
+    "topic_label_short": "winter/snow/storm",
+    "top_keywords": [
+      "winter",
+      "snow",
+      "storm",
+      "wind",
+      "sky",
+      "moon",
+      "poems",
+      "night",
+      "sun",
+      "water"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 12,
+    "topic_label_short": "painting/noise/lessing",
+    "top_keywords": [
+      "painting",
+      "noise",
+      "lessing",
+      "visual",
+      "wordsworth",
+      "lessings",
+      "maritegui",
+      "verbal",
+      "laokoon",
+      "landscape"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 13,
+    "topic_label_short": "chinese/china/korean",
+    "top_keywords": [
+      "chinese",
+      "china",
+      "korean",
+      "mulan",
+      "chao",
+      "south",
+      "han",
+      "monkey",
+      "global",
+      "cultural"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 14,
+    "topic_label_short": "german/germany/manns",
+    "top_keywords": [
+      "german",
+      "germany",
+      "manns",
+      "und",
+      "romanticism",
+      "mann",
+      "goethe",
+      "stein",
+      "steins",
+      "england"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 15,
+    "topic_label_short": "tolstoy/howells/tolstoys",
+    "top_keywords": [
+      "tolstoy",
+      "howells",
+      "tolstoys",
+      "gogol",
+      "christ",
+      "dostoevsky",
+      "russian",
+      "gogols",
+      "ge",
+      "supper"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 16,
+    "topic_label_short": "oskar/holocaust/saleem",
+    "top_keywords": [
+      "oskar",
+      "holocaust",
+      "saleem",
+      "absalom",
+      "oskars",
+      "detective",
+      "sancho",
+      "leopold",
+      "donkey",
+      "sutpen"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 17,
+    "topic_label_short": "music/musical/sonata",
+    "top_keywords": [
+      "music",
+      "musical",
+      "sonata",
+      "song",
+      "melody",
+      "songs",
+      "campions",
+      "rhythm",
+      "verse",
+      "beethoven"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 18,
+    "topic_label_short": "pushkin/pushkins/onegin",
+    "top_keywords": [
+      "pushkin",
+      "pushkins",
+      "onegin",
+      "russian",
+      "belkin",
+      "eugene onegin",
+      "juan",
+      "crimean",
+      "don",
+      "baratynsky"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 19,
+    "topic_label_short": "montaigne/montaignes/tristram",
+    "top_keywords": [
+      "montaigne",
+      "montaignes",
+      "tristram",
+      "woolf",
+      "iii",
+      "sterne",
+      "essays",
+      "plato",
+      "tristrams",
+      "shandy"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 20,
+    "topic_label_short": "trc/trauma/human rights",
+    "top_keywords": [
+      "trc",
+      "trauma",
+      "human rights",
+      "rights",
+      "violence",
+      "reconciliation",
+      "torture",
+      "legal",
+      "justice",
+      "war terror"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 21,
+    "topic_label_short": "don/quixote/don quixote",
+    "top_keywords": [
+      "don",
+      "quixote",
+      "don quixote",
+      "sancho",
+      "cervantes",
+      "quijote",
+      "don quijote",
+      "quixotes",
+      "don quixotes",
+      "dulcinea"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 22,
+    "topic_label_short": "rev/review/literature rev",
+    "top_keywords": [
+      "rev",
+      "review",
+      "literature rev",
+      "reviews",
+      "william",
+      "jr",
+      "thomas",
+      "george",
+      "contents",
+      "rev william"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 23,
+    "topic_label_short": "socialism/socialist/film",
+    "top_keywords": [
+      "socialism",
+      "socialist",
+      "film",
+      "postsocialist",
+      "countries",
+      "films",
+      "cold war",
+      "romanian",
+      "cold",
+      "gdr"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 24,
+    "topic_label_short": "nabokov/nabokovs/russian",
+    "top_keywords": [
+      "nabokov",
+      "nabokovs",
+      "russian",
+      "ada",
+      "pale",
+      "pnin",
+      "botfly",
+      "lolita",
+      "freudian",
+      "sebastian"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 25,
+    "topic_label_short": "students/departments/programs",
+    "top_keywords": [
+      "students",
+      "departments",
+      "programs",
+      "program",
+      "graduate",
+      "world literature",
+      "literatures",
+      "languages",
+      "courses",
+      "discipline"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 26,
+    "topic_label_short": "kierkegaard/mood/emotion",
+    "top_keywords": [
+      "kierkegaard",
+      "mood",
+      "emotion",
+      "blanchot",
+      "emotions",
+      "irony",
+      "moods",
+      "kojve",
+      "kierkegaards",
+      "derrida"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 27,
+    "topic_label_short": "ibn/persian/consolation",
+    "top_keywords": [
+      "ibn",
+      "persian",
+      "consolation",
+      "arabic",
+      "bonafed",
+      "falaquera",
+      "ibn falaquera",
+      "wa",
+      "abd",
+      "koran"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 28,
+    "topic_label_short": "israeli/palestinian/arab",
+    "top_keywords": [
+      "israeli",
+      "palestinian",
+      "arab",
+      "jewish",
+      "israel",
+      "hebrew",
+      "othello",
+      "darwish",
+      "palestinians",
+      "arabs"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 29,
+    "topic_label_short": "nietzsche/nietzsches/adorno",
+    "top_keywords": [
+      "nietzsche",
+      "nietzsches",
+      "adorno",
+      "birth tragedy",
+      "artaud",
+      "tragedy",
+      "barthes",
+      "schopenhauer",
+      "birth",
+      "apollonian"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 30,
+    "topic_label_short": "dalit/chinese/cultural",
+    "top_keywords": [
+      "dalit",
+      "chinese",
+      "cultural",
+      "hindi",
+      "humanities",
+      "china",
+      "india",
+      "revolution",
+      "south asian",
+      "indian"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 31,
+    "topic_label_short": "rilke/rilkes/valery",
+    "top_keywords": [
+      "rilke",
+      "rilkes",
+      "valery",
+      "valerys",
+      "angels",
+      "angel",
+      "und",
+      "sonnets",
+      "mallarm",
+      "orpheus"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 32,
+    "topic_label_short": "sati/british/hindu",
+    "top_keywords": [
+      "sati",
+      "british",
+      "hindu",
+      "sita",
+      "india",
+      "widow",
+      "nanda",
+      "mann",
+      "chastity",
+      "gisaeng"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 33,
+    "topic_label_short": "american/cape/america",
+    "top_keywords": [
+      "american",
+      "cape",
+      "america",
+      "mexican",
+      "mexico",
+      "americas",
+      "latin",
+      "united states",
+      "united",
+      "zea"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 34,
+    "topic_label_short": "dante/dantes/convivio",
+    "top_keywords": [
+      "dante",
+      "dantes",
+      "convivio",
+      "commedia",
+      "virgil",
+      "vita nuova",
+      "beatrice",
+      "nuova",
+      "vita",
+      "che"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 35,
+    "topic_label_short": "theater/chinese/china",
+    "top_keywords": [
+      "theater",
+      "chinese",
+      "china",
+      "brecht",
+      "ying",
+      "theatre",
+      "zhao",
+      "western",
+      "orphan",
+      "nude"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 36,
+    "topic_label_short": "baroque/rococo/croce",
+    "top_keywords": [
+      "baroque",
+      "rococo",
+      "croce",
+      "croces",
+      "professor",
+      "curtius",
+      "hatzfeld",
+      "classicism",
+      "goethe",
+      "carozza"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 37,
+    "topic_label_short": "african/africa/south",
+    "top_keywords": [
+      "african",
+      "africa",
+      "south",
+      "village",
+      "migrants",
+      "south africa",
+      "film",
+      "fictive",
+      "africans",
+      "black"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 38,
+    "topic_label_short": "mazeppa/thou/che",
+    "top_keywords": [
+      "mazeppa",
+      "thou",
+      "che",
+      "thy",
+      "ho",
+      "mi",
+      "ho ho",
+      "trinken",
+      "te",
+      "ni"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 39,
+    "topic_label_short": "acla/prize/adpcl",
+    "top_keywords": [
+      "acla",
+      "prize",
+      "adpcl",
+      "mla",
+      "conference",
+      "annual",
+      "meeting",
+      "committee",
+      "graduate",
+      "president"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 40,
+    "topic_label_short": "ovid/petronius/dryden",
+    "top_keywords": [
+      "ovid",
+      "petronius",
+      "dryden",
+      "pope",
+      "ovids",
+      "drydens",
+      "guarini",
+      "bartas",
+      "du bartas",
+      "rochester"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 41,
+    "topic_label_short": "sebald/austerlitz/sebalds",
+    "top_keywords": [
+      "sebald",
+      "austerlitz",
+      "sebalds",
+      "delbo",
+      "sebastopol",
+      "castle",
+      "broch",
+      "clock",
+      "detective",
+      "narrator"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 42,
+    "topic_label_short": "qui/une/und",
+    "top_keywords": [
+      "qui",
+      "une",
+      "und",
+      "ou",
+      "ce",
+      "nous",
+      "au",
+      "pour",
+      "schweiz",
+      "comme"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 43,
+    "topic_label_short": "ruskin/proust/woolf",
+    "top_keywords": [
+      "ruskin",
+      "proust",
+      "woolf",
+      "prousts",
+      "woolfs",
+      "ruskins",
+      "virginia",
+      "fry",
+      "lighthouse",
+      "painting"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 44,
+    "topic_label_short": "gita/sammler/karma",
+    "top_keywords": [
+      "gita",
+      "sammler",
+      "karma",
+      "yeats",
+      "krishna",
+      "yoga",
+      "arjuna",
+      "yogi",
+      "bhagavad gita",
+      "bhagavad"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 45,
+    "topic_label_short": "algerian/djebar/algeria",
+    "top_keywords": [
+      "algerian",
+      "djebar",
+      "algeria",
+      "arabic",
+      "djebars",
+      "mustaghanimi",
+      "khalid",
+      "butcher",
+      "ahlam",
+      "souffles"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 46,
+    "topic_label_short": "goethe/goethes/yeats",
+    "top_keywords": [
+      "goethe",
+      "goethes",
+      "yeats",
+      "lettres",
+      "arnold",
+      "une",
+      "roman",
+      "au",
+      "qui",
+      "und"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 47,
+    "topic_label_short": "hughes/hughess/black",
+    "top_keywords": [
+      "hughes",
+      "hughess",
+      "black",
+      "negro",
+      "langston",
+      "blues",
+      "cuban",
+      "langston hughes",
+      "guilln",
+      "guillen"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 48,
+    "topic_label_short": "african/black/ngritude",
+    "top_keywords": [
+      "african",
+      "black",
+      "ngritude",
+      "cabello",
+      "africa",
+      "negro",
+      "senghor",
+      "balboa",
+      "kgositsile",
+      "european"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 49,
+    "topic_label_short": "proust/beckett/prousts",
+    "top_keywords": [
+      "proust",
+      "beckett",
+      "prousts",
+      "becketts",
+      "novalis",
+      "cline",
+      "coetzee",
+      "estragon",
+      "joyce",
+      "nous"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 50,
+    "topic_label_short": "petrarchs/petrarch/orpheus",
+    "top_keywords": [
+      "petrarchs",
+      "petrarch",
+      "orpheus",
+      "ronsards",
+      "rime",
+      "laura",
+      "sonnet",
+      "che",
+      "river",
+      "actaeon"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 51,
+    "topic_label_short": "flaubert/james/flauberts",
+    "top_keywords": [
+      "flaubert",
+      "james",
+      "flauberts",
+      "bovary",
+      "jamess",
+      "madame bovary",
+      "madame",
+      "levertin",
+      "daudet",
+      "henry james"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 52,
+    "topic_label_short": "arabic/fi/arab",
+    "top_keywords": [
+      "arabic",
+      "fi",
+      "arab",
+      "arabic literature",
+      "crusoe",
+      "alahw",
+      "egyptian",
+      "egypt",
+      "fi eld",
+      "eld"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 53,
+    "topic_label_short": "eve/adam/eves",
+    "top_keywords": [
+      "eve",
+      "adam",
+      "eves",
+      "milton",
+      "miltons",
+      "adams",
+      "selfesteem",
+      "paradise",
+      "adam eve",
+      "paradise lost"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 54,
+    "topic_label_short": "world literature/cultural/global",
+    "top_keywords": [
+      "world literature",
+      "cultural",
+      "global",
+      "moretti",
+      "ottoman",
+      "literatures",
+      "national",
+      "ethnic",
+      "cultures",
+      "local"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 55,
+    "topic_label_short": "irish/american/tach",
+    "top_keywords": [
+      "irish",
+      "american",
+      "tach",
+      "realism",
+      "canadian",
+      "america",
+      "francie",
+      "black",
+      "frontier",
+      "creole"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 56,
+    "topic_label_short": "celan/celans/paul celan",
+    "top_keywords": [
+      "celan",
+      "celans",
+      "paul celan",
+      "breath",
+      "hebrew",
+      "buber",
+      "cola",
+      "german",
+      "paul",
+      "pagis"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 57,
+    "topic_label_short": "el/del/daro",
+    "top_keywords": [
+      "el",
+      "del",
+      "daro",
+      "las",
+      "los",
+      "su",
+      "mar",
+      "darios",
+      "en el",
+      "en la"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 58,
+    "topic_label_short": "kafka/kafkas/watt",
+    "top_keywords": [
+      "kafka",
+      "kafkas",
+      "watt",
+      "castle",
+      "hedayat",
+      "muir",
+      "hedayats",
+      "brod",
+      "muirs",
+      "knott"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 59,
+    "topic_label_short": "baudelaires/swan/baudelaire",
+    "top_keywords": [
+      "baudelaires",
+      "swan",
+      "baudelaire",
+      "cygne",
+      "le cygne",
+      "ruins",
+      "horace",
+      "horaces",
+      "cavafys",
+      "speaker"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 60,
+    "topic_label_short": "che/hair/di",
+    "top_keywords": [
+      "che",
+      "hair",
+      "di",
+      "cupid",
+      "sonnet",
+      "ronsard",
+      "poems",
+      "marinos",
+      "lovelaces",
+      "ladys"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 61,
+    "topic_label_short": "jephtha/abraham/buchanans",
+    "top_keywords": [
+      "jephtha",
+      "abraham",
+      "buchanans",
+      "israel",
+      "sacrifice",
+      "buchanan",
+      "iphis",
+      "yes",
+      "daughter",
+      "moses"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 62,
+    "topic_label_short": "coleridge/coleridges/biographia",
+    "top_keywords": [
+      "coleridge",
+      "coleridges",
+      "biographia",
+      "philosophy",
+      "kant",
+      "schelling",
+      "organic",
+      "schlegel",
+      "schellings",
+      "cousin"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 63,
+    "topic_label_short": "mallarm/qui/pour",
+    "top_keywords": [
+      "mallarm",
+      "qui",
+      "pour",
+      "une",
+      "ce",
+      "mallarme",
+      "es",
+      "plus",
+      "au",
+      "el"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 64,
+    "topic_label_short": "dryden/drydens/rules",
+    "top_keywords": [
+      "dryden",
+      "drydens",
+      "rules",
+      "ker",
+      "corneille",
+      "saint evremond",
+      "evremond",
+      "poesy",
+      "saint",
+      "passions"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 65,
+    "topic_label_short": "reviewed/v3/george",
+    "top_keywords": [
+      "reviewed",
+      "v3",
+      "george",
+      "vl",
+      "joseph",
+      "william",
+      "peter",
+      "ix2",
+      "jean",
+      "richard"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 66,
+    "topic_label_short": "walloon/languages/minor",
+    "top_keywords": [
+      "walloon",
+      "languages",
+      "minor",
+      "catalan",
+      "translations",
+      "literatures",
+      "210123",
+      "georgian",
+      "global",
+      "cultural"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 67,
+    "topic_label_short": "benjamin/benjamins/baudelaire",
+    "top_keywords": [
+      "benjamin",
+      "benjamins",
+      "baudelaire",
+      "baudelaires",
+      "sustainability",
+      "modernity",
+      "allegorical",
+      "perception",
+      "allegory",
+      "glass"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 68,
+    "topic_label_short": "don juan/juan/don",
+    "top_keywords": [
+      "don juan",
+      "juan",
+      "don",
+      "juans",
+      "dom",
+      "dom juan",
+      "don juans",
+      "shaw",
+      "man superman",
+      "moliere"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 69,
+    "topic_label_short": "heaneys/heaney/verse",
+    "top_keywords": [
+      "heaneys",
+      "heaney",
+      "verse",
+      "spee",
+      "virgil",
+      "racines",
+      "hexameter",
+      "aldhelms",
+      "caeli",
+      "virgils"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 70,
+    "topic_label_short": "ocean/pacific/oceanic",
+    "top_keywords": [
+      "ocean",
+      "pacific",
+      "oceanic",
+      "sea",
+      "whale",
+      "oceans",
+      "south",
+      "antarctica",
+      "whales",
+      "indian ocean"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 71,
+    "topic_label_short": "peregrinaggio/anglolatin/latin",
+    "top_keywords": [
+      "peregrinaggio",
+      "anglolatin",
+      "latin",
+      "persian",
+      "hasht",
+      "bihisht",
+      "hasht bihisht",
+      "cammann",
+      "oe",
+      "aldhelm"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 72,
+    "topic_label_short": "wagner/dutchman/tristan",
+    "top_keywords": [
+      "wagner",
+      "dutchman",
+      "tristan",
+      "joyce",
+      "wagners",
+      "joyces",
+      "moore",
+      "wagnerian",
+      "isolde",
+      "exiles"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 73,
+    "topic_label_short": "marlow/magistrate/kurtz",
+    "top_keywords": [
+      "marlow",
+      "magistrate",
+      "kurtz",
+      "children",
+      "blindness",
+      "blind",
+      "becominganimal",
+      "ms",
+      "doctors wife",
+      "tayeb"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 74,
+    "topic_label_short": "rousseau/rousseaus/melancholy",
+    "top_keywords": [
+      "rousseau",
+      "rousseaus",
+      "melancholy",
+      "byron",
+      "rene",
+      "je",
+      "rameau",
+      "rodrigo",
+      "confessions",
+      "chateaubriand"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 75,
+    "topic_label_short": "spenser/bower/ovid",
+    "top_keywords": [
+      "spenser",
+      "bower",
+      "ovid",
+      "fq",
+      "salmacis",
+      "venus",
+      "adonis",
+      "spensers",
+      "ii xii",
+      "ovids"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 76,
+    "topic_label_short": "globalization/global/economic",
+    "top_keywords": [
+      "globalization",
+      "global",
+      "economic",
+      "rights",
+      "national",
+      "hypocrisy",
+      "democracy",
+      "capitalism",
+      "privilege",
+      "neoliberal"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 77,
+    "topic_label_short": "chesterfield/pompey/voltaire",
+    "top_keywords": [
+      "chesterfield",
+      "pompey",
+      "voltaire",
+      "1662",
+      "heroic",
+      "barnwell",
+      "1663",
+      "letters",
+      "bolingbroke",
+      "foote"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 78,
+    "topic_label_short": "brazil/brazilian/modernismo",
+    "top_keywords": [
+      "brazil",
+      "brazilian",
+      "modernismo",
+      "cendrars",
+      "amados",
+      "modernism",
+      "zweig",
+      "brazils",
+      "amado",
+      "jimenez"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 79,
+    "topic_label_short": "pirandello/pirandellos/actress",
+    "top_keywords": [
+      "pirandello",
+      "pirandellos",
+      "actress",
+      "diva",
+      "film",
+      "theater",
+      "actors",
+      "romeo",
+      "roles",
+      "el"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 80,
+    "topic_label_short": "eliot/valery/montale",
+    "top_keywords": [
+      "eliot",
+      "valery",
+      "montale",
+      "kreisler",
+      "laforgue",
+      "eliots",
+      "montales",
+      "baudelaire",
+      "nephew",
+      "valerys"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 81,
+    "topic_label_short": "rabelais/folengo/baldus",
+    "top_keywords": [
+      "rabelais",
+      "folengo",
+      "baldus",
+      "folengos",
+      "pantagruel",
+      "livre",
+      "panurge",
+      "quart livre",
+      "neville",
+      "silenus"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 82,
+    "topic_label_short": "source text/briana/translator",
+    "top_keywords": [
+      "source text",
+      "briana",
+      "translator",
+      "target",
+      "tyler",
+      "olivia",
+      "sexual difference",
+      "lovesickness",
+      "languages",
+      "translations"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 83,
+    "topic_label_short": "complicity/sascha/katja",
+    "top_keywords": [
+      "complicity",
+      "sascha",
+      "katja",
+      "environmental",
+      "societies",
+      "community",
+      "global",
+      "cosmopolitans",
+      "utopian",
+      "thirdperson"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 84,
+    "topic_label_short": "casal/casals/museo",
+    "top_keywords": [
+      "casal",
+      "casals",
+      "museo",
+      "moreau",
+      "mallarm",
+      "sitwell",
+      "museo ideal",
+      "stevens",
+      "mallarme",
+      "herodiade"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 85,
+    "topic_label_short": "digital/shark/richards",
+    "top_keywords": [
+      "digital",
+      "shark",
+      "richards",
+      "page screen",
+      "screen",
+      "raw shark",
+      "shark texts",
+      "media",
+      "electronic",
+      "raw"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 86,
+    "topic_label_short": "tolstoj/tolstojs/davids",
+    "top_keywords": [
+      "tolstoj",
+      "tolstojs",
+      "davids",
+      "david",
+      "dickens",
+      "dickenss",
+      "copperfield",
+      "nikolka",
+      "leskov",
+      "david copperfield"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 87,
+    "topic_label_short": "leander/boscan/marlowe",
+    "top_keywords": [
+      "leander",
+      "boscan",
+      "marlowe",
+      "hero",
+      "leanders",
+      "hero leander",
+      "musaeus",
+      "marlowes",
+      "lopes",
+      "boscans"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 88,
+    "topic_label_short": "arnold/hebraism/arnolds",
+    "top_keywords": [
+      "arnold",
+      "hebraism",
+      "arnolds",
+      "mendelssohn",
+      "jews",
+      "hellenism",
+      "jewish",
+      "judaism",
+      "germanjewish",
+      "antisemitism"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 89,
+    "topic_label_short": "hexameter/el/los",
+    "top_keywords": [
+      "hexameter",
+      "el",
+      "los",
+      "klopstock",
+      "las",
+      "del",
+      "en la",
+      "por",
+      "mas",
+      "hexameters"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 90,
+    "topic_label_short": "flint/je/vous",
+    "top_keywords": [
+      "flint",
+      "je",
+      "vous",
+      "votre",
+      "oppen",
+      "romains",
+      "celan",
+      "blanche",
+      "une",
+      "pound"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 91,
+    "topic_label_short": "japanese/japan/cyberpunk",
+    "top_keywords": [
+      "japanese",
+      "japan",
+      "cyberpunk",
+      "western",
+      "japans",
+      "hearn",
+      "west",
+      "meiji",
+      "cultural",
+      "cyborg"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 92,
+    "topic_label_short": "old testament/testament/homeric",
+    "top_keywords": [
+      "old testament",
+      "testament",
+      "homeric",
+      "job",
+      "parrys",
+      "parry",
+      "formulas",
+      "isaiah",
+      "formula",
+      "homer"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 93,
+    "topic_label_short": "ibsen/ibsens/brandes",
+    "top_keywords": [
+      "ibsen",
+      "ibsens",
+      "brandes",
+      "shaw",
+      "hedda",
+      "shaws",
+      "james",
+      "ibsenism",
+      "quintessence",
+      "jamess"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 94,
+    "topic_label_short": "manzoni/manzonis/sposi",
+    "top_keywords": [
+      "manzoni",
+      "manzonis",
+      "sposi",
+      "promessi",
+      "promessi sposi",
+      "fauriel",
+      "lettre",
+      "historical novel",
+      "italian",
+      "alessandro"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 95,
+    "topic_label_short": "bakhtin/bakhtins/dostoevskys",
+    "top_keywords": [
+      "bakhtin",
+      "bakhtins",
+      "dostoevskys",
+      "stone",
+      "polyphonic",
+      "szymborskas",
+      "dialogic",
+      "dostoevsky",
+      "consciousnesses",
+      "speaker"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 96,
+    "topic_label_short": "strether/franz/wound",
+    "top_keywords": [
+      "strether",
+      "franz",
+      "wound",
+      "lena",
+      "cline",
+      "chaval",
+      "corpse",
+      "sarah",
+      "pastoral",
+      "hans"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 97,
+    "topic_label_short": "mower/marvell/virgil",
+    "top_keywords": [
+      "mower",
+      "marvell",
+      "virgil",
+      "damon",
+      "pastoral",
+      "marvells",
+      "eclogue",
+      "theocritus",
+      "song",
+      "rural"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 98,
+    "topic_label_short": "confession/dostoevsky/tolstoy",
+    "top_keywords": [
+      "confession",
+      "dostoevsky",
+      "tolstoy",
+      "rousseau",
+      "clamence",
+      "stavrogin",
+      "pozdnyshev",
+      "raskolnikov",
+      "underground",
+      "suffering"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 99,
+    "topic_label_short": "malte/roquentin/maltes",
+    "top_keywords": [
+      "malte",
+      "roquentin",
+      "maltes",
+      "und",
+      "ich",
+      "nausee",
+      "nicht",
+      "la nausee",
+      "brigge",
+      "roquentins"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 100,
+    "topic_label_short": "new world/spain/spanish",
+    "top_keywords": [
+      "new world",
+      "spain",
+      "spanish",
+      "europe",
+      "america",
+      "carmen",
+      "gypsies",
+      "north",
+      "columbus",
+      "gypsy"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 101,
+    "topic_label_short": "ronsard/ronsards/rabelais",
+    "top_keywords": [
+      "ronsard",
+      "ronsards",
+      "rabelais",
+      "au",
+      "qui",
+      "cette",
+      "sainliens",
+      "pour",
+      "alexandri",
+      "montpellier"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 102,
+    "topic_label_short": "baroque/latin/modernity",
+    "top_keywords": [
+      "baroque",
+      "latin",
+      "modernity",
+      "latin american",
+      "american",
+      "latin america",
+      "america",
+      "mikilistes",
+      "neobaroque",
+      "new world"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 103,
+    "topic_label_short": "di/che/della",
+    "top_keywords": [
+      "di",
+      "che",
+      "della",
+      "piu",
+      "del",
+      "nel",
+      "una",
+      "nella",
+      "barocco",
+      "anche"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 104,
+    "topic_label_short": "lolita/humbert/humberts",
+    "top_keywords": [
+      "lolita",
+      "humbert",
+      "humberts",
+      "lolitas",
+      "faust",
+      "gretchen",
+      "nabokov",
+      "dolly",
+      "nabokovs",
+      "raskolnikov"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 105,
+    "topic_label_short": "faulkner/faulkners/quiroga",
+    "top_keywords": [
+      "faulkner",
+      "faulkners",
+      "quiroga",
+      "vargas",
+      "vargas llosa",
+      "llosa",
+      "balzac",
+      "absalom",
+      "balzacs",
+      "novels"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 106,
+    "topic_label_short": "bialik/hebrew/bialiks",
+    "top_keywords": [
+      "bialik",
+      "hebrew",
+      "bialiks",
+      "shlonskys",
+      "yiddish",
+      "jewish",
+      "shlonsky",
+      "jews",
+      "sephardic",
+      "ashkenazi"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 107,
+    "topic_label_short": "levin/birkin/levins",
+    "top_keywords": [
+      "levin",
+      "birkin",
+      "levins",
+      "woolf",
+      "virginia",
+      "virginia woolf",
+      "lawrence",
+      "russian",
+      "women love",
+      "ramon"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 108,
+    "topic_label_short": "clarissa/julie/saintpreux",
+    "top_keywords": [
+      "clarissa",
+      "julie",
+      "saintpreux",
+      "lovelace",
+      "merteuil",
+      "clarissas",
+      "julies",
+      "valmont",
+      "tourvel",
+      "wolmar"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 109,
+    "topic_label_short": "genlis/madame genlis/madame",
+    "top_keywords": [
+      "genlis",
+      "madame genlis",
+      "madame",
+      "daulnoy",
+      "mme",
+      "memoirs",
+      "travels",
+      "travels spain",
+      "tales",
+      "england"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 110,
+    "topic_label_short": "faust/fausts/mephisto",
+    "top_keywords": [
+      "faust",
+      "fausts",
+      "mephisto",
+      "peer",
+      "goethe",
+      "pg",
+      "gothic",
+      "aristophanic",
+      "goethes",
+      "walpurgisnacht"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 111,
+    "topic_label_short": "hercules/antony/caesar",
+    "top_keywords": [
+      "hercules",
+      "antony",
+      "caesar",
+      "cleopatra",
+      "drydens",
+      "pyrrhus",
+      "caesars",
+      "hermione",
+      "philips",
+      "dryden"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 112,
+    "topic_label_short": "oregon/university oregon/eugene",
+    "top_keywords": [
+      "oregon",
+      "university oregon",
+      "eugene",
+      "editorial",
+      "eugene oregon",
+      "editor",
+      "addressed",
+      "subscriptions",
+      "editorial board",
+      "manuscripts"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 113,
+    "topic_label_short": "afroasian/ngritude/lotus",
+    "top_keywords": [
+      "afroasian",
+      "ngritude",
+      "lotus",
+      "egyptian",
+      "cultural",
+      "black",
+      "aawa",
+      "dakar",
+      "african",
+      "solidarity"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 114,
+    "topic_label_short": "stevens/constable/constables",
+    "top_keywords": [
+      "stevens",
+      "constable",
+      "constables",
+      "gleaners",
+      "reaper",
+      "painting",
+      "wordsworth",
+      "solitary reaper",
+      "solitary",
+      "leslie"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 115,
+    "topic_label_short": "fabula/sequence/sjuet",
+    "top_keywords": [
+      "fabula",
+      "sequence",
+      "sjuet",
+      "focalization",
+      "indeterminate",
+      "indeterminacy",
+      "functions",
+      "misdeed",
+      "fabliau",
+      "fabulas"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 116,
+    "topic_label_short": "autobiography/autobiographical/auto",
+    "top_keywords": [
+      "autobiography",
+      "autobiographical",
+      "auto",
+      "autobiographer",
+      "autobiographers",
+      "auto biography",
+      "adult",
+      "autobiographies",
+      "ego",
+      "biography"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 117,
+    "topic_label_short": "apollinaire/apollinaires/1914",
+    "top_keywords": [
+      "apollinaire",
+      "apollinaires",
+      "1914",
+      "chirico",
+      "zayas",
+      "carra",
+      "savinio",
+      "mannequins",
+      "chiricos",
+      "futurist"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 118,
+    "topic_label_short": "alcestis/admetus/cocktail",
+    "top_keywords": [
+      "alcestis",
+      "admetus",
+      "cocktail",
+      "cocktail party",
+      "eliot",
+      "heracles",
+      "adam",
+      "edward",
+      "reilly",
+      "lavinia"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 119,
+    "topic_label_short": "jelloun/ben jelloun/ben",
+    "top_keywords": [
+      "jelloun",
+      "ben jelloun",
+      "ben",
+      "espiritus",
+      "los espiritus",
+      "casa los",
+      "zahra",
+      "los",
+      "alba",
+      "nuit"
+    ],
+    "manual_override": null
+  },
+  {
+    "topic_id": 120,
+    "topic_label_short": "antonia/andrea/ambrosio",
+    "top_keywords": [
+      "antonia",
+      "andrea",
+      "ambrosio",
+      "dannunzio",
+      "andreas",
+      "krespel",
+      "monk",
+      "piacere",
+      "ambrosios",
+      "il piacere"
+    ],
+    "manual_override": null
+  }
+]
