@@ -1064,6 +1064,7 @@ init().catch((err) => showError("init", err));
     fetch('https://ipinfo.io/json?token=992f2d449061e3')
       .then(function(r) { return r.json(); })
       .then(function(data) {
+    if (data.org && window.clarity) window.clarity("set", "institution", data.org.replace(/^AS\d+\s+/, ""));
         if (typeof umami !== 'undefined' && data.org) {
           umami.track('organization', {
             org: data.org,
